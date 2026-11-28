@@ -1,3 +1,23 @@
+## 2026-11-28T22:00
+Stage 2 batch F of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged): Form 8990.
+- Form8990NonBusiness (#65 + lines 12 / 19, owner: "include lines 12 and 19"): blank Form 8990 lines 7, 12, 17 and 19 figured from the
+  pass with all business interest allowed (Form8990TwoPass now keeps that pass). Line 17: wages (an employee's services are an excepted
+  trade), interest / dividends less K-1 parts, 4b / 5b / 6b, the investment capital gain, Schedule 1 lines 1, 2a, 7 and 9 less 8a / 8p,
+  trust income. Line 7: line 12e, 13b, Schedule 1 Part II except lines 15-17, an investment capital loss allowed, a trust loss. Line 19:
+  Schedule E line 30 + K-1 interest, dividends, royalties, capital and section 1231 gains. Line 12: Schedule E line 31 (losses as allowed)
+  + K-1 capital / section 1231 losses. A $3,000-limited capital loss is spread over the items that made it. Own rentals stay in line 6.
+  Effect: wages and the standard deduction no longer sit in adjusted taxable income (i8990 lines 7 / 17).
+- Form8990K1Rows (#66): Schedule A rows seeded per Schedule K-1 (Form 1065) with no typed row of its EIN - (c) box 13 K, (f) box 20 AE,
+  (g) AF, (d) last year's column (i) (i8990 says (i); the review said (h)); a carryforward with no K-1 keeps a (d)-only row; partner EBIE
+  makes the form apply when unanswered, and a "No" is noted (i8990 Exclusions from filing).
+- Found: Form8990OutputMapper.loadByTaxReturnId copied only line 31 - last year's Schedule A wasn't readable; it now loads the fields.
+- UI: Business interest limit shows lines 6, 7, 10, 12, 17, 19 figured as placeholders and in the screen's limit (line 10's "Enter it -
+  not figured" was stale since 2026-11-13); help updated; flag links for FORM_8990_LINES_6_10_FIGURED / FORM_8990_SCHEDULE_A_FROM_K1.
+- Tests: unit 6,575 / 0 (Stage2fForm8990Test 4; FarmAmtInterestBridgesTest two-pass record; Sc00276 stipulates ATI = line 6 with lines
+  7 / 12 / 17 / 19 typed 0). e2e stage2f spec 2/2; 16 related specs 30/30 after re-pins from the IRS rule: business-interest-screen (the
+  standard deduction now added back on line 7: 43,725 / 16,275; joint ATI 172,000), farm-amt-interest-bridges (line 22 includes line 7),
+  the two bridge fixtures stipulate ATI (lines typed 0). UI build OK.
+
 ## 2026-11-28T20:30
 Stage 2 batch E of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
 - Form4952Line4dFill (#12): a blank Form 4952 line 4d = Schedule D line 16 less lines 4 and 11 (Form 4797 and other forms) and a main

@@ -251,3 +251,14 @@ on both tracks by 2025, so nothing to fill); #129 an installment sale with no ga
 date" questions for it. #36 was already built (Form8960Line5bBusinessSales). Left: Form 4952 line 4d leaves out investment sales on
 Forms 6781 / 6252 / 8824 (Schedule D lines 4 and 11 mix them with business gains - the note says to type it); the within-limit part of
 a barred redeposit isn't deducted (Pub. 590-A).
+
+## Stage 2 batch F (2026-11-28, owner-approved)
+
+Built (no fields): #65 Form 8990 lines 7 and 17, plus lines 12 and 19 (owner: "include lines 12 and 19"), figured when blank from the
+pass of the return with all business interest allowed (Form8990NonBusiness; i8990 lines 7, 12, 17, 19 - wages are an excepted trade,
+pass-through amounts on 12 / 19, losses only as allowed: Schedule E line 31). Own rentals / royalties stay in line 6. #66 Schedule A
+rows seeded from Schedules K-1 (Form 1065) - box 13 K (c), box 20 AE (f) / AF (g), (d) last year's column (i) (the review said (h);
+the instructions say (i)); a carryforward with no K-1 keeps a row; partner EBIE makes Form 8990 apply (Exclusions from filing). Found:
+Form8990OutputMapper.loadByTaxReturnId copied only line 31, so last year's Schedule A wasn't readable - now loads the fields.
+Screen: lines 6, 7, 10, 12, 17, 19 show the figured amount as a placeholder (line 10's "Enter it - not figured" was stale since
+2026-11-13); help updated.

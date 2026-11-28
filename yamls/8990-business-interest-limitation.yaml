@@ -32,6 +32,7 @@ sections:
         required: false
         label: Partnerships (Schedule A, line 43) - name, ein, currentExcessInterest (c), priorCarryforward (d), excessTaxableIncome (f), excessInterestIncome (g)
         help: V515 (owner-approved 2026-11-18). Column (h) = min(c + d, f + g of the same partnership), (i) = c + d - h; totals fill lines 3 (h), 14 (f) and 24 (g).
+        carryNote: "Batch F (2026-11-28): a row is seeded per Schedule K-1 (Form 1065) with no typed row of its EIN - (c) box 13 K, (f) box 20 AE, (g) box 20 AF, (d) last year's column (i) for the EIN; a carryforward with no K-1 keeps a (d)-only row; EBIE makes the form apply when unanswered (i8990 Exclusions from filing)."
       - name: sCorporations163j
         type: list
         required: false
@@ -67,6 +68,7 @@ sections:
         type: amount
         required: false
         label: 7 Loss/deduction not allocable to a trade or business
+        carryNote: "Batch F (2026-11-28): when blank, from the all-allowed pass - line 12e, line 13b, Schedule 1 Part II except lines 15-17, an investment capital loss allowed, a trust loss (i8990 line 7)."
       - name: line8BizInterestNotPassthrough
         type: amount
         required: false
@@ -87,6 +89,7 @@ sections:
         type: amount
         required: false
         label: 12 Loss/deduction items from a pass-through
+        carryNote: "Batch F (2026-11-28): when blank, Schedule E line 31 (partnership / S corp losses allowed) + K-1 capital and section 1231 losses (i8990 line 12)."
       - name: line13OtherAdditions
         type: amount
         required: false
@@ -103,6 +106,7 @@ sections:
         type: amount
         required: false
         label: 17 Income/gain not allocable (reduction)
+        carryNote: "Batch F (2026-11-28): when blank, wages (excepted trade), interest / dividends less K-1 parts, 4b, 5b, 6b, investment capital gain, Schedule 1 lines 1, 2a, 7 and 9 less 8a / 8p, trust income (i8990 line 17). Own rentals stay in line 6."
       - name: line18BizInterestIncomeNotPassthrough
         type: amount
         required: false
@@ -111,6 +115,7 @@ sections:
         type: amount
         required: false
         label: 19 Income/gain from a pass-through (reduction)
+        carryNote: "Batch F (2026-11-28): when blank, Schedule E line 30 + K-1 interest, dividends, royalties, capital and section 1231 gains (i8990 line 19)."
       - name: line20OtherReductions
         type: amount
         required: false

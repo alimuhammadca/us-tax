@@ -168,6 +168,7 @@ sections:
         required: false
         label: "Deductions on Schedule 1 that relate to your excluded foreign income - Form 2555 line 44 (optional)"
         showIf: "hadForeignEarnedIncome === true && foreignEarnedIncomeType === 'self_employed'"
+        carryNote: "Batch G (2026-11-28): when blank and the foreign net profit came from Business income, (the business's Schedule C expenses + its share of Schedule 1 line 15) x line 43 / line 27 (i2555 line 44, Pub. 54). Typed wins; not figured when the foreign net profit is typed."
       - name: employerName
         type: text
         required: false

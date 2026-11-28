@@ -1,3 +1,20 @@
+## 2026-11-28T23:30
+Stage 2 batch G of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
+- Form2555Line44Fill (#30): a blank Form 2555 line 44, when the foreign net profit came from Business income (ForeignSeNetProfit now
+  marks it), = (that business's Schedule C expenses, line 7 - line 31 + its share of Schedule 1 line 15 by net x 0.9235 / net
+  earnings) x line 43 / line 27 (i2555 line 44: "the deductible part of self-employment tax, and the expenses claimed on Schedule C";
+  Pub. 54: SE tax allocable, qualified retirement contributions not; the allocation by excluded / total foreign earned income). Left
+  typed: a typed foreign part of a business. ForeignSourceBusinessLoss records each business's expenses.
+- #118: the review overstated it - the QDCG and plain Schedule D Tax Worksheet cases were already built (B39). Now the Schedule D Tax
+  Worksheet with 28% / section 1250 gain or a line 4g election is adjusted too (Form1116SdtwAdjustment; i1116 case 3: line 18 > 0 and
+  line 45 < line 46; exception line 18 <= 197,300 / 394,600 and foreign QD + CGD < 20,000; Worksheet for Line 18 lines 2 / 4 / 6 / 8 / 10
+  from SDTW lines 42 / 39 / 33 / 30 / 22). The worksheet moved unchanged to ScheduleDTaxWorksheetLines (lines readable; MAIN keeps the
+  inputs line 16 used) - 147 lines out of TaxReturnComputeService.
+- UI: Foreign income help on line 44; flag link FORM_2555_LINE44_FROM_SCHEDULE_C.
+- Tests: unit 6,580 / 0 (Stage2gFillsTest 5). e2e stage2g spec 2/2 (line 44 = 30,000 + line 15; line 8d; Form 1116 line 1a 8,108 and
+  line 18 118,858 on the Schedule D Tax Worksheet). 51 related specs 154 + 9: all 9 the non-overrideable SCHEDULE_B_PART_III_UNANSWERED
+  (a5b5a1dd) in seeds with dividends over $1,500 - now answered No / No (the spouse's screen for the MFS leg), 9/9. UI build OK.
+
 ## 2026-11-28T22:00
 Stage 2 batch F of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged): Form 8990.
 - Form8990NonBusiness (#65 + lines 12 / 19, owner: "include lines 12 and 19"): blank Form 8990 lines 7, 12, 17 and 19 figured from the

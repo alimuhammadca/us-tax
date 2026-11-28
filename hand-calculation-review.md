@@ -262,3 +262,12 @@ the instructions say (i)); a carryforward with no K-1 keeps a row; partner EBIE 
 Form8990OutputMapper.loadByTaxReturnId copied only line 31, so last year's Schedule A wasn't readable - now loads the fields.
 Screen: lines 6, 7, 10, 12, 17, 19 show the figured amount as a placeholder (line 10's "Enter it - not figured" was stale since
 2026-11-13); help updated.
+
+## Stage 2 batch G (2026-11-28, owner-approved)
+
+Built (no fields): #30 Form 2555 line 44 when blank and the foreign net profit came from Business income = (that business's Schedule C
+expenses + its share of the deductible SE tax) x line 43 / line 27 (i2555 line 44; Pub. 54 - SE tax allocable, retirement contributions
+not); left typed when the foreign part is typed. #118 - the review overstated it: the QDCG and plain Schedule D Tax Worksheet cases were
+already built (B39); now the Schedule D Tax Worksheet with 28% / section 1250 gain or a line 4g election is adjusted too (i1116 case 3,
+Worksheet for Line 18 lines 2/4/6/8/10 from SDTW lines 42/39/33/30/22). The worksheet moved unchanged to ScheduleDTaxWorksheetLines so its
+lines can be read. Left: foreign capital gain adjustments (Worksheets A / B, line 5), as before.

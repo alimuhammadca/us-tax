@@ -1,3 +1,16 @@
+## 2026-11-29T01:30
+#115 of "nothing calculated by hand" (owner-approved: remove the block only; no fields, form structure unchanged).
+- The review overstated it: compute8995AQbiDeductionComponent already did the Schedule C (Form 8995-A) loss netting - negative QBI
+  and the prior-year carryforward allocated to the positive businesses in proportion, before the wage / UBIA limits; an SSTB reduced
+  by its applicable percentage first (dropped above the upper threshold); a net loss carried forward. The non-overrideable
+  LINE13A_NEGATIVE_K1_QBI_THRESHOLD_UNSUPPORTED ("prepare this return with professional help") outlived it - retired (TRCS, the
+  NonOverrideableFlags registry, the UI link, flag-severity-review.md).
+- Proven by hand (QbiK1LossNettingTest, Single, wages): 100,000 + (-20,000) above the upper threshold -> 16,000; the phase-in band ->
+  13,371; an SSTB loss above the upper threshold dropped -> 20,000; 10,000 + (-30,000) -> 0 with -20,000 carried. e2e stage2i: the
+  blocked case now 16,000; two years - the -20,000 carried and netted in 2025 -> 16,000.
+- Tests: unit 6,590 / 0; e2e stage2i 2/2; 25 related QBI / K-1 specs 60 + 1 flaky (a screen timing during the UI rebuild) + 1 Schedule B
+  Part III seed (qbi-negative-netting - answered, 4/4). UI build OK. Left: Form 8995-A Part I / II / III columns (next, approved).
+
 ## 2026-11-29T00:30
 #50 and #70 of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
 - #50 (option A): MixedUseSplit.seedSectionA - the personal part of a business casualty row also used personally is added, in memory,

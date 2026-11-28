@@ -279,3 +279,12 @@ in memory on Standard or itemized deductions); the existing FEMA declaration num
 = federally declared disaster). A qualified disaster loss still needs the dates on Standard or itemized deductions - entered there
 (naming the property), nothing is added twice. #70 (no fields): Form 8379 lines 13b and 14 column (b) when blank - each joint line split
 by owner, the rest equally (i8379 Part III); B27's "as you determine" left lines 16 and 17 typed.
+
+## #115 (2026-11-28, owner-approved: remove the block only)
+
+The review overstated it: compute8995AQbiDeductionComponent already did the Schedule C (Form 8995-A) loss netting (negative QBI
+and the prior-year carryforward allocated to the positive businesses in proportion, before the wage / UBIA limits; SSTB reduced first;
+a net loss carried). LINE13A_NEGATIVE_K1_QBI_THRESHOLD_UNSUPPORTED outlived it and is retired. Proven by hand: 16,000 above the upper
+threshold, 13,371 in the phase-in band, an SSTB loss dropped above the upper threshold (20,000), a net loss (0, -20,000 carried and
+netted next year). Left: Form 8995-A Part II per-business columns are still blank on the preview; Schedule C (Form 8995-A) isn't a
+page the app has (a form structure change - only on request).

@@ -46,7 +46,8 @@ sections:
         type: text
         required: false
         label: "FEMA declaration number (for example DR-4901-TX)"
-        showIf: "hasBusinessCasualty === true && yearOf(casualtyDate) === 2026 && electPrecedingYearDisasterLoss === true"
+        showIf: "hasBusinessCasualty === true && ((yearOf(casualtyDate) === 2026 && electPrecedingYearDisasterLoss === true) || usedPartlyPersonally === true)"
+        carryNote: "#50 (2026-11-28, owner option A): also asked when the property was used partly personally - a number marks the personal part (Form 4684 Section A, added for you) as a federally declared disaster loss."
       - name: propertyDescription
         type: text
         required: false

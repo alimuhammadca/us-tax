@@ -271,3 +271,11 @@ not); left typed when the foreign part is typed. #118 - the review overstated it
 already built (B39); now the Schedule D Tax Worksheet with 28% / section 1250 gain or a line 4g election is adjusted too (i1116 case 3,
 Worksheet for Line 18 lines 2/4/6/8/10 from SDTW lines 42/39/33/30/22). The worksheet moved unchanged to ScheduleDTaxWorksheetLines so its
 lines can be read. Left: foreign capital gain adjustments (Worksheets A / B, line 5), as before.
+
+## #50 and #70 (2026-11-28, owner-approved)
+
+#50 (option A, no fields): the personal part of a mixed-use business casualty is a Form 4684 Section A casualty (MixedUseSplit.seedSectionA,
+in memory on Standard or itemized deductions); the existing FEMA declaration number is now asked on a row also used personally (a number
+= federally declared disaster). A qualified disaster loss still needs the dates on Standard or itemized deductions - entered there
+(naming the property), nothing is added twice. #70 (no fields): Form 8379 lines 13b and 14 column (b) when blank - each joint line split
+by owner, the rest equally (i8379 Part III); B27's "as you determine" left lines 16 and 17 typed.

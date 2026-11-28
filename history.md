@@ -1,3 +1,22 @@
+## 2026-11-29T00:30
+#50 and #70 of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
+- #50 (option A): MixedUseSplit.seedSectionA - the personal part of a business casualty row also used personally is added, in memory,
+  as a Form 4684 Section A casualty on Standard or itemized deductions (the personal share of cost basis before depreciation,
+  insurance, amount not received, values; date acquired) - i4684 Section B: "figure the personal part in Section A". The existing FEMA
+  declaration number is now shown on such a row: a number = federally declared disaster ($100, 10% of AGI); blank = only against
+  personal casualty gains (line 14). A qualified disaster loss (needs the dates) is entered on Standard or itemized deductions - a typed
+  casualty naming the property is not added twice. The notice now says where it went.
+- #70: Form8379Allocation - Form 8379 lines 13b and 14 column (b) when blank: each joint line split by owner (1099-INT / DIV / R / G,
+  SSA / RRB-1099 by recipient, K-1s by partner / shareholder, Schedule C / F and SE by person, each person's Income adjustments), the
+  rest equally (i8379 Part III "would be equally divided"). Not on a community property return; a 0 column (a) is left blank. B27's
+  typed lines are now 16 and 17.
+- UI: Business casualties shows the FEMA number on a mixed-use row, help and note updated; Injured spouse marks 13b / 14 figured,
+  help updated; flag link FORM_8379_LINES_13B_14_FILLED.
+- Tests: unit 6,586 / 0 (MixedUsePersonalPartTest 3, Form8379AllocationTest 3; Hrb2025Sc00298Test wording). e2e stage2h spec 2/2
+  (Section A line 12 15,900, line 18 = 15,900 - 10% of AGI; 8379 13b 8,000 / 6,000 / 2,000, 14 2,000 / 2,000 / 0); 17 related specs
+  119 + 3 updated (the old personal-part notice -> Section A line 2 12,000; 13b placeholder; one more Schedule B Part III seed) + 1
+  flaky (UI dev server restart during the build). UI build OK.
+
 ## 2026-11-28T23:30
 Stage 2 batch G of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
 - Form2555Line44Fill (#30): a blank Form 2555 line 44, when the foreign net profit came from Business income (ForeignSeNetProfit now

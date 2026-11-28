@@ -85,10 +85,12 @@ sections:
         type: amount
         required: false
         label: All other income (line 13b)
+        carryNote: "#70 (2026-11-28): when blank, each joint line split by owner (statements by recipient, K-1s, Schedule C/F, unemployment), the rest equally (i8379 Part III). Not on a community property return. Typed wins."
       - name: alloc14Adjustments
         type: amount
         required: false
         label: Adjustments to income (line 14)
+        carryNote: "#70 (2026-11-28): when blank, each Schedule 1 Part II line split by each person's own Income adjustments / Schedule SE, the rest equally (i8379 line 14). Typed wins."
       - name: alloc15Deduction
         type: amount
         required: false

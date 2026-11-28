@@ -97,6 +97,7 @@ sections:
         required: false
         label: "AMT depreciation, if different (optional)"
         showIf: "propertyType != land"
+        carryNote: "Batch E (2026-11-28): when blank for a building placed in service before 1999, matched to its depreciable asset, figured over 40 years straight line mid-month to the month sold (i6251 line 2k). Other assets: blank means the same as regular. A typed amount wins."
       - name: reforestationAmortization
         type: amount
         required: false

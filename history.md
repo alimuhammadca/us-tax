@@ -1,3 +1,27 @@
+## 2026-11-28T20:30
+Stage 2 batch E of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
+- Form4952Line4dFill (#12): a blank Form 4952 line 4d = Schedule D line 16 less lines 4 and 11 (Form 4797 and other forms) and a main
+  home's gain (code H), never below 0 (i4952 line 4d: gains over losses from property held for investment, with capital gain
+  distributions and capital loss carryovers). Line 4e unchanged, so a long-term gain counts only when elected on 4g. Left: investment
+  sales on Forms 6781 / 6252 / 8824 (lumped with business gains on lines 4 / 11) - the note says to type line 4d.
+- AmtDispositionFill (#108): a blank AMT depreciation on a Business property sales building matched to its depreciable asset placed in
+  service before 1999 = basis x months / 480 (40-year SL mid-month to the month sold) -> Form 6251 line 2k. Other assets need nothing:
+  blank already means "same as regular", and pre-2016 200% DB personal property is fully recovered on both tracks by 2025.
+- InstallmentNoGain (#129): Form 6252 line 14 zero or less no longer blocks (i6252: "report the entire sale on Form 4797, Form 8949, or
+  the Schedule D"). Year of sale: an investment sale becomes a Form 8949 row (C / F), a business sale a Form 4797 Part III property;
+  personal-use property (code 2) and an earlier year's sale report nothing. A same-date Capital gain/loss or Form 4797 row is not doubled.
+- BarredIraRollover (#116): the redeposit of a rollover barred by the one-per-year rule counts as a traditional IRA contribution in
+  Form 5329 Part III (Pub. 590-A: "an improper rollover contribution"); Schedule 1 line 20 unchanged. Income adjustments now shows the
+  existing "taken back out by the due date?" question and traditional amount for it (owner-approved display-condition change).
+- #36 (Form 8960 line 5b business sales) was already built (Form8960Line5bBusinessSales, 2026-11-26); the review entry was stale.
+- UI: Installment sales screen and help say a no-gain sale is reported in full automatically; Income adjustments help on the
+  withdrawn question mentions a barred rollover.
+- Tests: unit 6,571 / 0 (Stage2eFillsTest 5; Form6252ComputeTest no-gain test now expects Form 8949 line 7a -3,000;
+  Hrb2025Sc00344Test A2 now 6% x 43,000 = 2,580, 1,447 owed - IRS rule). e2e stage2e-statement-and-return-fills.spec.ts 5/5; 28
+  related specs 101 + 2 flaky / 106: 4 Form 4952 specs hit the non-overrideable SCHEDULE_B_PART_III_UNANSWERED (a5b5a1dd) - seeds now
+  answer Part III No / No, 5/5; 1 like-kind exchange screen test was timing (passes alone). installment-sales-form-6252 and
+  ira-one-rollover-per-year-ui pins updated. UI build OK.
+
 ## 2026-11-28T06:40
 Stage 2 batch D of "nothing calculated by hand" (owner-approved, no fields; statement and tax return form structure unchanged).
 - MsaHsaFills: a blank HSA / Archer MSA December 31, 2025 value = box 5 + box 3 of the person's Forms 5498-SA with that box checked

@@ -194,12 +194,12 @@ sections:
         type: boolean
         required: false
         label: "Did your spouse take any of it back out before the return was due (April 15, 2026)?"
-        showIf: "hadIncomeAdjustmentsForSchedule1 === true && hasIraContribution()"
+        showIf: "hadIncomeAdjustmentsForSchedule1 === true && hasIraContribution()"   # batch E: hasIraContribution() includes a barred rollover
       - name: traditionalIraExcessWithdrawnAmount
         type: amount
         required: false
         label: "Amount taken back out of the traditional IRA (not counting earnings)"
-        showIf: "hadIncomeAdjustmentsForSchedule1 === true && hasIraContribution() && iraExcessWithdrawnByDueDate === true && traditionalIraContributionAmount"
+        showIf: "hadIncomeAdjustmentsForSchedule1 === true && hasIraContribution() && iraExcessWithdrawnByDueDate === true && (traditionalIraContributionAmount || barredRollover)"
       - name: rothIraExcessWithdrawnAmount
         type: amount
         required: false

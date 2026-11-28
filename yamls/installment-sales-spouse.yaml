@@ -22,6 +22,7 @@ sections:
     title: Sale
     multiplicity: multiple
     showIf: hasInstallmentSale == true
+    carryNote: "Batch E (2026-11-28): a sale whose Form 6252 line 14 is zero or less isn't filed on Form 6252 - in the year of sale it is reported in full on Form 8949 (investment) or Form 4797 (business); personal-use property (code 2) reports nothing; an earlier year's sale reports nothing. A note, no block."
     fields:
       - name: propertyCode
         type: select

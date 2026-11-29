@@ -99,6 +99,17 @@ sections:
         required: false
         label: "Was that amount owed to you the whole year?"
         showIf: "(giftLoanAmountOutstanding ?? 0) > 0"
+      - name: giftLoanStartDate   # #133 (2026-11-29, V598)
+        type: date
+        required: false
+        label: "Date the loan was made - blank if before 2025"
+        showIf: "giftLoanOutstandingAllYear == false"
+      - name: giftLoanEndDate   # #133
+        type: date
+        required: false
+        label: "Date it was repaid - blank if still owed at the end of 2025"
+        showIf: "giftLoanOutstandingAllYear == false"
+        help: The forgone interest is figured for the days outstanding at 4.28% (Jan-Jun) and 4.08% (Jul-Dec), compounded semiannually.
       - name: giftLoanInterestRateCharged
         type: number
         required: false

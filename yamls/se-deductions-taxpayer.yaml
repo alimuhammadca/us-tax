@@ -94,10 +94,11 @@ sections:
         required: false
         label: "The premiums were paid by an S corporation in which I own more than 2%, and are included in my W-2 wages from it"
         showIf: "hasSeDeductions === true"
-      - name: sCorpWages
-        type: amount
+      - name: sCorpW2EntryId   # #33 (2026-11-29, V598) - replaces sCorpWages
+        type: choice
         required: false
-        label: "W-2 box 1 wages from that S corporation"
+        label: "The S corporation's Form W-2"
+        help: Picked from the person's Forms W-2; its box 1 limits the deduction (Form 7206 line 11).
         showIf: "hasSeDeductions === true && sCorpMoreThan2PctShareholder === true"
 
   - name: retirement

@@ -70,10 +70,11 @@ sections:
         label: Reasonable pay for your services as a minister (if you know it)
         showIf: isClergy == true
 
-      - name: ministerialW2Wages
-        type: amount
+      - name: ministerialW2EntryIds   # #11 (2026-11-29, V598) - replaces ministerialW2Wages
+        type: multichoice
         required: false
-        label: "Ministerial W-2 wages (church salary, no FICA - subject to SE tax)"
+        label: "Ministerial wages - the Forms W-2 with no Social Security or Medicare wages"
+        help: Their box 1 is added to Schedule SE line 2.
         showIf: isClergy == true
 
       - name: ministerUnreimbursedExpenses

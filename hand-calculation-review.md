@@ -364,3 +364,9 @@ Built: #109 Form 8889 line 19 from one yes/no (the funding distribution from lin
 Simplified Method survivor's age from the spouse's date of birth on file or a survivor date of birth (pension and streams); #105
 Canadian / German benefits in their currency at the IRS yearly average rate; #40 each state's FUTA wages from the household employees'
 states (Schedule H Worksheet 2).
+
+## #133, #52, #11, #33 (2026-11-29, owner-approved: +5 -2 fields, V598)
+
+Built: #133 a part-year gift loan's forgone interest from its dates (January and July short-term rates); #52 Form 4972's taxable
+amount when box 2a is blank (box 1 - box 5 or a typed cost - box 6); #11 the minister's Forms W-2 ticked and #33 the S corporation's
+Form W-2 picked instead of retyping box 1.

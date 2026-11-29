@@ -1,3 +1,22 @@
+## 2026-11-29T21:20
+#133, #52, #11, #33 nothing calculated by hand (owner-approved, +5 -2 fields, V598; no statement or tax return form changed structure
+- values fill Schedule B / line 2b, Form 4972, Schedule SE line 2 and Form 7206 / Schedule 1 line 17).
+- #133 Section7872PartYear: a gift loan not outstanding all year - the date made and the date repaid; forgone interest at the federal
+  short-term rates compounded semiannually, Rev. Rul. 2025-1 Table 1 4.28% (Jan-Jun) and Rev. Rul. 2025-13 Table 1 4.08% (Jul-Dec),
+  for the days outstanding, compounded at July 1, less the interest charged (IRC 7872(e)(2)); the whole year stays at the 4.22% blended
+  rate (Rev. Rul. 2025-13 Table 6, read from the ruling). Notice GIFT_LOAN_PART_YEAR_FIGURED.
+- #52 Form4972Nua.figuredBox2a: a chosen Form 1099-R with box 2a blank - taxable amount = box 1 - box 5 (or the cost typed on
+  Lump-sum distributions) - box 6 NUA (Pub. 575); blocked only when box 5 and the cost are both blank. Notice
+  FORM4972_TAXABLE_AMOUNT_FIGURED.
+- #11 / #33 W2Picks: the minister's Forms W-2 (no box 3 / 5 wages) are ticked on SE tax options and the S corporation's Form W-2 picked
+  on SE deductions; their box 1 becomes the ministerial wages / the Form 7206 wage limit (typed amounts dropped). A picked Form W-2 no
+  longer entered - notice W2_PICK_NOT_FOUND. UI: utils/w2-picks.ts (the person's own Forms W-2).
+- Tests: Batch133_52_11_33Test (3), unit 6,651 / 0. e2e new batch-133-52-11-33.spec.ts (4: 6,276 imputed interest; 85,000 taxable;
+  the ticked W-2 -> line 2 50,000; 6,000 limited to 4,000); clergy / SE specs moved to picked W-2s (the no-matching-W-2 advisory test
+  became a deleted-pick notice test); related interest / Form 4972 / SE specs 83/83. The SE tax options checkbox needed a name
+  inside the form (found by the e2e). UI build OK.
+- Docs: yamls 2ab-interest-income-*, 4972-lump-sum-distribution-taxpayer, se-deductions-taxpayer, se-tax-options-taxpayer.
+
 ## 2026-11-29T19:45
 #109, #92, #105, #40 nothing calculated by hand (owner-approved, +7 -3 fields, V597; no statement or tax return form changed structure
 - values fill Form 8889 line 19, Form 1040 lines 5b and 6a, and Schedule H line 23 / Worksheet 2).

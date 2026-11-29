@@ -60,6 +60,11 @@ sections:
         readOnly: true
         label: Box 6 — Net unrealized appreciation (from selected 1099-R)
         help: Auto-filled from box 6 of the selected 1099-R entry.
+      - name: employeeCostNotRecovered   # #52 (2026-11-29, V598)
+        type: amount
+        required: false
+        label: After-tax contributions not yet recovered (0 if none) - only if box 2a and box 5 of the Form 1099-R are blank
+        help: The taxable amount is then figured - box 1 less the cost less the NUA in box 6 (Pub. 575).
       - name: currentActuarialValue
         type: amount
         required: false

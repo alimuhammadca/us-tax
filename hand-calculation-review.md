@@ -309,3 +309,9 @@ Kept: savingsBondExclusionAmount (a final line 14 override - a separate item).
 Built: QcdCharitableGift adds the QCD included in income (over the $108,000 cap, and the post-70 1/2 offset part) to Schedule A
 line 11 cash (60% limit), per person, capped at line 4b, unless the new qcdIncludedInCharitableGifts = Yes (V593). Left out: the
 split-interest-entity part (remainder-interest value - a note says to enter it).
+
+## #87 (2026-11-29, owner-approved: one field)
+
+Built: RentalHomeCasualty splits a rental-home casualty by the linked Rental & royalty property's days (rentalPropertyDescription,
+V594): rental part Section B + Worksheet 5-1 line 2c, personal part Section A, under 15 rental days all personal. The typed
+section280aDeductibleLoss is hidden for a rental home and kept for a farm home.

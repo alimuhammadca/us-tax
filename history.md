@@ -1,3 +1,23 @@
+## 2026-11-29T13:30
+#87 nothing calculated by hand (owner-approved, one field, V594; form structure unchanged): a casualty to a rental home also used
+personally is split by its Rental & royalty property's days instead of a typed section 280A(c)(5) amount.
+- Instructions for Form 4684, Home Used for Business or Rented Out / Section B: two properties - rental part Section B, personal part
+  Section A. Pub. 527 ch. 5: rental share = rental days / (rental + personal days). IRC 280A(g): used as a home and rented under 15
+  days - all personal. Pub. 527 Worksheet 5-1 line 2c: the rental part of the casualty loss comes off the rent before the other
+  expenses are limited (line 3).
+- RentalHomeCasualty (new helper, before MixedUseSplit.seedSectionA): a rental building answered as a home used personally names its
+  property (new rentalPropertyDescription; blank = the lone rental with personal-use days) and is rewritten in memory as a V538
+  mixed-use row with the day share; under 15 days it is all Section A (MixedUseSplit.share 0, Section B skips it); the rental part's
+  line 27 is stamped on the property and subtracted on Worksheet 5-1 line 3 (TaxReturnComputeService). Not linked: blocking
+  FORM_4684_RENTAL_HOME_PROPERTY_NOT_LINKED (overridable; the full loss stays on line 27); notice FORM_4684_RENTAL_HOME_SPLIT_BY_DAYS.
+  A farm home keeps the typed section 280A(c)(5) amount.
+- UI: "Which rental property is this?" (the person's rental properties with their days); the typed 280A amount, "also used
+  personally" and the business-use percentage hidden for a rental home; help and flag links.
+- Tests: RentalHomeCasualtyTest (7, incl. a whole return: 73 / 30 days, line 27 7,087.38, Schedule 1 line 4 -7,087, Schedule E 7,087
+  with the standard deduction - B57); HomeUsedPersonallyTest pin moved to the new message. Unit 6,608 / 0. e2e new
+  rental-home-casualty-split.spec.ts 3/3; the V536 screen test now a farm home; 7 casualty specs 18/18. UI build OK.
+- Docs: yamls/business-casualties-taxpayer.yaml / -spouse.yaml.
+
 ## 2026-11-29T06:35
 Full e2e regression (owner-requested; 1 worker, 7.2 h): 2,601 passed, 43 failed, 1 flaky, 0 skipped - then the failures fixed and re-run.
 - 42 of the 43 were test seeds behind the 2026-11-27 advisory-vs-blocked review (the app is right): Schedule B Part III unanswered

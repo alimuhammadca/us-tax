@@ -65,11 +65,16 @@ sections:
         required: false
         label: "Is this building a home that you or your family also used personally in 2025? (V536; section 280A(c)(5))"
         showIf: "propertyType === 'building' && (usedIn === 'rental' || usedIn === 'schedule_f')"
+      - name: rentalPropertyDescription
+        type: select
+        required: false
+        label: "Which rental property is this? (#87, V594 - a Rental & royalty property; its rental / personal days split the loss: rental part Section B and Worksheet 5-1 line 2c, personal part Section A; under 15 rental days all personal; blank = the lone rental home with personal days)"
+        showIf: "propertyType === 'building' && usedIn === 'rental' && usedPersonallyAsHome === true"
       - name: section280aDeductibleLoss
         type: amount
         required: false
         label: "Deductible loss under section 280A(c)(5) - Form 4684 line 27 for this property (not more than the full loss)"
-        showIf: "propertyType === 'building' && (usedIn === 'rental' || usedIn === 'schedule_f') && usedPersonallyAsHome === true"
+        showIf: "propertyType === 'building' && usedIn === 'schedule_f' && usedPersonallyAsHome === true"   # #87: a rental home is split by its days
       - name: recurringCasualtyInActivity
         type: boolean
         required: false
@@ -79,7 +84,7 @@ sections:
         type: boolean
         required: false
         label: "Was this property also used personally? (V538: enter the whole property's figures; Section B takes the business part)"
-        showIf: "usedIn !== 'employee'"
+        showIf: "usedIn !== 'employee' && !(propertyType === 'building' && usedIn === 'rental' && usedPersonallyAsHome === true)"   # #87: a rental home is split by its days
       - name: businessUsePercent
         type: percent
         required: false

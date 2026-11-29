@@ -67,6 +67,12 @@ sections:
         required: false
         label: "Was household work this employee's principal occupation, not a student's job?"
         showIf: "under18AtAnyTime == true && relationship != 'SPOUSE' && relationship != 'CHILD_UNDER_21'"
+      - name: employeeState   # #40 (2026-11-29, V597)
+        type: choice
+        required: false
+        showIf: "Section B and more than one state"
+        label: State this employee worked in
+        help: Each state's FUTA wages = the cash wages up to $7,000 of its employees counted for FUTA (Worksheet 2).
 
   - name: federalIncomeTaxWithheld
     title: Federal income tax withheld
@@ -168,11 +174,6 @@ sections:
         type: amount
         required: false
         label: Contributions for 2025 paid by April 15, 2026 (column h)
-      - name: futaWages
-        type: amount
-        required: false
-        label: "FUTA wages subject to the state's unemployment law (Worksheet 2)"
-        showIf: "more than one state and this one a credit reduction state"
 
   - name: lateContributions
     title: Contributions paid late

@@ -357,3 +357,10 @@ tax-free assistance, you / spouse / a child or grandchild) are figured on Form 5
 
 Built: blank trip full days (line 18 column (d)) and a blank total for the 330-day test are figured from the trip dates - arrival and
 departure days are partial, clipped to the 12-month period (Form2555FullDays). A figured total under 330 is a warning, not a failed test.
+
+## #109, #92, #105, #40 (2026-11-29, owner-approved: +7 -3 fields, V597)
+
+Built: #109 Form 8889 line 19 from one yes/no (the funding distribution from line 10 or last year's return here); #92 the
+Simplified Method survivor's age from the spouse's date of birth on file or a survivor date of birth (pension and streams); #105
+Canadian / German benefits in their currency at the IRS yearly average rate; #40 each state's FUTA wages from the household employees'
+states (Schedule H Worksheet 2).

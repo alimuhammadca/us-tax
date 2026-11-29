@@ -129,7 +129,13 @@ sections:
         type: number
         required: false
         label: "Last-month-rule failure income (line 18)"
+      - name: fundingDistributionTestingPeriodFailed   # #109 (2026-11-29, V597)
+        type: boolean
+        required: false
+        label: "Stopped being eligible within 12 months after an IRA-to-HSA transfer, other than by death or disability?"
+        help: Yes - line 19 is this year's line 10 or last year's Form 8889 line 10 from the return here.
       - name: fundingDistributionFailureIncomeLine19
         type: number
         required: false
-        label: "Funding-distribution failure income (line 19)"
+        showIf: "fundingDistributionTestingPeriodFailed == true"
+        label: "The IRA transfer amount - only if it isn't on this return or last year's return here"

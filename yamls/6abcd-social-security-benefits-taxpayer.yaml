@@ -267,11 +267,17 @@ sections:
         showIf: receivedCanadaGermanySocialSecurity == true
         options: [CANADA, GERMANY]
         label: "Which country paid them?"
+      - name: canadaGermanySocialSecurityForeignAmount   # #105 (2026-11-29, V597)
+        type: amount
+        required: false
+        showIf: receivedCanadaGermanySocialSecurity == true
+        label: "2025 benefits after repayments, in Canadian dollars or euros"
+        help: Converted at the IRS 2025 yearly average rate (CAD 1.398, EUR 0.886).
       - name: canadaGermanySocialSecurityAmount
         type: amount
         required: false
         showIf: receivedCanadaGermanySocialSecurity == true
-        label: "2025 benefits in U.S. dollars, after repayments"
+        label: "The same in U.S. dollars - only to use the payment-date rates instead"
 
   # P16 (V576): Pub. 915 (2025) "U.S. citizens residing abroad" - exempt from U.S. tax on their benefits (no Form 8833: its instructions waive social security positions).
   - name: treatyResidenceAbroad

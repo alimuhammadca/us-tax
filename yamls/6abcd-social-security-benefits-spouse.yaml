@@ -76,10 +76,14 @@ sections:
         required: false
         options: [CANADA, GERMANY]
         label: "Which country paid them?"
+      - name: canadaGermanySocialSecurityForeignAmount   # #105 (2026-11-29, V597)
+        type: amount
+        required: false
+        label: "2025 benefits after repayments, in Canadian dollars or euros"
       - name: canadaGermanySocialSecurityAmount
         type: amount
         required: false
-        label: "2025 benefits in U.S. dollars, after repayments"
+        label: "The same in U.S. dollars - only to use the payment-date rates instead"
       - name: usCitizenLivingInTreatyCountry
         type: boolean
         required: false

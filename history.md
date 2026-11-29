@@ -1,3 +1,24 @@
+## 2026-11-29T19:45
+#109, #92, #105, #40 nothing calculated by hand (owner-approved, +7 -3 fields, V597; no statement or tax return form changed structure
+- values fill Form 8889 line 19, Form 1040 lines 5b and 6a, and Schedule H line 23 / Worksheet 2).
+- #109 HsaFundingFailure: "Did you stop being eligible within 12 months after an IRA-to-HSA transfer, other than by death or
+  disability?" Yes -> line 19 = this year's line 10, else last year's Form 8889 line 10 from the return here (Instructions for Form 8889,
+  Testing period and line 19); the amount box stays as an override, shown on Yes. Notice FORM_8889_LINE19_FIGURED.
+- #92 PensionSurvivorAge: the survivor of a joint and survivor annuity - no / my spouse / someone else (+ date of birth), for the pension
+  and each stream; the age on the starting date feeds the Simplified Method Table 2 (combined ages); a stream's blank annuitant age is
+  figured from the date of birth too. jointAnnuitantAgeAtStartingDate / streamJointAnnuitantAge dropped (V597). Notice
+  PENSION_SURVIVOR_AGE_FIGURED when it can't be figured.
+- #105 SocialSecurityTreaty: Canadian / German benefits entered in Canadian dollars or euros are divided by the IRS 2025 yearly average
+  rate (Form1116YearlyRate: CAD 1.398, EUR 0.886); the dollar box stays as an override for payment-date rates.
+- #40 ScheduleHCompute.futaWagesByState: each household employee's state; a credit reduction state's FUTA wages = its employees' cash
+  wages up to $7,000 (the employees counted for FUTA); stateContributions[].futaWages dropped (V597). Employees without a state are
+  counted in the reduction state until it is entered (notice).
+- Tests: Batch109_92_105_40Test (4), ScheduleHScreenReviewTest updated (employees' states), unit 6,648 / 0. e2e new
+  batch-109-92-105-40.spec.ts (4: line 19 3,000; spouse survivor -> factor 310, 11,400, the screen's choice; 13,980 CAD -> $10,000;
+  48 more tax without employee states); line5abc-pension-withdrawals seeds moved to survivor dates of birth; household-employees-screen
+  save() waits for the save an Enter starts; related HSA / pension / social security / Schedule H specs - 110/110. UI build OK.
+- Docs: yamls 5abc-pension-annuity-income-*, 6abcd-social-security-benefits-*, 8889-hsa-taxpayer, schedule-h-household-employees-taxpayer.
+
 ## 2026-11-29T17:55
 #28 / #29 nothing calculated by hand (owner-approved, no fields; no statement or tax return form changed structure - values fill Form
 2555 line 18 column (d) and the days answer of the 330-day test): the physical presence test's full days are figured from the trips.

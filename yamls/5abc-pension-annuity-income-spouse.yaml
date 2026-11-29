@@ -200,11 +200,17 @@ sections:
         required: false
         label: Spouse annuitant age at annuity starting date
         help: Enter spouse age at annuity start date for Simplified Method.
-      - name: jointAnnuitantAgeAtStartingDate
-        type: integer
+      - name: survivorType   # #92 (2026-11-29, V597) - replaces jointAnnuitantAgeAtStartingDate
+        type: choice
         required: false
-        label: Joint annuitant age at annuity starting date (if applicable)
-        help: Enter co-annuitant age when joint-survivor annuity rules apply.
+        options: [none, spouse, other]
+        label: Do the payments continue to a survivor?
+        help: The survivor's age on the starting date is figured (Simplified Method Table 2) - the spouse's date of birth on file, or the date below.
+      - name: survivorDateOfBirth   # #92
+        type: date
+        required: false
+        showIf: "survivorType == 'other'"
+        label: The survivor's date of birth
       - name: investmentInContractCostSimplifiedMethod
         type: amount
         required: false

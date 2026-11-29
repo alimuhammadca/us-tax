@@ -325,13 +325,6 @@ sections:
         placeholder: 0.00
         help: "Auto-derived from 1099-INT box 3 unless overridden here. Use the override when bonds require the Line 6 Worksheet (Phase 5)."
         showIf: claimsSavingsBondExclusionForm8815 == true
-      - name: form8815ManualMagiOverride
-        type: amount
-        required: false
-        label: Form 8815 Line 9 — Modified AGI (override)
-        placeholder: 0.00
-        help: "Default: computed from Form 1040 line 11b + Form 2555 add-backs + adoption assistance + Puerto Rico exclusion. Override only if you computed MAGI externally per IRS Pub 970 chapter 10."
-        showIf: claimsSavingsBondExclusionForm8815 == true
       - name: form8815IsBlockedSpecificCircumstance
         type: boolean
         required: false
@@ -352,31 +345,6 @@ sections:
         type: number
         required: false
         label: "Interest you reported in earlier tax years"
-        showIf: "claimsSavingsBondExclusionForm8815 == true"
-      - name: form8815Line9WsAmountFromScheduleBLine2
-        type: number
-        required: false
-        label: "Total interest from Schedule B line 2"
-        showIf: "claimsSavingsBondExclusionForm8815 == true"
-      - name: form8815Line9WsForm1040AndSchedule1IncomeSubtotal
-        type: number
-        required: false
-        label: "Form 1040 + Schedule 1 income subtotal"
-        showIf: "claimsSavingsBondExclusionForm8815 == true"
-      - name: form8815Line9WsSchedule1AdjustmentsLines11To20_23_25
-        type: number
-        required: false
-        label: "Schedule 1 adjustments (lines 11-20, 23, 25)"
-        showIf: "claimsSavingsBondExclusionForm8815 == true"
-      - name: form8815Line9WsForm2555Addback
-        type: number
-        required: false
-        label: "Form 2555 foreign earned income exclusion (add-back)"
-        showIf: "claimsSavingsBondExclusionForm8815 == true"
-      - name: form8815Line9WsOtherAddbacks
-        type: number
-        required: false
-        label: "Other add-backs (Form 4563, adoption assistance, Puerto Rico)"
         showIf: "claimsSavingsBondExclusionForm8815 == true"
 
   - name: scheduleBForeignConditions

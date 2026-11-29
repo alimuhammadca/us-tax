@@ -1,3 +1,21 @@
+## 2026-11-29T03:10
+#0 / #17 typed MAGI removed (owner-approved: Option A, keep savingsBondExclusionAmount; fields dropped, form structure unchanged).
+- Form 8815 line 9 is always figured: line 11b + the exclusion already in it + the Form 2555 / 4563 / Puerto Rico add-backs
+  (resolveForm8815Line9). Removed: the typed MAGI (form8815ManualMagiOverride) and the 5 typed Line 9 Worksheet inputs, the
+  worksheet computation (computeForm8815Line9Worksheet) and its notice FORM_8815_LINE9_WORKSHEET_INCOMPLETE. The Form 8815 Line 9
+  Worksheet preview page stays listed (blank); its 5 output columns are dropped. savingsBondExclusionAmount kept.
+- Form 8839: the typed adoption MAGI (imports.magiForAdoptionBenefitsExclusion) removed - lines 7 and 25 are always figured
+  (computeAdoptionAutoMagi + the D-1f-1 re-run); the manual-vs-figured notice ADOPTION_MAGI_MANUAL_VS_AUTO_MISMATCH removed. Line 1
+  wage path (Line1WageComputations) no longer reads it.
+- V592 drops 6 pf_interest_income columns, 5 out_form_8815 l9ws columns and pf_adoption_expenses.magi_for_adoption_benefits_exclusion.
+- UI: the interest-income Form 8815 MAGI input and Line 9 Worksheet block removed (the "Income limit" section now says line 9 is
+  figured from the return, with help); the Form 8815 preview's worksheet bindings and both flag links removed.
+- Tests: seeds reach the same MAGI through income (W-2 wages, a 1099-INT box 3); 5 tests that only checked the typed path or the
+  mismatch notice deleted. Two e2e pins moved from the IRS rule: with the MAGI figured, Part II line 7 is line 11 and includes the
+  taxable part of the $3,000 box T benefits (0.5 -> 0.5431; GAP G two children with per-child rounding 0.5432). Unit 6,588 / 0 failed;
+  related e2e 53 passed (form8839-adoption-credits, line1f-adoption-benefits, line2ab-form8815-fullflow, line32, form8815-parts).
+- Docs: lines/f8815.md, 1f.md, 30.md; yamls/2ab-interest-income-taxpayer.yaml; us-tax-be/yaml/8815.yaml.
+
 ## 2026-11-29T02:00
 Form 8995-A Parts I-III per business (owner-approved; no fields, form structure unchanged; one storage column).
 - Form8995AColumns: compute8995AQbiDeductionComponent records each business / aggregation as it figures it - Part I name, EIN

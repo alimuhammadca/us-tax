@@ -296,3 +296,10 @@ aggregation in compute8995AQbiDeductionComponent - Part I name / EIN / SSTB / ag
 column C), Part III 17-26 in the phase-in band. pdfs/f8995a_field_mapping_semantic.csv names Part II 12-16 and Part III by an older
 layout; the values follow the printed 2025 form by line number. Left: line 14 (patron reduction per business; taken off the total), more
 than three businesses on an attached Form 8995-A (a note), Schedules A-D.
+
+## #0 and #17 (2026-11-28, owner-approved: Option A, keep savingsBondExclusionAmount)
+
+Built: the typed MAGI is gone from Form 8815 (form8815ManualMagiOverride + the 5 Line 9 Worksheet inputs) and Form 8839
+(imports.magiForAdoptionBenefitsExclusion); both are always figured from the return. Notices FORM_8815_LINE9_WORKSHEET_INCOMPLETE and
+ADOPTION_MAGI_MANUAL_VS_AUTO_MISMATCH removed; V592 drops the columns. The Form 8815 Line 9 Worksheet preview stays listed, blank.
+Kept: savingsBondExclusionAmount (a final line 14 override - a separate item).

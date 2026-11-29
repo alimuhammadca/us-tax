@@ -1,3 +1,20 @@
+## 2026-11-29T17:55
+#28 / #29 nothing calculated by hand (owner-approved, no fields; no statement or tax return form changed structure - values fill Form
+2555 line 18 column (d) and the days answer of the 330-day test): the physical presence test's full days are figured from the trips.
+- Instructions for Form 2555 (2025) p. 3: "A full day means the 24-hour period that starts at midnight. To figure 330 full days, add
+  all separate periods you were present in a foreign country during the 12-month period shown on line 16."
+- Form2555FullDays (in foreignEarnedIncomeBareKeys, so the 330-day test, line 18 and the other readers see the same figures): a blank
+  trip = the days after the arrival day and before the departure day, inside the 12-month period (no leave date: through its end; no
+  arrival date: not figured); a blank total = the sum when every trip is figured. Owner-approved: it answers the test only at 330 or
+  more; a figured total under 330 is a warning, not a failed test (an incomplete trip list must not deny the exclusion); a typed total
+  under 330 still fails. Typed numbers win. Notice FORM_2555_FULL_DAYS_FIGURED (the period and the count).
+- UI: a blank trip's days box shows the figured number as its placeholder; help on the trips and the total; flag link.
+- Tests: Form2555FullDaysTest (4: partial travel days, clipping, still abroad, day trip, no arrival; 294 + 70 = 364 meets the test;
+  270 is a warning; a typed 300 fails; typed wins; bona fide residence untouched). Unit 6,644 / 0. e2e new
+  form2555-full-days-figured.spec.ts (2: line 18 [294, 70], the screen's placeholders; 270 not a failure); Form 2555 / Foreign income
+  specs 27/27. UI build OK.
+- Docs: yamls/2555-foreign-earned-income-taxpayer.yaml / -spouse.yaml.
+
 ## 2026-11-29T17:25
 #26 nothing calculated by hand (owner-approved, no fields; no statement or tax return form changed structure - values fill the
 existing Form 5329 Part I boxes and Schedule 2 line 8): Form 5329 line 2 for exceptions 05 and 08 is figured when the code is chosen

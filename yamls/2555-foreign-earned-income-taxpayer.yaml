@@ -93,6 +93,8 @@ sections:
         required: false
         label: "Full days spent in foreign countries during the 12-month period"
         showIf: "hadForeignEarnedIncome === true && qualifyingTest === 'physical_presence'"
+        note: "#28 (2026-11-29): blank - the total of the trips' full days (every trip figured); it answers the 330-day test only at 330 or
+          more - under 330 it is a warning (FORM_2555_FULL_DAYS_FIGURED), not a failed test."
       - name: ppTrips
         type: list
         required: false
@@ -101,7 +103,8 @@ sections:
         itemFields: [country, dateArrived, dateLeft, fullDays, usBusinessDays, usBusinessIncome]
         note: "V529 (owner-approved 2026-11-20): saved as JSON (pf_foreign_earned_income.pp_trips); the first four fill line 18, the rest
           are listed in FORM_2555_LINE_18_MORE_THAN_FOUR_TRIPS for an attached statement; a days total different from the typed full days
-          is warned on the screen."
+          is warned on the screen. #29 (2026-11-29): a blank fullDays is figured - the days after arrival and before departure, inside the
+          12-month period (no dateLeft: through its end); the screen shows it as the placeholder."
       - name: bfResidenceStartDate
         type: date
         required: false

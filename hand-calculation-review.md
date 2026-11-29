@@ -352,3 +352,8 @@ threshold gets the per-business columns too. More than three businesses: the not
 Built: exception 05 (medical expenses over 7.5% of AGI, itemized or not) and 08 (IRA - Education credits tuition and fees less the
 tax-free assistance, you / spouse / a child or grandchild) are figured on Form 5329 line 2 when the amount is blank
 (Form5329MedicalEducation). Books, supplies, equipment and room and board aren't on Education credits - the user types a larger amount.
+
+## #28 / #29 (2026-11-29, owner-approved: no fields)
+
+Built: blank trip full days (line 18 column (d)) and a blank total for the 330-day test are figured from the trip dates - arrival and
+departure days are partial, clipped to the 12-month period (Form2555FullDays). A figured total under 330 is a warning, not a failed test.

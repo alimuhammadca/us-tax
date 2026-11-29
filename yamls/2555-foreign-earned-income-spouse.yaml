@@ -76,6 +76,7 @@ sections:
         type: list
         required: false
         label: "Trips during the 12-month period (Form 2555 line 18)"
+        note: "#28 / #29 (2026-11-29): blank trip full days and a blank total are figured from the trip dates (see the taxpayer file)."
         showIf: "spouseQualifyingTest === 'physical_presence'"
         itemFields: [country, dateArrived, dateLeft, fullDays, usBusinessDays, usBusinessIncome]
         note: "V529 (owner-approved 2026-11-20): saved as JSON (pf_foreign_earned_income.pp_trips); the first four fill line 18, the rest

@@ -1,3 +1,19 @@
+## 2026-11-29T14:10
+#4 nothing calculated by hand (owner-approved, one field, V595; form structure unchanged): percentage depletion of a royalty from a
+mineral other than oil or gas is figured.
+- IRC 613(b) rates by the mineral chosen (new mineralType on the royalty property): sulphur / uranium and the listed U.S. minerals
+  22%; U.S. gold, silver, copper, iron ore, oil shale 15%; other metals (and those from foreign deposits) and all other minerals 14%;
+  coal, lignite, salt 10%; clay / shale for sewer pipe or brick 7.5%; sand, gravel, stone, peat 5%; timber none (cost depletion only).
+  IRC 613(a): rate x production royalties (lease bonuses and advance royalties out), not more than 50% of the property's income before
+  depletion (oil and gas keeps 100% and its 613A(d)(1) 65% limit - not applied to minerals); then the larger of cost and percentage
+  depletion; a typed amount wins.
+- RoyaltyKind.percentageRate / limitToIncome (notice ROYALTY_MINERAL_PERCENTAGE_DEPLETION); ROYALTY_MINERAL_DEPLETION_NOT_FIGURED only
+  until the mineral is chosen. UI: "Which mineral?" (9 choices with rates) on Rental & royalty income; help; flag link.
+- Tests: MineralPercentageDepletionTest (6: every rate group, the 50% cap 8,800 -> 5,000, cost wins, timber, typed / lease bonus, the
+  notice). Unit 6,614 / 0. e2e new royalty-mineral-percentage-depletion.spec.ts 2/2 (screen: gold 15% -> Schedule E 34,000; sulphur
+  capped -> 5,000); royalty and rental specs 14/14. UI build OK.
+- Docs: yamls/rental-income-taxpayer.yaml / -spouse.yaml.
+
 ## 2026-11-29T13:30
 #87 nothing calculated by hand (owner-approved, one field, V594; form structure unchanged): a casualty to a rental home also used
 personally is split by its Rental & royalty property's days instead of a typed section 280A(c)(5) amount.

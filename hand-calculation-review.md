@@ -315,3 +315,9 @@ split-interest-entity part (remainder-interest value - a note says to enter it).
 Built: RentalHomeCasualty splits a rental-home casualty by the linked Rental & royalty property's days (rentalPropertyDescription,
 V594): rental part Section B + Worksheet 5-1 line 2c, personal part Section A, under 15 rental days all personal. The typed
 section280aDeductibleLoss is hidden for a rental home and kept for a farm home.
+
+## #4 (2026-11-29, owner-approved: one field)
+
+Built: mineralType (V595) on an OTHER_MINERAL royalty sets the IRC 613(b) rate; percentage depletion = rate x production
+royalties, capped at 50% of the property's income before depletion (IRC 613(a)), then the larger of cost and percentage. Timber:
+cost only. The oil and gas 65% limit stays oil and gas only.

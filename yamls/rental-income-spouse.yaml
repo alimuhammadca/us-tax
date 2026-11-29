@@ -65,6 +65,14 @@ sections:
           copyright, patent and other royalties are not depletable - IRC 611-613)"
         options: ["OIL_GAS", "OTHER_MINERAL", "INTELLECTUAL_PROPERTY", "OTHER"]
         showIf: "propertyType == 'ROYALTY'"
+      - name: mineralType
+        type: select
+        required: false
+        label: "Which mineral? (#4, 2026-11-29, V595: the IRC 613(b) percentage depletion rate x production royalties, not more than 50%
+          of the property's income before depletion (IRC 613(a)); the larger of cost and percentage depletion; timber cost only)"
+        options: ["SULPHUR_URANIUM", "US_LISTED_22", "US_GOLD_SILVER_COPPER_IRON", "METAL_OTHER", "COAL_LIGNITE_SALT", "CLAY_SHALE_BRICK",
+          "SAND_GRAVEL_STONE", "OTHER_MINERAL", "TIMBER"]   # 22 / 22 / 15 / 14 / 10 / 7.5 / 5 / 14 % / none
+        showIf: "propertyType == 'ROYALTY' && royaltyKind == 'OTHER_MINERAL'"
       - name: propertyKind   # V582: Schedule E line 1b Type of Property (5 Land / 7 Self-Rental come from mostlyLand / rentedToYourOwnBusiness and win)
         type: enum
         required: false

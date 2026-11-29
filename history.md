@@ -1,3 +1,22 @@
+## 2026-11-29T03:40
+#16 QCD included in income -> Schedule A cash gift (owner-approved; one new field on both IRA screens, one column; form structure
+unchanged).
+- Pub. 590-B (2025) p.14: "You can't claim a charitable contribution deduction for any QCD not included in your income." The
+  included part (over the $108,000 cap, and the part the post-70 1/2 deductible IRA contributions take back) went from the
+  trustee to a 501(c)(3) public charity - a Schedule A line 11 cash gift under the 60%-of-AGI limit.
+- QcdCharitableGift (new helper): per person, QCD - excluded (cap first, then the offset, as computeIraForPerson), less any
+  split-interest-entity part (its deduction is the remainder interest's value - QCD_SPLIT_INTEREST_PART_NOT_ADDED), capped at
+  line 4b; MFJ both spouses, MFS the filer's own. Seeded into the deductions map (qcdIncludedPartCash60) and added to the cash
+  bucket in ScheduleAComputations beside the K-1 box 13A cash, so the AGI limit, carryforward and standard-vs-itemized choice
+  apply. QCD_EXCEEDS_ANNUAL_CAP_* now says it was added; new QCD_POST70_PART_ADDED_TO_CHARITABLE_GIFTS for the offset-only case.
+- New field qcdIncludedInCharitableGifts (pf_ira_income, V593): "Did you already include it with your charitable gifts on the
+  Deductions screen?" - shown on ira-income-taxpayer / -spouse only when part of the QCD is taxable; Yes adds nothing.
+- Tests: QcdCharitableGiftTest (9: over cap, at cap, 70 1/2 offset, already entered, split-interest, MFJ, MFS, no 1099-R, the
+  order); e2e line4abc "QCD over the cap: the taxable part is added..." (UI question shows only when taxable; No -> line 11
+  15,000, Yes -> 3,000; wages so the 60% limit doesn't bind - with line 4b alone it caps at 7,200). Unit 6,597 / 0 failed; e2e
+  line4abc-ira-income, ira-income-screen, qcd-distribution-date-ui, open-questions-b117 - 28 passed.
+- Docs: lines/4abc.md; yamls/4abc-ira-income-taxpayer.yaml / -spouse.yaml.
+
 ## 2026-11-29T03:10
 #0 / #17 typed MAGI removed (owner-approved: Option A, keep savingsBondExclusionAmount; fields dropped, form structure unchanged).
 - Form 8815 line 9 is always figured: line 11b + the exclusion already in it + the Form 2555 / 4563 / Puerto Rico add-backs

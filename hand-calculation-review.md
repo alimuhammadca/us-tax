@@ -303,3 +303,9 @@ Built: the typed MAGI is gone from Form 8815 (form8815ManualMagiOverride + the 5
 (imports.magiForAdoptionBenefitsExclusion); both are always figured from the return. Notices FORM_8815_LINE9_WORKSHEET_INCOMPLETE and
 ADOPTION_MAGI_MANUAL_VS_AUTO_MISMATCH removed; V592 drops the columns. The Form 8815 Line 9 Worksheet preview stays listed, blank.
 Kept: savingsBondExclusionAmount (a final line 14 override - a separate item).
+
+## #16 (2026-11-28, owner-approved: one field)
+
+Built: QcdCharitableGift adds the QCD included in income (over the $108,000 cap, and the post-70 1/2 offset part) to Schedule A
+line 11 cash (60% limit), per person, capped at line 4b, unless the new qcdIncludedInCharitableGifts = Yes (V593). Left out: the
+split-interest-entity part (remainder-interest value - a note says to enter it).

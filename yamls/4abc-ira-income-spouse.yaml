@@ -316,6 +316,12 @@ sections:
         label: Spouse amount of QCD allocated to a split-interest entity
         placeholder: 0.00
         help: Enter the portion of spouse's Qualified Charitable Distribution (QCD) sent to a split-interest entity (such as a charitable remainder trust or charitable gift annuity). Internal Revenue Code §408(d)(8)(F) caps this allocation at $54,000 per person for 2025 (lifetime, annually inflation-indexed); the amount also counts toward the $108,000 annual QCD cap.
+      - name: qcdIncludedInCharitableGifts
+        type: boolean
+        required: false
+        showIf: hadQcd == true && (totalQcdAmount > 108000 || deductibleIraContributionsAfterAge70Half > 0)
+        label: Part of spouse's QCD is taxable - already included with the charitable gifts on the Deductions screen?
+        help: "#16 (2026-11-28): the QCD included in income (over the $108,000 cap, or reduced by deductible IRA contributions after 70 1/2) is deductible as a Schedule A line 11 cash gift (Pub. 590-B p.14). The app adds it unless Yes; a split-interest-entity part is not added."
 
   - name: form8606PartIandPartIIInputs
     title: Form 8606 Part I and Part II inputs (traditional basis and conversions)

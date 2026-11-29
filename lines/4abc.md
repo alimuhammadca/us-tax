@@ -91,6 +91,14 @@ If all or part of the IRA distribution is a QCD:
 
 QCD basis interaction: if the IRA has basis, the QCD is treated as coming first from otherwise taxable amounts.
 
+Included QCD as a charitable gift (#16, 2026-11-28): the part of a QCD included in income - over the $108,000 cap, or taken
+back by the deductible IRA contributions after 70 1/2 - is a Schedule A line 11 cash gift under the 60%-of-AGI limit (Pub.
+590-B p.14: "You can't claim a charitable contribution deduction for any QCD not included in your income").
+`QcdCharitableGift` adds it per person (both spouses on MFJ, the filer's own on MFS), capped at line 4b, unless
+`qcdIncludedInCharitableGifts` = Yes (already among the gifts). A split-interest-entity part is not added (its deduction is the
+remainder interest's value) - `QCD_SPLIT_INTEREST_PART_NOT_ADDED`; an included part from the 70 1/2 offset alone -
+`QCD_POST70_PART_ADDED_TO_CHARITABLE_GIFTS`.
+
 ### 3.4 Exception 4 — HSA Funding Distribution (HFD)
 
 If all or part of the IRA distribution is a one-time HSA funding distribution:

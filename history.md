@@ -1,3 +1,19 @@
+## 2026-11-29T06:35
+Full e2e regression (owner-requested; 1 worker, 7.2 h): 2,601 passed, 43 failed, 1 flaky, 0 skipped - then the failures fixed and re-run.
+- 42 of the 43 were test seeds behind the 2026-11-27 advisory-vs-blocked review (the app is right): Schedule B Part III unanswered
+  with over $1,500 of interest / dividends or a Form 8938 account (14 spec files, answerScheduleBPartIIIApi); Form 4852 lines 9 / 10
+  blank (line1a-form4852, line4a5a-form4852-1099r, line25abcd); Form 4137 employer EIN and Form 8919 firm federal ID blank
+  (mfs-spouse-tips, mfs-spouse-uncollected-ss-medicare, line1z-total-wages); Form 8938 Part V account number / country
+  (form8938-any-time-same-day-total, open-questions-b96); schedule-c-depreciation C4c: the listed camera's ADS period is its class
+  life (Pub. 946 Table B-1 class 57.0, 9 yrs), year 1 = 4,000 / 9 / 2 = 222, line 31 99,778 (the old 99,600 used the GDS 5 years).
+- 1 app bug (medicaid-waiver GAP-E37-A and the 1099-NEC picker test): a Form 1099-NEC whose payer is on the Medicaid waiver payments
+  screen is already on line 1d (or excluded on Schedule 1 line 8s), yet FORM_1099_NEC_K_WITHOUT_BUSINESS blocked it as income left
+  off for want of a business. ScheduleCStatements.withoutMedicaidWaiverPayers drops those statements (payer TIN, else name;
+  source 1099-NEC / 1099-MISC). MedicaidWaiverPayerNotWithoutBusinessTest (4).
+- Flaky other-tax-items-screen: setNumberValue's Enter submitted an earlier save that the response wait caught; save() now waits for
+  networkidle. 9/9 with no retries.
+- Tests: unit 6,601 / 0; the 21 spec files re-run: 205 passed + the last 2 fixed (5/5). us-tax-be 2761b172.
+
 ## 2026-11-29T03:40
 #16 QCD included in income -> Schedule A cash gift (owner-approved; one new field on both IRA screens, one column; form structure
 unchanged).

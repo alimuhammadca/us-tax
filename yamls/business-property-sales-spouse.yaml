@@ -123,3 +123,4 @@ sections:
         label: "Cost of the replacement property - blank if not bought yet (V548; gain recognized = min(gain, award - cost), recapture limited to it)"
         showIf: "condemned == true && postponeGainSection1033 == true"
 # 2026-11-06 screen review: atRiskActivity is saved as "rental:<address>" / "farm:<crop>" / "business:<name>" (old "rental:0" positions still read).
+# #132 (2026-11-29): a "business:<name>" link also sends the sale's Form 4797 recapture to that Schedule C - Part III to its QBI, Part IV to its line 6 (SE) - when the owner has more than one business.

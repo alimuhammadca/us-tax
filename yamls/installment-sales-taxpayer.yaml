@@ -67,6 +67,17 @@ sections:
         type: boolean
         required: false
         label: "Could the total selling price be determined by the end of the year of the sale?"
+      - name: contingentPeriodFixed
+        type: boolean
+        required: false
+        showIf: sellingPriceDeterminable == false
+        label: "If the contract states no maximum selling price: does it fix the period over which payments can be received?"
+        notes: "#113 (2026-11-29, V600) - Temp. Reg. 15a.453-1(c): basis recovered over the fixed period (shortfall carried to the next year, loss in the final year) or 15 years (shortfall reallocated); the unrecovered basis carries to next year's return (kind contingentSaleBasis)."
+      - name: contingentFixedPeriodYears
+        type: integer
+        required: false
+        showIf: contingentPeriodFixed == true
+        label: Over how many tax years can payments be received, counting the year of the sale?
       - name: sellingPrice
         type: amount
         required: false

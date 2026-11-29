@@ -68,15 +68,28 @@ sections:
         showIf: casualtyLossesDirect > 0 or casualtyLossesIndirect > 0
         label: Was any of this casualty loss from a federally declared disaster?
         helpText: B110 (V362) - only then can part of it go on Form 8829 line 9.
-      - name: casualtyLine9DisasterAmount
+      - name: homeCasualtyBasis
         type: amount
         required: false
         showIf: casualtyFederallyDeclaredDisaster == true
-        label: Amount for line 9 (worksheet Form 4684, Step 2)
-        helpText: >
-          2025 Instructions for Form 8829, "Casualty losses reported on line 9" - whole-home amount from lines 15 and 18 of a
-          worksheet Form 4684 (itemizer - 10% of AGI without the home business; standard deduction - net qualified disaster
-          loss only). Capped at the indirect casualty loss; the business part is in the unlimited tier, the rest stays on line 29.
+        label: Cost or other basis of the home
+      - name: homeCasualtyReimbursement
+        type: amount
+        required: false
+        showIf: casualtyFederallyDeclaredDisaster == true
+        label: Insurance or other reimbursement
+      - name: homeCasualtyFmvBefore
+        type: amount
+        required: false
+        showIf: casualtyFederallyDeclaredDisaster == true
+        label: Value of the home just before the disaster
+      - name: homeCasualtyFmvAfter
+        type: amount
+        required: false
+        showIf: casualtyFederallyDeclaredDisaster == true
+        label: Value of the home just after
+      # #107 (2026-11-29, V600): Form 8829 line 9 column (b) is figured on a worksheet Form 4684 Section A from these facts
+      # (HomeOfficeCasualty; an itemizer's 10% of AGI without the home business takes a second pass). casualtyLine9DisasterAmount dropped.
       - name: mortgageInterestDirect
         type: amount
         required: false

@@ -1,3 +1,28 @@
+## 2026-11-29T23:30
+#113, #91, #79, #132, #107 nothing calculated by hand (owner-approved +11 -3; used +9 -3, V600; no statement or tax return form changed
+structure - values fill Form 6252 lines 24/26, Form 5329 lines 52-55, Form 1040 line 5b, Form 8995 / Schedule C line 6, Form 8829 line 9).
+- #113 ContingentSale: a contingent sale with no stated maximum price - "does the contract fix the payment period, over how many tax
+  years" (else 15). Temp. Reg. 15a.453-1(c) (J.K. Lasser 2025 6.25): fixed period - equal shares, a shortfall carried to the next year,
+  a loss in the final payment year; 15 years - a shortfall reallocated over the years left. Line 24 = payments - the year's basis; lines
+  5-7 / 12-20 blank (the notice FORM_6252_CONTINGENT_BASIS_RECOVERED is the attached schedule); the unrecovered basis is next year's
+  record (contingentSaleBasis, PriorYearCarryFill). Still blocked: depreciated property, a related buyer's resale.
+- #91 PlanRmd: the employer plan's December 31, 2024 balance and "still working for the sponsor (5% or less)": RMD = balance / Pub.
+  590-B Table III divisor; taken = box 1 of the non-IRA Forms 1099-R (not G/H/4/B); none under 73, at 73, or while working; the IRA's
+  figured RMD joins lines 52/53; a typed shortfall wins. rmdRequiredAmount / rmdDistributedAmount dropped.
+- #79 PensionStreams: an annuity stream picks its Form 1099-R (form1099RId) - box 1 and the payer from it (read-only), box 9b fills a
+  blank cost; the uncovered-statement match is then exact.
+- #132 SaleActivityRecapture: no new field - the Business property sales "Which rental, farm or business" link (business:<name>) sends
+  the sale's Part III recapture to that business's QBI and Part IV to its Schedule C line 6 when the owner has several businesses; the
+  FORM_4797_RECAPTURE_MULTI_BUSINESS block stays only for unnamed recapture and now points to the picker.
+- #107 HomeOfficeCasualty: the home's basis / value before / after / reimbursement; a worksheet Form 4684 Section A (Form4684SectionA)
+  gives Form 8829 line 9 column (b) = lines 15 + 18 (standard deduction: line 15 only) and the whole-home loss; an itemizer's line 17
+  (10% of AGI without the home business) takes a second pass. casualtyLine9DisasterAmount dropped; FORM_8829_LINE9_ABOVE_CASUALTY_LOSS
+  retired; notice FORM_8829_LINE9_FIGURED.
+- Tests: Batch113_91_79_132_107Test (7), Form8829Line9DisasterTest rewritten (1,390.70 allowed / 609.30 carried), PensionRmdInputs and
+  V412 column tests updated; unit 6,660 / 0. e2e new batch-113-91-79-132-107.spec.ts (3); form5329 RMD and B110 line 9 specs rewritten
+  to the figured values; related home office / Form 4797 / Form 6252 / pension specs 67 / 67. UI build OK.
+- Docs: yamls 5abc-pension-annuity-income-*, home-office-actual-*, installment-sales-*, business-property-sales-*.
+
 ## 2026-11-29T22:05
 #134, #97, #13 nothing calculated by hand (owner-approved, +3 fields, V599; no statement or tax return form changed structure - values
 fill Form 1040 line 5b, Schedule C line 6 / Schedule F line 8 and Form 8919 / line 1g).

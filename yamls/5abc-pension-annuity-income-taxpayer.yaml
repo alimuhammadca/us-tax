@@ -389,21 +389,23 @@ sections:
         label: Did you correct the RMD shortfall within the two-year correction window?
         help: Yes reduces the §4974 additional tax from 25% to 10% (the missed distribution was taken and a waiver is requested within two years). No means the 25% rate applies.
 
-      - name: rmdRequiredAmount
+      - name: rmdPlanPriorYearEndBalance
         type: amount
         required: false
-        label: Required minimum distribution for 2025
-
-      - name: rmdDistributedAmount
-        type: amount
+        label: Employer plan balance on December 31, 2024
+        notes: "#91 (2026-11-29, V600) - the RMD (Form 5329 line 52) = balance / Pub. 590-B Table III divisor for the 2025 age; the amount taken (line 53) = box 1 of the person's non-IRA Forms 1099-R (not G/H/4/B). Replaces the typed rmdRequiredAmount / rmdDistributedAmount (dropped). A typed shortfall wins."
+      - name: rmdStillWorkingForPlanSponsor
+        type: boolean
         required: false
-        label: Amount distributed for 2025
+        showIf: rmdPlanPriorYearEndBalance > 0
+        label: Did you work for this plan's employer during 2025, owning 5% or less of it?
+        notes: "#91 - Yes: no 2025 RMD from the plan (IRC 401(a)(9)(C) still-working exception)."
 
       - name: rmdShortfallWaivedAmount
         type: amount
         required: false
         label: Part of the shortfall you are asking the IRS to waive (reasonable cause)
-        showIf: rmdShortfallAmount or rmdRequiredAmount entered
+        showIf: rmdShortfallAmount or rmdPlanPriorYearEndBalance entered
         help: Form 5329 Part IX.
 
   # Backend-only statement imports. Not rendered in form component.

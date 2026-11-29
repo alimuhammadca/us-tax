@@ -134,3 +134,4 @@ sections:
         label: "Net section 1231 losses from 2020-2024 returns not prepared in this app, not yet recaptured - optional"  # saved and loaded since 2026-11-06 (was never sent)
         help: "A net section 1231 gain this year is ordinary income up to these losses (Form 4797 line 8)."
 # 2026-11-06 screen review: atRiskActivity is saved as "rental:<address>" / "farm:<crop>" / "business:<name>" (old "rental:0" positions still read).
+# #132 (2026-11-29): a "business:<name>" link also sends the sale's Form 4797 recapture to that Schedule C - Part III to its QBI, Part IV to its line 6 (SE) - when the owner has more than one business.

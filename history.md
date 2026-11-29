@@ -1,3 +1,18 @@
+## 2026-11-29T22:05
+#134, #97, #13 nothing calculated by hand (owner-approved, +3 fields, V599; no statement or tax return form changed structure - values
+fill Form 1040 line 5b, Schedule C line 6 / Schedule F line 8 and Form 8919 / line 1g).
+- #134 Pub939FirstPayment: for quarterly / semiannual / annual payments, the date of the first payment adjusts the Table V multiple by
+  the whole months from the annuity starting date (Pub. 939, Adjustments to Tables I, II, V, VI and VIA); blank keeps the one-full-
+  period assumption and its notice. Pension screens: annuityFirstPaymentDate.
+- #97 BusinessTaxRefunds: a Form 1099-G with box 8 checked - Other incomes asks which business or farm and whether the tax was deducted
+  when paid; Yes adds box 2 to that Schedule C line 6 / Schedule F line 8 (notice FORM_1099G_BOX8_BUSINESS_TAX_REFUND_ADDED); the
+  general box 8 notice stays only for unanswered ones and now points to Other incomes. Stored as businessTaxRefundsJson.
+- #13: Uncollected Social Security firm rows can be filled from the person's Form 1099-NEC (box 1) / 1099-MISC (box 3); the row keeps
+  sourceStatementEntryId and that statement is kept off Schedule C by id (no longer by name match only).
+- Tests: Batch134_97_13Test (3), unit 6,654 / 0. e2e new batch-134-97-13.spec.ts (3); related pension / General Rule / other incomes /
+  Form 8919 / uncollected / Schedule C specs, 66 / 66 plus the new spec. UI build OK.
+- Docs: yamls 5abc-pension-annuity-income-*, 8-other-incomes-*, 1g-uncollected-ss-medicare-tax*.
+
 ## 2026-11-29T21:20
 #133, #52, #11, #33 nothing calculated by hand (owner-approved, +5 -2 fields, V598; no statement or tax return form changed structure
 - values fill Schedule B / line 2b, Form 4972, Schedule SE line 2 and Form 7206 / Schedule 1 line 17).

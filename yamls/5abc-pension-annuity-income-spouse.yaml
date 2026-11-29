@@ -274,6 +274,12 @@ sections:
         label: How often are the payments paid
         showIf: needsGeneralRuleComputation == true (annuity starting date out of Simplified Method range)
         options: [monthly, quarterly, semiannually, annually]
+      - name: annuityFirstPaymentDate
+        type: date
+        required: false
+        label: Date of the first payment
+        showIf: generalRulePaymentFrequency in [quarterly, semiannually, annually]
+        notes: "#134 (2026-11-29, V599) - Pub. 939 Table V first-payment adjustment."
       - name: rmdShortfallAmount
         type: number
         required: false

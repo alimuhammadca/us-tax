@@ -521,6 +521,23 @@ sections:
         showIf: "hadAdditionalIncomeForSchedule1 === true"
 
   # Backend-only imported fields. Not rendered in the actual form component.
+  - name: businessTaxRefunds
+    title: Form 1099-G box 8 - refund of a tax on business income
+    multiplicity: multiple
+    showIf: a Form 1099-G of this person has box 8 checked and box 2 > 0
+    notes: "#97 (2026-11-29, V599) - box 2 added to that Schedule C line 6 / Schedule F line 8 when the tax was deducted; otherwise not taxable. Stored as businessTaxRefundsJson."
+    fields:
+      - name: form1099GEntryId
+        type: text
+        readOnly: true
+      - name: activity
+        type: radio
+        label: Which business or farm was the tax for
+        options: "business-income-<role>#<index> | farm-income-<role>#<index>"
+      - name: taxDeductedEarlier
+        type: yesNo
+        label: Was that tax deducted as a business expense in the year it was paid?
+
   - name: importedStatementFields
     title: Imported statement fields (backend only)
     multiplicity: single

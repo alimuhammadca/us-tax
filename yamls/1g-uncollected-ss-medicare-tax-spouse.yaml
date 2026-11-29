@@ -57,3 +57,8 @@ sections:
         type: number
         required: false
         label: "Wages this firm paid your spouse with no Social Security or Medicare tax withheld"
+      - name: sourceStatementEntryId
+        type: select
+        required: false
+        label: Fill from a Form 1099-NEC or 1099-MISC
+        notes: "#13 (2026-11-29, V599) - the person's 1099-NEC box 1 / 1099-MISC box 3; fills blank name, EIN and wages; that statement is kept off Schedule C by id."

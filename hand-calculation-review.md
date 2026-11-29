@@ -346,3 +346,9 @@ IRS doesn't list are left to the user with a notice.
 Built: the patron reduction is on the column of the patron's farm (or the only column), capped at its line 13; a patron below the
 threshold gets the per-business columns too. More than three businesses: the notice now names the attached statement the IRS asks for
 (Part II line 2); the form is not changed.
+
+## #26 (2026-11-29, owner-approved: no fields)
+
+Built: exception 05 (medical expenses over 7.5% of AGI, itemized or not) and 08 (IRA - Education credits tuition and fees less the
+tax-free assistance, you / spouse / a child or grandchild) are figured on Form 5329 line 2 when the amount is blank
+(Form5329MedicalEducation). Books, supplies, equipment and room and board aren't on Education credits - the user types a larger amount.

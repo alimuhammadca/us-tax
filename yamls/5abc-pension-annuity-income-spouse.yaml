@@ -335,6 +335,7 @@ sections:
         type: amount
         required: false
         label: Amount NOT subject to the additional tax (exempt portion)
+        help: #26 (2026-11-29): blank with exception 05 - figured (medical expenses over 7.5% of AGI).
         showIf: "hasEarlyDistributionAdditionalTaxForForm5329 == true && form5329ExceptionCodeOrReason != null"
       - name: noEarlyDistributionExceptionApplies
         type: boolean

@@ -332,7 +332,7 @@ sections:
         showIf: form5329ExceptionCodeOrReason != ''
         label: Amount NOT subject to the additional tax (exempt portion)
         placeholder: 0.00
-        help: Form 5329 Part I line 2 — the dollar amount of the early distribution the §72(t)(2) exception covers (NOT subject to the 10%/25% additional tax). Only the remainder is taxed. Leave blank if the full distribution is subject to the additional tax.
+        help: Form 5329 Part I line 2 — the dollar amount of the early distribution the §72(t)(2) exception covers (NOT subject to the 10%/25% additional tax). Only the remainder is taxed. Leave blank if the full distribution is subject to the additional tax. #26 (2026-11-29): blank with exception 05 - figured (medical expenses over 7.5% of AGI).
 
       - name: exception01PublicSafety
         type: boolean

@@ -486,7 +486,7 @@ sections:
         showIf: form5329ExceptionCodeOrReason != ''
         label: Amount NOT subject to the additional tax (exempt portion)
         placeholder: 0.00
-        help: Form 5329 Part I line 2 — the dollar amount of the early distribution the §72(t)(2) exception covers (NOT subject to the 10%/25% additional tax). Only the remainder is taxed. E.g. a $20,000 early distribution with $12,000 of qualified higher-education expenses → enter 12000; only $8,000 is taxed. Leave blank if the full distribution is subject to the additional tax.
+        help: Form 5329 Part I line 2 — the dollar amount of the early distribution the §72(t)(2) exception covers (NOT subject to the 10%/25% additional tax). Only the remainder is taxed. E.g. a $20,000 early distribution with $12,000 of qualified higher-education expenses → enter 12000; only $8,000 is taxed. Leave blank if the full distribution is subject to the additional tax. #26 (2026-11-29): blank with exception 05 or 08 - figured (05: medical expenses over 7.5% of AGI; 08: Education credits tuition less tax-free assistance).
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
       - name: form5329ExceptionBirthAdoptionCount
         type: number

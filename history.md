@@ -1,3 +1,24 @@
+## 2026-11-29T17:25
+#26 nothing calculated by hand (owner-approved, no fields; no statement or tax return form changed structure - values fill the
+existing Form 5329 Part I boxes and Schedule 2 line 8): Form 5329 line 2 for exceptions 05 and 08 is figured when the code is chosen
+and the amount left blank.
+- Instructions for Form 5329 (2025) line 2: 05 "up to the amount you paid for unreimbursed medical expenses during the year minus
+  7.5% of your adjusted gross income" (a qualified retirement plan includes an IRA); 08 "IRA distributions made for qualified higher
+  education expenses". Pub. 590-B ch. 1: medical - Schedule A-deductible expenses, "You don't have to itemize", AGI line 11a; education
+  - for you, your spouse, or a child or grandchild, without expenses paid by tax-free assistance.
+- Form5329MedicalEducation (after AGI, before Schedule 2 line 8 - the 10% tax doesn't change AGI, so no second pass): one household
+  pool each - Schedule A's line 1 medical (else the medical answers net of reimbursements) over 7.5% of AGI; the Education credits
+  tuition and fees less the tax-free assistance for students who are you, your spouse (the screen's answer or the TIN) or a dependent
+  child / grandchild. The amount moves from line 3 to line 2 and line 4 drops 10% of it, on the return's form and the person's own copy
+  (Form5329 keeps each person's pension / IRA line 3 - personKindLine3); taxpayer first; 08 on the pension form is not figured (IRAs
+  only); a SIMPLE 25% part is left to the user; a typed amount wins. Notice FORM_5329_EXCEPTION_FIGURED.
+- UI: help on the amount (IRA and pension screens); flag link.
+- Tests: Form5329MedicalEducationTest (6: 05 14,000 - 6,000 = 8,000 -> line 4 1,200 and Schedule 2 line 8; capped at the distribution;
+  under the floor; typed wins / no medical; 08 9,000 - 2,000; 08 not on a 401(k), who counts; joint - the spouse's form 1,000 -> 575).
+  Unit 6,640 / 0. e2e new form5329-exception-05-08-figured.spec.ts (3/3); related Form 5329 / pension specs 60/60; education screen
+  spec passes. UI build OK.
+- Docs: yamls/4abc-ira-income-*.yaml, yamls/5abc-pension-annuity-income-*.yaml.
+
 ## 2026-11-29T16:20
 #121, #76, #35 and Form 8995-A line 14, nothing calculated by hand (owner-approved: #121 +4 -1 fields, V596; #76 one field, no
 migration - the basis rows are a JSON list; #35 and line 14 no fields; no statement or tax return form changed structure - values fill

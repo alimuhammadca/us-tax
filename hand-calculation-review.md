@@ -288,3 +288,11 @@ a net loss carried). LINE13A_NEGATIVE_K1_QBI_THRESHOLD_UNSUPPORTED outlived it a
 threshold, 13,371 in the phase-in band, an SSTB loss dropped above the upper threshold (20,000), a net loss (0, -20,000 carried and
 netted next year). Left: Form 8995-A Part II per-business columns are still blank on the preview; Schedule C (Form 8995-A) isn't a
 page the app has (a form structure change - only on request).
+
+## Form 8995-A Parts I-III per business (2026-11-28, owner-approved)
+
+Built (no fields; one storage column V591 out_form_8995a.fields_json for figured values): Form8995AColumns records each business /
+aggregation in compute8995AQbiDeductionComponent - Part I name / EIN / SSTB / aggregated, Part II lines 2-11 and 13 / 15 / 16 (total in
+column C), Part III 17-26 in the phase-in band. pdfs/f8995a_field_mapping_semantic.csv names Part II 12-16 and Part III by an older
+layout; the values follow the printed 2025 form by line number. Left: line 14 (patron reduction per business; taken off the total), more
+than three businesses on an attached Form 8995-A (a note), Schedules A-D.

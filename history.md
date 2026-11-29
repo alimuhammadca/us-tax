@@ -1,3 +1,18 @@
+## 2026-11-29T02:00
+Form 8995-A Parts I-III per business (owner-approved; no fields, form structure unchanged; one storage column).
+- Form8995AColumns: compute8995AQbiDeductionComponent records each business / aggregation as it figures it - Part I name, EIN
+  (12-3456789), SSTB and aggregated boxes; Part II line 2 (QBI after the Schedule C (Form 8995-A) loss netting, SSTB already reduced),
+  3-11, 13, 15 and the line 16 total (column C); Part III 17-26 in the phase-in band (line 12 = 26). Below the threshold lines 4-12 are
+  skipped (line 3 -> 13). Line 14 (patron reduction) left blank - it comes off the total (CooperativePatron). More than three
+  businesses: all in the total, a note (FORM_8995A_MORE_THAN_THREE_BUSINESSES) - the rest go on an attached Form 8995-A.
+- The field map (pdfs/f8995a_field_mapping_semantic.csv) names Part II 12-16 and Part III by an older layout; values follow the
+  printed 2025 form by line number (commented at each put).
+- QbiBusinessActivity carries a label (name|EIN) - K-1 Part I, the Schedule C business name, the rental enterprise; the three copies
+  keep it. V591: out_form_8995a.fields_json (figured values, JSON, as out_form_8990) - the preview reads the saved return.
+- UI: the Form 8995-A preview copies the saved values into its boxes (data-key). Flag link for the new note.
+- Tests: unit 6,593 / 0 (Form8995AColumnsTest 3 - line 16 = the deduction in each). e2e stage2j (saved fields after a reload; the
+  preview: names, EIN, column A, the loss column 0, line 16) 1/1; 26 related QBI / K-1 specs 63/63. UI build OK.
+
 ## 2026-11-29T01:30
 #115 of "nothing calculated by hand" (owner-approved: remove the block only; no fields, form structure unchanged).
 - The review overstated it: compute8995AQbiDeductionComponent already did the Schedule C (Form 8995-A) loss netting - negative QBI

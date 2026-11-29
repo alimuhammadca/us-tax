@@ -71,10 +71,15 @@ sections:
         required: false
         readOnly: true
         label: "Partnership name (from the K-1)"
+      - name: beginningBasis   # #76 (2026-11-29): last year's ending basis; carried to next year's return here
+        type: amount
+        required: false
+        label: "Basis at the start of the year (your basis at the end of last year)"
+        help: The year's basis before losses is figured from it and the Schedule K-1 (Worksheet for Adjusting the Basis of a Partner's Interest).
       - name: adjustedBasisBeforeLosses
         type: amount
         required: false
-        label: "Basis at year end, before this year's losses"
+        label: "Basis before this year's losses - leave blank to have it figured from the K-1"
       - name: priorYearBasisSuspendedLoss
         type: amount
         required: false

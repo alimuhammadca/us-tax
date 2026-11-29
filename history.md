@@ -1,3 +1,39 @@
+## 2026-11-29T16:20
+#121, #76, #35 and Form 8995-A line 14, nothing calculated by hand (owner-approved: #121 +4 -1 fields, V596; #76 one field, no
+migration - the basis rows are a JSON list; #35 and line 14 no fields; no statement or tax return form changed structure - values fill
+existing boxes only). More than three businesses on Form 8995-A: the IRS asks for an attached statement (i8995a Part II line 2), not
+another Form 8995-A - the notice now says so; the form itself is not changed (owner: the IRS form can't be changed).
+- #121 Section481aSpread: the net section 481(a) adjustment from Form 3115, its year of change, the de minimis election and whether the
+  business stopped (pf_business_activity, V596; section481aAdjustment dropped). Rev. Proc. 2015-13 (read from rp-15-13.pdf): positive
+  - a quarter in the year of change and each of the next 3 years (sec. 7.03(1); i3115 line 25); negative - all in the year of change;
+  under $50,000 with the election - all in the year of change (7.03(3)(c)); the business stopped - the rest now (7.03(4)(a)). Line 6 /
+  Part V as before (ScheduleCElections). A spread with years left is kept on the carry-to-next-year list (AttachedForms.carryovers) and
+  fills next year's business of the same name (or the only business) when its own adjustment is blank (PriorYearCarryFill); notice
+  SCHEDULE_C_SECTION_481A_SPREAD. UI: the whole adjustment, Year of change (4 choices), the two yes/no questions; help; flag link.
+- 8995-A line 14: Form8995AColumns.capPatron - each person's patron reduction (CooperativePatron, Schedule D (Form 8995-A) line 6) goes
+  on the column of that person's one farm (Part I now names a farm by its principal product), or the only column; not more than that
+  column's line 13 (line 15 "if zero or less, enter zero" - the total reduction is capped the same way); several farms - left off the
+  columns as before. A patron below the threshold files Form 8995-A (i1040gi p.34), so its columns are now figured too (the deduction
+  itself is unchanged there).
+- #35 Form1116YearlyRate: accrued foreign taxes entered only in the foreign currency are divided by the IRS 2025 yearly average rate
+  (irs.gov table, updated 17-Sep-2026; euro for the euro area, 1 for U.S.-dollar territories and countries). Not converted, with a
+  notice (i1116 p.3): paid before 2025 or more than 2 years after, an inflationary currency (Argentina, Egypt, Lebanon, Turkey,
+  Venezuela - 30%+ over 36 months, IMF CPI), no IRS rate. Typed dollars win (also how the date-paid election is used). Notice
+  FORM_1116_YEARLY_AVERAGE_RATE; help on the Foreign tax credit screen.
+- #76 PartnershipBasisRoll: new beginningBasis on the partnership basis row. The basis before losses = the starting basis + item L
+  contributed + an increase in the item K liabilities + boxes 1-3 and 5-11 income and gains + box 18 A / B - box 19 A / C distributions
+  - a decrease in liabilities - box 18 C, not below zero (Worksheet for Adjusting the Basis of a Partner's Interest); a typed basis
+  before losses wins. The basis left after the allowed losses (and the box 2 / 3 / 8 / 9a / 10 losses) is kept for next year and fills
+  the row's starting basis (with the suspended loss, already carried). Notice PARTNERSHIP_BASIS_FIGURED. UI: the starting basis; the
+  basis before losses is now "leave blank to have it figured"; a blank basis is no longer listed as missing.
+- Tests: Section481aSpreadTest (7), Form8995ALine14Test (4), Form8995APatronFarmTest (1), Form1116YearlyRateTest (4),
+  PartnershipBasisRollTest (4), ScheduleCElectionsTest updated. Unit 6,634 / 0. e2e new section481a-spread.spec.ts (3: screen year 2
+  of 4 -> 34,000; carried to 2025 -> 35,000; stopped -> 45,000) and ftc-rate-basis-roll-8995a-line14.spec.ts (3: Germany 886 / 0.886 =
+  $1,000; 2024 basis 20,000 -> 2025 carried loss limited -> 5,000; farm line 14 500), schedule-c-elections and
+  suspended-passive-losses-screen updated (the latter's save() now waits for the save Enter starts - waitForLoadState('networkidle')
+  returns at once after the first idle); 30/30 related specs. UI build OK.
+- Docs: yamls/business-income-taxpayer.yaml / -spouse.yaml, yamls/8582-passive-activity-carryforward-taxpayer.yaml.
+
 ## 2026-11-29T14:10
 #4 nothing calculated by hand (owner-approved, one field, V595; form structure unchanged): percentage depletion of a royalty from a
 mineral other than oil or gas is figured.

@@ -134,14 +134,32 @@ sections:
       - name: accountingMethodChanged   # V581
         type: boolean
         required: false
-        label: Did this business change its accounting method (Form 3115)?
-      - name: section481aAdjustment   # V581
+        label: Did this business change its accounting method (Form 3115) in 2025 or the 3 years before?
+      - name: section481aNetAdjustment   # #121 (2026-11-29, V596) - replaces section481aAdjustment
         type: amount
         signed: true
         required: false
-        label: Section 481(a) adjustment taken into account in 2025 (negative if it lowers income)
+        label: Net section 481(a) adjustment on Form 3115 (negative if it lowers income)
         showIf: "accountingMethodChanged == true"
-        help: Positive -> line 6 other income; negative -> Part V other expense "Section 481(a) adjustment (Form 3115)".
+        help: The whole adjustment. Positive - a quarter a year on line 6 for the year of change and the next 3 (Rev. Proc. 2015-13 sec. 7.03(1)); negative - all in the year of change, Part V. Carried to next year's return here.
+      - name: section481aYearOfChange   # #121
+        type: choice
+        required: false
+        label: Year of change
+        options: [2025, 2024, 2023, 2022]
+        showIf: "accountingMethodChanged == true"
+      - name: section481aDeMinimisElection   # #121
+        type: boolean
+        required: false
+        label: Was the de minimis election made to take it all in the year of change (under $50,000)?
+        showIf: "accountingMethodChanged == true && section481aNetAdjustment > 0 && section481aNetAdjustment < 50000"
+        help: Rev. Proc. 2015-13 sec. 7.03(3)(c).
+      - name: section481aBusinessCeased   # #121
+        type: boolean
+        required: false
+        label: Did this business stop operating in 2025?
+        showIf: "accountingMethodChanged == true && !(section481aNetAdjustment < 0)"
+        help: The rest of a positive adjustment is taken this year (Rev. Proc. 2015-13 sec. 7.03(4)(a)).
 
       # Part III cost of goods sold (lines 33-41)
       - name: inventoryMethod

@@ -321,3 +321,28 @@ section280aDeductibleLoss is hidden for a rental home and kept for a farm home.
 Built: mineralType (V595) on an OTHER_MINERAL royalty sets the IRC 613(b) rate; percentage depletion = rate x production
 royalties, capped at 50% of the property's income before depletion (IRC 613(a)), then the larger of cost and percentage. Timber:
 cost only. The oil and gas 65% limit stays oil and gas only.
+
+## #121 (2026-11-29, owner-approved: +4 -1 fields, V596)
+
+Built: the net section 481(a) adjustment and its year of change, with the de minimis election and "the business stopped"; the app
+takes a quarter of a positive adjustment each year for 4 years (Rev. Proc. 2015-13 sec. 7.03(1)), all of a negative one in the year of
+change, all under $50,000 with the election (7.03(3)(c)), the rest when the business stops (7.03(4)(a)), and carries the spread to
+next year's return here (Section481aSpread, PriorYearCarryFill).
+
+## #76 (2026-11-29, owner-approved: one field)
+
+Built: the partner's starting basis (beginningBasis) is asked once; the basis before losses is figured from the Schedule K-1 by the
+Worksheet for Adjusting the Basis of a Partner's Interest, and the ending basis is carried to next year (PartnershipBasisRoll). A typed
+basis before losses still wins.
+
+## #35 (2026-11-29, owner-approved: no fields)
+
+Built: accrued foreign taxes entered in the foreign currency only are converted at the IRS 2025 yearly average rate
+(Form1116YearlyRate); the i1116 exceptions (paid before the year or more than 2 years after, inflationary currency) and currencies the
+IRS doesn't list are left to the user with a notice.
+
+## Form 8995-A line 14 (2026-11-29, owner-approved: no fields; form structure unchanged)
+
+Built: the patron reduction is on the column of the patron's farm (or the only column), capped at its line 13; a patron below the
+threshold gets the per-business columns too. More than three businesses: the notice now names the attached statement the IRS asks for
+(Part II line 2); the form is not changed.

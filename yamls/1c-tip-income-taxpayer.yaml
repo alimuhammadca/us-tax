@@ -99,12 +99,6 @@ sections:
         placeholder: Enter amount from W-2 Box 14 if RRTA comp
         label: RRTA compensation (W-2 box 14)
         help: If your W-2 box 14 shows Railroad Retirement Tax Act (RRTA) compensation, enter the amount here. It is added to the Social Security wage base on Form 4137 line 8 to prevent your tips from being taxed twice on the portion already covered by railroad retirement taxes.
-      - name: rRTACompensationW2Box14Notes
-        type: text
-        required: false
-        placeholder: RRTA Medicare Tax withheld amount from box 14
-        label: RRTA Medicare Tax withheld (W-2 box 14 notes)
-        help: Enter the RRTA Additional Medicare Tax withheld amount reported in W-2 box 14 (labeled "RRTA Medicare Tax" or similar). This flows to Form 8959 Part V line 23 and Form 1040 line 25c.
       - name: socialSecurityWagesW2Box3
         type: amount
         required: false
@@ -117,3 +111,5 @@ sections:
         placeholder: Enter amount from W-2 Box 7
         label: Social Security tips (W-2 box 7) — fallback only
         help: Enter the amount from W-2 box 7 (Social Security tips already reported to this employer). Together with box 3, this makes up Form 4137 line 8. Only enter this when no W-2 for this employer is on file in your Statements.
+# #51 (2026-11-30, owner-approved, V607): rRTACompensationW2Box14Notes dropped - Form 8959 line 23 is read from the W-2 box 14
+# "Additional Medicare Tax" row (W2Box14.rrtaAdditionalMedicare); the W-2 statement is unchanged.

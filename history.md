@@ -1,3 +1,17 @@
+## 2026-11-30T19:30
+#51 and #130, nothing calculated by hand (owner decisions; V607 / V608; no statement form changed - the first analysis of both was
+wrong: neither needed a statement change).
+- #51: W-2 box 14 is "Other" - the employer's description and amount per item; railroad employers report "RRTA compensation", "Tier 1
+  tax", "Tier 2 tax", "Medicare tax" and "Additional Medicare Tax" there (iw2w3--2025 p.12), and the W-2 entry already stores box 14 as
+  label + amount rows. Form 8959 line 23 now reads the "Additional Medicare Tax" row (W2Box14.rrtaAdditionalMedicare - a "Medicare
+  tax" row alone is the regular RRTA Medicare tax); the tip-income screen's copy of it (rRTACompensationW2Box14Notes) is dropped (owner).
+- #130: the transcribed Form 6252 already carries lines 9 / 14 / 19 / 23 / 26; only the property's use is missing. Option (b) was built
+  and then removed (owner option 1): the Form 6252 statement can't be saved (Form6252Mapper is dormant - no mapper registered), so the
+  reminder could never fire. Removed the reminder (FORM_6252_PRIOR_YEAR_SECTION_1250); earlier-year sales are figured on the
+  Installment sales screen. V608 drops the V607 column.
+- Tests: Batch607Test (1); InstallmentSaleLinkTest / LowIrsFixesChunk3Test now check the reminder is gone. Unit 6,692 / 0.
+  e2e batch-51-rrta-box14.spec.ts; related e2e 42 tests across 12 specs pass.
+
 ## 2026-11-30T19:00
 Five follow-ups, nothing calculated by hand (owner-approved, +5 fields, V606; no statement or tax return form changed structure -
 values fill Form 1040 lines 5b and 3a, Form 8815 lines 2-3, Form 1116 line 4b and Form 8941 line 5).

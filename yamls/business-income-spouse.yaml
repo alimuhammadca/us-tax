@@ -350,6 +350,13 @@ sections:
         required: false
         label: Square footage used for business (max 300)
         help: Simplified method only; deduction is $5 per square foot up to 300.
+      - name: homeOfficePeriods   # #120 (2026-11-29, V601): replaces the typed average monthly square feet (dropped)
+        type: list
+        required: false
+        showIf: homeOfficeMethod == simplified
+        label: Periods of use - only if part of the year or the area changed
+        fields: [fromMonth (1-12), toMonth (1-12), squareFeet]
+        notes: "Average monthly allowable square footage = sum of each month (at most 300; the larger of two periods; months used under 15 days not entered) / 12 (i1040sc Simplified Method Worksheet line 2; Wave2FieldsW2.averageMonthlySqft)."
 
       # Part IV shared vehicle questions (lines 46-47)
       - name: fiveOrMoreVehiclesAtOnce   # V581

@@ -1,3 +1,24 @@
+## 2026-11-30T02:30
+#125, #106, #120, #124, #94 nothing calculated by hand (owner-approved, +9 -4 fields, V601; no statement or tax return form changed
+structure - values fill existing boxes: Form 3903 lines 1-3, Form 6251 line 2k, Schedule C line 30, Schedule F line 2, Schedule 2 line 15).
+- #125 MovingExpenseParts: Form 3903's parts on Income adjustments - household goods and storage (line 1); lodging and fares, miles
+  driven, parking and tolls (line 2 = lodging + miles x $0.21 + parking/tolls); line 3 = 1 + 2 goes in memory under the old key, so the
+  active-duty gate, the code P subtraction, Form 8379 and line 1h are unchanged. The Form 3903 preview now has lines 1 and 2.
+  movingExpensesArmedForcesLine14 dropped.
+- #106 IsoAmtBasis: the ISO shares' Form 3921 is picked and the number sold asked (blank = box 5); AMT basis = shares x box 4 (i6251
+  lines 2i/2k), notice ISO_AMT_BASIS_FIGURED; a missing pick blocks (ISO_AMT_BASIS_3921_INCOMPLETE). isoSharesAmtBasis dropped.
+- #120 Wave2FieldsW2.averageMonthlySqft: simplified home office periods (from month, to month, square feet) on the business row (JSON
+  column); each month at most 300, the larger area when two periods share a month, sum / 12. averageMonthlySquareFeet dropped.
+- #124 FarmWeatherLivestock.deferred: one row per class of livestock (income, number sold, usual number); postponed = income / sold x
+  (sold - usual), summed; the election statement lists each class's computation; next year's carry is figured from the rows.
+  weatherLivestockDeferred dropped.
+- #94 Section453ALaterYear.fromYearOfSale: an earlier year's sale over $150,000 asks the year of sale's obligations outstanding at its
+  close when no record was kept here; applicable percentage (total - $5M) / total, $5M or less owes none; interest to Schedule 2 line 15
+  and kept for next year.
+- Tests: Batch125_106_120_124_94Test (5), FarmWeatherLivestockTest (+1, rows), OwnerApprovedFieldsW2Test (periods), Hrb2025Sc00336Test
+  (Form 3921 seeded). Unit 6,666 / 0. e2e batch-125-106-120-124-94.spec.ts; updated form3903-code-p-excess-ui, line10-income-adjustments,
+  line11ab, open-questions-batch47, owner-approved-fields-w2, schedule-f-ein-weather-livestock.
+
 ## 2026-11-29T23:30
 #113, #91, #79, #132, #107 nothing calculated by hand (owner-approved +11 -3; used +9 -3, V600; no statement or tax return form changed
 structure - values fill Form 6252 lines 24/26, Form 5329 lines 52-55, Form 1040 line 5b, Form 8995 / Schedule C line 6, Form 8829 line 9).

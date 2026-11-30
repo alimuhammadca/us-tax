@@ -409,11 +409,17 @@ sections:
         required: false
         label: Which sale (Form 1099-B)
         help: Options are the 1099-B sale entries on file.
-      - name: isoSharesAmtBasis
-        type: amount
+      - name: isoForm3921EntryId
+        type: select
         required: false
-        label: AMT basis of the shares sold (exercise price + bargain element)
+        label: The Form 3921 for the exercise of those shares
         showIf: "isoStockSale1099BEntryId != null"
+        notes: "#106 (2026-11-29, V601) - AMT basis = shares sold x Form 3921 box 4 (i6251 line 2i / 2k; IsoAmtBasis). Replaces the typed isoSharesAmtBasis (dropped)."
+      - name: isoSharesSoldCount
+        type: integer
+        required: false
+        label: Number of those shares sold - leave blank if all of box 5
+        showIf: "isoForm3921EntryId != null"
 
   - name: nuaSharesSold
     title: Employer stock from a retirement plan (net unrealized appreciation)

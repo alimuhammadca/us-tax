@@ -46,12 +46,23 @@ sections:
         label: Health savings account (HSA) deduction
         placeholder: 0.00
         help: Enter HSA contributions made outside of payroll deductions. Payroll HSA contributions (Box 12 Code W) are already excluded from wages.
-      - name: movingExpensesArmedForcesLine14
+      - name: movingHouseholdGoodsAndStorage
         type: amount
         required: false
-        label: Moving expenses for members of the Armed Forces
-        placeholder: 0.00
-        help: Only active-duty Armed Forces members who move due to a military order may deduct moving expenses.
+        label: Moving household goods and personal effects, with storage and insurance (Form 3903 line 1)
+      - name: movingTravelLodgingAndFares
+        type: amount
+        required: false
+        label: Lodging on the way, and air, train or bus fares - not meals (line 2)
+      - name: movingVehicleMiles
+        type: amount
+        required: false
+        label: Miles driven in your own vehicles (line 2, at 21 cents a mile)
+      - name: movingParkingAndTolls
+        type: amount
+        required: false
+        label: Parking fees and tolls on the way (line 2)
+        notes: "#125 (2026-11-29, V601) - Form 3903 line 2 = lodging and fares + miles x $0.21 + parking and tolls; line 3 = lines 1 + 2 = Schedule 1 line 14 before the box 12 code P subtraction (MovingExpenseParts). Replaces the typed movingExpensesArmedForcesLine14 (dropped)."
       - name: movingExpensesStorageFeesOnlyLine14
         type: boolean
         required: false

@@ -78,6 +78,12 @@ sections:
         required: false
         showIf: contingentPeriodFixed == true
         label: Over how many tax years can payments be received, counting the year of the sale?
+      - name: yearOfSale453aObligations
+        type: amount
+        required: false
+        showIf: an earlier year's sale, sellingPrice > 150000, propertyCode not 1/2/3
+        label: Face amount of all installment obligations from the year of the sale (sales over $150,000) still owed at the end of that year
+        notes: "#94 (2026-11-29, V601) - when no year-of-sale record is kept here: applicable percentage = (total - $5,000,000) / total (IRC 453A(c)(4)); $5,000,000 or less owes none; the interest goes to Schedule 2 line 15 and the percentage is kept for next year."
       - name: sellingPrice
         type: amount
         required: false

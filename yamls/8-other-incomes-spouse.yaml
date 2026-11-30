@@ -376,6 +376,16 @@ sections:
         type: amount
         required: false
         label: "Coverdell ESA: excess contributions carried from 2024 (2024 Form 5329 line 32, when its line 33 was more than zero)"
+      - name: coverdellBasisStartOfYear
+        type: amount
+        required: false
+        label: "Coverdell ESA: basis at the start of 2025 - contributions not yet taken out"
+        notes: "#53 (2026-11-29, V602) - Form 1099-Q boxes 2/3 blank: basis part = distributions x (this + Form 5498-ESA box 1) / (distributions + box 5 value); carried to next year (CoverdellBasis)."
+      - name: coverdellExcessWithdrawnBeforeJune1
+        type: amount
+        required: false
+        label: "Coverdell ESA: 2025 excess withdrawn with its earnings before June 1, 2026"
+        notes: "#96 (V602) - line 31, when blank, = Form 5498-ESA box 1 - $2,000 - this; a typed line 31 stands (a contributor's MAGI limit)."
       - name: coverdellExcessContributions2025Line31
         type: amount
         required: false
@@ -388,6 +398,15 @@ sections:
         type: amount
         required: false
         label: "Coverdell ESA: value of your spouse's Coverdell ESAs on December 31, 2025 (Form 5329 line 33)"
+      - name: ableBeneficiaryOwnContributions
+        type: amount
+        required: false
+        label: "ABLE account: contributions the beneficiary made from their own 2025 pay"
+      - name: ableExcessReturnedByDueDate
+        type: amount
+        required: false
+        label: "ABLE account: excess contributions the program returned by the due date"
+        notes: "#96 (V602) - line 50, when blank, = Form 5498-QA box 1 - $19,000 - min(own contributions, W-2 wages, poverty line $15,060 / AK $18,810 / HI $17,310; none with a W-2 box 12 D/E/G/AA/BB/EE deferral) - returned."
       - name: ableExcessContributions2025Line50
         type: amount
         required: false

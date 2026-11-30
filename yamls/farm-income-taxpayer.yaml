@@ -342,6 +342,17 @@ sections:
         required: false
         label: "Prepaid farm supplies included in the expenses below (optional)"
         showIf: "accountingMethod != 'accrual'"
+      - name: priorYearPrepaidSuppliesUsed
+        type: choice [all, part, none]
+        required: false
+        showIf: "accountingMethod != 'accrual'"
+        label: "Only if supplies prepaid in 2024 were over the 50% limit then: were they used or consumed in 2025?"
+        notes: "#135 (2026-11-29, V602) - last year's excess (kind prepaid) used: on line 32 \"Prepaid farm supplies from 2024\"; the rest carried again (PrepaidSuppliesUsed)."
+      - name: priorYearPrepaidSuppliesUsedAmount
+        type: number
+        required: false
+        showIf: "priorYearPrepaidSuppliesUsed == 'part'"
+        label: "The part used in 2025"
       - name: priorYearConservationCarryover
         type: number
         required: false

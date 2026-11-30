@@ -30,7 +30,7 @@ sections:
       - { name: cusipOrPaymentDates, type: text, required: false, label: "CUSIP number or payment dates (line 18 (a))" }
       - { name: basisAmount, type: amount, required: false, label: "Outstanding principal / BAB interest payable (line 18 (b))" }
       - { name: creditRatePercent, type: percent, required: false, label: "Credit rate (line 18 (c))" }
-      - { name: allocationPercentage, type: percent, required: false, label: "Percentage for the year (line 18 (e))" }
+      - { name: dateAcquired, type: date, required: false, label: "Date you acquired it - blank if held since it was issued", note: "#68 (2026-11-29, V602) - line 18 (e) figured from the issue / maturity / disposal / acquired dates (i8912 Examples 1-2; Form8912Columns.columnE); allocationPercentage dropped" }
       - { name: line19BaseCreditAmount, type: amount, required: false, label: "Credit figured (line 18 (f))", help: "Blank: principal x rate x percentage." }
       - { name: throughEntity, type: boolean, required: false, showIf: "bondType == CREB", label: "Did you hold this bond through a partnership, S corporation, estate or trust?", note: "V501, owner-approved 2026-11-16 - Form 8912 line 12 pass-through CREB limit" }
       - { name: entityTaxableIncome, type: amount, required: false, showIf: "throughEntity == true", label: "Your taxable income this year from that entity" }

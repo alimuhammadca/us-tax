@@ -1,3 +1,22 @@
+## 2026-11-30T03:30
+#135, #96, #53, #68, #42 nothing calculated by hand (owner-approved, +9 -1 fields, V602; no statement or tax return form changed
+structure - values fill Schedule F line 32 rows, Form 5329 lines 31-33 / 50-51, Schedule 1 line 8z, Form 8912 line 18 (e)-(f), line 17).
+- #135 PrepaidSuppliesUsed: a cash farm asks whether last year's prepaid supplies over the 50% limit were used (all / part / none); the
+  part used is a line 32 row "Prepaid farm supplies from <year>", the rest carries on with this year's excess; unanswered, the reminder asks.
+- #96 Wave2FieldsW7: line 31 = Form 5498-ESA box 1 - $2,000 - withdrawn before June 1, 2026; line 50 = Form 5498-QA box 1 - $19,000 -
+  the employed beneficiary's own contributions (capped at W-2 wages and the 2024 poverty line $15,060 / AK $18,810 / HI $17,310; none
+  with a 401(k)/403(b)/457(b) deferral) - returned. Typed lines stay as overrides; notices COVERDELL_ / ABLE_EXCESS_FIGURED_*.
+- #53 CoverdellBasis: Coverdell Forms 1099-Q with boxes 2/3 blank: basis part = distributions x (start basis + Form 5498-ESA box 1) /
+  (distributions + box 5 value) - the J.K. Lasser 33.11 example ($893 / $107); the Pub. 970 expense test then taxes it; the basis left
+  carries to next year (kind coverdellBasis).
+- #68 Form8912Columns.columnE: 25% per credit allowance date held, prorated by days for a quarter of issue or maturity, 100% BAB /
+  pre-10/4/2008 QZAB (i8912 Examples 1-2); allocationPercentage dropped, dateAcquired added; the screen no longer saves the figured (f).
+- #42 SeHealthEmployerMonths: premiums are the year's; prorated to the months not ticked (or those months' premiums entered when not
+  level); Medicare and long-term care prorated by their months (they were all-or-nothing).
+- Tests: Batch135_96_53_68_42Test (5); LowMediumG3Test and OwnerApprovedFieldsW7Test updated to the new rules (Medicare 1,500 for Jul-Dec;
+  a blank line 31 / 50 is figured). Unit 6,671 / 0. e2e batch-135-96-53-68-42.spec.ts; low-medium-g3, open-questions-batch-1018-ui,
+  owner-approved-fields-w7 updated.
+
 ## 2026-11-30T02:30
 #125, #106, #120, #124, #94 nothing calculated by hand (owner-approved, +9 -4 fields, V601; no statement or tax return form changed
 structure - values fill existing boxes: Form 3903 lines 1-3, Form 6251 line 2k, Schedule C line 30, Schedule F line 2, Schedule 2 line 15).

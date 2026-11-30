@@ -88,6 +88,17 @@ sections:
         label: "Months any of those employers offered a subsidized plan that provides long-term care insurance"
         showIf: "hasSeDeductions === true"
         help: "Saved as a CSV of month keys; tested separately for long-term care premiums."
+      - name: sePremiumsSameEachMonth
+        type: boolean
+        required: false
+        label: "Was the medical premium the same every month?"
+        showIf: "some (not all) medical months ticked"
+        notes: "#42 (2026-11-29, V602) - the premiums are the year's: Yes (or blank) x months allowed / 12; Medicare and LTC always prorated by their months."
+      - name: sePremiumsForAllowedMonths
+        type: amount
+        required: false
+        showIf: "sePremiumsSameEachMonth === false"
+        label: "Medical premiums paid for the months not ticked"
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
       - name: sCorpMoreThan2PctShareholder
         type: boolean

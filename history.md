@@ -1,3 +1,7 @@
+## 2026-11-30T10:15
+Full e2e regression (owner-requested) after V601 / V602: npm run test:guard passed; playwright --project=regression --workers=1
+--retries=0 - 2,683 tests passed, 0 failed, 0 skipped, 0 flaky (about 6 h 55 min). Nothing to fix or re-run.
+
 ## 2026-11-30T03:30
 #135, #96, #53, #68, #42 nothing calculated by hand (owner-approved, +9 -1 fields, V602; no statement or tax return form changed
 structure - values fill Schedule F line 32 rows, Form 5329 lines 31-33 / 50-51, Schedule 1 line 8z, Form 8912 line 18 (e)-(f), line 17).

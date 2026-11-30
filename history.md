@@ -1,3 +1,19 @@
+## 2026-11-30T13:30
+#44, #41, #89, #123 nothing calculated by hand (owner-approved, +17 -3 fields, V603; no statement or tax return form changed
+structure - values fill Form 8881 lines 6b / 6c, Form 8611 line 6, Form 1040 line 5b, Schedule F line 10 and Form 4562 Part V).
+- #44 Form8881Compute.line6bc: a per-employee list (employer contribution, wages over $105,000); 6b = employees who got $1,000 or
+  less, 6c = each other employee up to $1,000 / $1,000 / $1,334 / $2,000 / $4,000 by plan year; over-$105,000 employees left out.
+- #41 Form8611Compute.withLine6: 1.000 for a disposal without avoiding recapture or a fall below the minimum set-aside; else
+  (2024 basis - 2025 basis - additions after the first year) / 2024 basis to 3 places, not below 0; blank basis blocks (overrideable).
+- #89 PensionStreamTableV: a General Rule stream's blank expected return = payment x periods x (Table V multiple at the nearest
+  birthday + the frequency adjustment); survivor streams (Table VI) and refund features stay typed.
+- #123 FarmVehicles + Form4562PartV.farmVehicles: farm vehicle rows; line 10 blank = business miles x $0.70 + parking + tolls (five or
+  more at once: blocking, enter actual); the farm's Form 4562 lists each vehicle in Section A (a)-(c) and Section B even with no
+  depreciation (i1040sf line 10). The owned-first-year / lease standard-rate conditions are in the help, not asked.
+- Tests: Batch44_41_89_123Test (6); Form8881ComputeTest updated. Unit 6,677 / 0. e2e batch-44-41-89-123.spec.ts; updated
+  small-employer-plan-credit-screen, lihc-recapture-screen, open-questions-b28-form8611-line4-lookup, carryforward-new-forms-bridge.
+  Related e2e 48 / 48 (20 specs).
+
 ## 2026-11-30T10:15
 Full e2e regression (owner-requested) after V601 / V602: npm run test:guard passed; playwright --project=regression --workers=1
 --retries=0 - 2,683 tests passed, 0 failed, 0 skipped, 0 flaky (about 6 h 55 min). Nothing to fix or re-run.

@@ -64,10 +64,28 @@ sections:
         type: number
         required: false
         label: "4 Credit recapture percentage (decimal, e.g. 0.333; leave blank to look it up)"
-      - name: line6QbDecreasePercentage
-        type: number
+      - name: disposedWithoutAvoidingRecapture
+        type: boolean
         required: false
-        label: "6 Percentage decrease in qualified basis (decimal)"
+        label: "Disposed of the building or an interest without meeting the requirements for avoiding recapture? (Yes: line 6 = 1.000)"
+        notes: "#41 (2026-11-30, V603) - line6QbDecreasePercentage dropped; line 6 figured (Form8611Compute.withLine6, i8611 line 6)."
+      - name: belowMinimumSetAside
+        type: boolean
+        required: false
+        label: "Did the decrease put the qualified basis below the minimum set-aside? (Yes: line 6 = 1.000)"
+      - name: qualifiedBasisPriorYearEnd
+        type: amount
+        required: false
+        label: "Qualified basis at the end of 2024 (without additions after the first year)"
+      - name: qualifiedBasisCurrentYearEnd
+        type: amount
+        required: false
+        label: "Qualified basis at the end of 2025 (without additions after the first year)"
+      - name: qualifiedBasisAdditionsAfterFirstYear
+        type: amount
+        required: false
+        label: "Additions to qualified basis after the first year of the credit period"
+        notes: "line 6 = max(0, (2024 basis - 2025 basis) - additions) / 2024 basis, 3 places."
       - name: line8FlowthroughRecapture
         type: number
         required: false

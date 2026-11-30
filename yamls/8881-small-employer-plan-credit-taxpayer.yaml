@@ -37,8 +37,14 @@ sections:
       - { name: claimsContributionsCredit, type: boolean, required: true, label: "Did the business contribute to the employees' plan accounts?" }
       - { name: definedBenefitPlan, type: boolean, required: true, showIf: claimsContributionsCredit == true, label: "Defined benefit plan (no contributions credit)" }
       - { name: contributionsPlanYear, type: integer, required: true, showIf: claimsContributionsCredit == true, label: "Plan year: 1-5 (100/100/75/50/25%), or 6 = later (no credit)" }
-      - { name: contributionsUpTo1000, type: amount, required: false, showIf: claimsContributionsCredit == true, label: "Contributions for employees who got $1,000 or less (line 6b)" }
-      - { name: contributionsOver1000, type: amount, required: false, showIf: claimsContributionsCredit == true, label: "Contributions for employees who got more than $1,000, as limited by plan year (line 6c)" }
+      - name: contributionEmployees
+        multiplicity: multiple
+        showIf: claimsContributionsCredit == true
+        label: "Employees the business contributed for (lines 6b / 6c figured)"
+        notes: "#44 (2026-11-30, V603) - contributionsUpTo1000 / contributionsOver1000 dropped. 6b = contributions of employees who got <= $1,000; 6c = sum of min(contribution, $1,000 / $1,000 / $1,334 / $2,000 / $4,000 by plan year) for the others; wagesOver105k rows left out (Form8881Compute.line6bc)."
+        fields:
+          - { name: contribution, type: amount, required: false, label: "Employer contribution for this employee (not elective deferrals)" }
+          - { name: wagesOver105k, type: boolean, required: false, label: "Were this employee's wages over $105,000?" }
   - name: autoEnrollment
     title: Automatic enrollment (Part II)
     showIf: hasPlanCredit == true

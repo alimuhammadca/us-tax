@@ -163,6 +163,24 @@ sections:
         type: amount
         required: false
         label: Car and truck expenses (line 10)
+      - name: vehicles
+        multiplicity: multiple
+        required: false
+        label: "Vehicles used on the farm (line 10 at 70 cents a mile when Car and truck is blank; Form 4562 Part V)"
+        notes: "#123 (2026-11-30, V603) - FarmVehicles: line 10 = business miles x $0.70 + parking + tolls; Form4562PartV.farmVehicles lists them (Section A (a)-(c), Section B)."
+        fields:
+          - { name: description, type: text, required: false, label: "Vehicle" }
+          - { name: inServiceDate, type: date, required: false, label: "Date placed in service on the farm" }
+          - { name: businessMiles, type: number, required: false, label: "Business miles" }
+          - { name: commutingMiles, type: number, required: false, label: "Commuting miles" }
+          - { name: otherMiles, type: number, required: false, label: "Other personal miles" }
+          - { name: parkingFees, type: amount, required: false, label: "Business parking fees" }
+          - { name: tolls, type: amount, required: false, label: "Business tolls" }
+      - name: fiveOrMoreVehiclesAtOnce
+        type: boolean
+        required: false
+        showIf: "vehicles not empty"
+        label: "Five or more vehicles used on the farm at the same time? (Yes: no standard mileage rate)"
       - name: chemicals
         type: amount
         required: false

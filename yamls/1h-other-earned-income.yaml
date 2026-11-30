@@ -71,6 +71,11 @@ sections:
         required: false
         label: Strike or lockout benefits not reported on statements
         help: Enter taxable strike/lockout benefits you received that were not captured from statements.
+      - name: strikeBenefits1099MiscIds
+        type: list
+        required: false
+        label: "The Forms 1099-MISC whose box 3 is strike or lockout benefits (ticked)"
+        notes: "2026-11-30 sweep (V609) - ticked entries carry box3IsStrikeBenefits in memory (StrikeBenefitsMisc): line 1h takes them, line 8z leaves them out (box 3 was counted on both); manualStrikeBenefitsAmount is now the amount NOT on a Form 1099-MISC."
       - name: importedStrikeBenefitsAmount
         type: amount
         required: false

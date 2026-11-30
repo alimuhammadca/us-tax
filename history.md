@@ -1,3 +1,29 @@
+## 2026-11-30T21:00
+Sweep of all 115 personal screens for amounts still worked out by hand and inputs that do nothing (3 read-only research agents,
+each finding checked against the code), then a batch of the fixes (owner-approved, +1 field, V609; no statement or tax return
+form changed structure).
+- Double counts fixed: (1) a crop-share landlord's Form 1099-G box 7 went to Schedule 1 line 8z even with a farm rental, so typing
+  it on Form 4835 line 3a counted it twice - now FarmRentalStatementFill fills a blank line 3a (and 2a from Form 1099-PATR) when the
+  person has no farm and one farm rental, and box 7 stays off line 8z; (2) strike benefits in Form 1099-MISC box 3 were counted on
+  line 1h (typed, as the screen said) and on line 8z (nothing ever set the 1099-MISC's strike mark) - the Other earned income screen
+  now lists the person's Forms 1099-MISC with box 3 to tick (strikeBenefits1099MiscIds, +1 field; StrikeBenefitsMisc).
+- Filled from data the app holds (no fields; a typed value wins): Form 8853 lines 18 / 19 from Form 1099-LTC boxes 1 / 2 / 4 / 5
+  (Form8853LtcFill - the line 18 blocker no longer fires when box 4 answers it); the Form 5329 line 17 / 25 values from Form 5498 box 5
+  plus the year's contribution (IraYearEndValue - never below the instructions' value); Schedule 2 line 17h also from W-2 box 12 code
+  Z (Misc1099Income.withW2CodeZ); Pub. 503 Worksheet A from last year's Form 2441 figured here (PriorYearCarryFill.fillWorksheetA);
+  each student's expenses / assistance from their Forms 1098-T boxes 1 / 5 (Education1098TFill); the claim-of-right earlier year's
+  taxable income from last year's Form 1040 line 15.
+- Corrected a V605 mistake: the Form 8815 line 2 prefill added the tax-free assistance to the Education credits expenses as if they
+  were net; they are gross ("Qualified education expenses paid"), so line 2 = the expenses, line 3 = the assistance (line 4 had come
+  out too high - too much savings bond interest excluded). Tests and the V605 e2e spec corrected.
+- Sweep findings left for the owner (fields needed or removals): performing-artist W-2 picks, foreign earned income in foreign
+  currency, QSEHRA Worksheet N, the joint-to-separate prior-year tax share, the mortgage average balance from Form 1098 box 2, Form
+  8611 line 11 interest; never-read inputs on Medicaid waiver (program name, relationship), Form 5405 (disposition date, ex-spouse)
+  and the dividend nominee answers; dead code - the unreachable Form 8606 statement screen and the dormant 4684 / 6252 / 6781 / 8824
+  statement mappers the compute still reads.
+- Tests: Batch609Test (7); Batch88_1_FollowupsTest / Batch606Test corrected. Unit 6,699 / 0. e2e batch-609-sweep.spec.ts (4),
+  batch-88-1-followups.spec.ts corrected; related e2e 148 tests across 30 specs pass.
+
 ## 2026-11-30T19:30
 #51 and #130, nothing calculated by hand (owner decisions; V607 / V608; no statement form changed - the first analysis of both was
 wrong: neither needed a statement change).

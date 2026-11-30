@@ -414,3 +414,14 @@ account's basis for Form 1116 line 4b, the dividend holding period's protected d
 
 Both were first written up as statement-form changes; neither was. #51 reads the W-2's existing box 14 rows; #130's reminder sat on a
 Form 6252 statement that can't be saved, so it was removed. No rows of this review remain open.
+
+## Sweep of the personal screens (2026-11-30)
+
+A fresh sweep of all 115 personal screens (mapper save/load and compute reads checked per key). Fixed in V609: the farm-rental Form
+1099-G box 7 and the strike-benefit Form 1099-MISC box 3 double counts; Form 8853 lines 18 / 19, the Form 5329 IRA values, Schedule 2
+line 17h code Z, Pub. 503 Worksheet A, the education expenses from Form 1098-T and the claim-of-right earlier-year taxable income
+filled from data already held. Also corrected the V605 Form 8815 line 2 prefill (the education expenses are gross). Open, needing the
+owner: performing-artist W-2 picks; foreign earned income in foreign currency; QSEHRA Worksheet N; the joint-to-separate prior-year tax
+share; the mortgage average balance from Form 1098; Form 8611 line 11 interest; prior depreciation figured from the asset's facts;
+never-read inputs (Medicaid waiver program name / relationship, Form 5405 disposition date / ex-spouse, the dividend nominee answers);
+dead code (the unreachable Form 8606 statement screen, the dormant 4684 / 6252 / 6781 / 8824 statement mappers).

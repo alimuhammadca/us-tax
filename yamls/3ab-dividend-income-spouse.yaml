@@ -93,18 +93,18 @@ sections:
       - Enter only spouse amounts that must be excluded from qualified dividends under IRS rules.
       - These amounts reduce line 3a but do not reduce line 3b unless separately entered as nominee ordinary dividends.
     fields:
-      - name: nonQualifiedFromHoldingPeriodCommon61of121
-        type: amount
+      - name: holdingPeriodItems
+        multiplicity: multiple
         required: false
-        label: Spouse nonqualified dividends from failed common-stock 61-of-121 holding period test
-        placeholder: 0.00
-        help: Enter spouse dividends that fail the 61-day holding period rule for common stock or most mutual funds.
-      - name: nonQualifiedFromHoldingPeriodPreferred91of181
-        type: amount
-        required: false
-        label: Spouse nonqualified dividends from failed preferred-stock 91-of-181 holding period test
-        placeholder: 0.00
-        help: Enter spouse dividends that fail the 91-day holding period rule for certain preferred stock.
+        label: "Stock bought or sold near an ex-dividend date"
+        notes: "#93 (2026-11-30, V604) - nonQualifiedFromHoldingPeriodCommon61of121 / ...Preferred91of181 dropped; figured in memory (DividendHoldingPeriod, Pub. 550 Holding period: day acquired excluded, day sold included; 61 of 121 / 91 of 181 days)."
+        fields:
+          - { name: description, type: text, required: false }
+          - { name: dividendAmount, type: amount, required: false }
+          - { name: exDividendDate, type: date, required: false }
+          - { name: dateAcquired, type: date, required: false }
+          - { name: dateSold, type: date, required: false }
+          - { name: stockType, type: enum [common, preferred_over_366], required: false }
       - name: nonQualifiedFromRelatedPaymentObligationShortSale
         type: amount
         required: false

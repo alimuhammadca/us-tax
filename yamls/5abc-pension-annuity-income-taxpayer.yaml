@@ -309,6 +309,11 @@ sections:
         label: How often are the payments paid
         showIf: needsGeneralRuleComputation == true (annuity starting date out of Simplified Method range)
         options: [monthly, quarterly, semiannually, annually]
+      - name: generalRuleSurvivorPercent
+        type: percent
+        required: false
+        label: "The survivor's payment as a percentage (General Rule, survivorType spouse / other)"
+        notes: "#90 (2026-11-30, V604) - expected return = annual payment x (Table V + pct x (Table VI - Table V)) (PensionJointLife, Pub. 939); survivorType / survivorDateOfBirth are asked on the General Rule screen too."
       - name: annuityFirstPaymentDate
         type: date
         required: false

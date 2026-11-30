@@ -54,6 +54,10 @@ sections:
         type: boolean
         required: false
         label: "Credit foreign taxes when they accrue, instead of when paid? (V457 - one lasting answer per person)"
+      - name: totalInvestmentAssetsAdjustedBasis
+        type: amount
+        required: false
+        label: "Adjusted basis of all investment assets (Form 1116 line 4b asset method; summed with the other spouse's) - #39, V604"
       - name: claimsSimplifiedException
         type: boolean
         required: false
@@ -124,6 +128,11 @@ sections:
             label: Deductible interest expense allocated to this country (optional)
             placeholder: 0.00
             help: Enter deductible interest expense allocated to this country's income.
+          - name: foreignAssetsAdjustedBasis
+            type: amount
+            required: false
+            label: "Adjusted basis of the assets producing this country's income"
+            notes: "#39 (2026-11-30, V604) - line 4b += Schedule A investment interest x this basis / total basis; 0 at $5,000 or less of foreign income (Form1116AssetMethod). otherInterestExpense now holds business / passive activity interest only."
           - name: foreignSourceLosses
             type: amount
             required: false

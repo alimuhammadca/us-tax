@@ -21,11 +21,21 @@ sections:
       - { name: marketplaceIdentifier, label: "string (line A)" }
       - { name: employmentTaxEin, label: "string (line B)" }
       - { name: priorCreditClaimed, label: "boolean (line C)" }
-      - { name: employeesCount, label: "integer (line 1)" }
-      - { name: totalHoursOfService, label: "integer (-> FTEs, line 2)" }
-      - { name: totalWages, label: "amount (-> average wages, line 3)" }
-      - { name: premiumsPaid, label: "amount (line 4)" }
-      - { name: premiumsAtAveragePremium, label: "amount (line 5)" }
+      - { name: ratingArea, label: "State|County from the 2025 average-premium tables (Worksheet 4 column (c)) - #9, V604" }
+      - name: employees
+        multiplicity: multiple
+        label: "Employees (Worksheets 1-4 and 7) - #8 / #9 (2026-11-30): employeesCount, totalHoursOfService, totalWages, premiumsPaid,
+          premiumsAtAveragePremium, employeesCovered, coveredHoursOfService dropped; lines 1-5, 13, 14 figured (Form8941Compute.worksheets)"
+        fields:
+          - { name: employeeName, type: string, required: false }
+          - { name: hoursOfService, type: integer, label: "capped at 2,080; -0- if seasonal" }
+          - { name: medicareWages, type: amount, label: "-0- if seasonal" }
+          - { name: seasonal, type: boolean, label: "120 or fewer days" }
+          - { name: enrolled, type: boolean }
+          - { name: premiumsPaid, type: amount, showIf: enrolled == true, label: "Worksheet 4 column (b) -> line 4" }
+          - { name: totalPremium, type: amount, showIf: enrolled == true, label: "employer share = premiumsPaid / totalPremium" }
+          - { name: coverageType, type: enum, options: [employee_only, family], showIf: enrolled == true }
+          - { name: monthsCovered, type: integer, showIf: enrolled == true, label: "column (c) = share x average premium x months / 12 -> line 5" }
       - { name: stateSubsidies, label: "amount (line 10)" }
       - { name: employeesCovered, label: "integer (line 13)" }
       - { name: coveredHoursOfService, label: "integer (-> line 14)" }

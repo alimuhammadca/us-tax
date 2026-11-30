@@ -1,3 +1,23 @@
+## 2026-11-30T16:30
+#8, #9, #90, #93, #39 nothing calculated by hand (owner-approved, V604; no statement or tax return form changed structure - values
+fill Form 8941 lines 1-5 / 13 / 14, Form 1040 lines 5b and 3a, Form 1116 line 4b).
+- #8 / #9 Form8941Compute.worksheets: one row per employee (hours, Medicare wages, seasonal, enrolled, premiums paid, total premium,
+  coverage, months) and the rating area; Worksheets 1-4 and 7 figured - hours capped at 2,080, seasonal hours / wages -0- (their
+  premiums count), line 5 = employer share x the county average premium (2025 i8941 tables, 3,089 counties, Form8941Premiums;
+  the UI reads the same CSV from public/irs) x months / 12. The 7 typed totals dropped (JSON column, no migration). Also fixed:
+  Worksheet 6 (2025) subtracts and divides by $33,300 - the code used $33,000 / $34,000; line 3 blank at 25 or more FTEs.
+- #90 PensionJointLife: Pub. 939 Table VI (6,216 age pairs) - a survivor's expected return = annual payment x (Table V + survivor
+  percent x (Table VI - Table V)), for the single pension and each stream; the General Rule screen now asks the survivor (when the
+  Simplified Method screen doesn't) and the survivor's percentage (+2 fields). Refund features and fixed periods stay typed.
+- #93 DividendHoldingPeriod: a list of holdings near an ex-dividend date (dividend, ex-dividend date, acquired, sold, kind); the
+  61-of-121 / 91-of-181 counts fill the two holding-period totals in memory (both dropped); a holding without its dates blocks
+  (overrideable).
+- #39 Form1116AssetMethod: line 4b adds the Schedule A investment interest x the country's asset basis / all investment assets'
+  basis (0 at $5,000 or less of foreign income); +2 basis fields. otherInterestExpense is kept for business / passive interest
+  (not dropped as first proposed: those types are apportioned separately too). Rows made from Forms 1099 have no basis question.
+- Tests: Batch8_9_90_93_39Test (5); OwnBusinessCreditFormsTest 8941 rewritten (employee rows, $33,300); Batch44_41_89_123Test
+  updated. Unit 6,682 / 0. e2e batch-8-9-90-93-39.spec.ts (4); related e2e 59 tests across 15 specs pass (line3ab-dividend-income and dividend-income-screen moved to the holdings list).
+
 ## 2026-11-30T13:30
 #44, #41, #89, #123 nothing calculated by hand (owner-approved, +17 -3 fields, V603; no statement or tax return form changed
 structure - values fill Form 8881 lines 6b / 6c, Form 8611 line 6, Form 1040 line 5b, Schedule F line 10 and Form 4562 Part V).

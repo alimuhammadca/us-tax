@@ -425,3 +425,9 @@ owner: performing-artist W-2 picks; foreign earned income in foreign currency; Q
 share; the mortgage average balance from Form 1098; Form 8611 line 11 interest; prior depreciation figured from the asset's facts;
 never-read inputs (Medicaid waiver program name / relationship, Form 5405 disposition date / ex-spouse, the dividend nominee answers);
 dead code (the unreachable Form 8606 statement screen, the dormant 4684 / 6252 / 6781 / 8824 statement mappers).
+
+Fixed in V610 (2026-11-30): QSEHRA Worksheet N, the joint-to-separate prior-year tax share and the mortgage average balance from
+Form 1098 box 2 are figured; the Medicaid waiver and Form 5405 never-read inputs are removed; a No to a dividend nominee question
+warns; the Form 8606 statement screen and its table are removed. The 4684 / 6252 / 6781 / 8824 statement reads were NOT dormant (each
+has a mapper and a catalog entry) and stay. Still open: performing-artist W-2 picks, foreign earned income in foreign currency, Form
+8611 line 11 interest, prior depreciation figured from the asset's facts.

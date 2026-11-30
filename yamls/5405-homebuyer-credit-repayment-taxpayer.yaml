@@ -59,21 +59,11 @@ sections:
             label: Destroyed, condemned, or sold under threat of condemnation (3f / 3g - limited to the gain)
           - value: died
             label: The person who claimed the credit died (3h - nothing)
-      - name: dispositionDate
-        type: date
-        required: false
-        showIf: "dispositionType != 'none'"
-        label: Date it happened (line 1)
       - name: militaryOrdersException
         type: boolean
         required: false
         showIf: "dispositionType not in ['none', 'to_spouse', 'died']"
         label: Because of U.S. Government orders for extended duty (uniformed services, Foreign Service, intelligence community)? (line 2 - no repayment)
-      - name: exSpouseName
-        type: text
-        required: false
-        showIf: "dispositionType == 'to_spouse'"
-        label: Ex-spouse's full name, if divorced (line 3e)
       - name: buyerRelated
         type: boolean
         required: false

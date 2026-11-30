@@ -49,23 +49,6 @@ sections:
     instructions:
       - These fields help support the classification of amounts as qualified excludable Medicaid waiver payments.
     fields:
-      - name: programName
-        type: text
-        required: false
-        label: Medicaid waiver program name (if known)
-        placeholder: e.g., State HCBS waiver program
-        help: Enter the name of the Medicaid waiver program under which your spouse received payments, if known.
-      - name: careRecipientRelationship
-        type: select
-        required: false
-        options:
-          - CHILD
-          - PARENT
-          - SPOUSE
-          - OTHER_RELATIVE
-          - NON_RELATIVE
-        label: Relationship of the care recipient to your spouse (if applicable)
-        help: Select the relationship of the person your spouse provided care for under the Medicaid waiver program.
       - name: livesWithCareRecipient
         type: boolean
         required: false

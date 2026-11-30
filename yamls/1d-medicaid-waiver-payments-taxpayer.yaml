@@ -68,32 +68,6 @@ sections:
       - These fields help support the classification of amounts entered as qualified excludable Medicaid waiver payments.
       - Keep this minimal; do not block filing solely based on these answers—use them for warnings/consistency checks.
     fields:
-        # Purpose:
-        #   Audit/supporting detail. Helps identify the program/payer context.
-        #   Useful for reconciliation and for explaining why payments are treated as Medicaid waiver payments.
-      - name: programName
-        type: text
-        required: false
-        label: Medicaid waiver program name (if known)
-        placeholder: e.g., State HCBS waiver program
-        help: Enter the name of the Medicaid waiver program under which you received payments, if known.
-        # Purpose:
-        #   Fact capture to support qualification analysis and to power warning logic.
-        #   Some implementations use relationship + living arrangement as indicators for excludability.
-      - name: careRecipientRelationship
-        type: select
-        required: false
-        options:
-          - CHILD
-          - PARENT
-          - SPOUSE
-          - OTHER_RELATIVE
-          - NON_RELATIVE
-        label: Relationship of the care recipient to you (if applicable)
-        help: Select the relationship of the person you provided care for under the Medicaid waiver program.
-        # Purpose:
-        #   Key qualification fact used in many Notice 2014-7 determinations.
-        #   Also supports consistent “qualified amount” entry guidance and audit trail.
       - name: livesWithCareRecipient
         type: boolean
         required: false

@@ -1,3 +1,25 @@
+## 2026-11-30T22:10
+Sweep follow-up batch (owner-approved, V610: +5 fields, -4 fields, one table dropped; no statement or tax return form changed).
+- Mortgage over the limit: new "Mortgage balance on December 31"; with Form 1098 box 2 the average balance is figured (Pub. 936,
+  average of first and last balance - (box 2 + December 31) / 2) when the average is blank; a typed average wins. Notice
+  SCHEDULE_A_MORTGAGE_AVERAGE_FIGURED.
+- QSEHRA: Pub. 974 Worksheet N figured from two new facts (self-only SLCSP monthly premium, self-only permitted benefit; both copies of
+  the Premium tax credit screen) - affordable when Form 8962 line 3 x 9.02% / 12 >= premium - benefit / months (PtcQsehra.worksheetN).
+  The yes / no answer stays for the worksheet's special cases and shows only while a fact is missing.
+- Form 2210 box E (2024 joint, 2025 separate): each spouse's 2024 separate taxable income; the share = joint tax x own separate tax /
+  both separate taxes, 2024 rates with this return's 2025 status for both (Pub. 505; JointTaxShare, notice
+  FORM_2210_JOINT_TAX_SHARE_FIGURED). The typed share overrides.
+- Removed never-read inputs: Medicaid waiver program name / relationship, Form 5405 line 1 date / ex-spouse name (no Form 5405 is
+  printed). The dividend nominee answers now show a warning on a No (the app doesn't prepare the nominee's Form 1099-DIV / 1096).
+- Dead code: the unreachable Form 8606 statement screen, Form8606Mapper, SeForm8606 and table se_form_8606 removed. NOT changed: the
+  4684 / 6252 / 6781 / 8824 statement reads - the sweep called them dormant, but each has a mapper and a catalog entry, and replacing
+  them failed 40 unit tests; restored.
+- Gotcha: after deleting an entity class, dev mode kept target/classes/.../SeForm8606.class and Hibernate validation failed on the
+  dropped table - delete stale classes (or mvn clean) after removing an entity.
+- Tests: Batch610Test (2). Unit 6,701 / 0. e2e batch-610-sweep.spec.ts (4); dividend-income-screen, form5405-screen,
+  refund-and-amount-owed-screen, schedule-a-mortgage-over-limit, statement-mapper-roundtrip updated; related e2e 125 tests across 16
+  specs pass.
+
 ## 2026-11-30T21:00
 Sweep of all 115 personal screens for amounts still worked out by hand and inputs that do nothing (3 read-only research agents,
 each finding checked against the code), then a batch of the fixes (owner-approved, +1 field, V609; no statement or tax return

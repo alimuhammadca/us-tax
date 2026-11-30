@@ -31,6 +31,9 @@ sections:
       - { name: ineligibleCoverageMonths, type: months, required: false, label: "Months when everyone on the plan could get other coverage or had affordable job-based coverage" }
       - { name: qsehraAffordable, type: boolean, required: false, showIf: "a Form W-2 shows box 12 code FF", label: "Is the QSEHRA affordable (Pub. 974 Worksheet N)?" }
       - { name: qsehraMonths, type: months, required: false, showIf: "a Form W-2 shows box 12 code FF", label: "Months the QSEHRA was provided" }
+      # V610 (2026-11-30): Pub. 974 Worksheet N lines 5 and 6 - with both, affordability is figured and the yes / no answer is not asked.
+      - { name: qsehraSelfOnlySlcspPremium, type: amount, required: false, showIf: "a Form W-2 shows box 12 code FF", label: "Monthly self-only premium of the second lowest cost silver plan (SLCSP)" }
+      - { name: qsehraSelfOnlyPermittedBenefit, type: amount, required: false, showIf: "a Form W-2 shows box 12 code FF", label: "Self-only permitted benefit (employer's written notice)" }
   - name: shared
     title: Policy shared with another return (Part IV)
     multiplicity: single

@@ -275,10 +275,16 @@ sections:
         required: false
         label: "Were your home loans more than $750,000 ($1,000,000 for loans before December 16, 2017; half on a separate return) at any point in the year? (V498, owner-approved 2026-11-16) - Yes asks the average balance below"
         showIf: "homeMortgageInterestPaid > 0"
+      - name: homeAcquisitionDebtYearEndBalance
+        type: amount
+        required: false
+        label: "Mortgage balance on December 31"
+        showIf: "!isSpouse && showScheduleA && hasInterestExpenses === true && mortgageDebtOverLimit === true"
+        # V610 (2026-11-30): Pub. 936 average of first and last balance - (Form 1098 box 2 + this) / 2 when the average is blank.
       - name: homeAcquisitionDebtAverageBalance
         type: amount
         required: false
-        label: "Average balance of your home acquisition debt in 2025"
+        label: "Average balance for the year (blank: averaged with Form 1098 box 2)"
         showIf: "!isSpouse && showScheduleA && hasInterestExpenses === true && homeMortgageInterestPaid"
       - name: sellerFinancedMortgageInterestPaid
         type: amount

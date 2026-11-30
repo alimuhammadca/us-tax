@@ -43,9 +43,11 @@ sections:
       - {name: country, type: select, label: Country (line 28; also Schedule B line 7b)}
       - {name: maxValue, type: amount, label: Maximum value in the year, U.S. dollars (line 23)}
       - {name: yearEndValue, type: amount, label: Value on December 31, U.S. dollars (threshold test)}
-      - {name: currency, type: text, label: Currency it is kept in (line 25a)}
+      - {name: currency, type: text, label: "Currency it is kept in (line 25a) - a Treasury 'Country-Currency' name from the list, or typed (#88)"}
       - {name: exchangeRate, type: decimal, label: Exchange rate used (line 25b), showIf: currency is foreign}
       - {name: exchangeRateSource, type: text, label: Source of the rate if not the Bureau of the Fiscal Service (line 25c), showIf: currency is foreign}
+      - {name: maxValueForeignCurrency, type: amount, label: "Maximum value in the item's own currency (#88, V605 - converted at the Treasury rate for December 31, 2025 when maxValue is blank; Form8938Currency)", showIf: currency is foreign}
+      - {name: yearEndValueForeignCurrency, type: amount, label: "Value on December 31 in the item's own currency (#88)", showIf: currency is foreign}
       - {name: openedDuringYear, type: boolean, label: Opened in the year (line 22a)}
       - {name: dateStart, type: date, label: Date opened, showIf: openedDuringYear == true}
       - {name: closedDuringYear, type: boolean, label: Closed in the year (line 22b)}
@@ -86,6 +88,8 @@ sections:
       - {name: currency, type: text, label: Currency (line 34a)}
       - {name: exchangeRate, type: decimal, label: Exchange rate used (line 34b)}
       - {name: exchangeRateSource, type: text, label: Source of the rate (line 34c)}
+      - {name: maxValueForeignCurrency, type: amount, label: "Maximum value in the item's own currency (#88, V605 - converted at the Treasury rate for December 31, 2025 when maxValue is blank; Form8938Currency)", showIf: currency is foreign}
+      - {name: yearEndValueForeignCurrency, type: amount, label: "Value on December 31 in the item's own currency (#88)", showIf: currency is foreign}
       - {name: acquiredDuringYear, type: boolean, label: Acquired in the year}
       - {name: dateStart, type: date, label: Date acquired, or Various (line 31a), showIf: acquiredDuringYear == true}
       - {name: disposedDuringYear, type: boolean, label: Sold or disposed of in the year}

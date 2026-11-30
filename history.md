@@ -1,3 +1,20 @@
+## 2026-11-30T18:30
+#88, #1 and two follow-ups, nothing calculated by hand (owner-approved, +5 fields, V605; #51 and #130 left out by the owner - they
+change statement forms. No statement or tax return form changed structure - values fill Form 8938 lines 23-25 / 32-34, Form 8815
+lines 2-3, Form 1040 line 5b and Form 1116 line 4b).
+- #88 Form8938Currency: the U.S. Treasury Reporting Rates of Exchange as of December 31, 2025 (174 rates from fiscaldata.treasury.gov,
+  public data); each item's maximum / year-end value in its own currency is converted when the dollars are blank, the rate fills line
+  25b / 34b; a typed rate (with its source) or typed dollars win. The currency is chosen from the Treasury list (or typed).
+- #35 was already built (Form1116YearlyRate, 2026-11-29, the IRS yearly average rates for every currency the IRS lists) - no
+  decision was pending; the review row is marked.
+- #1 Form8815Prefill: blank lines 2 / 3 from the Education credits students named on line 1 (adjusted expenses + tax-free assistance /
+  the assistance); Form8815Expenses still takes off what Form 8863 used. Line 4 is the same whether the benefit was paid to the student
+  or to the school.
+- Fixed-period annuities: generalRuleFixedPeriodPayments / streamFixedPeriodPayments - expected return = payment x the number of
+  payments (Pub. 939). Form 1099-DIV fund basis: fundAdjustedBasis per fund on the Foreign tax credit screen, added to the statement
+  row's basis for line 4b's asset method.
+- Tests: Batch88_1_FollowupsTest (4). Unit 6,686 / 0. e2e batch-88-1-followups.spec.ts (4); related e2e 39 tests across 13 specs pass.
+
 ## 2026-11-30T16:30
 #8, #9, #90, #93, #39 nothing calculated by hand (owner-approved, V604; no statement or tax return form changed structure - values
 fill Form 8941 lines 1-5 / 13 / 14, Form 1040 lines 5b and 3a, Form 1116 line 4b).

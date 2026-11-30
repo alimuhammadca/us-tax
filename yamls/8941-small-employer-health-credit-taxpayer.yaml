@@ -36,6 +36,7 @@ sections:
           - { name: totalPremium, type: amount, showIf: enrolled == true, label: "employer share = premiumsPaid / totalPremium" }
           - { name: coverageType, type: enum, options: [employee_only, family], showIf: enrolled == true }
           - { name: monthsCovered, type: integer, showIf: enrolled == true, label: "column (c) = share x average premium x months / 12 -> line 5" }
+          - { name: ratingArea, type: text, required: false, showIf: enrolled == true, label: "V606: the employee's own county (another SHOP plan) - overrides the business's" }
       - { name: stateSubsidies, label: "amount (line 10)" }
       - { name: employeesCovered, label: "integer (line 13)" }
       - { name: coveredHoursOfService, label: "integer (-> line 14)" }

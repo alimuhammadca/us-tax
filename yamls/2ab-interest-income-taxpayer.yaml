@@ -317,7 +317,7 @@ sections:
         label: Form 8815 Line 2 — Total qualified higher education expenses
         placeholder: 0.00
         showIf: claimsSavingsBondExclusionForm8815 == true
-        notes: "#1 (2026-11-30) - blank: prefilled from the Education credits students named on line 1 - adjusted expenses + tax-free assistance; line 3 (blank) = the assistance (Form8815Prefill)."
+        notes: "#1 (2026-11-30) - blank: prefilled from the Education credits students named on line 1 - adjusted expenses + tax-free assistance; line 3 (blank) = the assistance (Form8815Prefill). V606: a student not on Education credits - Form 1098-T box 1 to line 2, box 5 to line 3."
       - name: form8815NontaxableEducationalBenefits
         type: amount
         required: false

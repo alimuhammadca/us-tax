@@ -404,3 +404,8 @@ decisions #51, #1, #35.
 Built: #88 Form 8938 foreign-currency values at the Treasury rate; #1 Form 8815 lines 2 / 3 from Education credits; fixed-period
 annuities' expected return; a Form 1099-DIV fund's basis for Form 1116 line 4b. #35 was already built. The owner left out #51 and #130
 (they change statement forms) - those are the only rows still open.
+
+## Follow-ups (2026-11-30, owner-approved, V606)
+
+Refund-feature annuities (Pub. 939 Table VII reduces the investment in the contract), Form 8815 from Forms 1098-T, a Form 1099-INT
+account's basis for Form 1116 line 4b, the dividend holding period's protected days, and the Form 8941 per-employee county.

@@ -1,3 +1,18 @@
+## 2026-11-30T19:00
+Five follow-ups, nothing calculated by hand (owner-approved, +5 fields, V606; no statement or tax return form changed structure -
+values fill Form 1040 lines 5b and 3a, Form 8815 lines 2-3, Form 1116 line 4b and Form 8941 line 5).
+- Refund feature (PensionRefundFeature): Pub. 939 Table VII (4,440 values, ages 5-115 x 1-40 years) - the investment in the contract
+  = cost - the Table VII % for the age and the years guaranteed x the smaller of the cost or the guaranteed amount (Example 1:
+  $3,158). It reduces the cost, not the expected return; a joint and survivor annuity with a refund feature stays typed (IRS ruling).
+  The streams' Form 1099-R box 9b cost is resolved first.
+- Form 8815: a student on line 1 not on Education credits - their Form 1098-T box 1 to line 2 and box 5 to line 3.
+- Form 1116 line 4b: a Form 1099-INT account's basis beside the funds (the same fund_adjusted_basis list).
+- Holding period: each holding's protection dates (a put, a short sale) - those days don't count.
+- Form 8941: an employee's own county (another SHOP plan) overrides the business's.
+- Also fixed: three screen labels showed raw template text because of an apostrophe ("your spouse's" on the Foreign tax credit
+  screen - shipped in V604 / V605 - and the Form 8938 rate label); the e2e specs now check the labels.
+- Tests: Batch606Test (5). Unit 6,691 / 0. e2e batch-606-followups.spec.ts (5); related e2e 62 tests across 14 specs pass.
+
 ## 2026-11-30T18:30
 #88, #1 and two follow-ups, nothing calculated by hand (owner-approved, +5 fields, V605; #51 and #130 left out by the owner - they
 change statement forms. No statement or tax return form changed structure - values fill Form 8938 lines 23-25 / 32-34, Form 8815

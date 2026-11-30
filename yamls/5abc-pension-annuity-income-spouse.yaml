@@ -284,6 +284,11 @@ sections:
         required: false
         label: "Number of payments, if paid for a fixed period (blank if paid for life)"
         notes: "V605 (2026-11-30) - expected return = payment x the number of payments (Pub. 939, Fixed period annuity); each annuity stream has streamFixedPeriodPayments too (PensionJointLife.fixedPeriod)."
+      - name: generalRuleRefundGuaranteedAmount
+        type: amount
+        required: false
+        label: "Amount guaranteed to a beneficiary or the estate (refund feature), if any"
+        notes: "V606 (2026-11-30) - investment in the contract = cost - Table VII % (age, years guaranteed) x min(cost, guaranteed) (PensionRefundFeature, Pub. 939); streams have streamRefundGuaranteedAmount; joint and survivor stays typed (IRS ruling)."
       - name: annuityFirstPaymentDate
         type: date
         required: false

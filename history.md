@@ -1,3 +1,22 @@
+## 2026-11-30T23:50
+Sweep batch (owner-approved, V611: +5 fields, -2 fields; no statement or tax return form changed).
+- Schedule 1 line 12 performing artist: Income adjustments (both copies) asks which Forms W-2 are from performing-arts employers
+  (performingArtsW2EntryIds) in place of "two employers at $200?" and the typed performing-arts wages (columns dropped). IRC 62(b)(1):
+  box 1 added up per employer (EIN, else name); two or more at $200 or more pass; the box 1 total is the 10%-test income
+  (W2Picks.performingArts; a deleted pick gets W2_PICK_NOT_FOUND).
+- Form 2555: the pay and the housing costs may be entered in the currency of the tax home (housing: the home's country); converted at the
+  IRS 2025 yearly average rate (Pub. 54; the Form 1116 rate table). A U.S.-dollar amount wins; an inflationary or unlisted currency is
+  left to the user. Form2555Currency, notice FORM_2555_YEARLY_AVERAGE_RATE.
+- Form 4562: a blank "Depreciation taken in earlier years" with no record on last year's return in the app is figured from the asset's
+  facts - the first-year section 179 + special allowance and each earlier year's MACRS on the same MACRS basis, passenger autos capped
+  by year (section 280F; first-year limits 2018-2024 added). Pub. 946 "allowed or allowable". Left blank: special / non-MACRS kinds,
+  a changed business use (B77), listed property at 50% or less, earlier Part IV recapture, autos before 2018 or past year 6.
+  DepreciationAllowable, notice FORM_4562_EARLIER_DEPRECIATION_FIGURED. Typed amounts win.
+- NOT done: Form 8611 line 11 interest. The Line 2 Worksheets cover only credits from additions; the interest is figured per prior
+  year on that year's recaptured credit, and the app has no per-year breakdown of the line 1 credits - it needs a new list (owner).
+- Tests: unit 6,704 - 2 failures (flag-link registry; a rental asset with an earlier business use) fixed and those classes rerun green (Batch611Test new; Hrb2025Sc00090Test uses the picks); related e2e 117 / 117 in 31 specs (batch-611-sweep new;
+  line12-eligibility-ui updated). UI build clean.
+
 ## 2026-11-30T22:10
 Sweep follow-up batch (owner-approved, V610: +5 fields, -4 fields, one table dropped; no statement or tax return form changed).
 - Mortgage over the limit: new "Mortgage balance on December 31"; with Form 1098 box 2 the average balance is figured (Pub. 936,

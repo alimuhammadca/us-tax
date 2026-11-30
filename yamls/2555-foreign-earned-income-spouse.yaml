@@ -145,6 +145,10 @@ sections:
         placeholder: 0.00
         label: Spouse's total foreign wages and salary in USD
         help: Enter the total wages and salary your spouse earned from work performed in a foreign country, converted to US dollars.
+      - name: spouseForeignWagesLocalCurrency   # V611: converted at the IRS yearly average rate (Pub. 54)
+        type: amount
+        required: false
+        label: "Or the pay in the currency of <tax home country> (we convert it) - optional"
       - name: spouseForeignWagesAlreadyInIncome
         type: boolean
         required: false
@@ -175,6 +179,10 @@ sections:
         placeholder: 0.00
         label: Spouse's total qualified foreign housing expenses in USD
         help: Enter the spouse's separately computed qualified housing expenses. Ensure there is no duplication with amounts entered on the taxpayer form.
+      - name: spouseHousingExpensesLocalCurrency   # V611
+        type: amount
+        required: false
+        label: "Or the housing costs in the currency of <home country> (we convert them) - optional"
       - name: spouseHousingLocationCountry
         type: text
         required: false

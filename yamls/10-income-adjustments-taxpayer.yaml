@@ -252,15 +252,12 @@ sections:
         required: false
         label: "Federal per diem for your travel days (lodging plus meals and incidentals) - optional"
         showIf: "line12ExpenseCategory == 'reservist' && reservistTravelOver100Miles == true"
-      - name: performingArtistTwoEmployers200
-        type: boolean
+      # 2026-11-30 sweep (owner-approved, V611): replaces performingArtistTwoEmployers200 / performingArtsWagesAmount - the
+      # two-employers-at-$200 test and the performing-arts wages are figured from the picked Forms W-2 (IRC 62(b)(1)).
+      - name: performingArtsW2EntryIds
+        type: w2pick
         required: false
-        label: "Did at least two performing-arts employers each pay you $200 or more?"
-        showIf: "line12ExpenseCategory == 'performingArtist'"
-      - name: performingArtsWagesAmount
-        type: number
-        required: false
-        label: "Wages from performing arts"
+        label: "Which of your Forms W-2 are from performing-arts employers?"
         showIf: "line12ExpenseCategory == 'performingArtist'"
       - name: form2106Line1VehicleExpense
         type: number

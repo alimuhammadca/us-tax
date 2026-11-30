@@ -431,3 +431,10 @@ Form 1098 box 2 are figured; the Medicaid waiver and Form 5405 never-read inputs
 warns; the Form 8606 statement screen and its table are removed. The 4684 / 6252 / 6781 / 8824 statement reads were NOT dormant (each
 has a mapper and a catalog entry) and stay. Still open: performing-artist W-2 picks, foreign earned income in foreign currency, Form
 8611 line 11 interest, prior depreciation figured from the asset's facts.
+
+## Performing-artist W-2s, Form 2555 currency, earlier depreciation (2026-11-30, owner-approved: +5 -2 fields, V611)
+
+Fixed in V611: the performing-artist tests read the picked Forms W-2 (two employers at $200, the arts wages); Form 2555 pay and
+housing costs in the foreign currency are converted at the IRS yearly average rate; a blank earlier depreciation is figured from
+the asset's facts (allowed or allowable). Still open: Form 8611 line 11 interest - needs each prior year's credit (a per-year list),
+which the Line 2 Worksheets (additions only) don't give.

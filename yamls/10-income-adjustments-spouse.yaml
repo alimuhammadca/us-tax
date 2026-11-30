@@ -66,15 +66,11 @@ sections:
         required: false
         label: "Federal per diem for your spouse's travel days (lodging plus meals and incidentals) - optional"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && line12ExpenseCategory === 'reservist' && reservistTravelOver100Miles === true"
-      - name: performingArtistTwoEmployers200
-        type: boolean
+      # V611: the spouse's Forms W-2 from performing-arts employers (replaces the yes/no and the typed wages)
+      - name: performingArtsW2EntryIds
+        type: w2pick
         required: false
-        label: "Did at least two performing-arts employers each pay your spouse $200 or more?"
-        showIf: "hadIncomeAdjustmentsForSchedule1 === true && line12ExpenseCategory === 'performingArtist'"
-      - name: performingArtsWagesAmount
-        type: amount
-        required: false
-        label: "Wages from performing arts"
+        label: "Which of your spouse's Forms W-2 are from performing-arts employers?"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && line12ExpenseCategory === 'performingArtist'"
       - name: form2106Line1VehicleExpense
         type: amount

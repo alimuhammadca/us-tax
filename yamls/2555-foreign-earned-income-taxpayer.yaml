@@ -190,6 +190,12 @@ sections:
         placeholder: 0.00
         label: Total foreign wages and salary in USD
         help: Enter the total wages and salary you earned from work performed in a foreign country, converted to US dollars.
+      # 2026-11-30 sweep (owner-approved, V611): or in the tax home's currency; converted at the IRS yearly average rate (Pub. 54).
+      - name: foreignWagesLocalCurrency
+        type: amount
+        required: false
+        label: "Or the pay in the currency of <tax home country> (we convert it) - optional"
+        showIf: "foreignEarnedIncomeType === 'wages'"
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
       - name: paidByUsGovernment
         type: boolean
@@ -261,6 +267,11 @@ sections:
         placeholder: 0.00
         label: Total qualified foreign housing expenses in USD
         help: Enter the total qualified housing expenses for the year. This amount is limited to your employer-paid housing; the deductible base amount is subtracted during computation.
+      - name: housingExpensesLocalCurrency   # V611
+        type: amount
+        required: false
+        label: "Or the housing costs in the currency of <home country> (we convert them) - optional"
+        showIf: "claimsHousingExclusion === true"
       - name: housingLocationCountry
         type: text
         required: false

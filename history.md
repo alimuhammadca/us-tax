@@ -1,3 +1,19 @@
+## 2026-12-01T02:15
+#5 and #126 (owner-approved; V612: -3 fields; no statement or tax return form changed).
+- #5 Rental depreciation: the typed Schedule E depreciation and the two personal-property boxes (Form 6251 line 2m) are removed from
+  Rental & royalty income (columns dropped). Schedule E line 18 and line 2m come only from the property's Depreciable assets rows; each
+  property shows a note linking there with the description to use. A home also used personally entered as whole-year totals splits its
+  assets' depreciation by rental days, like its other expenses (Pub. 527; RentalAssetDaySplit), unless the asset's business use is
+  already below 100%. 19 unit-test classes and 15 e2e specs re-seeded with an equivalent building (27.5-year, 2015; the AMT pair as a pre-1999
+  building with the same gap).
+- #126 smaller fix (owner's choice, no fields): the excluded American Samoa / Puerto Rico business and farm net profit typed on
+  Possession income exclusion now goes on Schedule SE (Pub. 570 - it was not taxed before); the half-SE-tax deduction keeps only the
+  U.S. share (TerritorySeIncome, notice TERRITORY_SE_INCOME_ADDED). The per-row pick on Business / Farm income was not built.
+- Review rows #38, #99, #100 and #114 were already done (marked).
+- Tests: unit 6,706 / 0 (Batch612Test new; TerritorySelfEmploymentDeductionTest re-figured: 100,000 US + 100,000 excluded -> SE tax
+  27,193 over the wage base, deduction 6,798); e2e 148 / 148 in the 47 rental specs, 76 / 76 in the 11 territory specs
+  (batch-612-sweep new). UI build clean.
+
 ## 2026-11-30T23:50
 Sweep batch (owner-approved, V611: +5 fields, -2 fields; no statement or tax return form changed).
 - Schedule 1 line 12 performing artist: Income adjustments (both copies) asks which Forms W-2 are from performing-arts employers

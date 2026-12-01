@@ -187,22 +187,8 @@ sections:
         required: false
         label: "Share of that Form 1098 for this property (%)"
         showIf: "form1098EntryId"
-      - name: depreciationAmount
-        type: number
-        required: false
-        label: "Depreciation (from your Form 4562) (Schedule E line 18)"
-        showIf: "propertyType == 'RENTAL_REAL_ESTATE'"
-      # Shown on the screen since 2026-11-06 (owner): Form 6251 line 2m - 200% DB personal-property depreciation vs its 150% DB AMT figure.
-      - name: personalPropertyDepreciation
-        type: number
-        required: false
-        label: "Of that, on furniture and appliances (200% method)"
-        showIf: "propertyType == 'RENTAL_REAL_ESTATE' && depreciationAmount > 0"
-      - name: personalPropertyAmtDepreciation
-        type: number
-        required: false
-        label: "The same for the alternative minimum tax (150% method)"
-        showIf: "personalPropertyDepreciation != null"
+      # #5 (2026-11-30, owner-approved, V612): depreciationAmount / personalPropertyDepreciation / personalPropertyAmtDepreciation
+      # removed - Schedule E line 18 and Form 6251 line 2m come from the property's Depreciable assets rows (a note links there).
       - name: depletionAmount
         type: number
         required: false

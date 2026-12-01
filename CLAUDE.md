@@ -160,7 +160,7 @@ DELETE /api/user-data/reset             Clear all user data (test use)
 - **7a/7b** — Capital gains/losses (Schedule D, Form 8949, Form 8814 child inclusion)
 - **8** — Other income (Schedule 1 Part I, lines 1–7 + 8a–8z)
 - **9** — Total income: `1z + 2b + 3b + 4b + 5b + 6b + 7a + 8`
-- **10** — Adjustments (Schedule 1 Part II lines 11–26; SE lines 15–17 out of scope)
+- **10** — Adjustments (Schedule 1 Part II lines 11–26, including the SE lines 15–17)
 - **11a/11b** — AGI: `line9 - line10`
 - **12a–12e** — Standard deduction (Schedule A for itemized; dependent worksheet; age/blind chart)
 - **13a** — QBI deduction (Form 8995 below threshold; Form 8995-A above; K-1 199A supported)
@@ -173,7 +173,7 @@ tax) and line 11 (Form 8959 Part II Additional Medicare on SE); Schedule 1 lines
 retirement, SE health); line 13a QBI on business income; Form 4562 depreciation (MACRS/§179/bonus), Form
 8829 home office, Form 8960 line 4 (passive rental/royalty/passthrough → NIIT), and a Schedule E output.
 
-### Line 16 (Next Implementation)
+### Line 16 (implemented)
 
 Line 16 = `regular_tax + Form8814.tax + Form4972.tax + section962_tax + ECR + Form8621.line16e + Form8978.line14 + section965i_tax`
 
@@ -208,8 +208,8 @@ one per return (MFJ combined). Line 4a is GROSS investment income and **includes
 line 7 carrying forward. The **§163(d)(4)(B) election** on line 4g is computed and, critically, the
 elected amount is **removed from preferential income** in the line-16 worksheets so it is not
 double-benefited — and an amount on line 4g **forces the Schedule D Tax Worksheet**, per the Form 4952
-instructions. Still deferred: the **second AMT computational copy** (the screen's AMT question was removed 2026-11-09, V446 -
-nothing consumed it; `requiresAmtRecomputation` on the output is no longer set). Line 8 parts for royalties / a
+instructions. The **second AMT copy** is computed too (V507, `Form4952Amt`): Form 6251 line 2c = regular line 8 - AMT line 8, with the
+AMT carryforward from 2024 and the private activity bond interest (corrected 2026-12-01; `requiresAmtRecomputation` is no longer set). Line 8 parts for royalties / a
 nonpassive business / an activity not at risk come off Schedule A (`Form4952Line8Parts`).
 
 **Now fully computed (formerly listed here — corrected 2026-07-12):** Form 8863

@@ -1,3 +1,28 @@
+## 2026-12-01T19:10
+Statement sweep (owner-approved; compute only - no fields, no migration, no statement or tax return form changed). All 56 statement
+mappers checked against what the compute reads and the 2025 IRS instructions; 12 fixes:
+- Form 1098-T box 10 (insurer's refunds) comes off the education expenses filled from box 1 (i8863 worksheet line 2c); with typed
+  expenses a notice (EDUCATION_1098T_BOX10_NOT_SUBTRACTED).
+- Form 1099-MISC box 3: "already entered" is measured on the Other incomes screen as saved - line 8i and 8z items naming Form 1099-MISC
+  - not on the compute copy, whose own 8z items (1099-Q, HSA, 1098 refunds, broker ordinary gains) used to hide a prize.
+- Form W-2AS of an American Samoa bona fide resident: box 1 still excluded, boxes 3-7 and box 12 A/B/M/N kept (Form 8959, excess
+  social security credit), as the 499R-2/W-2PR copy already did.
+- Form 1042-S: line 25c takes box 10 (7a + 8 - 9) instead of box 7a only.
+- Forms 1099-SA / 1099-LTC: a TIN showing only the last four digits matches its person (StatementRecipientMatch.sameTin).
+- Form 4972 with combined lump sums: boxes 8 and 5 are summed too (line 11 read a blank box 8).
+- Form RRB-1099 with box 5 blank: box 3 - box 4 on line 6a (as the SSA-1099 already).
+- Form 1099-PATR box 11 work opportunity credit -> Form 3800 Part III line 4b (cooperative's TIN in column (c)); boxes 10 / 12 get a
+  notice (PatrCredits).
+- Form 4952 made by a K-1 alone (code H / 1041 11B): the filer's own 1099-INT / DIV join line 4a (Form4952StatementIncome.afterK1).
+- K-1 code D noncash 30%: its share prints on Schedule A line 12, not line 11.
+- Form 1099-DA: the broker name read from the saved key (copyA_filer_name).
+- Form 4797 statement Part III lines 27a/27b/28a/29a: the mapper's key names read too.
+Checked, not defects: W-2G box 7 (additional winnings, not in box 1). Open for the owner: the 1065 box 21 / 1120-S box 16 code F
+foreign taxes on Form 1116 (their instructions say use Schedule K-3). CLAUDE.md corrected (Form 4952 AMT copy built, line 16 and SE
+lines 15-17 implemented).
+- Tests: unit 6,716 / 0 (Batch613Test new; the flag-link drift test needed TERRITORY_W2_BONA_FIDE_RESIDENT_LEFT_OFF linked); e2e
+  703 / 703 in the 136 related specs (batch-613-sweep new). UI build clean.
+
 ## 2026-12-01T02:15
 #5 and #126 (owner-approved; V612: -3 fields; no statement or tax return form changed).
 - #5 Rental depreciation: the typed Schedule E depreciation and the two personal-property boxes (Form 6251 line 2m) are removed from

@@ -107,6 +107,7 @@ the remaining items keep their numbers.
 23. **Visual check of statement PDF overlay alignment** - **OBSOLETE 2026-11-27, moved to Part 3** (owner: the statements are pure HTML/CSS). The April 2026 note described image overlays; today every statement screen draws the form in HTML/CSS (e.g. 1099-INT `irs-statement form-1099int-html`, K-1 `k1-html-statement`) with real inputs in the cells - no picture behind them, so nothing can be misaligned. The old `<img>` overlay markup survives only inside `*ngIf="false"` blocks (SSA-1099, 5498, 3921, 8606) and in the 2026-04-29 `.bak` copies; never rendered. (hist L5669-5686)
 24. **Shared FE/BE statement catalog** (Deep-pass) - Owner deferred: the Statements section is under active development; drift-guard pins added. (hist L6454)
 25. **PDF vs PNG extraction differences in 18 fixtures** (Statement render differences) - Owner parked 2026-10-05 (statement upload feature on hold). (hist L7970-8039)
+26. **K-1 foreign taxes on Form 1116** (statement sweep 2026-12-01) - Schedule K-1 (1065) box 21 and (1120-S) box 16 code F are read into Form 1116 as one passive-category row (design of 2026-11-16); the 2025 instructions for both say "Don't use this amount to complete your Form 1116 ... See Schedule K-3". Waits on the owner: keep, or rely on the K-3 amounts typed on the Foreign tax credit screen.
 
 ---
 

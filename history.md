@@ -13,7 +13,8 @@ Sweep batch (owner-approved, V611: +5 fields, -2 fields; no statement or tax ret
   a changed business use (B77), listed property at 50% or less, earlier Part IV recapture, autos before 2018 or past year 6.
   DepreciationAllowable, notice FORM_4562_EARLIER_DEPRECIATION_FIGURED. Typed amounts win.
 - NOT done: Form 8611 line 11 interest. The Line 2 Worksheets cover only credits from additions; the interest is figured per prior
-  year on that year's recaptured credit, and the app has no per-year breakdown of the line 1 credits - it needs a new list (owner).
+  year on that year's recaptured credit, and the app has no per-year breakdown of the line 1 credits. Owner 2026-11-30: Form 8611 is
+  not modified - line 11 stays typed; item closed.
 - Tests: unit 6,704 - 2 failures (flag-link registry; a rental asset with an earlier business use) fixed and those classes rerun green (Batch611Test new; Hrb2025Sc00090Test uses the picks); related e2e 117 / 117 in 31 specs (batch-611-sweep new;
   line12-eligibility-ui updated). UI build clean.
 

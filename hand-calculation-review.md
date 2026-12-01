@@ -436,5 +436,4 @@ has a mapper and a catalog entry) and stay. Still open: performing-artist W-2 pi
 
 Fixed in V611: the performing-artist tests read the picked Forms W-2 (two employers at $200, the arts wages); Form 2555 pay and
 housing costs in the foreign currency are converted at the IRS yearly average rate; a blank earlier depreciation is figured from
-the asset's facts (allowed or allowable). Still open: Form 8611 line 11 interest - needs each prior year's credit (a per-year list),
-which the Line 2 Worksheets (additions only) don't give.
+the asset's facts (allowed or allowable). Form 8611 line 11 interest: closed, not built (owner 2026-11-30: Form 8611 is not modified) - it stays a typed amount.

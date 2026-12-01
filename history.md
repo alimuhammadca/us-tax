@@ -1,3 +1,13 @@
+## 2026-12-01T23:25
+Preview sweep stages 3-4 (owner-approved; no fields, no form structure changed).
+- Stage 3 (be 8ec8e94f, V613): Forms 8863, 4852, 6251, 2210, 8911 Sch A, 8936 Sch A, 8912 and Schedule 3 kept whole as JSON
+  (form_json, OutputFormJson) and read back from it; Form 4563 saved (new out_form_4563, per person); Form 8959 Part II lines 8-13
+  saved into their columns. A reopened return no longer shows those lines blank. OutputFormJsonTest; e2e batch-616-kept-forms.
+- Stage 4 (ui see git log, be e2e batch-617): Schedules 1, 1-A, 2, 3, A, B, 8812, R show the tab's own return on a separate
+  return (MFS leg / dependent's own return); 1040 line 28 reads the tab's Schedule 8812.
+- rules.md: two new rules (preview reads the tab's return; partial-column forms keep form_json).
+- Tests: unit 6724/0; related e2e 115/115 (stage 3), 121/121 (stage 4).
+
 ## 2026-12-01T22:40
 Preview sweep stages 1-2 (owner-approved; values in existing boxes only - no fields, no migration, no form structure changed).
 - Stage 1 (be c1c579ed / ui c6f3fa8): Forms 2106/3903 copies renamed to the element names; Form 3800 Part II lines 18-25; Form 4835

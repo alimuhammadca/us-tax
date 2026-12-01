@@ -1,3 +1,16 @@
+## 2026-12-01T22:40
+Preview sweep stages 1-2 (owner-approved; values in existing boxes only - no fields, no migration, no form structure changed).
+- Stage 1 (be c1c579ed / ui c6f3fa8): Forms 2106/3903 copies renamed to the element names; Form 3800 Part II lines 18-25; Form 4835
+  lines 34a-34c; Form 461 line 16; RRB-1099-R box 10 Medicare premiums; 1099-MISC box 3 notice; Forms 8853, 1116, 172, Schedule 3,
+  Schedule A line 18, 8995 / 8995-A, 8859 preview boxes.
+- Stage 2 (be 78edfd26 / ui 96f5401): Form 1040 HOH/QSS child name and nonresident-spouse election; Schedule 8812 line 16b; Form
+  4797 line 15 (installment-sale recapture) into line 17; Schedule E / SE header and Schedule SE Part II lines 15-17; Form 6251
+  lines 2c-2t, 3; Form 8949 all pages with boxes G-L; Form 8912 lines 17-19; Form 2210 lines 6-7; Forms 8880/8396/8911 Sch A.
+- Owner rule "as a general always follow IRS instructions": Schedule K-1 (1065) box 21 and (1120-S) box 16 code F no longer feed
+  Form 1116 ("Don't use this amount to complete your Form 1116 ... See Schedule K-3"); notice FORM_1116_K1_FOREIGN_TAXES_USE_K3.
+  outstanding.md Parked #26 closed.
+- Tests: unit 6722/0 (Batch614Test, Batch615Test, Form1116K1ForeignTaxTest); related e2e 608/608.
+
 ## 2026-12-01T19:10
 Statement sweep (owner-approved; compute only - no fields, no migration, no statement or tax return form changed). All 56 statement
 mappers checked against what the compute reads and the 2025 IRS instructions; 12 fixes:

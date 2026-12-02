@@ -1,3 +1,23 @@
+## 2026-12-02T17:00
+Tax year 2026, statements: the Statements sidebar screens follow the 2026 IRS Copy B (owner: "the two versions i.e. paper and
+screen should be identical"; Copy B, or the only copy).
+- Changed boxes: 1099-NEC (1a, new 1b cash tips / 1c TTOC / 1d overtime), 1099-G (new box 10 family leave; 10a/10b/11 -> 11a/11b/12
+  keep their keys), 1099-K (new 1c/1d; boxes 6 and 8 swapped), 1099-R (7a-7d, 8a/8b; new 7c Trump account, 7d earnings on excess
+  contributions), 1099-B; the payer/recipient addresses split into separate boxes on those five forms, as Copy B prints them (kept
+  combined where the paper combines them, e.g. 1099-INT). Each new box saves in its own column (V614 NEC/MISC, V615 G/K, V616 B/R);
+  on save the screen also fills the old combined field (payerNameAddress ...) so the backend keeps reading it (owner choice "a").
+  1099-MISC 13a/13b/14 now save (the "not saved yet" note is gone). No compute reads the new fields yet (logic round).
+- Copy B redraws: 1099-NEC, G, B, DA (were Copy 1), 1099-CAP, QA, SA (were Copy A), W-2GU, W-2VI (Copy 1 form number/VOID gone).
+  Years from TAX_YEAR (W-2, W-2AS, W-2GU/VI, 1095-A/B/C, 1098-E/T, 5498, 3921, 1099-B/R, K-1s); W-2G Rev. January 2026; wording
+  fixes on 1095-A/B/C, 1098-T, the 1065 K-1.
+- VOID / CORRECTED removed from every IRS statement screen (outstanding P13); `corrected` columns dropped (V614-V618), extraction
+  mappings and GenericFieldMapper entries for them removed. SSA-1099, RRB-1099, RRB-1099-R, 499R-2/W-2PR unchanged (non-IRS).
+- 2026 statement semantic PDFs + field maps for the 36 statements with a 2025 pair in pdfs/2026 (untracked; scripts
+  scripts/ty2026/match_st.py, build_st.py, gen26st.js, check_st.py; 2026 statement PDFs in docs/IRS-Forms/2026, untracked).
+- Tests: UI build clean; UI specs 17 + all-components 141 passed; related Java tests 1615 run, 5 failed (the same TAX_YEAR-2026
+  age cases in TaxReturnComputeServiceTest that failed before this change); e2e 48 related + mapper round-trip 25 (6 new 2026 cases)
+  + new statement-2026-split-address.spec.ts - all passed.
+
 ## 2026-12-02T06:00
 Tax year 2026, step 2: the Tax Return previews revised to the 2026 IRS forms; tax year 2026 in the reference data (owner).
 - 75 forms whose IRS PDF changed (33 finals, 42 drafts until the final is posted) got a 2026 pure-HTML layout, semantic PDF and

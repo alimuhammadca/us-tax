@@ -613,3 +613,10 @@ contact an accountant or tax professional.
 **No browser dialogs (2026-11-02, owner).** Never window.alert / window.confirm / window.prompt: use AppDialogService
 (`confirm`, `alert`) or `confirmDataLoss` (both async - await them). e2e answers them with helpers/app-dialog.ts.
 The loading overlay is invisible for the first 400 ms of a request (it still blocks clicks); don't make it show at once.
+
+## Statement screens follow the IRS Copy B (owner 2026-12-02)
+- A statement screen copies the current IRS Copy B (or the only copy) box for box: same boxes, labels, numbers, and split or
+  combined address boxes as the paper. No VOID / CORRECTED boxes.
+- Year moves: a box that is the same keeps its screen key and backend field; new boxes get new names and their own column; a
+  box whose meaning changed gets a new name. When an address splits, the screen also fills the old combined field on save until
+  the logic round retires it. Non-IRS statements (SSA-1099, RRB-1099, RRB-1099-R, 499R-2/W-2PR) keep their own layouts.

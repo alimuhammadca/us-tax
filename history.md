@@ -1,3 +1,18 @@
+## 2026-12-02T23:30
+Statements: upload checked on the 2026 statements; save check extended (owner: "look at the upload feature. Make sure that
+it still works after the update to 2026 versions of the statements"; "also cover the Add-row and conditional boxes").
+- Save: every statement now saved as two entries - the second via "Add another", filled with the other answer of every
+  choice (yes/no, radios, selects; the K-1 500-hours question for a real estate professional): 50/50, 4,552 boxes. No
+  statement screen has rows to add inside the form.
+- Upload: filled 2026 Copy B test statements (scripts/ty2026/make_test_statements.py -> statements_test_files/2026, not
+  committed) uploaded on each screen: 46/46 upload and save, 1,588 of 1,642 printed values (96.7%) reach the screen,
+  none lost on save. Fixed: 2026 box names in field-mappings (1099-NEC/MISC/G/K/R/S/Q), 1099-S box 4 amount landing in a
+  checkbox, 1099-K state boxes swapped, 1099-B second Azure document dropped, W-2G 2026 boxes 13-18 and box 7, 1042-S
+  recipient TIN read as "4" (statement hidden), K-1 1120-S F1 running into F2 (save failed) and item E.
+- Left (Azure read limits, not 2026 breakage): 1099-B recipient street/apt, a few K-1 Part III code rows, W-2 suffix /
+  box 14a text, territory W-2 box 14b, 2439 fiscal-year dates, 1095-A June row.
+- No statement screen was changed in this round (the IRS template stays as printed).
+
 ## 2026-12-02T19:40
 Statements: every box of every statement saves and reopens (owner: "go through each and every statement and make sure that it
 saves correctly in the database").

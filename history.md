@@ -1,3 +1,13 @@
+## 2026-12-02T17:32
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows). Owner accepted the ~150 year-dependent
+unit failures (TAX_YEAR 2026 before the 2026 logic round).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 46982508533 on 49f7dcca - revision ca-ustax-be--0000712
+  serving 100% traffic, image ustax-be:49f7dcc; /q/health/ready UP (migrations through V621 applied). URL:
+  https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 46985113875 on 69fdeee - live at
+  https://www.taxbeans.com (bundle main-XIV2VXDQ.js).
+- Prod Postgres pg-ustax-9u14g NOT stopped: the stop was blocked by the permission check; left for the owner.
+
 ## 2026-12-02T23:30
 Statements: upload checked on the 2026 statements; save check extended (owner: "look at the upload feature. Make sure that
 it still works after the update to 2026 versions of the statements"; "also cover the Add-row and conditional boxes").

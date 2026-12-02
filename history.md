@@ -1,3 +1,19 @@
+## 2026-12-02T19:40
+Statements: every box of every statement saves and reopens (owner: "go through each and every statement and make sure that it
+saves correctly in the database").
+- New on-demand e2e `statement-every-box-saves.spec.ts` (STATEMENT_SAVE_PROBE=1, ~20 min): for all 50 statements it types a
+  value into every box, ticks every checkbox, saves, reloads and compares. Final run: 50/50 pass, 2,277 boxes.
+- Fixed what it found:
+  - V619: 40 statement text columns of 1-4 characters (state codes in every state-info table, middle initials, 1099-INT foreign
+    country, 1099-SA / 1099-C codes, W-2 box 12 codes, 1095-C codes, 1098-Q days ...) made the WHOLE save fail (500) when a
+    longer value was typed - widened (state 20, codes/initials 10, foreign country 100).
+  - V620: W-2G Copy B "Signature:" / "Date:" were not saved - winner_signature / winner_signature_date.
+  - V621: check constraints on the 1099-B Form 8949 box (A-F/X only - Form 8949 boxes G-L for digital assets could not be
+    saved) and the 1099-C event code dropped; values are checked at compute (save-partial rule).
+  - 1099-S: the Copy B notice spanned 9 grid rows and covered the box 6/7 checkboxes - they could not be ticked.
+- Not saved on purpose: the RRB-1099 / RRB-1099-R DUPLICATE box (V560).
+- Also: "Saved successfully" now shows on 21 statement screens that set it without redrawing (zoneless).
+
 ## 2026-12-02T17:00
 Tax year 2026, statements: the Statements sidebar screens follow the 2026 IRS Copy B (owner: "the two versions i.e. paper and
 screen should be identical"; Copy B, or the only copy).

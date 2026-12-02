@@ -620,3 +620,6 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - Year moves: a box that is the same keeps its screen key and backend field; new boxes get new names and their own column; a
   box whose meaning changed gets a new name. When an address splits, the screen also fills the old combined field on save until
   the logic round retires it. Non-IRS statements (SSA-1099, RRB-1099, RRB-1099-R, 499R-2/W-2PR) keep their own layouts.
+- A statement box must never be able to fail the whole save: no text column shorter than what a user may type in its box, and no
+  database check on a typed value (check at compute). After changing a statement screen, run
+  `STATEMENT_SAVE_PROBE=1 PROBE_FORMS=<form> npx playwright test statement-every-box-saves` (every box saves and reopens).

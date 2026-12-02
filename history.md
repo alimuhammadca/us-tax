@@ -6,7 +6,8 @@ unit failures (TAX_YEAR 2026 before the 2026 logic round).
   https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
 - Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 46985113875 on 69fdeee - live at
   https://www.taxbeans.com (bundle main-XIV2VXDQ.js).
-- Prod Postgres pg-ustax-9u14g NOT stopped: the stop was blocked by the permission check; left for the owner.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy at the owner's request (state Stopped); the first attempt had been
+  blocked by the permission check.
 
 ## 2026-12-02T23:30
 Statements: upload checked on the 2026 statements; save check extended (owner: "look at the upload feature. Make sure that

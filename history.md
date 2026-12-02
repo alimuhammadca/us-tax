@@ -1,3 +1,14 @@
+## 2026-12-02T01:30
+Tax year 2026, step 1: the 2026 IRS forms and their semantic PDFs + field maps (no app code changed).
+- docs/IRS-Forms/2026 (94 Tax Return sidebar forms) and docs/books/2026 (instructions): IRS final 2026 where posted (33 forms),
+  else the IRS 2026 draft as the main file with its cover page removed (owner: use the draft until the final; 42), else the older
+  copy (19). Each folder has _status-2026-12-01.csv.
+- pdfs/2026: semantic PDF + field-map CSV per form, same file names / CSV layouts as 2025; crosswalk/ lists every 2025 -> 2026
+  name change (8,999 kept, 450 renumbered, 438 renamed, 423 new, 516 dropped; 53 forms unchanged). README.md there.
+- Scripts + the 48 reviewed name maps: us-tax-be/scripts/ty2026 (be 20d2c59b); re-running reproduces all 94 outputs.
+- Found wrong-box names in the 2025 maps (not fixed yet): Form 1040 page 1-2 (e.g. "Your first name" named spouse_...),
+  1040-SR, Schedule 2, Schedule C 27a/27b, Form 8863 23/25/26 and 8839 3/20 Yes/No, Form 8606 preparer, 8995-A Parts II-III.
+
 ## 2026-12-01T23:25
 Preview sweep stages 3-4 (owner-approved; no fields, no form structure changed).
 - Stage 3 (be 8ec8e94f, V613): Forms 8863, 4852, 6251, 2210, 8911 Sch A, 8936 Sch A, 8912 and Schedule 3 kept whole as JSON

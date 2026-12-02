@@ -1,3 +1,15 @@
+## 2026-12-02T06:00
+Tax year 2026, step 2: the Tax Return previews revised to the 2026 IRS forms; tax year 2026 in the reference data (owner).
+- 75 forms whose IRS PDF changed (33 finals, 42 drafts until the final is posted) got a 2026 pure-HTML layout, semantic PDF and
+  field map (ui 1a8bada; pdfs/2026 regenerated, untracked). Rule: the 2025 APP name stays on every box that is the same field
+  (10,014 boxes, wrong/swapped 2025 names kept); 293 new fields and 3 changed-meaning boxes got new names; 380 2025 names have
+  no 2026 box. The other 19 forms use the unchanged older IRS revision.
+- ReferenceData.TAX_YEAR and tax-year.ts TAX_YEAR = 2026 (be 8d757ae0); dollar figures and logic still 2025 - later round.
+- Tests: UI build clean; preview sweep of all 106 Tax Return items, no console errors; 50 preview-value e2e specs: 121 passed,
+  8 failed (expected - they pin the 2025 structure: Form 3800 page count, Form 8933 field count, the Form 8959 total box whose
+  meaning changed, and 5 saved-PDF tests keyed on 2025 internal PDF field names; values verified landing under the app names).
+  Unit suite with TAX_YEAR 2026: 6568 passed, 156 failed (year-dependent logic - fixed with the 2026 logic).
+
 ## 2026-12-02T01:30
 Tax year 2026, step 1: the 2026 IRS forms and their semantic PDFs + field maps (no app code changed).
 - docs/IRS-Forms/2026 (94 Tax Return sidebar forms) and docs/books/2026 (instructions): IRS final 2026 where posted (33 forms),

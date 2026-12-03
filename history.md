@@ -1,3 +1,21 @@
+## 2026-12-03T09:30
+Statement upload: the remaining 2026 read misses fixed (owner: "fix the following and re-test only the changes" - the 1099-B
+recipient street on one variant, and the PNG misses, mainly the 1099-R second state row).
+- 1099-R PNG: Azure returned the first state row as two half-rows, shifting row 2 - neighbouring state/local row fragments on
+  the same printed line are joined (all forms' State*/Local* arrays).
+- 1099-B variant 2 PDF: the payer's "Suite 12" number ran into the recipient address - restored to the payer, recipient street
+  "100 Main St" / apt "Apt 7" (street no longer repeats the apt); 1f/1g shifted in Azure's second document - an amount printed
+  on its own label line wins.
+- PNG positional fixes: 1097-BTC box 1 (box number read as its own line), 3921 box 6 right edge from the page, 5498 trustee name
+  word order (cells grouped into lines within their own band), K-1 1065 items H2/I1/J (1% inset slack on PDF-measured edges),
+  K-1 1041 line 14 code I read as a rotated "-" or "1", W-2VI box 14b codes (row depth by label height), W-2G boxes 13-18 and
+  apt read by cell position, 1099-DA account / 11b / 11c / 12b by cell position, 1099-DA 1a and 1099-S 8a DTI codes (no vowels:
+  O->0, I->1).
+- Also fixed on both formats: 1099-DA box 4 and 11c ("2,234.56" was cut to "2"), W-2G variant 2 box 14 on the PDF.
+- Re-test of the changed forms only (11 forms, PDF + PNG, both variants, 48 files): all pass, every value on screen in the
+  database. Still not read (Azure, both formats): 1099-DA-2 1b, 1099-S 8c, W-2G PDF box 11 state prefix.
+- Unit: GenericFieldMapperTy2026UploadMissTest (12 cases on the captured Azure results); mapper + OCR suites 367/367.
+
 ## 2026-12-03T06:00
 Statements: new 2026 samples (PDF + PNG) tested by upload and by hand entry, every value checked in the database (owner:
 "create newer samples for newer statements ... test with both PNG as well as PDF files"; "fill a statement completely ... verify

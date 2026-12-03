@@ -623,3 +623,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - A statement box must never be able to fail the whole save: no text column shorter than what a user may type in its box, and no
   database check on a typed value (check at compute). After changing a statement screen, run
   `STATEMENT_SAVE_PROBE=1 PROBE_FORMS=<form> npx playwright test statement-every-box-saves` (every box saves and reopens).
+- Upload reading by position must work on BOTH renders: the PDF is a full 8.5x11 page, the PNG is cropped to the form. A cell
+  edge or depth stated as a fraction of the page width/height drifts between them - prefer edges taken from labels on the page,
+  depths in label heights, and a small inset slack. After changing extraction, run the upload check on the changed forms only:
+  `STATEMENT_UPLOAD_CHECK=1 PROBE_FORMS=<forms> npx playwright test statement-upload-2026` (PDF + PNG, both variants).

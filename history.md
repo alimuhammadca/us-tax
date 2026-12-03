@@ -1,3 +1,29 @@
+## 2026-12-03T13:30
+Tax Return forms checked from the database to the saved PDF (owner: "randomly populate all the tax form related fields in the
+database and load the tax return forms ... the PDF is opened with all the fields populated ... verify and fix each and every
+tax return form").
+- Method (scripts/taxreturn/README.md): a computed joint return; every out_* column, every fields_json box, every attached form
+  (forms_json) and every form_json filled with a distinct value (fill_out_tables.py, 9,700 values); then all 106 Tax Return
+  sidebar items loaded and saved as PDF (e2e tax-return-pdf-probe.spec.ts, on demand).
+- Database -> API: every value reaches GET /api/tax-return except columns that are written for other uses (carryforward
+  bookkeeping, per-spouse Form 5329 lines, row order). No load defect.
+- Screen: every form shows its values; what is not shown is a code column holding test text, a spouse/second copy (viewed on
+  its own tab or copy), or a 2026 box whose meaning changed and waits for the logic round (Schedule 2 line 11, Form 8959
+  line 18, Schedule 1-A line 4 rows). Form 8962 lines 28-29 are "Reserved" on 2026; Form 5695 Part II is gone on 2026.
+- Save as PDF was broken - fixed:
+  - The 54 printed previews (Form 1040 and all pure-HTML previews) printed the whole app on one page, the form cut off after its
+    first lines: utils/print-tax-form.ts prints only the form (everything else hidden, the shell's 100vh/scroll boxes made
+    plain for the print), styles.scss print rules. Now every page of the form prints.
+  - Forms 4972, 8863, 8912, 172 and Schedule C saved a blank PDF (looked fields up by the CSV's old IRS name or a bare name):
+    fill by the semantic leaf name (fillAcroFormByLeaf). Form 172's semantic PDF was never in public/irs (404): added.
+  - A value longer than the PDF field's MaxLen was refused and left blank (Schedule 1 line 19b SSN in a 9-digit comb field,
+    Form 8888 year, Form 2441 line 8): setFieldText fits it (separators dropped, a number keeps its last digits, a plain
+    one-character box - the 2026 Form 8863 draft's Part III - takes the whole value).
+  - Form 8888 printed tax year 2025 - now the return's year.
+  - 11 previews ignored the e2e skip-flatten hook (added, test-only).
+- Result: every PDF-filled form carries every value its preview shows (fitted to the box); every printed form prints all its
+  pages with every value. tax-return-saved-pdf.spec.ts moved to the 2026 field names (6/6).
+
 ## 2026-12-03T11:30
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows). Unit suite: 156 failures, the same known
 year-dependent set as the last deploy (TAX_YEAR 2026 before the 2026 logic round); none in statement/upload code.

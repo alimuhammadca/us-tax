@@ -614,6 +614,13 @@ contact an accountant or tax professional.
 (`confirm`, `alert`) or `confirmDataLoss` (both async - await them). e2e answers them with helpers/app-dialog.ts.
 The loading overlay is invisible for the first 400 ms of a request (it still blocks clicks); don't make it show at once.
 
+## Tax Return Save as PDF (2026-12-03)
+- A printed preview calls printTaxForm(event) (utils/print-tax-form.ts), never window.print(): only the form prints.
+- A pdf-lib fill finds fields by their semantic leaf name (fillAcroFormByLeaf) and writes text with setFieldText (fits MaxLen);
+  never form.getTextField(bareName) or the CSV's old IRS name. Every preview honours __e2eSkipPdfFlatten.
+- Every semantic PDF a preview fetches must be in us-tax-ui/public/irs. Check a change with the database probe
+  (us-tax-be/scripts/taxreturn/README.md).
+
 ## Statement screens follow the IRS Copy B (owner 2026-12-02)
 - A statement screen copies the current IRS Copy B (or the only copy) box for box: same boxes, labels, numbers, and split or
   combined address boxes as the paper. No VOID / CORRECTED boxes.

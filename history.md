@@ -11,7 +11,7 @@ clicks on Save as PDF"; some forms opened the printer dialog, others a PDF).
   exactly, the rest fitted to short boxes by the test's out-of-range values; Schedule R's spouse write-in has no PDF field.
   tax-return-saved-pdf 6/6.
 - Deployed: UI azure-static-web-apps.yml run 47176695060 on bd7c801, live at https://www.taxbeans.com (bundle
-  main-POAHN33C.js); backend unchanged (revision ca-ustax-be--0000714). Prod Postgres still running (stop blocked).
+  main-POAHN33C.js); backend unchanged (revision ca-ustax-be--0000714). Prod Postgres stopped afterwards at the owner's request (state Stopped).
 
 ## 2026-12-03T14:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
@@ -19,7 +19,7 @@ Deployed latest code to production (Azure, via the manual GitHub Actions workflo
   traffic, image ustax-be:76d7c0e; /q/health/ready UP.
 - Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47168670145 on 68d7a2f - live at
   https://www.taxbeans.com (bundle main-RESF2NUW.js).
-- Prod Postgres pg-ustax-9u14g NOT stopped: the stop was blocked by the permission classifier; left running for the owner.
+- Prod Postgres pg-ustax-9u14g stopped later at the owner's request (state Stopped).
 
 ## 2026-12-03T13:30
 Tax Return forms checked from the database to the saved PDF (owner: "randomly populate all the tax form related fields in the

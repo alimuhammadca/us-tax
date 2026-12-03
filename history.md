@@ -1,3 +1,12 @@
+## 2026-12-03T11:30
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows). Unit suite: 156 failures, the same known
+year-dependent set as the last deploy (TAX_YEAR 2026 before the 2026 logic round); none in statement/upload code.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47126873536 on 19ce532b - revision ca-ustax-be--0000713
+  serving 100% traffic, image ustax-be:19ce532; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47129153415 on 36ccffc - live at https://www.taxbeans.com
+  (bundle main-QWQAUFYN.js, carries the 1099-K box 3 comma fix).
+- Prod Postgres pg-ustax-9u14g NOT stopped: the stop command was blocked by the permission classifier; left running for the owner.
+
 ## 2026-12-03T10:30
 Statement upload: the last three 2026 read misses fixed (owner: "fix the remaining three as well").
 - 1099-DA variant 2 box 1b (got the 1a code) - 1a/1b read by cell position; 1099-S box 8c kept as printed ("0.50000000", not

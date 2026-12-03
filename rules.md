@@ -615,7 +615,8 @@ contact an accountant or tax professional.
 The loading overlay is invisible for the first 400 ms of a request (it still blocks clicks); don't make it show at once.
 
 ## Tax Return Save as PDF (2026-12-03)
-- A printed preview calls printTaxForm(event) (utils/print-tax-form.ts), never window.print(): only the form prints.
+- Save as PDF opens the filled IRS PDF in a new tab: saveFormPdf / openPdfTab + showPdf (utils/form-pdf.ts); the tab is opened
+  before anything is awaited. printTaxForm (only the form prints) is the fallback for a form with no template.
 - A pdf-lib fill finds fields by their semantic leaf name (fillAcroFormByLeaf) and writes text with setFieldText (fits MaxLen);
   never form.getTextField(bareName) or the CSV's old IRS name. Every preview honours __e2eSkipPdfFlatten.
 - Every semantic PDF a preview fetches must be in us-tax-ui/public/irs. Check a change with the database probe

@@ -1,3 +1,26 @@
+## 2026-12-03T14:30
+Tax Return Save as PDF opens the filled IRS PDF in a new tab on every form (owner: "open all pdfs in a new tab if the user
+clicks on Save as PDF"; some forms opened the printer dialog, others a PDF).
+- utils/form-pdf.ts (ui bd7c801): the tab opens at the click, then shows the filled PDF; the 54 printed previews now fill their
+  IRS PDF (shared preview + Form 1040, 4137, 8919, 4852, 5329, 5695, 8839, 8936 Sch A, Schedule R), the 34 PDF previews open
+  instead of downloading; e2e (skip-flatten flag) still downloads; a form without a template still prints.
+- 2026 semantic PDFs added (Form 1040, 1040-NR, 1040-SR, 1040-SS, Schedules E/SE) and replaced (Forms 4563, 8283, 8611, 8862 -
+  their old templates had mechanical names); Form 8611's worksheet by alias.
+- fillAcroFormByLeaf keeps the field objects - Form 3800 (1,700 fields) took about a minute to fill, now well under a second.
+- Check on the filled return (scripts/taxreturn): all 106 items save a PDF; 7,480 of 7,923 preview values in the PDF
+  exactly, the rest fitted to short boxes by the test's out-of-range values; Schedule R's spouse write-in has no PDF field.
+  tax-return-saved-pdf 6/6.
+- Deployed: UI azure-static-web-apps.yml run 47176695060 on bd7c801, live at https://www.taxbeans.com (bundle
+  main-POAHN33C.js); backend unchanged (revision ca-ustax-be--0000714). Prod Postgres still running (stop blocked).
+
+## 2026-12-03T14:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run on 76d7c0ee - revision ca-ustax-be--0000714 serving 100%
+  traffic, image ustax-be:76d7c0e; /q/health/ready UP.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47168670145 on 68d7a2f - live at
+  https://www.taxbeans.com (bundle main-RESF2NUW.js).
+- Prod Postgres pg-ustax-9u14g NOT stopped: the stop was blocked by the permission classifier; left running for the owner.
+
 ## 2026-12-03T13:30
 Tax Return forms checked from the database to the saved PDF (owner: "randomly populate all the tax form related fields in the
 database and load the tax return forms ... the PDF is opened with all the fields populated ... verify and fix each and every

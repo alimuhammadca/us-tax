@@ -1,3 +1,13 @@
+## 2026-12-03T01:00
+Statement upload: the boxes the 2026 statements still lost are read (owner: "plan a fix" + "go ahead with all seven").
+- Upload check made strict (own box where the screen names boxes after the PDF fields - the K-1s; amounts as numbers): 46/46,
+  1,620+ of 1,642 printed values on the screen, none lost on save. What is left is the test's text comparison of the combined
+  payer name/address box (Azure prints the phone as +1217...) and single boxes (1099-DA 4 / 11c, 1099-S 8c, 1042-S 15a,
+  1098-Q participant TIN, W-2G box 11 state prefix).
+- Fixed: 1099-B recipient street/apt (two Azure documents), K-1 1065 2026 wording and first-row codes, K-1 1120-S item C,
+  K-1 header dates (1041-T date was taken), K-1 back page overwriting line 2b, DRAFT watermark dropping K-1 rows,
+  Form 2439 MM/DD (printed "20" was saved), W-2 suffix / box 14a / territory box 14b codes. Older W-2 samples unchanged.
+
 ## 2026-12-02T17:32
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows). Owner accepted the ~150 year-dependent
 unit failures (TAX_YEAR 2026 before the 2026 logic round).

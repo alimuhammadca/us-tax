@@ -1,3 +1,10 @@
+## 2026-12-03T10:30
+Statement upload: the last three 2026 read misses fixed (owner: "fix the remaining three as well").
+- 1099-DA variant 2 box 1b (got the 1a code) - 1a/1b read by cell position; 1099-S box 8c kept as printed ("0.50000000", not
+  0.5); W-2G box 11 kept its leading state on the PDF ("IL DL D123-4567") - boxes 11/12 read from their cells.
+- Checked on all 419 captured Azure results (old vs new code: only these boxes changed) and re-tested 1099-DA, 1099-S, W-2G
+  (PDF + PNG, both variants): 12/12, every printed value read and in the database. Unit 370/370.
+
 ## 2026-12-03T09:30
 Statement upload: the remaining 2026 read misses fixed (owner: "fix the following and re-test only the changes" - the 1099-B
 recipient street on one variant, and the PNG misses, mainly the 1099-R second state row).

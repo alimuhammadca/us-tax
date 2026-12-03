@@ -5,7 +5,7 @@ year-dependent set as the last deploy (TAX_YEAR 2026 before the 2026 logic round
   serving 100% traffic, image ustax-be:19ce532; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
 - Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47129153415 on 36ccffc - live at https://www.taxbeans.com
   (bundle main-QWQAUFYN.js, carries the 1099-K box 3 comma fix).
-- Prod Postgres pg-ustax-9u14g NOT stopped: the stop command was blocked by the permission classifier; left running for the owner.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy at the owner's request (state Stopped).
 
 ## 2026-12-03T10:30
 Statement upload: the last three 2026 read misses fixed (owner: "fix the remaining three as well").

@@ -1,3 +1,18 @@
+## 2026-12-03T06:00
+Statements: new 2026 samples (PDF + PNG) tested by upload and by hand entry, every value checked in the database (owner:
+"create newer samples for newer statements ... test with both PNG as well as PDF files"; "fill a statement completely ... verify
+that the values do get saved in the database").
+- Samples: C:\us-tax\statements_test_files\2026 (not committed) - every IRS statement as PDF and PNG (form crop, 200 dpi), a
+  second variant with the other answer of every choice, the non-IRS samples copied in; scripts/ty2026/make_test_statements.py.
+  No 499R-2/W-2PR filled sample exists.
+- Upload (190 files): PDF 98.4%, PNG 97.9% of printed values read; every value on the screen is in the database.
+- Hand entry (95 samples): every box typed (sample values, distinct values elsewhere), saved, found in the database and on
+  the reopened screen - 3,318 values and 134 checkboxes, 95/95 (be 2e0f12dc, ui 36ccffc).
+- Fixed: 1099-R 8b/9a percent saved as a fraction (0.45 for 45 %); 1099-B second Azure document lost when it carried a stray
+  box-1d amount; 1099-K box 3 count with a thousands comma dropped on save.
+- Tests (on demand): STATEMENT_UPLOAD_CHECK=1 ... statement-upload-2026 (~2 h, calls Azure), STATEMENT_ENTRY_CHECK=1 ...
+  statement-entry-2026 (~40 min).
+
 ## 2026-12-03T01:00
 Statement upload: the boxes the 2026 statements still lost are read (owner: "plan a fix" + "go ahead with all seven").
 - Upload check made strict (own box where the screen names boxes after the PDF fields - the K-1s; amounts as numbers): 46/46,

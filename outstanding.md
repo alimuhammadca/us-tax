@@ -87,7 +87,7 @@ the remaining items keep their numbers.
     - The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
     - Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
     - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
-      prebuilt-tax.us.1040 schema targeted is 2024-11-30 - check real 2025 uploads (line 11a/11b, 12e, dependent columns).
+      prebuilt-tax.us.1040 schema targeted is 2024-11-30 - 2025 layout DONE (aabcfbd1: Azure returns tax.us.1040.2025 with renamed fields - first names, dependents, 11a/11b, 12e, 27a, Apt. no. on the street line - parser reads both).
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.

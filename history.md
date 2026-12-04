@@ -12,7 +12,7 @@ TY2026 e2e regression and the fixes it found (owner: "run the full e2e regressio
 - UI (5c9464f): Form 8962 line 6 / no 28-29, Form 8959 2026 boxes, spouse energy and 2025 adoption carryforward inputs, clean
   vehicle cutoff fixed at 9/30/2025, designee end date April 18, 2028, footer year, help texts; flag links for the new advisories.
 - Verification of the 314 changed specs after the fixes: all pass (1,436 + 135 tests; the two prior-year 1040 upload specs are
-  on the new fictional 2025 sample, scripts/ty2026/make-sample-1040-2025.py - see outstanding.md). Unit suite 4,595+ green.
+  on the new fictional 2025 sample, scripts/ty2026/make-sample-1040-2025.py). The sample exposed a real bug: Azure reads a 2025 Form 1040 as tax.us.1040.2025 with renamed fields - the last-year upload lost first names and glued the Apt. no. onto the street; PriorYear1040Parser now reads both layouts (aabcfbd1). Unit suite 4,595+ green.
 - Scripted spec edits by agents put `// 2026:` comments mid-line and commented out code in 11 places (3 syntax errors, 8
   silently dropped inputs) - found by `playwright test --list` and a diff scan; rule added.
 

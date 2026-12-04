@@ -34,6 +34,9 @@ Findings: us-tax-be/scripts/ty2026/logic-review/review-lines-*.md (147 rows).
   housing limit, special-needs adoption year, the 168(k)(10) 40% election in 2026, Form 5695 Part II on the 2026 form, safe-harbor
   rental QBI in the 400 minimum, Form 1062 joint merge, prior-year texts (Form 5329, 6252, clean vehicle). UI help / warnings
   carry the 2026 limits (ui e4c1779). e2e specs still pin 2025 amounts (outstanding.md 1A #56).
+- Schedule J rolled to the 2026 return (e9df9ee1, V630): base years 2023-2025 as slots (columns base_year1/2/3), 2025 rate
+  schedules and 2026 worksheet thresholds added, current year from the return; screen by slot (ui 83ed59c). Home energy credits
+  screen keeps only the 2025 carryforward (2026 costs earn no credit).
 
 ## 2026-12-03T14:30
 Tax Return Save as PDF opens the filled IRS PDF in a new tab on every form (owner: "open all pdfs in a new tab if the user

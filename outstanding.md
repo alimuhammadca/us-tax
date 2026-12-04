@@ -35,12 +35,12 @@ the remaining items keep their numbers.
     - Mortgage insurance premiums: only Form 1098 box 5 (no typed amount for premiums without a 1098).
     - Constants from stage A marked to re-check: Roth IRA phase-outs, HSA limits, AMT 28% breakpoint and MFS addition rate,
       Form 2555 housing limit / locality table, section 117 SIMPLE enhanced catch-up, MIP phase-out, Form 2210 rate.
-49. **Schedule J still figures the current year as 2025 (feeder round).** ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
+49. **Schedule J still figures the current year as 2025** - **DONE 2026-12-04** (e9df9ee1, V630). ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
     base years are 2023-2025 and its current year 2026 (thresholds row 2026: 0% 49,450 / 98,900 / 66,200; 32% start 201,775 /
     403,550 / 201,750; 20% 545,500 / 306,850 / 613,700 / 579,600; 2025 rate schedules for the base year).
 50. **Form 8959 model still in 2025 line numbers (feeder round)** - Schedule 2 lines 11 / 17b and the Schedule 8812 line 21
     worksheet read it by meaning, so the amounts are right; renumber with the 2026 Form 8959.
-51. **Form 5695 screen still asks for 2026 costs** - they earn no credit (P.L. 119-21); reduce the screen to the 2025 carryforward
+51. **Form 5695 screen still asks for 2026 costs** - **DONE 2026-12-04** (ui 83ed59c: carryforward only). - they earn no credit (P.L. 119-21); reduce the screen to the 2025 carryforward
     (the 2026 Form 5695 is four lines) when the feeder round reaches it.
 52. **Schedule A line 17 "other" lump** - otherAllowedItemizedDeductions (bond premium, contingent-payment debt, unrecovered pension)
     shows only in 17z; give each its own 17f / 17g / 17i field.

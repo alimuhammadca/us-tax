@@ -20,6 +20,33 @@ the remaining items keep their numbers.
 
 ### 1A. Wrong or possibly wrong tax amounts (do these first)
 
+48. **TY2026 re-check when the IRS publishes the 2026 forms (owner 2026-12-03: "Follow the law, mark to re-check").** Each was
+    built from the statute or the November 2026 draft instructions:
+    - Schedule 3-A line 5 (income tax liability) taken as Form 1040 line 24; the form is unpublished; no Schedule 3-A preview yet.
+    - Form 1062 (unpublished): line 14 = tax with less tax without the gain by the line 16 method (credits and AMT not
+      refigured; Form 2555 / 8615 / Schedule J returns use the rate schedule difference); no Form 1062 preview yet.
+    - Schedule A: the 0.5% charitable floor's order against the percentage limits and its carryforward; the line 18 Itemized
+      Deductions Worksheet (2/37, QBI figured before it); line 13 (Charitable Contribution Limitation Worksheet line 6) not filled.
+    - QBI 400 minimum: all QBI taken as active (material participation not asked).
+    - Form 2441 line 8 2026 table built from IRC 21(a)(2); check against the 2026 Form 2441.
+    - Schedule 1-A line 4: W-2 code TP vs Form 4137 column (c) compared per person, not per employer; per-employer rows (4a-4e,
+      6a-6e, 16a-16e, 18a-18e) not filled.
+    - Lines 6a/6b: SSDI for terrorist attack / military action kept out of line 6a too (the 2026 text says "out of 6b").
+    - Mortgage insurance premiums: only Form 1098 box 5 (no typed amount for premiums without a 1098).
+    - Constants from stage A marked to re-check: Roth IRA phase-outs, HSA limits, AMT 28% breakpoint and MFS addition rate,
+      Form 2555 housing limit / locality table, section 117 SIMPLE enhanced catch-up, MIP phase-out, Form 2210 rate.
+49. **Schedule J still figures the current year as 2025 (feeder round).** ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
+    base years are 2023-2025 and its current year 2026 (thresholds row 2026: 0% 49,450 / 98,900 / 66,200; 32% start 201,775 /
+    403,550 / 201,750; 20% 545,500 / 306,850 / 613,700 / 579,600; 2025 rate schedules for the base year).
+50. **Form 8959 model still in 2025 line numbers (feeder round)** - Schedule 2 lines 11 / 17b and the Schedule 8812 line 21
+    worksheet read it by meaning, so the amounts are right; renumber with the 2026 Form 8959.
+51. **Form 5695 screen still asks for 2026 costs** - they earn no credit (P.L. 119-21); reduce the screen to the 2025 carryforward
+    (the 2026 Form 5695 is four lines) when the feeder round reaches it.
+52. **Schedule A line 17 "other" lump** - otherAllowedItemizedDeductions (bond premium, contingent-payment debt, unrecovered pension)
+    shows only in 17z; give each its own 17f / 17g / 17i field.
+53. **Feeder-form texts still say 2025 / 2024** - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
+    Forms 5329, 8582, 6252, 8912, 8938, K-1 codes and the other feeder forms are the next round.
+
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.
 
@@ -84,7 +111,7 @@ the remaining items keep their numbers.
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)
 2. **No Form 8615 preview or PDF** - **DONE 2026-11-27** (owner-approved, staged), see Part 4.
-3. **Section 1062 farmland installment election (Form 1062)** (Like-kind exchanges (8824)) - Applies to tax years beginning after July 4, 2025 - build with the 2026 return. (hist L859-865)
+3. **Section 1062 farmland installment election (Form 1062)** - **DONE 2026-12-03** (V629; intake on the line 16 tax screen, 1040 24b / 24c, Schedule 3 13e); re-check against the published form (1A #48).
 4. **Class-wide elections, GAA, aircraft, 5% owner, Section C** (Depreciable assets (4562)) - **DONE 2026-11-26** (owner-approved option a, V583), see Part 4.
 5. **Clergy parsonage, Form 2031, community income, chapter 11** (Self-employment tax options) - **DONE 2026-11-26** (owner-approved option a, V584), see Part 4.
 6. **EIN and QJV election not asked** (Farm rental (4835)) - **DONE 2026-11-26** (owner-approved option b, V585), see Part 4.

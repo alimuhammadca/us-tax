@@ -1,3 +1,35 @@
+## 2026-12-03T19:00
+TY2026 logic round - Form 1040 line by line against the 2026 instructions (owner: "go through the backend logic for 1040 line by
+line and review if in the light of the new instructions for 2026 and fix the logic"; "there will be no 2025 tax return").
+Scope: Form 1040, its worksheets, Schedules 1, 1-A, 2, 3, the new 3-A, 8812 and A (feeder forms are the next round).
+Findings: us-tax-be/scripts/ty2026/logic-review/review-lines-*.md (147 rows).
+- Stage A (86a4e61d): 94 constants to 2026 (standard deduction, brackets, QDCG bands, SALT cap, QBI, EIC table, AMT,
+  saver's credit, IRA, adoption ...); the 2025 reference suites (526 classes) deleted at the owner's request.
+- Line 12f (7d8a120d, V622): charitable deduction for non-itemizers - cash, 1,000 / 2,000 MFJ, not a donor-advised fund or
+  509(a)(3) (new question); 12e choice compares itemized with 12e + 12f; line 14 = 12e + 12f + 13a + 13b everywhere.
+- Schedule 3-A and lines 32a/b/c, 33 (17ace25e, V623): federal public benefit = refundable credits less line 24, to 32b on
+  line 7 No or line 8 No (new citizenship question per spouse; line 7 on Refund and amount owed); 33 adds 32c. The 2025
+  line 28 ACTC opt-out removed (moved to Schedule 3-A line 7).
+- Line 38 bug (1aeaa8b1): with an overpayment the penalty comes out of 35a / 36 (lines 35a + 36 + 38 = 34), not added to 37.
+- Lines 1-15 / Schedules 1, 1-A, A (a649448e, V624-V627): state refund worksheet rolled to 2025 (2025 standard deduction,
+  2025 SALT cap with the AGI phase-down); Trump account code TA over 2,500 -> 1h; family leave (1099-G box 10) -> 8z; Roth
+  code T year = tax year - 5; SSDI military action; early childhood educators, excess -> Schedule A 17k; intelligence-community
+  moves (new question); Schedule 1-A sources W-2 code TP / TT, 1099 tip and overtime boxes; car loan original use after an
+  obligor's death; QBI 400 minimum; gambling losses 90%; mortgage insurance 8d with phase-out; 0.5% charitable floor; line 18
+  2/37 limit; State declared disasters (new question).
+- Lines 16-24 / Schedules 2, 3 (051e4474, V628-V629): Tax Table rows under 25; Form 2441 2026 percentage (50% -> 35% -> 20%);
+  Form 5695 carryforward only, 5b reserved; clean vehicles need a contract by 9/30/2025 and a 2026 delivery; Schedule 2 in the
+  2026 layout (5/18, 11/17b splits, totals 15/17d/19c/20/21); Form 8978 worksheet Section A only; Form 1062 implemented
+  (intake on the line 16 tax screen; line 14 -> Schedule 3 13e, line 15 -> 1040 24b; 24c = 24a + 24b; 34/37 against 24c).
+- Texts (a24aca49, ac91c6da): year citations without the edition year; this year / last year from the return's year; Schedule
+  A messages cite 2026 lines (17b, 17h, 17j).
+- UI (f11d0e7 ... 0e1f1f5): the five new questions, Form 1062 questions; previews: 1040 12f / 24b / 24c / 32b / 32c,
+  Schedule 2, Schedule 3 13e, Schedule A 8d / 17a-17k / 17z / 18, Schedule 1-A line 4 row.
+- Hand-computed tests: Line12fCharitableNonItemizerTest, Schedule3AFederalPublicBenefitTest, EstimatedTaxPenaltyLinesTest,
+  Line1hTrumpAccountTest, Ty2026DeductionRulesTest, Ty2026TaxAndCreditsRulesTest; re-pinned tests touched by these rules.
+  Still to re-pin by hand: the other unit tests that pin 2025 amounts (full suite at ac91c6da). Items to re-check when the
+  IRS publishes the 2026 forms are listed in outstanding.md 1A (TY2026 re-check).
+
 ## 2026-12-03T14:30
 Tax Return Save as PDF opens the filled IRS PDF in a new tab on every form (owner: "open all pdfs in a new tab if the user
 clicks on Save as PDF"; some forms opened the printer dialog, others a PDF).

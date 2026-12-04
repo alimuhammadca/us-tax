@@ -1,3 +1,14 @@
+**Only 2026 returns: the rules are 2026's, and the year in a message comes from the return (owner 2026-12-03).** There is no 2025
+return, so constants and logic change in place - no year branches. A message that means "this year" or "last year" builds the
+year from `ReferenceData.computeYear()` (minus 1); a citation names the instructions without an edition year; statutory dates
+(September 30, 2025; July 4, 2025; December 31, 2025) stay literal. A 2026 rule taken from the statute because the form or its
+instructions aren't published is marked "RE-CHECK (outstanding.md)" in the code and listed in outstanding.md 1A #48.
+
+**A 2026 template's box names follow meaning, not the printed line - fill by meaning and check the printed position (2026-12-03).**
+The Schedule 1-A, 2, 3 and A semantic CSVs keep 2025-style names on boxes that moved (e.g. `line17_total_itemized_deductions`
+is printed line 18; `line5_tips_received_in_trade_or_business` is printed line 7). List the boxes in page / vertical order next to
+the form's line list before mapping; a box that only exists in the new layout gets its new value (Schedule 2 line 15, 17d, 19c, 20).
+
 **A 2026 tax-return form keeps the 2025 app name on every box that is the same field (owner, 2026-12-02).** When a Tax Return form is revised to a new IRS year, a box that holds the same line/item as before keeps the exact name the app used for it the year before (the name in the app's layout file - not the CSV name; a wrong or swapped old name is kept too), so the backend keeps filling it; only new boxes, and a box whose line changed meaning, get a new name. Pair boxes by printed line, never by IRS field code (codes shift). Keep each form's layout method, omitted boxes, page set, rect adjustments and `oldName` convention; never draw the IRS draft watermark. Tooling: `us-tax-be/scripts/ty2026` (README step 4).
 
 **A tax-return preview reads the tab's own return (2026-12-01).** Every `form-tax-return-*` preview that a separate return (an MFS leg, a dependent's own return) can show takes `taxReturnId = input<number | undefined>()`, reads `computationForReturn(id)` when it is set (else `computation()`), and the shell passes `[taxReturnId]="activeTabTaxReturnId()"`. Reading `computation()` directly shows the household's primary return on the spouse's tab.

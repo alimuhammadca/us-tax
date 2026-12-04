@@ -29,6 +29,11 @@ Findings: us-tax-be/scripts/ty2026/logic-review/review-lines-*.md (147 rows).
   Line1hTrumpAccountTest, Ty2026DeductionRulesTest, Ty2026TaxAndCreditsRulesTest; re-pinned tests touched by these rules.
   Still to re-pin by hand: the other unit tests that pin 2025 amounts (full suite at ac91c6da). Items to re-check when the
   IRS publishes the 2026 forms are listed in outstanding.md 1A (TY2026 re-check).
+- Unit tests re-pinned by hand (four parallel passes, 1b998ed7 / 18051b17): 397 failing 2025 pins -> full suite 4,582 tests
+  green. Bugs the hand computation found and fixed: the no-context sales year (2025), Form 2555 qualifying days and per-day
+  housing limit, special-needs adoption year, the 168(k)(10) 40% election in 2026, Form 5695 Part II on the 2026 form, safe-harbor
+  rental QBI in the 400 minimum, Form 1062 joint merge, prior-year texts (Form 5329, 6252, clean vehicle). UI help / warnings
+  carry the 2026 limits (ui e4c1779). e2e specs still pin 2025 amounts (outstanding.md 1A #56).
 
 ## 2026-12-03T14:30
 Tax Return Save as PDF opens the filled IRS PDF in a new tab on every form (owner: "open all pdfs in a new tab if the user

@@ -46,6 +46,13 @@ the remaining items keep their numbers.
     shows only in 17z; give each its own 17f / 17g / 17i field.
 53. **Feeder-form texts still say 2025 / 2024** - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
     Forms 5329, 8582, 6252, 8912, 8938, K-1 codes and the other feeder forms are the next round.
+54. **2026 figures no 2026 source in the repo states (kept at 2025 - re-check)**: LTC premium limits (2025: 480 / 900 / 1,800 /
+    4,810 / 6,020), the standard mileage rates (0.70 business, 0.21 medical), Form 4562 section 280F first-year limits (no 2026 row in
+    AutoUnrecoveredBasis.firstYearCap), section 179 / SUV limits, the Form 2555 high-cost locality table (Notice 2025-16 figures).
+55. **Line 12f and a partnership's cash gifts** - 12f reads only the filer's own cash gifts; a K-1 box 13 code A cash contribution
+    doesn't count toward it. Confirm against the 2026 instructions.
+56. **e2e specs still pin 2025 amounts** - a focused run on 2026-12-03 (57 passed, 43 failed) failed only on 2025 values and texts
+    (e.g. tax 1,475 -> 1,423, EIC 649 -> 664, "$31,500 standard deduction"); re-pin them by hand like the unit tests.
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.

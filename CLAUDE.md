@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `C:\us-tax\rules.md` | Implementation rules and guardrails |
 | `C:\us-tax\outstanding.md` | Deferred/pending work items |
 
-Tax year: **2025**.
+Tax year: **2026** (2026 returns only - owner 2026-12-03; no 2025 rules kept).
 
 ---
 
@@ -185,18 +185,18 @@ Line 16 = `regular_tax + Form8814.tax + Form4972.tax + section962_tax + ECR + Fo
 5. Taxable income < $100,000 → Tax Table
 6. Taxable income ≥ $100,000 → Tax Computation Worksheet
 
-**2025 Tax Computation Worksheet brackets:**
+**2026 Tax Computation Worksheet brackets:**
 
-| Filing Status | Bracket 1 | Bracket 2 | Bracket 3 | Bracket 4 | Bracket 5 |
-|---|---|---|---|---|---|
-| Single | 10%/12%/22% table | 24% over $103,350 | 32% over $197,300 | 35% over $250,525 | 37% over $626,350 |
-| MFJ/QSS | 24% over $206,700 | 32% over $394,600 | 35% over $501,050 | 37% over $751,600 | — |
-| MFS | 24% over $103,350 | 32% over $197,300 | 35% over $250,525 | 37% over $375,800 | — |
-| HOH | 24% over $103,350 | 32% over $197,300 | 35% over $250,500 | 37% over $626,350 | — |
+| Filing Status | 12% | 22% | 24% | 32% | 35% | 37% |
+|---|---|---|---|---|---|---|
+| Single | $12,400 | $50,400 | $105,700 | $201,775 | $256,225 | $640,600 |
+| MFJ/QSS | $24,800 | $100,800 | $211,400 | $403,550 | $512,450 | $768,700 |
+| MFS | as Single | | | | | $384,350 |
+| HOH | $17,700 | $67,450 | $105,700 | $201,750 | $256,200 | $640,600 |
 
 **Box 3 write-ins**: `962` (Section 962 CFC), `ECR` (education credit recapture - figured from last year's return when a Form 1098-T box 4 shows a refund, EducationRecapture), `1291TAX` (Form 8621 PFIC), `Form 8978` (BBA partnership pushout), `965INC` (Section 965(i) triggered deferred tax).
 
-**QDCG 0% thresholds**: Single $48,350 / MFJ $96,700. **20% thresholds**: Single $533,400 / MFJ $600,050.
+**QDCG 0% thresholds (2026)**: Single / MFS $49,450, MFJ $98,900, HOH $66,200. **20% from**: Single $545,500, MFJ $613,700, MFS $306,850, HOH $579,600.
 
 ### Intake-Only Forms (Compute Deferred — see outstanding.md)
 
@@ -314,21 +314,21 @@ Coverage includes: `f1040`, `f1040s1`, `f1040s1a`, `f1040s2`, `f1040s3`, `f1040s
 
 ---
 
-## Key 2025 Tax Constants
+## Key 2026 Tax Constants
 
 | Constant | Value |
 |---|---|
-| Standard deduction — Single/MFS | $15,750 |
-| Standard deduction — MFJ/QSS | $31,500 |
-| Standard deduction — HOH | $23,625 |
-| QBI threshold — MFJ | $394,600 |
-| QBI threshold — others | $197,300 |
+| Standard deduction — Single/MFS | $16,100 |
+| Standard deduction — MFJ/QSS | $32,200 |
+| Standard deduction — HOH | $24,150 |
+| QBI threshold — MFJ | $403,500 |
+| QBI threshold — others | $201,750 (MFS $201,775) |
 | SS base amount — MFJ | $32,000 |
 | SS base amount — Single/HOH/QSS/MFS-apart | $25,000 |
-| QDCG 0% rate — Single | $48,350 |
-| QDCG 0% rate — MFJ | $96,700 |
-| QDCG 20% rate — Single | $533,400 |
-| QDCG 20% rate — MFJ | $600,050 |
+| QDCG 0% rate — Single | $49,450 |
+| QDCG 0% rate — MFJ | $98,900 |
+| QDCG 20% rate — Single | $545,500 |
+| QDCG 20% rate — MFJ | $613,700 |
 | Kiddie tax unearned income threshold | $2,700 |
 | Form 8863 MAGI phaseout — Single | $80,000–$90,000 |
 | Form 8863 MAGI phaseout — MFJ | $160,000–$180,000 |
@@ -336,6 +336,9 @@ Coverage includes: `f1040`, `f1040s1`, `f1040s1a`, `f1040s2`, `f1040s3`, `f1040s
 | Schedule 1-A overtime cap | $12,500/$25,000 MFJ; same phaseout |
 | Schedule 1-A car loan interest cap | $10,000; phaseout $100k/$200k MFJ at $200/per $1k (ceiling) |
 | Schedule 1-A enhanced senior | $6,000/person; 6% of MAGI above $75k/$150k MFJ |
+| SALT cap (2026) | $40,400 / $20,200 MFS; phase-down over MAGI $505,000 / $252,500 |
+| Line 12f (non-itemizer cash gifts) | $1,000 / $2,000 MFJ |
+| Schedule A charitable floor / line 18 | 0.5% of AGI / 2/37 above the 37% bracket |
 
 ---
 

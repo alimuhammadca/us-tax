@@ -35,6 +35,28 @@ the remaining items keep their numbers.
     - Mortgage insurance premiums: only Form 1098 box 5 (no typed amount for premiums without a 1098).
     - Constants from stage A marked to re-check: Roth IRA phase-outs, HSA limits, AMT 28% breakpoint and MFS addition rate,
       Form 2555 housing limit / locality table, section 117 SIMPLE enhanced catch-up, MIP phase-out, Form 2210 rate.
+    - Form 8962 (2026, V631, built from the Oct 20 2026 draft i8962): (Q1) Part V - a spouse whose half of household income is
+      over 400% of the alternative poverty line takes 0.0996 (ReferenceData.getAlternativeApplicableFigure; check the 2026 Pub. 974);
+      (Q2) line 6 Yes with Part V applied: regular months credit 0, only the pre-marriage months print columns (a)-(e);
+      (Q3) below 100%: the Marketplace-estimate relief is proxied by "APTC paid for any month" (no question for the estimate);
+      (Q4) income-based special enrollment period coverage is entered as ineligible months (no own question);
+      (Q5) MFS without Exception 2: lines 6-8b blank, only column (f); (Q6) the Pub. 974 SE-health solver now meets a cliff at
+      400% (credit 0 above) - bisection stays monotone, the conservative clamp keeps deduction + PTC <= premiums;
+      (Q7) Table 2, poverty lines and line 6 wording re-check against the final form / instructions.
+    - (2026-12-04, backend fixes worktree agent-a99d839c) Schedule A 0.5% floor and the carryover, IRC 170(d)(1)(C): the floor's
+      share attributable to a category over its limit joins that category's carryover, absorbed in the order (D) 20% capital gain
+      to non-50% orgs, (C) 30% capital gain, (B) 30% to non-50% orgs, (E) conservation, (A) 50%, (G) 60% cash
+      (CharitableFloorCarryover); the floor is still measured on the total allowed INCLUDING pre-2026 carryovers used, and is applied
+      only on 2026+ returns. Check against the 2026 Pub. 526 / Schedule A worksheet.
+    - QBI 400 minimum and SSTBs: an SSTB's QBI counts toward the $1,000 active-QBI test in full at or below the threshold, at its
+      applicable percentage inside the phase-in range and not at all above it (i8995a 2026 draft line 40: "all active qualified
+      business income taken into account for purposes of this form"; QbiMinimumDeduction.sstbNotTakenIntoAccount).
+    - IRS yearly average exchange rates for 2026 are not published: Canadian / German social security benefits, accrued Form 1116
+      taxes and Form 2555 pay / housing entered in a foreign currency are NOT converted on a 2026 return (advisory asks for U.S.
+      dollars). Add the 2026 column to Form1116YearlyRate (RATE_YEAR) when the IRS posts it.
+    - Qualified disaster loss on a 2026 return (incident periods end by 08/03/2025): only an advisory
+      (CASUALTY_DISASTER_BEFORE_RETURN_YEAR) - there is no "year the loss was sustained" input, so the 2025 incident is still counted.
+      Decide with the owner: a "sustained in 2026 (reimbursement claim settled)" question, or gate it off.
 49. **Schedule J still figures the current year as 2025** - **DONE 2026-12-04** (e9df9ee1, V630). ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
     base years are 2023-2025 and its current year 2026 (thresholds row 2026: 0% 49,450 / 98,900 / 66,200; 32% start 201,775 /
     403,550 / 201,750; 20% 545,500 / 306,850 / 613,700 / 579,600; 2025 rate schedules for the base year).
@@ -46,13 +68,26 @@ the remaining items keep their numbers.
     shows only in 17z; give each its own 17f / 17g / 17i field.
 53. **Feeder-form texts still say 2025 / 2024** - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
     Forms 5329, 8582, 6252, 8912, 8938, K-1 codes and the other feeder forms are the next round.
-54. **2026 figures no 2026 source in the repo states (kept at 2025 - re-check)**: LTC premium limits (2025: 480 / 900 / 1,800 /
-    4,810 / 6,020), the standard mileage rates (0.70 business, 0.21 medical), Form 4562 section 280F first-year limits (no 2026 row in
-    AutoUnrecoveredBasis.firstYearCap), section 179 / SUV limits, the Form 2555 high-cost locality table (Notice 2025-16 figures).
+54. **2026 figures no 2026 source in the repo states (kept at 2025 - re-check)**: (2026-12-04: LTC premium limits -> 500 / 930 /
+    1,860 / 4,960 / 6,200 (Rev. Proc. 2025-32 / i7206 draft), section 179 2,560,000 / 4,090,000 / SUV 32,000 (Rev. Proc. 2025-32)
+    and section 280F 2026 limits 20,300 / 12,300 / 19,800 / 11,900 / 7,160 (Rev. Proc. 2026-15) are DONE, incl. the 2026 row in
+    AutoUnrecoveredBasis.firstYearCap / LuxuryAutoCaps), the standard mileage rates (0.70 business, 0.21 medical), the Form 2555
+    high-cost locality table (Notice 2025-16 figures).
 55. **Line 12f and a partnership's cash gifts** - 12f reads only the filer's own cash gifts; a K-1 box 13 code A cash contribution
     doesn't count toward it. Confirm against the 2026 instructions.
-56. **e2e specs still pin 2025 amounts** - a focused run on 2026-12-03 (57 passed, 43 failed) failed only on 2025 values and texts
+56. **e2e specs still pin 2025 amounts** - **DONE 2026-12-04** (full regression in batches, ~520 pins re-pinned by hand, the 314 changed specs verified green; history 2026-12-04T15:30). A focused run on 2026-12-03 (57 passed, 43 failed) failed only on 2025 values and texts
     (e.g. tax 1,475 -> 1,423, EIC 649 -> 664, "$31,500 standard deduction"); re-pin them by hand like the unit tests.
+57. **Left from the 2026-12-04 e2e round (decide / re-check)**:
+    - Section 1341 method 2 refigures last year's tax from its taxable income and ignores the typed prior-year total tax (Pub. 915:
+      "the tax shown on your return for the earlier year") - decide which wins.
+    - FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
+      needed - household-employees-screen pins CA 1.2% meanwhile.
+    - Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01
+      child 14 at the end of 2026 - check the age used for the Form 2441 under-13 test.
+    - The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
+    - Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
+    - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
+      prebuilt-tax.us.1040 schema targeted is 2024-11-30 - check real 2025 uploads (line 11a/11b, 12e, dependent columns).
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.

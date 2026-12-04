@@ -1,3 +1,34 @@
+## 2026-12-04T15:30
+TY2026 e2e regression and the fixes it found (owner: "run the full e2e regression", in batches).
+- Full regression in 26 batches against the 2026 app (backend db8e1d21 and earlier, ui 5c9464f): ~520 failing 2025 pins, all
+  re-pinned by hand by batch agents (2026 constants; dates moved into 2026 with their intervals kept; two-year bridges on 2025,
+  figured with the 2026 rules by design; 2026 texts and preview boxes). Batches 13-14 rerun after a network outage.
+- Backend fixes it found: Form 8962 on the 2026 rules (18d9ddbc, V631 - see the 11:00 entry); 0d4f827a (V632): IRA RMD age and
+  the Roth conversion 5-year window from the return year; the 400 QBI minimum leaves out SSTB QBI above the range; 2026 LTC
+  premium limits, section 179 (2,560,000 / 4,090,000 / SUV 32,000), section 280F (Rev. Proc. 2026-15), domestic abuse 10,500;
+  adoption carryforward slot for 2025 (expired years flagged); charitable 0.5% floor: the floored share joins the carryover of a
+  category over its limit (170(d)(1)(C)), floor only on 2026+ returns; no 2026 currency rate -> advisory, not a crash; spouse
+  Form 5695 line 12; Pub. 974 spouse split adds up; section 7872 2026 rates (db8e1d21; Rev. Ruls. 2026-2 / 2026-12, blended 3.82%).
+- UI (5c9464f): Form 8962 line 6 / no 28-29, Form 8959 2026 boxes, spouse energy and 2025 adoption carryforward inputs, clean
+  vehicle cutoff fixed at 9/30/2025, designee end date April 18, 2028, footer year, help texts; flag links for the new advisories.
+- Verification of the 314 changed specs after the fixes: all pass (1,436 + 135 tests; the two prior-year 1040 upload specs are
+  on the new fictional 2025 sample, scripts/ty2026/make-sample-1040-2025.py - see outstanding.md). Unit suite 4,595+ green.
+- Scripted spec edits by agents put `// 2026:` comments mid-line and commented out code in 11 places (3 syntax errors, 8
+  silently dropped inputs) - found by `playwright test --list` and a diff scan; rule added.
+
+## 2026-12-04T11:00
+TY2026: Form 8962 (premium tax credit) moved to the 2026 rules (Oct 20 2026 draft i8962 + 2026 f8962), V631.
+- Line 4: 2025 poverty lines (48 states 15,650 + 5,500; Alaska 19,550 + 6,880; Hawaii 17,990 + 6,330).
+- Line 6 (new Yes/No, `line6NotEligible`): Yes above 400% (line 5 = 401) and below 100% without APTC (relief proxy); MFS without
+  Exception 2 skips 6-8b. Yes / MFS: lines 7-8b blank, only column (f), line 24 = 0, all APTC repaid. Part V can still apply.
+- Line 7: 2026 Table 2 (2.10% below 133%; 3.14-4.19 / 4.19-6.60 / 6.60-8.44 / 8.44-9.96 straight-line bands; 9.96% 300-400%).
+- Table 5 gone: lines 28-29 dropped (reserved); line 27 in full -> Schedule 2 line 1a, Form 6251 line 10.
+- Lawfully-present-alien exception ended (the noncitizen answer no longer changes the result; advisory flag explains).
+- New advisory flags PREMIUM_TAX_CREDIT_INCOME_ABOVE_400_FPL / _BELOW_100_FPL (Form8962Line6). QSEHRA Worksheet N 9.96%.
+  ABLE Form 5329 poverty line (Wave2FieldsW7) to the 2025 figures. Pub. 974 SE-health solver: no credit above 400%.
+- Tests re-pinned by hand (Part V marriage example re-figured: line 24 4,088 / repayment 4,335 vs 3,045 / 5,378).
+  Open items in outstanding.md 48 (Form 8962 Q1-Q7). UI changes pending (scratchpad form8962_ui_changes.md).
+
 ## 2026-12-03T19:00
 TY2026 logic round - Form 1040 line by line against the 2026 instructions (owner: "go through the backend logic for 1040 line by
 line and review if in the light of the new instructions for 2026 and fix the logic"; "there will be no 2025 tax return").

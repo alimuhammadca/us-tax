@@ -1,8 +1,20 @@
+**An inline comment goes at the END of a line - after a scripted spec edit, list the specs (2026-12-04).** Agents re-pinning
+specs inserted `// 2026: ...` in the middle of object literals, commenting out the rest of the line: 3 files stopped parsing and 8
+tests silently lost inputs (a dropped `propertyDescription` unlinked a casualty, a dropped `sellingExpenses` changed a sale). After
+editing specs, run `npx playwright test --list` (every file must load) and diff-scan added lines for a key that moved from code
+into a comment.
+
 **Only 2026 returns: the rules are 2026's, and the year in a message comes from the return (owner 2026-12-03).** There is no 2025
 return, so constants and logic change in place - no year branches. A message that means "this year" or "last year" builds the
 year from `ReferenceData.computeYear()` (minus 1); a citation names the instructions without an edition year; statutory dates
 (September 30, 2025; July 4, 2025; December 31, 2025) stay literal. A 2026 rule taken from the statute because the form or its
 instructions aren't published is marked "RE-CHECK (outstanding.md)" in the code and listed in outstanding.md 1A #48.
+
+**Form 8962 (2026): no credit above 400% of the poverty line and no repayment limit (2026-12-04, V631).** Line 6 "Did you enter
+401% on line 5?" is Yes above 400% and below 100% unless APTC was paid (the Marketplace-estimate relief); Yes - and MFS without
+Exception 2, which skips lines 6-8b - leaves lines 7-8b and columns (a)-(e) blank, line 24 = 0 and the whole APTC repaid. Table 5
+is gone: line 27 goes to Schedule 2 line 1a in full (lines 28-29 reserved). The lawfully-present-alien exception ended after 2025.
+Earlier Table 5 / 15,060 notes further down describe the 2025 rules.
 
 **A 2026 template's box names follow meaning, not the printed line - fill by meaning and check the printed position (2026-12-03).**
 The Schedule 1-A, 2, 3 and A semantic CSVs keep 2025-style names on boxes that moved (e.g. `line17_total_itemized_deductions`

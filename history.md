@@ -1,3 +1,16 @@
+## 2026-12-05T17:30
+Online preview = print copy for the owner's five items (owner: "fix the following ... ensure that the online version looks the same as
+the print version as much as possible").
+- Form 4868: the online layout's 16 boxes were 15.7pt low (the 2026 print template was right) - moved; Save as PDF keeps page 1 only.
+- Form 1040-SR / 1040-SS: the HOH / QSS checkboxes carried the Single / MFJ names (1040-SR drew them off the page, 1040-SS on top of
+  Single / MFJ) - renamed in the print templates, placed in the online layouts, hover text added.
+- Schedule R: the Part II line 2 spouse first-name write-in is IRS text (i1040sr 2026) - kept online, added to the print template.
+- Draft marks: "TREASURY/IRS AND OMB USE ONLY DRAFT" / "DRAFT - DO NOT FILE" removed from 46 print templates (page text and form
+  XObjects; Form 8611 untouched) and the 8379 / 8828 / 8938 / 8960 / 8990 / 1040-SS / Schedule F online layouts.
+- Form 5695 statement screen retired (2026 Form 5695 is carryforward-only; no statement in i5695 2026).
+- Verification: UI build green; pdf-lib loads / fills all 43 rewritten PDFs; e2e 33 related specs 103 passed (1 skipped) + 4 Form 4868
+  specs 13 passed. UI f5bfc32 + 701f7db pushed (f5bfc32 alone held only the file deletion; 701f7db completes it). Not deployed.
+
 ## 2026-12-05T16:45
 2026 label check of the statements and tax-return previews, IRS drafts included (owner: "double check labels of all the new
 statements and new tax return forms for 2026 including the draft versions").

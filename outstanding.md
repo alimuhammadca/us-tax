@@ -179,6 +179,13 @@ the remaining items keep their numbers.
       regenerated, revert the 8863 component swap. The 8959 textOverrides key is dead. form-w2.component.ts is an unused old copy.
     - Non-IRS statements (left unchanged by the owner 2026-12-02): the RRB-1099 reference PDF is a 2016 RRB-1099-R sample; the
       RRB-1099-R screen numbers its last boxes differently and its placeholder says 2025; SSA-1099 footer missing.
+    - DONE 2026-12-05 (owner: "fix the following ... ensure that the online version looks the same as the print version"; ui 701f7db):
+      Form 4868 online boxes moved to the 2026 rows (the print template was right) and Save as PDF keeps page 1 only (pages 2-4 are
+      instructions); 1040-SR / 1040-SS HOH and QSS boxes (they carried the Single / MFJ names); Schedule R line 2 spouse first-name box
+      KEPT (i1040sr 2026: "enter in the space above the box on line 2 ... the first name(s) of the spouse(s)") and added to the print
+      template; IRS draft marks removed from 46 print templates and 7 online layouts; Form 5695 statement retired (2026 form is
+      carryforward-only, i5695 asks for no statement; the backend stopped building it). STILL OPEN (not asked): online vs print box
+      offsets of 2-4pt on Schedule D lines 6 / 14, Form 4797 line 12, Form 6251 lines 2b / 2f / 2s.
 
 ### 1B. Missing features (not supported today)
 

@@ -1,3 +1,28 @@
+## 2026-12-04T21:00
+TY2026 feeder-form round (owner: "start the feeder-form round") - the forms that feed Form 1040 / Schedules 1, 2, 3, A against
+their 2026 instructions (drafts where no final; law + RE-CHECK where only 2025 editions exist). Five review groups, merged on main.
+- A retirement / HSA (61e7037b, V633): Form 5329 exception 24 (LTC, $2,600 cap), Part XI Trump account earnings (1099-R box 7d ->
+  lines 62-63 -> Schedule 2 line 5), ABLE limit $20,000, exception 21 age from the return year, Archer MSA 2026 HDHP range; HSA,
+  8606, 8880, IRA deduction worksheet checked.
+- B business / passive (97240b74, V634): Schedule SE optional method $7,560 / $8,186 / $11,340; Form 8582 line 6 MAGI without the
+  SE-tax add-back; 168(k) 20% (40% long-production) for pre-1/20/2025 property placed in service in 2026, 2025 assets keep their
+  2025 bonus rate; standard mileage 72.5 cents to June 30 / 76 cents from July 1 (StandardMileage; new businessMilesJulyToDecember
+  on Schedule C / F / Form 2106 vehicles); Form 8829 line 9 federally or State declared disaster.
+- C other taxes (d821e6f5): Form 6251 MFS line 4 at 50%, line 10 adds back the Schedule J reduction; Form 8960 section 68
+  worksheet (Form8960Section68); Form 2210 / 2210-F 2026 due dates and quarterly rates (6% Q2 2026, Form2210Rates); FUTA credit
+  reduction CA 1.5% only; Form 8814 text. 8959 / 8995 / 8615 / 4972 / 4137 / 8919 / Schedule J / Schedule H checked.
+- D credits (12715af1): Form 8863 SSN valid for employment (EducationSsnRule, 2 advisory flags); Form 8941 2026 wage base 34,100,
+  stop 69,000 and 2026 premium table; Form 8881 $110,000; Form 3800 Part IV 2026 labels; 8839 limit worksheet list; 2441 text.
+- E foreign / K-1 (43d323a5, 214aa010): Notice 2026-25 high-cost locality table; Form 1116 itemized-deduction cut and line 20
+  (less section 962 tax); Form 8621 Part V keyed on the return year (2026 distribution was all prior-year); section 962 NCTI
+  (40% section 250, 90% deemed paid); 1065 K-1 box 13 code L not for 1040 filers; Form 8990 / Schedule A line references.
+- UI: 2026 figures in help texts (ABLE, MSA, exception 24, $10,500, $110,000, 8941 premiums 2026, $7,500 DCAP, 17,670 adoption,
+  AMT credit, SE optional method, mileage two-rate incl. the farm screen's own line 10, $256k/$512k, 179 / SUV / 280F caps, $32M,
+  bonus election on 2025 assets, CA 1.5%, 2026/27 due dates, Form 2555 132,900 / 39,870 / Notice 2026-25, NCTI); new mileage input;
+  flag links for the two education flags.
+- Verification: unit suite green; 237 related e2e specs (758 tests): 754 passed, 3 flaky passed on rerun, 1 label re-pinned
+  (8829 disaster question) and passed. Open decisions in outstanding.md #58, re-check list #59.
+
 ## 2026-12-04T15:30
 TY2026 e2e regression and the fixes it found (owner: "run the full e2e regression", in batches).
 - Full regression in 26 batches against the 2026 app (backend db8e1d21 and earlier, ui 5c9464f): ~520 failing 2025 pins, all

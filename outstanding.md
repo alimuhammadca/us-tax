@@ -66,13 +66,14 @@ the remaining items keep their numbers.
     (the 2026 Form 5695 is four lines) when the feeder round reaches it.
 52. **Schedule A line 17 "other" lump** - otherAllowedItemizedDeductions (bond premium, contingent-payment debt, unrecovered pension)
     shows only in 17z; give each its own 17f / 17g / 17i field.
-53. **Feeder-form texts still say 2025 / 2024** - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
+53. **Feeder-form texts still say 2025 / 2024** - **DONE 2026-12-04** (feeder round, history 2026-12-04T19:00). - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
     Forms 5329, 8582, 6252, 8912, 8938, K-1 codes and the other feeder forms are the next round.
 54. **2026 figures no 2026 source in the repo states (kept at 2025 - re-check)**: (2026-12-04: LTC premium limits -> 500 / 930 /
     1,860 / 4,960 / 6,200 (Rev. Proc. 2025-32 / i7206 draft), section 179 2,560,000 / 4,090,000 / SUV 32,000 (Rev. Proc. 2025-32)
     and section 280F 2026 limits 20,300 / 12,300 / 19,800 / 11,900 / 7,160 (Rev. Proc. 2026-15) are DONE, incl. the 2026 row in
     AutoUnrecoveredBasis.firstYearCap / LuxuryAutoCaps), the standard mileage rates (0.70 business, 0.21 medical), the Form 2555
-    high-cost locality table (Notice 2025-16 figures).
+    high-cost locality table (Notice 2025-16 figures). (2026-12-04 feeder round: business mileage 72.5 / 76 cents split at July 1
+    (StandardMileage, V634) and the Notice 2026-25 locality table are DONE; the medical / moving rate is still to check.)
 55. **Line 12f and a partnership's cash gifts** - 12f reads only the filer's own cash gifts; a K-1 box 13 code A cash contribution
     doesn't count toward it. Confirm against the 2026 instructions.
 56. **e2e specs still pin 2025 amounts** - **DONE 2026-12-04** (full regression in batches, ~520 pins re-pinned by hand, the 314 changed specs verified green; history 2026-12-04T15:30). A focused run on 2026-12-03 (57 passed, 43 failed) failed only on 2025 values and texts
@@ -80,14 +81,45 @@ the remaining items keep their numbers.
 57. **Left from the 2026-12-04 e2e round (decide / re-check)**:
     - Section 1341 method 2 refigures last year's tax from its taxable income and ignores the typed prior-year total tax (Pub. 915:
       "the tax shown on your return for the earlier year") - decide which wins.
-    - FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
+    - DONE (feeder round: CA 1.5% only, final 2026 Schedule H instructions). FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
       needed - household-employees-screen pins CA 1.2% meanwhile.
     - Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01
       child 14 at the end of 2026 - check the age used for the Form 2441 under-13 test.
     - The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
-    - Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
+    - DONE (feeder round). Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
     - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
       prebuilt-tax.us.1040 schema targeted is 2024-11-30 - 2025 layout DONE (aabcfbd1: Azure returns tax.us.1040.2025 with renamed fields - first names, dependents, 11a/11b, 12e, 27a, Apt. no. on the street line - parser reads both).
+
+58. **Left from the 2026-12-04 feeder-form round (decide)** - agents' recommendations in brackets:
+    - Form 2441 under-13 test: keep "qualifies through the day before the 13th birthday" (Rev. Rul. 2003-72 reads "attains age" as
+      the birthday; the day-before rule is only where the IRS says so) [keep - no change].
+    - Form 8863 SSN-valid-for-work rule on a joint return: at least one spouse (implemented) or both [keep one until the 2026 i8863].
+    - Form 8911: refuse refueling property placed in service in another year [small check + advisory].
+    - Form 6765 Section G (business components), required from 2026: user-attached or new inputs [user-attached].
+    - Form 1099-R box 7c (Trump account) still flows as an IRA distribution into Form 8606 [leave it out of 8606, 4a/4b no basis].
+    - Form 5329 Part X (excess Trump account contributions, the child's tax) not computed [out of scope + advisory for a dependent].
+    - Form 5329 exception 24 (LTC) only for employer DC plans and the spouse's coverage only on a joint return - not enforced [advisory].
+    - Qualified tips deducted on Schedule 1-A not taken out of a business's QBI (i8995 2026 reminder) [per business, BusinessTipsLimit].
+    - Form 8960 section 68 cut kept on lines 9a/9c, not the draft's line 10 [keep until final].
+    - Model renumbers to 2026 lines: Form 8959 (#50), Form 8995 15-19 / 8995-A 39-43, Form 4797 (new 7 / 18, Part III 21-37),
+      Form 8990 (lines 1-41), Form 5695 (lines 1-4), Schedule F line 21b/c, Form 4562-B for amortization from 2026 [one pass with the
+      2026 semantic PDFs / CSVs]. New lines not computed: Schedule F 21b / Schedule E 13a vehicle loan interest, Form 4797 QPP
+      change-in-use recapture, Form 1116 line i 904(b)(6) and PTEP columns, Form 8582 SE-tax-as-passive choice.
+    - Schedule A mortgage insurance premiums on a home-office house: business share not taken out of line 8d [Schedule A owner].
+    - K-1 clean vehicle credit (codes AY / AZ) not blocked for vehicles bought after 9/30/2025; 2026 Form 8949 code Z (QOF) row not
+      challenged; K-1 1065 code I biofuel to Form 3800 line 4c (reserved per the 1120-S draft) [re-check with finals].
+    - Line 12f and K-1 cash gifts (#55): the 2026 Form 1040 and K-1 instructions are silent; 702(a)(4) suggests code A counts
+      [wait for the 2026 Pub. 526 / an IRS FAQ; if now, code A only].
+    - Business meals at employer facilities 0% from 2026 [help note only]. Section 448(c) gross receipts $32 million (UI text; RE-CHECK).
+    - ReferenceData.F2210_PENALTY_ANNUAL_RATE / DAILY_RATE no longer used (Form2210Rates) [delete].
+    - Form 5329 Part XI lines 62-63 and the new Form 5329 rows have no preview / PDF boxes yet.
+59. **Feeder-round RE-CHECK list (2026 drafts / unpublished)**: Form 5329 exception 24 cap $2,600 (2025 Notice 2024-80 figure),
+    ABLE $20,000, Archer MSA 2,900 / 4,400 / 5,850 / 8,750, HSA 4,400 / 8,750; mileage 72.5 / 76 cents; Form 8582 line 6 (no SE-tax
+    add-back); 168(k) phase-down 20% / 40% for pre-1/20/2025 property placed in service in 2026 (no 2026 i4562); Form 2441 line 8 table;
+    Form 8863 joint rule (2025 i8863 only); Form 8839 17,670 / 265,080 / 5,120; Form 8941 34,100 / 69,000 and premiums; Form 8881
+    110,000; Form 3800 labels; Form 8801 2025 AMT figures; underpayment rate 7% from 1/1/2027 (Q2 2026 6%); i8960 worksheet 5.4% vs
+    2/37; i6251 / i8995 / i8995a / i8615 / i8814 / i1040sj drafts; 2026 yearly-average currency rates and the 12/31/2026 Treasury
+    rates (Forms 1116 / 2555 / 8938); section 962 NCTI 40% / 90% (statute, fiscal-year CFCs not handled); 1065 / 1120-S K-1 drafts.
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.

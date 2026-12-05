@@ -165,6 +165,21 @@ the remaining items keep their numbers.
       RE-CHECK with the 2026 Schedule A worksheet / Pub. 526: whether the 0.5% floor applies before the line 14 carryover (today it
       applies to the total; if the floor is above this year's gifts the printed line 13 shows a negative).
 
+61. **2026 label check of the statements and tax-return previews (incl. IRS drafts)** - owner 2026-12-05: "double check labels of all
+    the new statements and new tax return forms for 2026 including the draft versions". DONE (ui 0053f03, be 906ab792): statement
+    captions / aria-labels fixed on 12 screens (W-2 family box 14a/14b and box 12, 1099-OID, 1099-S, 1099-DA, 1095-A/B/C, SSA / RRB
+    year placeholder, K-1 1065); 2026 hover tooltips on ~30 previews; draft stamps removed from 2210-F / 461 / 4835; value swaps fixed
+    on Form 8863 (lines 2/3, 13/14 - in the component) and Schedule C (27a/27b - ScheduleCFormFields). OWNER TO DECIDE (structure):
+    - Form 4868: all 17 boxes on the 2025 layout, 15.7pt low (values one row off) - regenerate the boxes from the 2026 draft.
+    - Form 1040-SR / 1040-SS: HOH and QSS checkboxes missing; 1040-SS draws Single / MFJ boxes twice.
+    - Schedule R: extra box part2_line2_spouse_first_names. Form 1040 line 37 box taller than printed.
+    - Form 5695 attached statement built on the 2025 full form (2026 has 4 carryforward lines).
+    - "DRAFT - DO NOT FILE" letters still on the 8379 / 8828 / 8938 / 8960 / 8990 previews; 8379 tooltips are raw IRS field ids.
+    - Semantic names out of step with printed lines on 8933 / 8959 / 8995 / 8995-A / 8863 (hover fixed only); if the assets are
+      regenerated, revert the 8863 component swap. The 8959 textOverrides key is dead. form-w2.component.ts is an unused old copy.
+    - Non-IRS statements (left unchanged by the owner 2026-12-02): the RRB-1099 reference PDF is a 2016 RRB-1099-R sample; the
+      RRB-1099-R screen numbers its last boxes differently and its placeholder says 2025; SSA-1099 footer missing.
+
 ### 1B. Missing features (not supported today)
 
 18. **Form 3800 credits for the filer's own business** - **DONE 2026-11-25**: Forms 8881 (V565), 6765 / 8826 / 8844 / 8941 (V570),

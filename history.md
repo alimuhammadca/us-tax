@@ -1,3 +1,17 @@
+## 2026-12-05T16:45
+2026 label check of the statements and tax-return previews, IRS drafts included (owner: "double check labels of all the new
+statements and new tax return forms for 2026 including the draft versions").
+- Statements (UI): W-2 / W-2GU / VI / AS box 9, 12, 14a / 14b captions and aria-labels; 1099-OID, 1099-S, 1099-DA notice; 1095-A/B/C;
+  SSA-1099 / RRB-1099 year placeholder; K-1 (1065) typo.
+- Previews (UI): 2026 hover tooltips (new tooltipOverrides input on pure-pdf-preview) on 1040-NR / SR / SS, Schedules B-F, J, 8812 and
+  Forms 2210, 2441, 2555, 3800, 4684, 4797, 4835, 4972, 5329, 5695, 8396, 8824, 8829, 8839, 8853, 8859, 8863, 8933, 8938, 8959, 8960,
+  8990, 8995, 8995-A; draft stamps removed from 2210-F, 461, 4835.
+- Value fixes: Form 8863 lines 2/3 and 13/14 were swapped (component); Schedule C 27a energy-efficient buildings deduction / 27b other
+  expenses were swapped (backend 906ab792 ScheduleCFormFields - the 2026 template's semantic names are reversed).
+- Structure items for the owner: outstanding #61 (Form 4868 boxes on the 2025 layout, 1040-SR / SS missing HOH / QSS boxes, etc.).
+- Verification: related unit tests + UI build green; e2e 49 preview specs (139 passed, 1 skipped) + statement-entry-2026 check (95
+  passed). Backend 906ab792, UI 0053f03 pushed (not deployed).
+
 ## 2026-12-05T15:10
 Outstanding #60 finished (owner: "fix outstanding #60").
 - Qualified tips with occupation code "000" beside a listed code (W-2 box 14b, 1099-NEC box 1c, 1099-MISC box 13b, 1099-K box 1d):

@@ -60,11 +60,11 @@ the remaining items keep their numbers.
 49. **Schedule J still figures the current year as 2025** - **DONE 2026-12-04** (e9df9ee1, V630). ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
     base years are 2023-2025 and its current year 2026 (thresholds row 2026: 0% 49,450 / 98,900 / 66,200; 32% start 201,775 /
     403,550 / 201,750; 20% 545,500 / 306,850 / 613,700 / 579,600; 2025 rate schedules for the base year).
-50. **Form 8959 model still in 2025 line numbers (feeder round)** - Schedule 2 lines 11 / 17b and the Schedule 8812 line 21
+50. **Form 8959 model still in 2025 line numbers (feeder round)** - **DONE 2026-12-05** (renumbering round fedb6401, V638: lines 8-11 RRTA, 12, 13-18 SE). - Schedule 2 lines 11 / 17b and the Schedule 8812 line 21
     worksheet read it by meaning, so the amounts are right; renumber with the 2026 Form 8959.
 51. **Form 5695 screen still asks for 2026 costs** - **DONE 2026-12-04** (ui 83ed59c: carryforward only). - they earn no credit (P.L. 119-21); reduce the screen to the 2025 carryforward
     (the 2026 Form 5695 is four lines) when the feeder round reaches it.
-52. **Schedule A line 17 "other" lump** - otherAllowedItemizedDeductions (bond premium, contingent-payment debt, unrecovered pension)
+52. **Schedule A line 17 "other" lump** - **DONE 2026-12-05** (d8e38392, V641: 17a-17j / 17z each on its own line; see #60). - otherAllowedItemizedDeductions (bond premium, contingent-payment debt, unrecovered pension)
     shows only in 17z; give each its own 17f / 17g / 17i field.
 53. **Feeder-form texts still say 2025 / 2024** - **DONE 2026-12-04** (feeder round, history 2026-12-04T19:00). - the year sweep (a24aca49) covered the 1040 / Schedule 1, A, 1-A, 8812 code;
     Forms 5329, 8582, 6252, 8912, 8938, K-1 codes and the other feeder forms are the next round.
@@ -85,7 +85,7 @@ the remaining items keep their numbers.
       needed - household-employees-screen pins CA 1.2% meanwhile.
     - Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01
       child 14 at the end of 2026 - check the age used for the Form 2441 under-13 test.
-    - The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
+    - DONE (d8e38392: key rothConversionsLastFiveYears). The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
     - DONE (feeder round). Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
     - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
       prebuilt-tax.us.1040 schema targeted is 2024-11-30 - 2025 layout DONE (aabcfbd1: Azure returns tax.us.1040.2025 with renamed fields - first names, dependents, 11a/11b, 12e, 27a, Apt. no. on the street line - parser reads both).
@@ -123,6 +123,25 @@ the remaining items keep their numbers.
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.
+
+60. **Left from the 2026-12-05 renumbering / statements round (decide)** - agents' recommendations in brackets:
+    - Schedule A line 17: an "other itemized deduction" with no line chosen raises SCHEDULE_A_OTHER_ITEMIZED_LINE_REQUIRED
+      (blocking, overrideable) and needs the new input pf_standard_deductions.other_itemized_deductions_line - confirm the new
+      field and that the flag should block. [keep]
+    - W-2 qualified tips: Schedule 1-A reads box 12 code TP only, or falls back to box 7 when no code TP? [code TP only, box 7
+      advisory]; retire the old W2Box14Answers inputs now that box 14b carries the occupation code [retire]; box 14b code counts as
+      the tipped-occupation confirmation [yes].
+    - 1099-R box 7c (Trump account / new 2026 checkbox): routed to Form 1040 lines 4a/4b, not Form 8606 [keep].
+    - Form 982 QPRI: exclusion after 2025 only with a written arrangement made before 2026 - add a yes/no field instead of the
+      advisory flag FORM_982_QPRI_2026_WRITTEN_ARRANGEMENT [add field]; section 108(f)(5) student-loan discharge exclusion expired
+      after 2025 - check the app no longer excludes 2026 discharges [check].
+    - 1099-DA: box 1g vs box 2 for proceeds - confirm which reaches Form 8949 [box 1g per 2026 instructions].
+    - 1099-MISC: drop the golden parachute columns (box moved off Copy B) [drop, after a data check].
+    - Form 8919 tips on Schedule 1-A line 4 [include, per 2026 Schedule 1-A instructions].
+    - Statements: retire the old combined address fields once every reader uses the split fields (now read split first, combined
+      as fallback) [retire later].
+    - Not done: Form 4562-B (new 2026) not built; Form 4835 vehicle-loan-interest line not checked; YAML intake specs
+      (C:/us-tax/yamls) not updated for the renamed lines.
 
 ### 1B. Missing features (not supported today)
 

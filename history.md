@@ -1,3 +1,16 @@
+## 2026-12-05T01:00
+TY2026 line renumbering (#2), smaller items (#3) and statements logic round (#4) (owner: "work on #2", "then #3 and #4").
+- Renumbering (fedb6401 V638, 038cb0d3 V639, 7d3daeb1 V640; ui 4f029f0): Form 8959 (lines 8-11 RRTA, 12, 13-18 SE), Form 8995
+  lines 15-17, 8995-A lines 39-41, Form 4797 2026 numbering, Form 8990 lines 1-41 (new 21, 32-35), Form 5695 four lines (old
+  cost table dropped), Schedule C 16b / Schedule F 21b / Schedule E 13a vehicle loan interest, Form 5329 Part XI preview boxes.
+- Smaller items (d8e38392 V641): Schedule A line 17 items each on their own line (17a-17j, 17z) with a line picker and flag
+  SCHEDULE_A_OTHER_ITEMIZED_LINE_REQUIRED; Roth key rothConversionsLastFiveYears; unused Form 2210 rate constants removed.
+- Statements (merges 343458df, ef5b5cf2, ea4a58d8, 835c1e0f; ui 9f276f2 / 8a829d3 / 0520f12 / e294c08): W-2 box 14b occupation
+  code 000 (flags W2_BOX14B_TIPS_NOT_QUALIFIED / _PARTLY_QUALIFIED), W-2G address save fix; 1099-S box 2a = 2b + 2c, 1099-B
+  payer name, Form 982 QPRI written-arrangement flag; 1099-R box 7c upload, box 7a/7b texts; 1099-NEC / MISC / K tip occupation
+  code 000, split address fields read first (combined fallback), $2,000 threshold texts.
+- Verification: unit suite green; renumbering e2e 444 passed; statements e2e 52 specs: 193 passed (on-demand probes skipped), then the statement-entry-2026 and statement-every-box-saves probes: 145 passed (Azure upload probe not run). Decisions in outstanding #60.
+
 ## 2026-12-04T21:00
 TY2026 feeder-form round (owner: "start the feeder-form round") - the forms that feed Form 1040 / Schedules 1, 2, 3, A against
 their 2026 instructions (drafts where no final; law + RE-CHECK where only 2025 editions exist). Five review groups, merged on main.

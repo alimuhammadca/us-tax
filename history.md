@@ -1,3 +1,14 @@
+## 2026-12-05T14:00
+UI texts moved to the 2026 IRS forms (owner: "fix the UI texts. Do not count on YAML. Your reference should be IRS instructions and
+forms"; no 2026 edition -> the 2025 one applies until the IRS publishes 2026).
+- UI (bc34d32, merges of tx-j / tx-k / tx-l, b84826d): Form 8396 carryforward years 2023-2025; Schedule 2 lines (Form 8919 16b, HSA
+  13c / 13d, section 453A 8, Form 8611 9, Form 8828 13b, other taxes 13a-13n, PFIC 19a / 19b, Schedule H 17a, Form 4255 10); Form 1040
+  24a / 11a / 12e (prior-year 2025 references 11a / 7a / 27a); Schedule A casualty line 16, charity 11-15, other itemized 17 / 17d /
+  17f / 17j; RRTA W-2 box 14a; 2026 SALT cap figures in the Form 8960 help.
+- Backend messages (59b6a1ee): Form 5329 -> Schedule 2 line 5, section 453A -> line 8, 409A -> line 13h, retired Other tax items
+  lines, Form 1040 11a / 7a.
+- Verification: related unit tests + UI build green; e2e 20 screen specs 70 passed. Pushed (not deployed).
+
 ## 2026-12-05T13:00
 TY2026 outstanding #58 / #60 round (owner: "ok start with #58 and #60"; build only what a 2026 IRS text settles).
 - Schedule 1-A line 4 per employer (013a55e4, V644; ui c9c98aa): rows 4a-4e columns (i)-(v) filled, line 5 = sum of the larger of

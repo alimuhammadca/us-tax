@@ -151,9 +151,14 @@ the remaining items keep their numbers.
       those tips on line 4"). OPEN: a W-2 with box 14b showing a non-tipped code beside a tipped one - the whole code TP counts (no
       input for the qualified part; W2_BOX14B_TIPS_PARTLY_QUALIFIED asks for a corrected W-2). Stale review note annotated.
       DONE: YAML intake specs (C:/us-tax/yamls, 93 files) moved to 2026 years, amounts, lines and fields.
-      UI texts still behind 2026 (found by the YAML sweep): Form 8396 screen "2022 / 2023 / 2024 credit" (2026: 2023-2025); line-16
-      screen uses 2025 Schedule 2 line numbers; casualty section titled "line 15" (2026 Schedule A line 16); RRTA label "W-2 box 14"
-      (2026 box 14a); Schedule 1-A preview / model 2025 line numbers - check each against the 2026 forms.
+      DONE 2026-12-05 (ui b84826d, be 59b6a1ee): UI texts checked against the 2026 forms - Form 8396 carryforward years, Schedule 2
+      (8919 -> 16b, HSA 13c/13d, 453A 8, LIHC 9, 8828 13b, other-tax lines 13a-13n / 19a-19b, household 17a), Form 1040 (24a, 11a,
+      12e, prior-year 2025 11a / 7a / 27a), Schedule A (casualty 16, charity 11-15, other 17 / 17d / 17f / 17j), W-2 RRTA box 14a,
+      and the matching backend messages. Schedule 1-A / 1040 / Schedule 2 / 3 / A previews already print the 2026 forms.
+      OPEN: Schedule A preview printed line 13 (Charitable Contribution Limitation Worksheet line 6) never filled, and the carryover
+      on printed line 14 (field line13_charitable_carryover_from_prior_year) is always blank. Preview hover tooltips on Schedules
+      2 / 3 come from field-map names in the old numbering (e.g. 13a hovers "Line17a"). The 2025 prior-year tax worksheet doesn't ask
+      for 2025 line 30 (refundable adoption credit).
 
 ### 1B. Missing features (not supported today)
 

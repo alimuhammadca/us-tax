@@ -4,7 +4,7 @@ Deployed latest code to production (Azure, via the manual GitHub Actions workflo
   100% traffic, image ustax-be:c21abe4; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
 - Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47530487400 on c77235c - live at https://www.taxbeans.com
   (bundle main-FGRD26N2.js).
-- Prod Postgres pg-ustax-9u14g NOT stopped: the stop command was refused by the session's permission check; left running for the owner.
+- Prod Postgres pg-ustax-9u14g: state Stopped (confirmed after the deploy at the owner's request).
 
 ## 2026-12-05T08:30
 TY2026 follow-up round (owner: "go ahead with your recommendations" - 2026 IRS instructions, no statement / tax-return form

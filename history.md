@@ -1,3 +1,20 @@
+## 2026-12-05T08:30
+TY2026 follow-up round (owner: "go ahead with your recommendations" - 2026 IRS instructions, no statement / tax-return form
+structure change, skip what needs a decision). See outstanding #60.
+- No change needed (verified against 2026 texts): Schedule A line 17 picker; Form 982 QPRI flag (blocking, overrideable for a
+  pre-2026 written arrangement, i982 line 1e); section 108(f)(5) (no student-loan exclusion in the app); 1099-DA box 2 decides
+  Form 8949 box G/J vs H/K (i8949 2026).
+- Schedule 1-A tips (937a447c, V642; ui 902bc47): W-2 tips come from box 12 code TP only (no box 7 fallback), advisory
+  W2_BOX7_TIPS_WITHOUT_CODE_TP; the W-2 box 14 questions, W2Box14Answers and pf_additional_deductions_w2_box14 removed; Form 8919
+  firm tips (1099-NEC box 1b / MISC box 13a) reach line 4 (Form8919Tips). Tests Schedule1A2026W2TipSourcesTest (6).
+- Trump account / MISC / Form 4835 (0cdfeda4, V643; ui 10c63f3): 1099-R box 7c Trump account goes to lines 4a/4b from box 2a,
+  never Form 8606 (TrumpAccountIra, TrumpAccountIraTest 5); 1099-MISC excess golden parachute columns dropped (1099-NEC box 3);
+  Form 4835 line 19b vehicle loan interest on the Farm rental screen (Form4835VehicleLoanInterestTest 3) with flag
+  CAR_LOAN_INTEREST_MAY_BE_ON_FORM_4835.
+- Skipped (needs a decision): retire combined statement address fields, Form 4562-B, YAML intake specs; plus the open points in #60.
+- Verification: unit suite green, UI build green; e2e 22 related specs 218 passed, statement-every-box-saves probe 50 passed.
+  Backend c21abe49, UI c77235c pushed.
+
 ## 2026-12-05T01:00
 TY2026 line renumbering (#2), smaller items (#3) and statements logic round (#4) (owner: "work on #2", "then #3 and #4").
 - Renumbering (fedb6401 V638, 038cb0d3 V639, 7d3daeb1 V640; ui 4f029f0): Form 8959 (lines 8-11 RRTA, 12, 13-18 SE), Form 8995

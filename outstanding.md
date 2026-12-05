@@ -124,24 +124,27 @@ the remaining items keep their numbers.
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.
 
-60. **Left from the 2026-12-05 renumbering / statements round (decide)** - agents' recommendations in brackets:
-    - Schedule A line 17: an "other itemized deduction" with no line chosen raises SCHEDULE_A_OTHER_ITEMIZED_LINE_REQUIRED
-      (blocking, overrideable) and needs the new input pf_standard_deductions.other_itemized_deductions_line - confirm the new
-      field and that the flag should block. [keep]
-    - W-2 qualified tips: Schedule 1-A reads box 12 code TP only, or falls back to box 7 when no code TP? [code TP only, box 7
-      advisory]; retire the old W2Box14Answers inputs now that box 14b carries the occupation code [retire]; box 14b code counts as
-      the tipped-occupation confirmation [yes].
-    - 1099-R box 7c (Trump account / new 2026 checkbox): routed to Form 1040 lines 4a/4b, not Form 8606 [keep].
-    - Form 982 QPRI: exclusion after 2025 only with a written arrangement made before 2026 - add a yes/no field instead of the
-      advisory flag FORM_982_QPRI_2026_WRITTEN_ARRANGEMENT [add field]; section 108(f)(5) student-loan discharge exclusion expired
-      after 2025 - check the app no longer excludes 2026 discharges [check].
-    - 1099-DA: box 1g vs box 2 for proceeds - confirm which reaches Form 8949 [box 1g per 2026 instructions].
-    - 1099-MISC: drop the golden parachute columns (box moved off Copy B) [drop, after a data check].
-    - Form 8919 tips on Schedule 1-A line 4 [include, per 2026 Schedule 1-A instructions].
-    - Statements: retire the old combined address fields once every reader uses the split fields (now read split first, combined
-      as fallback) [retire later].
-    - Not done: Form 4562-B (new 2026) not built; Form 4835 vehicle-loan-interest line not checked; YAML intake specs
-      (C:/us-tax/yamls) not updated for the renamed lines.
+60. **Left from the 2026-12-05 renumbering / statements round** - owner 2026-12-05: "go ahead with your recommendations"
+    (2026 IRS instructions; no structure change to statement or tax-return forms; skip what really needs a decision):
+    - KEPT (no change): Schedule A line 17 picker + SCHEDULE_A_OTHER_ITEMIZED_LINE_REQUIRED (personal-form input).
+    - KEPT (no change): Form 982 QPRI - FORM_982_QPRI_2026_WRITTEN_ARRANGEMENT is blocking and overrideable only when a written
+      arrangement made before 2026 covers the discharge (i982 2026, line 1e) - no new field needed.
+    - NO CHANGE: section 108(f)(5) student-loan discharges - the app has no student-loan exclusion, so nothing excludes 2026 ones.
+    - KEPT (no change): 1099-DA - box 2 decides Form 8949 box G/J vs H/K (i8949 2026: "If your statement shows cost or other basis
+      but indicates it wasn't reported to the IRS (for example, if ... box 2 on Form 1099-DA isn't checked), see Box B or Box H").
+    - DONE (937a447c, V642; ui 902bc47): W-2 tips from box 12 code TP only (no box 7 fallback; Schedule 1-A line 4 column (iii));
+      advisory W2_BOX7_TIPS_WITHOUT_CODE_TP; W2Box14Answers + pf_additional_deductions_w2_box14 retired (2026 names only code TP /
+      TT); Form 8919 workers' 1099-NEC box 1b / MISC box 13a tips (payer = the 8919 firm) on line 4 (Form8919Tips).
+    - DONE (0cdfeda4, V643; ui 10c63f3): 1099-R box 7c Trump account on lines 4a/4b (box 2a), never Form 8606 (TrumpAccountIra);
+      1099-MISC golden parachute columns dropped (1099-NEC box 3 only); Form 4835 line 19b vehicle loan interest (Farm rental
+      screen) + CAR_LOAN_INTEREST_MAY_BE_ON_FORM_4835.
+    - SKIPPED (needs a decision): retire the old combined statement address fields; build Form 4562-B (new 2026 form); update
+      the YAML intake specs (C:/us-tax/yamls) to the 2026 line names.
+    - OPEN (needs the owner): a Forms 4070 tip total typed on Additional deductions still replaces the W-2 code TP total (2025
+      workaround; no 2026 text found supporting it). Trump account cases the 2026 texts don't settle - QCD from a Trump account,
+      line 4c for a rollover to an ABLE account, the Form 5329 Part IX RMD check, Form 8880 for an inherited account - keep today's
+      IRA behaviour. Form 8919 tips are in the Schedule 1-A line 4 total with no per-firm row on the preview.
+      scripts/ty2026/logic-review/review-lines-10-15.md still mentions W2Box14Answers (stale note).
 
 ### 1B. Missing features (not supported today)
 

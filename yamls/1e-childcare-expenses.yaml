@@ -213,14 +213,15 @@ childcareExpenses:
           readOnly: true
           label: Line 6 — Smallest of lines 3, 4, or 5
 
-        # Line 7: AGI (Form 1040 line 11).
+        # Line 7: AGI (Form 1040 line 11b).
         - name: line7AGI
           type: amount
           computed: true
           readOnly: true
           label: Line 7 — Adjusted gross income (AGI)
 
-        # Line 8: applicable percentage (derived from AGI table).
+        # Line 8: applicable percentage (derived from AGI table; 2026: 50% down to 35% by $2,000 steps over $15,000 AGI, then down to 20% over
+        # $75,000 / $150,000 MFJ - P.L. 119-21).
         - name: line8ApplicablePercentage
           type: decimal
           computed: true
@@ -249,43 +250,43 @@ childcareExpenses:
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: 2024 Form 2441, line 3
-          help: Copy from your 2024 Form 2441, line 3 (Worksheet A line 1).
+          label: 2025 Form 2441, line 3
+          help: Copy from your 2025 Form 2441, line 3 (Worksheet A line 1).
         - name: prior2024Form2441Line6
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: 2024 Form 2441, line 6
-          help: Copy from your 2024 Form 2441, line 6 (Worksheet A line 9).
+          label: 2025 Form 2441, line 6
+          help: Copy from your 2025 Form 2441, line 6 (Worksheet A line 9).
         - name: prior2024DeductedExcludedBenefits
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: 2024 dependent care benefits excluded/deducted (2024 Form 2441 lines 24 + 25)
-          help: Worksheet A line 5. Enter 0 if you had no 2024 employer dependent care benefits.
+          label: 2025 dependent care benefits excluded/deducted (2025 Form 2441 lines 24 + 25)
+          help: Worksheet A line 5. Enter 0 if you had no 2025 employer dependent care benefits.
         - name: prior2024QualifyingPersonCount
           type: integer
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: Number of qualifying persons in 2024
+          label: Number of qualifying persons in 2025
           help: Selects the $3,000 (one) vs $6,000 (two or more) per-year ceiling on Worksheet A line 4.
         - name: prior2024TaxpayerEarnedIncome
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: Your 2024 earned income
-          help: Worksheet A line 7 (compared with your spouse's 2024 earned income on a joint return).
+          label: Your 2025 earned income
+          help: Worksheet A line 7 (compared with your spouse's 2025 earned income on a joint return).
         - name: prior2024SpouseEarnedIncome
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: Your spouse's 2024 earned income (joint returns only)
-          help: Worksheet A line 7 — the smaller of your and your spouse's 2024 earned income is used.
+          label: Your spouse's 2025 earned income (joint returns only)
+          help: Worksheet A line 7 — the smaller of your and your spouse's 2025 earned income is used.
         - name: prior2024Agi
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
-          label: 2024 adjusted gross income (2024 Form 1040, line 11)
+          label: 2025 adjusted gross income (2025 Form 1040, line 11a)
           help: Worksheet A line 11 — drives the applicable-percentage decimal (35% at ≤$15k down to 20% over $43k).
 
         # Line 9b: computed from Worksheet A; otherwise 0.
@@ -378,7 +379,7 @@ childcareExpenses:
           required: false
           label: Additional earned income (spouse, non-W-2, MFJ only)
 
-        # Plan maximum excludable: employer plan document may cap the exclusion below the $5,000 statutory limit.
+        # Plan maximum excludable: employer plan document may cap the exclusion below the $7,500 statutory limit (2026; $5,000 before).
         - name: planMaxExcludable
           type: amount
           required: false
@@ -427,7 +428,7 @@ childcareExpenses:
           readOnly: true
           label: Line 20 — Smallest of lines 17, 18, or 19
 
-        # Line 21: min(statutory cap, planMaxExcludable) — $5,000 or $2,500 if MFS (unless separation exception).
+        # Line 21: min(statutory cap, planMaxExcludable) — $7,500 or $3,750 if MFS for 2026 (P.L. 119-21; unless separation exception).
         - name: line21PlanLimit
           type: amount
           computed: true

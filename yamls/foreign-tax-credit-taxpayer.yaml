@@ -214,7 +214,7 @@ sections:
         placeholder: 0.00
         help: >
           Enter unused foreign tax credit from prior years that is eligible to be carried
-          forward to 2025.
+          forward to 2026.
 
       - name: priorYearCarryoverOriginYear
         type: number
@@ -225,10 +225,10 @@ sections:
       - name: priorYearExcessLimit
         type: currency
         required: false
-        label: 2024 excess limit for this category (if that return wasn't prepared here)
+        label: 2025 excess limit for this category (if that return wasn't prepared here)
         help: >
           Last year's Form 1116 line 21 less line 14 for this category. This year's unused foreign tax goes back to it first
-          (IRC 904(c); Pub. 514) and only the rest carries forward; claiming it means amending 2024 (Form 1040-X). Blank = read from
+          (IRC 904(c); Pub. 514) and only the rest carries forward; claiming it means amending 2025 (Form 1040-X). Blank = read from
           last year's return here, if any; added for the category's sources.
 
   - name: amtForeignTaxCredit

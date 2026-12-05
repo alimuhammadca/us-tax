@@ -13,7 +13,7 @@ sections:
       - name: hasHsaActivity
         type: boolean
         required: true
-        label: "Did you have an HSA (contributions or distributions) in 2025?"
+        label: "Did you have an HSA (contributions or distributions) in 2026?"
 
   - name: partIContributions
     title: "Part I - HSA contributions and deduction"
@@ -23,17 +23,17 @@ sections:
       - name: coverageType
         type: select
         required: false
-        label: "HDHP coverage during 2025"
+        label: "HDHP coverage during 2026"
         options: ["self-only", "family"]
       - name: eligibleAllTwelveMonths
         type: boolean
         required: false
-        label: "Were you an eligible individual with this coverage for all 12 months of 2025?"
+        label: "Were you an eligible individual with this coverage for all 12 months of 2026?"
       - name: coverageTypeChanged
         type: boolean
         required: false
         showIf: eligibleAllTwelveMonths == true
-        label: "Did the coverage change between self-only and family during 2025?"
+        label: "Did the coverage change between self-only and family during 2026?"
         note: "V531 (owner-approved 2026-11-19), i8889 line 3 rule 4: Yes shows the monthly chart; line 3 = the greater of the December 1
           coverage's limit and the chart total (Wave2FieldsW5.monthlyLine3)."
       - name: monthsEligibleCount
@@ -44,7 +44,7 @@ sections:
       - name: lastMonthRuleApplies
         type: boolean
         required: false
-        label: "Last-month rule (eligible on December 1, 2025)?"
+        label: "Last-month rule (eligible on December 1, 2026)?"
       - name: contributionsMadeLine2
         type: number
         required: false
@@ -68,7 +68,7 @@ sections:
       - name: hsaExcessWithdrawnByDueDate
         type: boolean
         required: false
-        label: "Did you take any excess contribution back out before your return was due (April 15, 2026)?"
+        label: "Did you take any excess contribution back out before your return was due (April 15, 2027)?"
         showIf: "has an HSA contribution"
       - name: hsaExcessWithdrawnAmount
         type: number
@@ -78,12 +78,12 @@ sections:
       - name: priorYearExcessHsaContributionCarryforward
         type: number
         required: false
-        label: "Excess HSA contributions carried over from a prior year (2024 Form 5329, line 48)"
+        label: "Excess HSA contributions carried over from a prior year (2025 Form 5329, line 48)"
       - name: yearEndHsaValue
         type: number
         required: false
         label: "Year-end HSA value (fair market value on Dec 31)"
-        carryNote: "Batch D (2026-11-28): when blank, box 5 + box 3 of the person's Forms 5498-SA with the HSA box checked (Form 5329 line 49: value on Dec 31 including 2025 contributions made in 2026). A typed amount wins."
+        carryNote: "Batch D (2026-11-28): when blank, box 5 + box 3 of the person's Forms 5498-SA with the HSA box checked (Form 5329 line 49: value on Dec 31 including 2026 contributions made in 2027). A typed amount wins."
 
   - name: partIIDistributions
     title: "Part II - HSA distributions"
@@ -119,11 +119,11 @@ sections:
       - name: usedLastMonthRuleForPriorYear
         type: boolean
         required: false
-        label: "Did you use the HSA last-month rule for the prior year (2024)?"
+        label: "Did you use the HSA last-month rule for the prior year (2025)?"
       - name: failedLastMonthRuleTestingPeriod
         type: boolean
         required: false
-        label: "Did you stop being HSA-eligible at any time in 2025 (failing the testing period)?"
+        label: "Did you stop being HSA-eligible at any time in 2026 (failing the testing period)?"
         showIf: "usedLastMonthRuleForPriorYear == true"
       - name: lastMonthRuleFailureIncomeLine18
         type: number

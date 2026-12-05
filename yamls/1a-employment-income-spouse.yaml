@@ -56,7 +56,7 @@ sections:
       - name: isChapter11Debtor
         type: boolean
         required: false
-        label: "Was your spouse a debtor in a chapter 11 bankruptcy case during 2025?"
+        label: "Was your spouse a debtor in a chapter 11 bankruptcy case during 2026?"
       - name: chapter11PetitionDate
         type: date
         required: false

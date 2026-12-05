@@ -20,7 +20,7 @@ sections:
       - name: hasBusinessIncome
         type: boolean
         required: true
-        label: Did your spouse operate a sole-proprietor business or profession in 2025?
+        label: Did your spouse operate a sole-proprietor business or profession in 2026?
         help: Select Yes if your spouse had self-employment income reported on Schedule C (freelance, gig, consulting, a shop, etc.).
 
   - name: business
@@ -81,7 +81,7 @@ sections:
       - name: materiallyParticipated
         type: boolean
         required: true
-        label: Did your spouse materially participate in this business in 2025? (line G)
+        label: Did your spouse materially participate in this business in 2026? (line G)
         help: Material participation makes the profit or loss nonpassive (fully deductible).
       - name: communityPct
         type: percent
@@ -92,11 +92,11 @@ sections:
       - name: startedOrAcquiredThisYear
         type: boolean
         required: false
-        label: Did your spouse start or acquire this business during 2025? (line H)
+        label: Did your spouse start or acquire this business during 2026? (line H)
       - name: requiredToFile1099s
         type: boolean
         required: false
-        label: Did your spouse make payments in 2025 that required filing Form(s) 1099? (line I)
+        label: Did your spouse make payments in 2026 that required filing Form(s) 1099? (line I)
       - name: filed1099s
         type: boolean
         required: false
@@ -120,7 +120,7 @@ sections:
         required: false
         label: Your Forms 1099-NEC show more than the gross receipts - explain the difference (line 1 statement)
         showIf: "Forms 1099-NEC box 1 total > gross receipts of all this person's businesses"
-        help: 2025 Schedule C instructions, line 1 - attach a statement explaining the difference. The return lists the text as the statement to attach.
+        help: 2026 Schedule C instructions, line 1 - attach a statement explaining the difference. The return lists the text as the statement to attach.
       - name: returnsAndAllowances
         type: amount
         required: false
@@ -134,7 +134,7 @@ sections:
       - name: accountingMethodChanged   # V581
         type: boolean
         required: false
-        label: Did this business change its accounting method (Form 3115) in 2025 or the 3 years before?
+        label: Did this business change its accounting method (Form 3115) in 2026 or the 3 years before?
       - name: section481aNetAdjustment   # #121 (2026-11-29, V596) - replaces section481aAdjustment
         type: amount
         signed: true
@@ -146,7 +146,7 @@ sections:
         type: choice
         required: false
         label: Year of change
-        options: [2025, 2024, 2023, 2022]
+        options: [2026, 2025, 2024, 2023]
         showIf: "accountingMethodChanged == true"
       - name: section481aDeMinimisElection   # #121
         type: boolean
@@ -157,7 +157,7 @@ sections:
       - name: section481aBusinessCeased   # #121
         type: boolean
         required: false
-        label: Did this business stop operating in 2025?
+        label: Did this business stop operating in 2026?
         showIf: "accountingMethodChanged == true && !(section481aNetAdjustment < 0)"
         help: The rest of a positive adjustment is taken this year (Rev. Proc. 2015-13 sec. 7.03(4)(a)).
 
@@ -408,14 +408,14 @@ sections:
       - name: priorYearUnallowedPassiveLoss   # V581
         type: amount
         required: false
-        label: Passive loss from this business not allowed in 2024 (Form 8582)
+        label: Passive loss from this business not allowed in 2025 (Form 8582)
         showIf: "materiallyParticipated == false"
-        help: Line 31 - joins this year's passive losses; what passive income doesn't absorb carries to 2026.
+        help: Line 31 - joins this year's passive losses; what passive income doesn't absorb carries to 2027.
       - name: deMinimisSafeHarbor   # V581
         type: boolean
         required: false
         label: Write off items costing $2,500 or less at once instead of depreciating them (de minimis safe harbor)?
-        help: Part V - the 2025 items on Depreciable assets at or under the limit (not buildings or land) are deducted as "De minimis safe harbor (Reg. 1.263(a)-1(f))" and not depreciated.
+        help: Part V - the 2026 items on Depreciable assets at or under the limit (not buildings or land) are deducted as "De minimis safe harbor (Reg. 1.263(a)-1(f))" and not depreciated.
       - name: deMinimisApplicableFinancialStatement   # V581
         type: boolean
         required: false
@@ -454,6 +454,11 @@ sections:
         type: number
         required: false
         label: Business miles (line 44a)
+      - name: businessMilesJulyToDecember
+        type: number
+        required: false
+        label: Business miles driven July 1 - December 31, 2026
+        help: "V634 (TY2026): of the business miles, those driven July 1 - December 31, 2026 - taken at 76 cents a mile, the rest at 72.5 cents (StandardMileage; blank = every mile at 72.5 cents)."
       - name: commutingMiles
         type: number
         required: false
@@ -490,7 +495,7 @@ sections:
         type: boolean
         required: false
         label: Was the standard mileage rate used in the first year this vehicle was used in the business?
-        showIf: "leased != true and placed in service before 2025"
+        showIf: "leased != true and placed in service before 2026"
         help: Pub. 463 ch. 4 - the rate must be chosen in an owned car's first year; No (or a leased car without the rate for the whole lease) blocks the rate.
 
   - name: otherExpenses

@@ -12,7 +12,7 @@ instructions:
   - At least one SSA-1099 or RRB-1099 statement must be uploaded before continue.
   - This taxpayer form owns return-level line 6c election and line 6d facts to avoid spouse conflicts.
   - Supplemental Security Income (SSI) is not taxable and not on Form SSA-1099; nothing is asked about it (owner 2026-11-05).
-  - A Form SSA-1099 with the year at the top left blank is taken as the tax year (2025); advisory SSA_1099_YEAR_BLANK asks the user to enter it (owner 2026-11-22).
+  - A Form SSA-1099 with the year at the top left blank is taken as the tax year (2026); advisory SSA_1099_YEAR_BLANK asks the user to enter it (owner 2026-11-22).
   - The DUPLICATE checkbox of Form RRB-1099 is not saved (V560); two RRB-1099s with the same amounts for one person raise advisory RRB_STATEMENT_ENTERED_TWICE (owner 2026-11-22).
   - "Self-employment income isn't entered here; it goes on Business income (Schedule C) or Farm income (Schedule F)."
 sections:
@@ -85,7 +85,7 @@ sections:
       - name: livedWithSpouseAnyTimeDuringTaxYear
         type: boolean
         required: false
-        label: Did you live with your spouse at any time in 2025?
+        label: Did you live with your spouse at any time in 2026?
         help: Select Yes for any cohabitation during the tax year. This affects worksheet branching.
       - name: livedApartFromSpouseEntireTaxYear
         type: boolean
@@ -224,19 +224,19 @@ sections:
       - name: ssRepaidPriorYearBenefits
         type: amount
         required: false
-        label: "2024 Social Security benefits (net, 2024 SSA-1099 box 5)"
+        label: "2025 Social Security benefits (net, 2025 SSA-1099 box 5)"
       - name: ssRepaidPriorYearTaxableBenefits
         type: amount
         required: false
-        label: 2024 taxable Social Security (2024 Form 1040 line 6b)
+        label: 2025 taxable Social Security (2025 Form 1040 line 6b)
       - name: ssRepaidPriorYearTaxableIncome
         type: amount
         required: false
-        label: 2024 taxable income (2024 Form 1040 line 15)
+        label: 2025 taxable income (2025 Form 1040 line 15)
       - name: ssRepaidPriorYearFilingStatus
         type: select
         required: false
-        label: 2024 filing status
+        label: 2025 filing status
         options: [Single, Married filing jointly, Married filing separately, Head of household, Qualifying surviving spouse]
 
   - name: ssdiTerroristAttack
@@ -260,7 +260,7 @@ sections:
       - name: receivedCanadaGermanySocialSecurity
         type: boolean
         required: false
-        label: "Did you get social security benefits from Canada or Germany in 2025?"
+        label: "Did you get social security benefits from Canada or Germany in 2026?"
       - name: canadaGermanySocialSecurityCountry
         type: choice
         required: false
@@ -271,8 +271,8 @@ sections:
         type: amount
         required: false
         showIf: receivedCanadaGermanySocialSecurity == true
-        label: "2025 benefits after repayments, in Canadian dollars or euros"
-        help: Converted at the IRS 2025 yearly average rate (CAD 1.398, EUR 0.886).
+        label: "2026 benefits after repayments, in Canadian dollars or euros"
+        help: Converted at the IRS yearly average rate - the app's table (Form1116YearlyRate) still holds the 2025 rates (CAD 1.398, EUR 0.886) until the 2026 rates are published.
       - name: canadaGermanySocialSecurityAmount
         type: amount
         required: false
@@ -289,7 +289,7 @@ sections:
       - name: usCitizenLivingInTreatyCountry
         type: boolean
         required: false
-        label: "Are you a U.S. citizen who lived outside the United States in 2025?"
+        label: "Are you a U.S. citizen who lived outside the United States in 2026?"
       - name: treatyResidenceCountry
         type: choice
         required: false
@@ -305,7 +305,7 @@ sections:
         type: boolean
         required: false
         showIf: usCitizenLivingInTreatyCountry == true
-        label: "Did you live there all of 2025?"
+        label: "Did you live there all of 2026?"
       - name: treatyExemptBenefitsAmount
         type: amount
         required: false

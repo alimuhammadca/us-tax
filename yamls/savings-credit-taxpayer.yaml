@@ -26,10 +26,10 @@ sections:
       - name: hasSavingsCredit
         type: boolean
         required: true
-        label: Did you contribute to an IRA, ABLE account, or employer retirement plan in 2025?
+        label: Did you contribute to an IRA, ABLE account, or employer retirement plan in 2026?
         help: >
           Select Yes if you contributed to a traditional IRA, Roth IRA, ABLE account,
-          401(k), 403(b), 457(b), SEP, SIMPLE, TSP, or other qualified employer plan in 2025.
+          401(k), 403(b), 457(b), SEP, SIMPLE, TSP, or other qualified employer plan in 2026.
 
   - name: disqualifiers
     title: Eligibility check
@@ -43,7 +43,7 @@ sections:
         type: boolean
         required: false
         label: >
-          Were you a full-time student during any part of 5 or more calendar months of 2025?
+          Were you a full-time student during any part of 5 or more calendar months of 2026?
         help: >
           Full-time student means enrolled full-time at a school (including technical,
           trade, or mechanical schools). Does not include on-the-job training, correspondence
@@ -53,31 +53,36 @@ sections:
     multiplicity: single
     showIf: hasSavingsCredit == true
     instructions:
-      - Enter your 2025 IRA, ABLE, and employer plan contributions.
+      - Enter your 2026 IRA, ABLE, and employer plan contributions.
       - Do not include rollovers, conversions, or returned contributions.
-      - Enter distributions you received after December 31, 2022 and before the due date
-        (including extensions) of your 2025 return from any qualified retirement account.
+      - Enter distributions you received after December 31, 2023 and before the due date
+        (including extensions) of your 2026 return from any qualified retirement account.
       - If filing MFJ, also enter your spouse's distributions here — the IRS requires
         both spouses' distributions in both columns on a joint return.
     fields:
       - name: distributions2023
         type: amount
         required: false
-        label: "Own distributions in 2023 (V458)"
+        label: "Own distributions in 2024 (V458)"
       - name: distributions2024
         type: amount
         required: false
-        label: "Own distributions in 2024 (V458)"
+        label: "Own distributions in 2025 (V458)"
+      - name: distributions2026ThroughDueDate
+        type: amount
+        required: false
+        label: "Own distributions in 2027, before the return is filed (V458)"
+        help: "Year slots (TY2026): the keys keep their 2025-era names - distributions2023 = the tax year less 2 (2024), distributions2024 = the tax year less 1 (2025), distributions2026ThroughDueDate = the year after the tax year (2027) up to the return's due date."
       - name: filedJointly2023
         type: boolean
         required: false
         showIf: filingStatus == "Married filing jointly"
-        label: "Did you and your spouse file a joint return for 2023? (V458)"
+        label: "Did you and your spouse file a joint return for 2024? (V458)"
       - name: filedJointly2024
         type: boolean
         required: false
         showIf: filingStatus == "Married filing jointly"
-        label: "Did you and your spouse file a joint return for 2024? (V458)"
+        label: "Did you and your spouse file a joint return for 2025? (V458)"
       - name: deferralAnswers
         type: list
         required: false
@@ -92,7 +97,7 @@ sections:
         label: ABLE account contributions you made as the designated beneficiary
         placeholder: 0.00
         help: >
-          Enter 2025 contributions you made to your own ABLE account as the designated
+          Enter 2026 contributions you made to your own ABLE account as the designated
           beneficiary. Do not include contributions made by others to your ABLE account.
       - name: employerPlanDeferrals
         type: amount

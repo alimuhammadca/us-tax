@@ -8,7 +8,7 @@ multiplicity: single
 formName: 2555
 category: income
 instructions:
-  - Complete this form if you earned wages or salary from work performed in a foreign country in 2025.
+  - Complete this form if you earned wages or salary from work performed in a foreign country in 2026.
   - You may qualify to exclude foreign earned income, a foreign housing amount, or both from US taxation.
   - If your spouse also has foreign earned income and wishes to claim exclusions, they must complete a separate Form 2555 under their own tab.
   - "Foreign earned income can be wages or the net profit of a business abroad; self-employment tax still applies (Schedule SE)."
@@ -21,8 +21,8 @@ sections:
       - name: hadForeignEarnedIncome
         type: boolean
         required: true
-        label: Did you have foreign earned income in 2025?
-        help: Select Yes if you earned wages or salary from work performed outside the United States during 2025.
+        label: Did you have foreign earned income in 2026?
+        help: Select Yes if you earned wages or salary from work performed outside the United States during 2026.
 
   - name: generalInformation
     title: General information
@@ -37,7 +37,7 @@ sections:
         required: true
         placeholder: e.g. United Kingdom
         label: Country where your tax home was located
-        help: Enter the foreign country where you were regularly stationed or conducted business in 2025.
+        help: Enter the foreign country where you were regularly stationed or conducted business in 2026.
       - name: bfResidenceOrPresenceCountry
         type: text
         required: false
@@ -68,18 +68,18 @@ sections:
     showIf: hadForeignEarnedIncome == true
     instructions:
       - You must meet either the bona fide residence test or the physical presence test to exclude foreign earned income.
-      - Bona fide residence test — you were a bona fide resident of a foreign country for an uninterrupted period that includes all of 2025.
-      - Physical presence test — you were physically present in a foreign country for at least 330 full days during any 12-month period starting or ending in 2025.
+      - Bona fide residence test — you were a bona fide resident of a foreign country for an uninterrupted period that includes all of 2026.
+      - Physical presence test — you were physically present in a foreign country for at least 330 full days during any 12-month period starting or ending in 2026.
     fields:
       - name: qualifyingTest
         type: select
         required: true
         placeholder: Select qualifying test
         label: How did you qualify for the exclusion?
-        help: Select the situation that describes how you qualify. Bona fide residence — you were a resident of a foreign country for all of 2025. Physical presence — you were in a foreign country for at least 330 full days during a 12-month period.
+        help: Select the situation that describes how you qualify. Bona fide residence — you were a resident of a foreign country for all of 2026. Physical presence — you were in a foreign country for at least 330 full days during a 12-month period.
         options:
           - value: bona_fide_residence
-            label: I lived as a bona fide resident of a foreign country for an uninterrupted period that includes all of 2025
+            label: I lived as a bona fide resident of a foreign country for an uninterrupted period that includes all of 2026
           - value: physical_presence
             label: I was physically present in a foreign country or countries for at least 330 full days during a 12-month period
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
@@ -116,7 +116,7 @@ sections:
         required: false
         placeholder: YYYY-MM-DD
         label: Date bona fide residence ended (leave blank if still a resident at year-end)
-        help: Enter the date your bona fide residence ended, or leave blank if you were still a bona fide resident at year-end 2025.
+        help: Enter the date your bona fide residence ended, or leave blank if you were still a bona fide resident at year-end 2026.
       - name: physPresence12MonthStartDate
         type: date
         required: false
@@ -287,7 +287,7 @@ sections:
       - name: priorYearHousingDeductionCarryover
         type: amount
         required: false
-        label: "Housing deduction not used in 2024 (optional)"
+        label: "Housing deduction not used in 2025 (optional)"
         showIf: "hadForeignEarnedIncome === true && (foreignEarnedIncomeType === 'wages' || foreignEarnedIncomeType === 'self_employed') && claimsHousingExclusion === true"
       - name: foreignHousingHighCostLocality
         type: select

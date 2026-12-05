@@ -1,6 +1,10 @@
 # Form 1040 lines 4a/4b/4c (taxpayer/family head) workflow.
 # Approach: keep user questions + imported statement fields + computed outputs in one YAML.
 # NOTE: Sections marked as backend-only are NOT supposed to be rendered in the actual form component.
+# TY2026 (0cdfeda4, TrumpAccountIra): a Form 1099-R with box 7c checked (Trump account - "a type of traditional IRA") goes on lines
+# 4a / 4b with box 2a as the taxable part and is never in the Form 8606 figuring (2026 Instructions for Form 8606: traditional IRAs
+# do not include Trump accounts); box 2a of a code 1 entry joins the Form 5329 line 1 base. V624 / d8e38392: the Roth keys are
+# year-neutral (rothContributionFiveYearsEarlier, rothConversionsLastFiveYears).
 name: ira-income-taxpayer
 title: Form 1040 - IRA distributions (taxpayer, lines 4a, 4b, and 4c)
 multiplicity: single
@@ -141,7 +145,7 @@ sections:
       - name: qcdFromOngoingSepSimple
         type: boolean
         required: false
-        label: "Was any of this paid from an ongoing SEP or SIMPLE IRA (one the employer contributed to for 2025)?"
+        label: "Was any of this paid from an ongoing SEP or SIMPLE IRA (one the employer contributed to for 2026)?"
         showIf: "hadIraDistributions === true && hadQcd === true"
       - name: inheritedIraQcdAmount
         type: amount
@@ -208,7 +212,7 @@ sections:
       - name: divorceTransferChangedBasis
         type: boolean
         required: false
-        label: "In 2025, did you or your spouse transfer all or part of a traditional IRA to the other under a divorce or separation agreement that changed the IRA's basis?"
+        label: "In 2026, did you or your spouse transfer all or part of a traditional IRA to the other under a divorce or separation agreement that changed the IRA's basis?"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: divorceTransferBasisAdjustment
         type: amount
@@ -228,83 +232,83 @@ sections:
       - name: birthAdoptionDistTraditional
         type: amount
         required: false
-        label: "Qualified birth or adoption distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2025"
+        label: "Qualified birth or adoption distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
-        help: "i8606 Line 15c / 25c Worksheets; Pub. 590-B 'Repaying the distribution'. A 2025 repayment of one of these distributions is treated as a rollover (do not also enter it as a rollover)."
+        help: "i8606 Line 15c / 25c Worksheets; Pub. 590-B 'Repaying the distribution'. A 2026 repayment of one of these distributions is treated as a rollover (do not also enter it as a rollover)."
       - name: birthAdoptionRepaidTraditional
         type: amount
         required: false
-        label: "Qualified birth or adoption distribution: of that, repaid to a traditional IRA in 2025"
+        label: "Qualified birth or adoption distribution: of that, repaid to a traditional IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: birthAdoptionDistRoth
         type: amount
         required: false
-        label: "Qualified birth or adoption distribution: amount taken from a Roth IRA in 2025"
+        label: "Qualified birth or adoption distribution: amount taken from a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: birthAdoptionRepaidRoth
         type: amount
         required: false
-        label: "Qualified birth or adoption distribution: of that, repaid to a Roth IRA in 2025"
+        label: "Qualified birth or adoption distribution: of that, repaid to a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: emergencyExpenseDistTraditional
         type: amount
         required: false
-        label: "Emergency personal expense distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2025"
+        label: "Emergency personal expense distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: emergencyExpenseRepaidTraditional
         type: amount
         required: false
-        label: "Emergency personal expense distribution: of that, repaid to a traditional IRA in 2025"
+        label: "Emergency personal expense distribution: of that, repaid to a traditional IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: emergencyExpenseDistRoth
         type: amount
         required: false
-        label: "Emergency personal expense distribution: amount taken from a Roth IRA in 2025"
+        label: "Emergency personal expense distribution: amount taken from a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: emergencyExpenseRepaidRoth
         type: amount
         required: false
-        label: "Emergency personal expense distribution: of that, repaid to a Roth IRA in 2025"
+        label: "Emergency personal expense distribution: of that, repaid to a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: domesticAbuseDistTraditional
         type: amount
         required: false
-        label: "Domestic abuse victim distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2025"
+        label: "Domestic abuse victim distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: domesticAbuseRepaidTraditional
         type: amount
         required: false
-        label: "Domestic abuse victim distribution: of that, repaid to a traditional IRA in 2025"
+        label: "Domestic abuse victim distribution: of that, repaid to a traditional IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: domesticAbuseDistRoth
         type: amount
         required: false
-        label: "Domestic abuse victim distribution: amount taken from a Roth IRA in 2025"
+        label: "Domestic abuse victim distribution: amount taken from a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: domesticAbuseRepaidRoth
         type: amount
         required: false
-        label: "Domestic abuse victim distribution: of that, repaid to a Roth IRA in 2025"
+        label: "Domestic abuse victim distribution: of that, repaid to a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: terminalIllnessDistTraditional
         type: amount
         required: false
-        label: "Terminal illness distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2025"
+        label: "Terminal illness distribution: amount taken from a traditional, SEP or SIMPLE IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: terminalIllnessRepaidTraditional
         type: amount
         required: false
-        label: "Terminal illness distribution: of that, repaid to a traditional IRA in 2025"
+        label: "Terminal illness distribution: of that, repaid to a traditional IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: terminalIllnessDistRoth
         type: amount
         required: false
-        label: "Terminal illness distribution: amount taken from a Roth IRA in 2025"
+        label: "Terminal illness distribution: amount taken from a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: terminalIllnessRepaidRoth
         type: amount
         required: false
-        label: "Terminal illness distribution: of that, repaid to a Roth IRA in 2025"
+        label: "Terminal illness distribution: of that, repaid to a Roth IRA in 2026"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && showUncommon"
       - name: inheritedTraditionalIraDistributionAmount
         type: amount
@@ -345,13 +349,13 @@ sections:
         showIf: hasOneTimeQcdToSplitInterestEntity == true
         label: Amount of QCD allocated to a split-interest entity
         placeholder: 0.00
-        help: Enter the portion of your Qualified Charitable Distribution (QCD) sent to a split-interest entity (such as a charitable remainder trust or charitable gift annuity). Internal Revenue Code §408(d)(8)(F) caps this allocation at $54,000 per person for 2025 (lifetime, annually inflation-indexed); the amount also counts toward the $108,000 annual QCD cap.
+        help: Enter the portion of your Qualified Charitable Distribution (QCD) sent to a split-interest entity (such as a charitable remainder trust or charitable gift annuity). Internal Revenue Code §408(d)(8)(F) caps this allocation at $55,000 per person for 2026 (lifetime, annually inflation-indexed); the amount also counts toward the $108,000 annual QCD cap.
       - name: qcdIncludedInCharitableGifts
         type: boolean
         required: false
         showIf: hadQcd == true && (totalQcdAmount > 108000 || deductibleIraContributionsAfterAge70Half > 0)
         label: Part of your QCD is taxable - already included with the charitable gifts on the Deductions screen?
-        help: "#16 (2026-11-28): the QCD included in income (over the $108,000 cap, or reduced by deductible IRA contributions after 70 1/2) is deductible as a Schedule A line 11 cash gift (Pub. 590-B p.14). The app adds it unless Yes; a split-interest-entity part is not added."
+        help: "#16 (2026-11-28): the QCD included in income (over the $111,000 cap, or reduced by deductible IRA contributions after 70 1/2) is deductible as a Schedule A line 11 cash gift (Pub. 590-B p.14). The app adds it unless Yes; a split-interest-entity part is not added."
 
   - name: form8606PartIandPartIIInputs
     title: Form 8606 Part I and Part II inputs (traditional basis and conversions)
@@ -501,7 +505,7 @@ sections:
       - name: rmdPriorYearEndIraBalance
         type: amount
         required: false
-        label: "Total value of your traditional IRAs on December 31, 2024 (not inherited IRAs)"
+        label: "Total value of your traditional IRAs on December 31, 2025 (not inherited IRAs)"
         showIf: "rmdApplies()"
         carryNote: "Batch C1: when blank and age 73+, box 5 of last year's Forms 5498 entered here (traditional, SEP, SIMPLE)."
       - name: rmdQlacValue
@@ -531,15 +535,15 @@ sections:
     title: "Roth IRA distribution details"
     multiplicity: single
     fields:
-      - name: rothContributionBefore2021
+      - name: rothContributionFiveYearsEarlier
         type: boolean
         required: false
-        label: "Did you make a Roth IRA contribution (including a conversion) for 2020 or an earlier year?"
-        showIf: "hadIraDistributions === true && hasRothIraDistributions === true && showRothDistributionSection && (hasRothCodeT || rothContributionBefore2021 != null)"
+        label: "Did you make a Roth IRA contribution (including a conversion) for 2021 or an earlier year?"
+        showIf: "hadIraDistributions === true && hasRothIraDistributions === true && showRothDistributionSection && (hasRothCodeT || rothContributionFiveYearsEarlier != null)"
 
   # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
-  - name: rothConversions2021To2025
-    title: "Conversions or rollovers to a Roth IRA in 2021-2025 (saved as rothConversions2021To2025, one row per conversion)"
+  - name: rothConversionsLastFiveYears
+    title: "Conversions or rollovers to a Roth IRA in 2022-2026 - the tax year less 4 through the tax year (saved as rothConversionsLastFiveYears, one row per conversion)"
     multiplicity: multiple
     showIf: "hadIraDistributions === true && hasRothIraDistributions === true && showRothDistributionSection"
     fields:

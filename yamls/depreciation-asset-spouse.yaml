@@ -21,9 +21,9 @@ sections:
       - name: generalAssetAccountElection   # V583 (owner-approved 2026-11-26, parked item 4): Form 4562 line 18
         type: boolean
         required: false
-        showIf: hasDepreciableAssets == true and an asset is placed in service in 2025
-        label: Elect to group the assets placed in service in 2025 into general asset accounts?
-        help: "Section 168(i)(4); ticks line 18 on each Form 4562 with an eligible 2025 MACRS asset (not one disposed of in 2025 - Reg. 1.168(i)-1(c)(1)(i), advisory GAA_SAME_YEAR_DISPOSAL_EXCLUDED); advisory GAA_ELECTION_RECORDS."
+        showIf: hasDepreciableAssets == true and an asset is placed in service in 2026
+        label: Elect to group the assets placed in service in 2026 into general asset accounts?
+        help: "Section 168(i)(4); ticks line 18 on each Form 4562 with an eligible 2026 MACRS asset (not one disposed of in 2026 - Reg. 1.168(i)-1(c)(1)(i), advisory GAA_SAME_YEAR_DISPOSAL_EXCLUDED); advisory GAA_ELECTION_RECORDS."
 
   - name: asset
     title: Asset
@@ -118,17 +118,17 @@ sections:
       - name: earlierPartIvRecapture
         type: boolean
         required: false
-        showIf: placed in service before 2025 and (isListedProperty == true or section179Election > 0)
+        showIf: placed in service before 2026 and (isListedProperty == true or section179Election > 0)
         label: Was a Form 4797 Part IV recapture reported on this asset in an earlier year?
         helpText: >
-          B114 (V364) - Form 4797 line 35, "increase your basis in the property by the recapture amount". Yes: a section 179
+          B114 (V364) - Form 4797 line 37 (2025 line 35), "increase your basis in the property by the recapture amount". Yes: a section 179
           asset is depreciated as if the 179 deduction had never been taken; listed property stays on ADS straight line. The
           bridge fills it from last year's asset rows (matching owner, description, activity, date placed in service, cost).
       - name: earlierPartIvRecaptureAmount
         type: amount
         required: false
         showIf: earlierPartIvRecapture == true
-        label: Recapture amount (Form 4797 line 35)
+        label: Recapture amount (Form 4797 line 37; line 35 on the 2025 form)
       # B122 (V370): Form 4562 Part V line 24a / 24b (listed property) and Section B lines 30-36 (a vehicle). Blank -> the
       # answers on the Business income form (Schedule C Part IV vehicle row, lines 46 / 47a / 47b) are used.
       - name: listedEvidenceSupportsUse
@@ -157,7 +157,7 @@ sections:
         type: integer
         required: false
         showIf: isListedProperty == true or isPassengerAutomobile == true or isHeavySuv == true
-        label: Business miles driven in 2025 (do not include commuting) (line 30)
+        label: Business miles driven in 2026 (do not include commuting) (line 30)
       - name: vehicleCommutingMiles
         type: integer
         required: false

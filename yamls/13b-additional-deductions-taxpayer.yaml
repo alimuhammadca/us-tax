@@ -5,17 +5,17 @@
 # Screen review 2026-11-07 (owner): retired fields are marked "retired" (no longer asked or read; saved blank; columns kept). The
 # senior deduction comes from the date of birth; the MAGI exclusions from Foreign income / Income earned in a US territory; each car
 # loan vehicle also asks vehicleIsApplicablePassengerVehicle and vehicleForPersonalUse (V437). Help: data/additional-deductions-help.ts.
-# Form 1040 line 13b (Schedule 1-A line 38) workflow for taxpayer/family head.
+# Form 1040 line 13a (2026; 13b in 2025) - Schedule 1-A line 44 (2026; line 38 in 2025) - workflow for taxpayer/family head.
 # Approach: keep user questions + imported statement fields + computed outputs in one YAML.
 # NOTE: Sections marked as backend-only are NOT supposed to be rendered in the actual form component.
 name: additional-deductions-taxpayer
-title: Form 1040 - Additional deductions (taxpayer/family head, line 13b via Schedule 1-A)
+title: Form 1040 - Additional deductions (taxpayer/family head, 2026 line 13a via Schedule 1-A; line 13b on the 2025 form)
 multiplicity: single
 formName: 1040
 category: deductions
 instructions:
-  - Use this form only if you have inputs for one or more Schedule 1-A deductions that feed Form 1040 line 13b.
-  - Schedule 1-A line 38 (sum of lines 13, 21, 30, and 37) flows directly to Form 1040 line 13b.
+  - Use this form only if you have inputs for one or more Schedule 1-A deductions that feed Form 1040 line 13a (2026; it was line 13b on the 2025 form).
+  - Schedule 1-A line 44 (sum of lines 15, 27, 36, and 43 on the 2026 form) flows directly to Form 1040 line 13a.
   - This taxpayer/family-head form owns all return-level questions (MAGI exclusions, car loan interest, filing-status gates).
   - Spouse-specific tip, overtime, and senior amounts are captured in the spouse form.
   - If married, you must file jointly (MFJ) to claim the tips, overtime, and enhanced senior deductions (Parts II, III, V).
@@ -29,7 +29,7 @@ sections:
         type: boolean
         required: false
         computed: true
-        label: Do you have any additional deductions for Form 1040 line 13b (Schedule 1-A)? (not asked - saved Yes when any part is Yes)
+        label: Do you have any additional deductions for Form 1040 line 13a (Schedule 1-A)? (not asked - saved Yes when any part is Yes)
         help: Select Yes if you received qualified tips, qualified overtime, paid car loan interest on a new passenger vehicle, or qualify for the enhanced senior deduction.
 
   - name: qualifiedTipsDeduction
@@ -37,9 +37,10 @@ sections:
     multiplicity: single
     showIf: hadAdditionalDeductions == true
     instructions:
-      - New for 2025. Deduct qualified tips from tipped occupations listed at IRS.gov/TippedOccupations.
+      - Schedule 1-A Part II (tax years 2025-2028). Deduct qualified tips from tipped occupations listed at IRS.gov/TippedOccupations.
       - Cap $25,000 per return; phaseout above $150,000 MAGI ($300,000 if MFJ) at $100 per $1,000.
       - Return must be MFJ if married; taxpayer must have a valid SSN.
+      - "2026 sources (line 4, per employer / payer): Form W-2 box 12 code TP (column (iii); box 7 tips without code TP no longer count - advisory W2_BOX7_TIPS_WITHOUT_CODE_TP; a box 14b code 000 alone means not qualified), Form 4137 line 1 column (c), Form 8919 firms' tips, and Forms 1099-NEC box 1b / 1099-MISC box 13a / 1099-K box 1c (V642, 2026-12-05: the W-2 box 14 answers are retired)."
     fields:
       - name: taxpayerReceivedQualifiedTips
         type: boolean
@@ -56,10 +57,6 @@ sections:
         required: false
         label: I confirm my occupation is on the IRS tipped-occupations list
         help: The deduction applies only to tips in qualifying occupations. Shown only when taxpayerReceivedQualifiedTips is true.
-      - name: w2Box14Answers
-        type: list
-        required: false
-        label: "Per Form W-2 box 14 line (V495, owner-approved 2026-11-16): entryId; lineIdx; isOvertime - 'Is this qualified overtime?' (the marked lines are the W-2 qualified overtime when none is typed); isTips - 'Is this tips?' (that W-2's box 14 tips in place of box 7)"
       - name: tip1099Amounts
         type: list
         required: false
@@ -68,12 +65,16 @@ sections:
         type: string
         required: false
         label: "Business those tips came from (V496, owner-approved 2026-11-16): 'C:i' Schedule C / 'F:i' Schedule F - asked when the limit isn't figured from the return's only business"
+      - name: taxpayerTradeTipsNetIncomeCap
+        type: number
+        required: false
+        label: "Net income of the business the tips came from (limits its tips) - asked when the limit isn't figured from the return's only business; a typed amount is used for all business tips"
       - name: taxpayerManualTipsFromNonStatementSources
         type: amount
         required: false
         placeholder: 0.00
         label: Tips from 1099-NEC, 1099-MISC, or 1099-K not already in uploaded statements
-        help: Enter tip amounts from non-W-2/non-4137 sources not already reflected in uploaded statements. Shown only when taxpayerReceivedQualifiedTips is true.
+        help: Enter tip amounts from non-W-2/non-4137 sources not already reflected in uploaded statements (Form 1099-NEC box 1, 1099-MISC box 3 or 1099-K box 1a). Shown only when taxpayerReceivedQualifiedTips is true.
       - name: taxpayerTipsExcludedTerritory
         type: amount
         required: false
@@ -85,9 +86,9 @@ sections:
     multiplicity: single
     showIf: hadAdditionalDeductions == true
     instructions:
-      - New for 2025. Deduct qualified overtime compensation.
+      - Schedule 1-A Part III (tax years 2025-2028). Deduct qualified overtime compensation.
       - Cap $12,500 single / $25,000 MFJ; phaseout above $150,000 MAGI ($300,000 if MFJ).
-      - W-2 box 1 does not separately identify overtime; you must enter the overtime portion manually from pay records.
+      - "2026: a blank W-2 amount is filled from Form W-2 box 12 code TT (line 16 column (iii)) and a blank non-W-2 amount from Form 1099-NEC box 1d / 1099-MISC box 14 (line 18 column (iv)) - Schedule1AStatementCodes; a typed amount wins."
     fields:
       - name: taxpayerReceivedQualifiedOvertime
         type: boolean
@@ -99,13 +100,23 @@ sections:
         required: false
         placeholder: 0.00
         label: Overtime portion of your W-2 wages
-        help: Enter only the qualified overtime portion of your W-2 box 1 wages. Use your pay stubs — W-2 does not show this separately. Shown only when taxpayerReceivedQualifiedOvertime is true.
+        help: Enter only the qualified overtime portion (the "half") of your W-2 box 1 wages. Blank = Form W-2 box 12 code TT. Shown only when taxpayerReceivedQualifiedOvertime is true.
+      - name: taxpayerOvertimeTotalPay
+        type: number
+        required: false
+        label: "Or: total pay for the overtime hours"
+        help: "With the rate, qualified overtime = total overtime pay x 0.5 / rate (Schedule 1-A instructions); then the amount above isn't used."
+      - name: taxpayerOvertimeRateMultiple
+        type: number
+        required: false
+        label: "And its rate (1.5 for time-and-a-half, 2 for double time)"
+        showIf: "taxpayerOvertimeTotalPay"
       - name: taxpayerOvertimeFromNonW2SourcesAmount
         type: amount
         required: false
         placeholder: 0.00
         label: Overtime from non-W-2 sources not in uploaded statements
-        help: Enter qualified overtime from 1099-NEC, 1099-MISC box 3, or other non-W-2 sources not already in uploaded statements. Shown only when taxpayerReceivedQualifiedOvertime is true.
+        help: Enter qualified overtime from 1099-NEC, 1099-MISC box 3, or other non-W-2 sources not already in uploaded statements. Blank = Form 1099-NEC box 1d / 1099-MISC box 14. Shown only when taxpayerReceivedQualifiedOvertime is true.
       - name: taxpayerOvertimeExcludedTerritory
         type: amount
         required: false
@@ -116,15 +127,15 @@ sections:
     multiplicity: single
     showIf: hadAdditionalDeductions == true
     instructions:
-      - New for 2025. Deduct interest paid on a new passenger vehicle loan originated in 2025.
+      - Schedule 1-A Part IV (tax years 2025-2028). Deduct interest paid on a new passenger vehicle loan originated after December 31, 2024.
       - Cap $10,000 per return; phaseout above $100,000 MAGI ($200,000 if MFJ).
-      - Interest already deducted on your rental return (Schedule E) must be excluded.
+      - Interest already deducted as a business expense (Schedule C, Schedule E line 13a, Schedule F line 21b or Form 4835 line 19b) must be excluded (advisory CAR_LOAN_INTEREST_MAY_BE_ON_FORM_4835).
     fields:
       - name: paidCarLoanInterestOnNewVehicle
         type: boolean
         required: false
-        label: Did you pay interest on a qualified new passenger vehicle loan in 2025?
-        help: Select Yes only for interest on a new passenger vehicle loan originated in 2025 for a new car.
+        label: Did you pay interest on a qualified new passenger vehicle loan in 2026?
+        help: Select Yes only for interest on a new passenger vehicle loan originated after December 31, 2024 for a new car.
 
   - name: carLoanVehicles
     title: Vehicle loan entries
@@ -181,20 +192,35 @@ sections:
         required: false
         placeholder: 0.00
         label: Total interest paid on this vehicle loan
-        help: Enter the total interest paid or accrued during 2025 for this vehicle loan.
+        help: Enter the total interest paid or accrued during 2026 for this vehicle loan.
+      - name: vehicleLoanOriginationDate
+        type: date
+        required: false
+        label: "Date the loan was taken out (must be after December 31, 2024)"
+      - name: interestAlreadyDeductedOnScheduleCAmount
+        type: amount
+        required: false
+        placeholder: 0.00
+        label: Interest deducted on Schedule C (business)
       - name: interestAlreadyDeductedOnScheduleEAmount
         type: amount
         required: false
         placeholder: 0.00
-        label: Amount already deducted on your rental return (enter 0 if none)
-        help: Enter any portion of this interest that was already deducted on Schedule E (rental or royalty activity). Enter 0 if none.
+        label: Interest deducted on Schedule E (rental, royalty, partnership, S corporation)
+        help: Enter any portion of this interest that was already deducted on Schedule E (2026 line 13a vehicle loan for a rental). Enter 0 if none.
+      - name: interestAlreadyDeductedOnScheduleFAmount
+        type: amount
+        required: false
+        placeholder: 0.00
+        label: Interest deducted on Schedule F (farm)
+        help: "2026 Schedule F line 21b / Form 4835 line 19b vehicle loan interest."
 
   - name: enhancedSeniorDeduction
     title: Senior deduction (taxpayer)
     multiplicity: single
     showIf: hadAdditionalDeductions == true
     instructions:
-      - New for 2025. Taxpayers born before January 2, 1961 (age 65 or older in 2025) may claim an additional $6,000 deduction.
+      - Schedule 1-A Part V (tax years 2025-2028). Taxpayers born before January 2, 1962 (age 65 or older at the end of 2026) may claim an additional $6,000 deduction.
       - Phaseout at 6% of MAGI above $75,000 ($150,000 if MFJ). Return must be MFJ if married.
     fields:
   # Backend-only statement imports. Not rendered in form component.
@@ -203,11 +229,16 @@ sections:
     multiplicity: single
     showIf: hadAdditionalDeductions == true
     fields:
-      - name: importedW2Box7TipsTaxpayer
+      - name: importedW2Box12CodeTpTipsTaxpayer
         type: amount
         required: false
         readOnly: true
-        label: Taxpayer W-2 box 7 tips total (imported)
+        label: Taxpayer W-2 box 12 code TP tips total (imported; 2026 - box 7 is no longer a Schedule 1-A source)
+      - name: importedW2Box12CodeTtOvertimeTaxpayer
+        type: amount
+        required: false
+        readOnly: true
+        label: Taxpayer W-2 box 12 code TT qualified overtime total (imported; fills a blank W-2 overtime amount)
       - name: importedForm4137UnreportedTipsTaxpayer
         type: amount
         required: false
@@ -217,17 +248,17 @@ sections:
         type: amount
         required: false
         readOnly: true
-        label: Taxpayer 1099-NEC box 1 tips/overtime total (imported)
+        label: Taxpayer 1099-NEC tips (2026 box 1b) / qualified overtime (2026 box 1d) total (imported)
       - name: imported1099MiscBox3TipsOvertimeTaxpayer
         type: amount
         required: false
         readOnly: true
-        label: Taxpayer 1099-MISC box 3 tips/overtime total (imported)
+        label: Taxpayer 1099-MISC tips (2026 box 13a) / qualified overtime (2026 box 14) total (imported)
       - name: imported1099KBox1aTipsTaxpayer
         type: amount
         required: false
         readOnly: true
-        label: Taxpayer 1099-K box 1a tips total (imported)
+        label: Taxpayer 1099-K tips total (imported; 2026 box 1c)
 
   # Backend-only computed values. Not rendered in form component.
   - name: computedOutputs
@@ -241,36 +272,36 @@ sections:
         readOnly: true
         computed: true
         label: Computed Schedule 1-A MAGI (line 3)
-      - name: computedSchedule1ALine13TipsDeduction
+      - name: computedSchedule1ALine15TipsDeduction
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Schedule 1-A line 13 tips deduction
-      - name: computedSchedule1ALine21OvertimeDeduction
+        label: Computed Schedule 1-A line 15 qualified tips deduction
+      - name: computedSchedule1ALine27OvertimeDeduction
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Schedule 1-A line 21 overtime deduction
-      - name: computedSchedule1ALine30CarLoanDeduction
+        label: Computed Schedule 1-A line 27 qualified overtime compensation deduction
+      - name: computedSchedule1ALine36CarLoanDeduction
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Schedule 1-A line 30 car loan interest deduction
-      - name: computedSchedule1ALine37SeniorDeduction
+        label: Computed Schedule 1-A line 36 qualified passenger vehicle loan interest deduction
+      - name: computedSchedule1ALine43SeniorDeduction
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Schedule 1-A line 37 enhanced senior deduction
-      - name: computedSchedule1ALine38Total
+        label: Computed Schedule 1-A line 43 enhanced deduction for seniors
+      - name: computedSchedule1ALine44Total
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Schedule 1-A line 38 total (= Form 1040 line 13b)
+        label: Computed Schedule 1-A line 44 total (= 2026 Form 1040 line 13a)
       - name: computedSchedule1ARequired
         type: boolean
         required: false

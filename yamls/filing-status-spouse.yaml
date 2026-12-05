@@ -19,7 +19,7 @@ sections:
       - name: spouseKeptUpOwnHome
         type: boolean
         required: false
-        label: "Did the spouse pay more than half the cost of keeping up their own home for 2025?"
+        label: "Did the spouse pay more than half the cost of keeping up their own home for 2026?"
         showIf: "spouseFilingStatus == 'Head of household'"
       - name: spouseQualifyingPersonName
         type: text

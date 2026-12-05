@@ -25,7 +25,7 @@ sections:
       - name: hasSeDeductions
         type: boolean
         required: true
-        label: Did you pay self-employed health insurance or make self-employed retirement contributions in 2025?
+        label: Did you pay self-employed health insurance or make self-employed retirement contributions in 2026?
 
   - name: health
     title: Self-employed health insurance (Form 7206)
@@ -79,7 +79,7 @@ sections:
       - name: seDependentEmployerPlanEligibleMonths
         type: text
         required: false
-        label: "Months the employer of your dependent, or of your child under 27 at the end of 2025, offered a subsidized health plan you could have joined"
+        label: "Months the employer of your dependent, or of your child under 27 at the end of 2026, offered a subsidized health plan you could have joined"
         showIf: "hasSeDeductions === true"
         help: "Saved as a CSV of month keys (i7206 p.2)."
       - name: seLtcEmployerPlanEligibleMonths

@@ -7,7 +7,7 @@ multiplicity: single
 formName: Form 4684
 category: income
 instructions:
-  - Enter each piece of business, rental or investment property damaged, destroyed or stolen in 2025.
+  - Enter each piece of business, rental or investment property damaged, destroyed or stolen in 2026.
 sections:
   - name: screening
     title: Screening
@@ -16,7 +16,7 @@ sections:
       - name: hasBusinessCasualty
         type: boolean
         required: true
-        label: Did business, rental or investment property of your spouse's get damaged, destroyed or stolen in 2025?
+        label: Did business, rental or investment property of your spouse's get damaged, destroyed or stolen in 2026?
 
   - name: property
     title: Property
@@ -30,7 +30,7 @@ sections:
       - name: casualtyDate
         type: date
         required: false
-        label: "Date of the casualty, or the date the theft was discovered (must be in 2025)"
+        label: "Date of the casualty, or the date the theft was discovered (must be in 2026)"
       - name: propertyDescription
         type: text
         required: false
@@ -63,7 +63,7 @@ sections:
       - name: usedPersonallyAsHome
         type: boolean
         required: false
-        label: "Is this building a home that you or your family also used personally in 2025? (V536; section 280A(c)(5))"
+        label: "Is this building a home that you or your family also used personally in 2026? (V536; section 280A(c)(5))"
         showIf: "propertyType === 'building' && (usedIn === 'rental' || usedIn === 'schedule_f')"
       - name: rentalPropertyDescription
         type: select

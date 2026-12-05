@@ -16,7 +16,7 @@ sections:
       - { name: spouseHasPriorMinTaxCreditInputs, type: boolean, required: true, label: "Joint: Did your spouse exclude foreign earned income or housing on a prior-year Form 2555? Separate: Did your spouse pay AMT for the prior year, or have a minimum tax credit carried forward?" }
       - { name: priorYearFeitwLine3Spouse, type: amount, required: false, showIf: spouseHasPriorMinTaxCreditInputs == true && filingStatus != 'Married filing separately', label: "Prior-year Form 2555 exclusions (worksheet line 2c)" }
   - name: amt
-    title: 2024 alternative minimum tax
+    title: 2025 alternative minimum tax
     showIf: spouseHasPriorMinTaxCreditInputs == true && filingStatus == 'Married filing separately'
     multiplicity: single
     fields:

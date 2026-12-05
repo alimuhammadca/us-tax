@@ -7,6 +7,10 @@ formId: refund-and-amount-owed-taxpayer
 title: Refund and amount owed
 
 sections:
+  - name: federalPublicBenefit
+    title: Refunded credits (Schedule 3-A line 7)
+    fields:
+      - {name: wantsFederalPublicBenefit, type: boolean, label: "If you claim the earned income credit, additional child tax credit, American opportunity credit or adoption credit, do you want the part of them that is refunded paid to you?", note: "V623 (TY2026): new for 2026 - Schedule 3-A line 7 (it replaces the 2025 Form 1040 line 28 ACTC opt-out). No = that part is taken back off the payments on Form 1040 line 32b; the credits still reduce the tax."}
   - name: applyToNextYear
     title: Applied to next year's estimated tax (line 36)
     showIf: "overpaid"
@@ -28,7 +32,7 @@ sections:
       - {name: wantsRefundAllocation, type: boolean}
       - {name: "account{1,2,3}Amount / Routing / Type / Number", type: group, showIf: wantsRefundAllocation}
   - name: recoveries
-    title: 2024 deductions refunded in 2025
+    title: 2025 deductions refunded in 2026
     showIf: "a state or local refund or a Form 1098 box 4 refund on the return"
     fields:
       - {name: priorYearItemizedDeductionsClaimed, type: boolean}
@@ -37,17 +41,17 @@ sections:
       - {name: priorYearMortgageInterestDeducted, type: amount}
       - {name: priorYearTaxableIncome, type: amount}
   - name: priorYear
-    title: 2024 figures for the underpayment penalty (Form 2210)
+    title: 2025 figures for the underpayment penalty (Form 2210)
     showIf: "amount owed"
     fields:
       - {name: priorYearFilingStatus, type: select, note: "filled from last year's return or upload when blank"}
-      - {name: priorYearAgi, type: amount, note: "filled - line 11"}
+      - {name: priorYearAgi, type: amount, note: "filled - 2025 Form 1040 line 11a"}
       # V481 (owner-approved 2026-11-15): the 2024 tax (Form 2210 line 8) is figured from these, not typed - line 24, less lines 27-29,
       # Schedule 3 lines 9/12/13b and the Schedule 2 taxes the line 8 list leaves out (PriorYearTaxWorksheet). A return figured here
       # fills them all but the "other" Schedule 2 amount; an upload fills the status, line 24 and lines 27-29.
-      - {name: priorYearReturnStatus, type: select, options: [FILED, NO_TAX, NOT_FILED], label: "Did you file a 2024 return covering all 12 months?", note: "NO_TAX = 0 (no penalty, IRC 6654(e)(2)); NOT_FILED = no line 8, not asked"}
-      - {name: priorYearTotalTax, type: amount, showIf: "priorYearReturnStatus == FILED", label: "2024 Form 1040 line 24"}
-      - {name: priorYearEarnedIncomeCredit, type: amount, showIf: "priorYearReturnStatus == FILED", label: "line 27"}
+      - {name: priorYearReturnStatus, type: select, options: [FILED, NO_TAX, NOT_FILED], label: "Did you file a 2025 return covering all 12 months?", note: "NO_TAX = 0 (no penalty, IRC 6654(e)(2)); NOT_FILED = no line 8, not asked"}
+      - {name: priorYearTotalTax, type: amount, showIf: "priorYearReturnStatus == FILED", label: "2025 Form 1040 line 24"}
+      - {name: priorYearEarnedIncomeCredit, type: amount, showIf: "priorYearReturnStatus == FILED", label: "line 27a"}
       - {name: priorYearAdditionalChildTaxCredit, type: amount, showIf: "priorYearReturnStatus == FILED", label: "line 28"}
       - {name: priorYearAmericanOpportunityCredit, type: amount, showIf: "priorYearReturnStatus == FILED", label: "line 29"}
       - {name: priorYearHadSchedule3, type: boolean, showIf: "priorYearReturnStatus == FILED"}
@@ -60,9 +64,9 @@ sections:
       - {name: priorYearOtherExcludedTaxes, type: amount, showIf: priorYearHadSchedule2, label: "line 8 (not on distributions), line 9 (household, if the * note holds), 17b, 17k, 17m-17q"}
       # V610 (2026-11-30): Pub. 505 - the share = joint tax x own separate tax / both separate taxes (2024 rates, this return's 2025
       # filing status for both); the typed share below overrides it.
-      - {name: boxEOwnSeparateTaxableIncome, type: amount, showIf: "a joint 2024 return, not joint for 2025 (box E)", label: "Your taxable income on a separate 2024 return"}
-      - {name: boxESpouseSeparateTaxableIncome, type: amount, showIf: "a joint 2024 return, not joint for 2025 (box E)", label: "Your spouse's taxable income on a separate 2024 return"}
-      - {name: boxEAllocatedPriorYearTax, type: amount, showIf: "a joint 2024 return, not joint for 2025 (box E) - your share of its tax (blank: figured from the two above)"}
+      - {name: boxEOwnSeparateTaxableIncome, type: amount, showIf: "a joint 2025 return, not joint for 2026 (box E)", label: "Your taxable income on a separate 2025 return"}
+      - {name: boxESpouseSeparateTaxableIncome, type: amount, showIf: "a joint 2025 return, not joint for 2026 (box E)", label: "Your spouse's taxable income on a separate 2025 return"}
+      - {name: boxEAllocatedPriorYearTax, type: amount, showIf: "a joint 2025 return, not joint for 2026 (box E) - your share of its tax (blank: figured from the two above)"}
       # Box E, joint for 2025 after separate 2024 returns (2026-11-15): the spouse's 2024 worksheet (the priorYearTax keys) is asked
       # here and saved on refund-and-amount-owed-spouse; the compute adds the two figures (JointPriorYearTax).
   - name: waiver

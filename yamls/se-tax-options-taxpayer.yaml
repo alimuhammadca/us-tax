@@ -162,7 +162,7 @@ sections:
       - name: priorYearSection179Carryover
         type: amount
         required: false
-        label: Section 179 deduction carried over from 2024 (Form 4562 line 10)
+        label: Section 179 deduction carried over from 2025 (Form 4562 line 10)
 
       - name: priorYearFarmAtRiskCarryforward
         type: amount

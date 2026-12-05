@@ -12,7 +12,7 @@ sections:
     title: The credit
     multiplicity: single
     fields:
-      - { name: claimsMortgageInterestCredit, type: boolean, required: true, label: "Do you have a mortgage credit certificate (MCC), or a mortgage interest credit carried forward, for 2025?" }
+      - { name: claimsMortgageInterestCredit, type: boolean, required: true, label: "Do you have a mortgage credit certificate (MCC), or a mortgage interest credit carried forward, for 2026?" }
   - name: eligibility
     title: The credit
     multiplicity: single
@@ -31,7 +31,7 @@ sections:
       - { name: mccIssueDate, type: date, required: false, label: "Date the certificate was issued" }
       - { name: mccHomeAddress, type: string, required: false, label: "Address of the home, if not the address on the return" }
       - { name: certificateCreditRatePercent, type: percent, required: false, label: "Certificate credit rate (line 2)", note: "10%-50%; outside it no credit" }
-      - { name: mccReissued, type: boolean, required: false, label: "Was the certificate reissued during 2025 (after a refinance) at a different rate?", note: "V499, owner-approved 2026-11-16 - line 3 figured for each part of the year" }
+      - { name: mccReissued, type: boolean, required: false, label: "Was the certificate reissued during 2026 (after a refinance) at a different rate?", note: "V499, owner-approved 2026-11-16 - line 3 figured for each part of the year" }
       - { name: mccReissueDate, type: date, required: false, label: "Date it was reissued", showIf: "mccReissued == true" }
       - { name: mccReissuedRatePercent, type: percent, required: false, label: "New certificate credit rate", showIf: "mccReissued == true" }
       - { name: mortgageInterestAfterReissue, type: amount, required: false, label: "Interest paid after the reissue", showIf: "mccReissued == true" }
@@ -62,8 +62,8 @@ sections:
     multiplicity: single
     showIf: eligible
     fields:
-      - { name: carryforward2022From2024Form8396Line16, type: amount, required: false, label: "2022 credit (line 16 of the 2024 Form 8396)" }
-      - { name: carryforward2023From2024Form8396Line14, type: amount, required: false, label: "2023 credit (line 14 of the 2024 Form 8396)" }
-      - { name: carryforward2024From2024Form8396Line17, type: amount, required: false, label: "2024 credit (line 17 of the 2024 Form 8396)" }
+      - { name: carryforward2022From2024Form8396Line16, type: amount, required: false, label: "2023 credit (line 16 of the 2025 Form 8396)" }
+      - { name: carryforward2023From2024Form8396Line14, type: amount, required: false, label: "2024 credit (line 14 of the 2025 Form 8396)" }
+      - { name: carryforward2024From2024Form8396Line17, type: amount, required: false, label: "2025 credit (line 17 of the 2025 Form 8396)" }
 importedStatementFields:
   - { name: homeMortgageInterestPaid, source: standard-deductions-taxpayer, readOnly: true, note: "line 1 when the interest paid is blank" }

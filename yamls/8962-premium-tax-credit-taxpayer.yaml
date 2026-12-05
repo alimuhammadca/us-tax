@@ -13,7 +13,7 @@ sections:
     title: Marketplace coverage
     multiplicity: single
     fields:
-      - { name: claimsOrReceivedPtc, type: boolean, required: true, label: "Was anyone in your tax family enrolled in a health plan through the Marketplace in 2025?" }
+      - { name: claimsOrReceivedPtc, type: boolean, required: true, label: "Was anyone in your tax family enrolled in a health plan through the Marketplace in 2026?" }
   - name: household
     title: Tax family
     multiplicity: single
@@ -62,11 +62,11 @@ sections:
       - { name: dependentName, type: select, label: "Dependent", note: "picked from the return's dependents" }
       - { name: dependentModifiedAgi, type: amount, label: "Modified AGI" }
   - name: marriage
-    title: Married in 2025 (Part V)
+    title: Married in 2026 (Part V)
     multiplicity: single
     showIf: "claimsOrReceivedPtc == true and married (joint or separate)"
     fields:
-      - { name: useAlternativeCalculationForYearOfMarriage, type: boolean, required: false, label: "Were you both unmarried on January 1 and married on December 31, 2025, with advance payments before the wedding?" }
+      - { name: useAlternativeCalculationForYearOfMarriage, type: boolean, required: false, label: "Were you both unmarried on January 1 and married on December 31, 2026, with advance payments before the wedding?" }
       - { name: marriageMonth, type: month, required: false, showIf: useAlternativeCalculationForYearOfMarriage == true, label: "Month you married" }
       - { name: altCalcFamilySizeTaxpayer, type: integer, required: false, showIf: useAlternativeCalculationForYearOfMarriage == true, label: "Your family before the marriage" }
       - { name: altCalcFamilySizeSpouse, type: integer, required: false, showIf: useAlternativeCalculationForYearOfMarriage == true, label: "Your spouse's family before the marriage" }

@@ -9,6 +9,10 @@
 # information only (no data captured) — the user is told to add them manually after export.
 # Update (yaml-drift sync, 2026-10-28): the component now captures the 962, PFIC (Form 8621), Schedule 2
 # recapture / line 17 write-in and Form 8960 override inputs - documented in the sections below.
+# TY2026 (V628): Schedule 2 Part II has the 2026 layout - the field names keep the 2025 line numbers; the labels give the 2026
+# line (2025 line in brackets): 2025 14 -> 7, 15 -> 8, 16 -> 9, 19 -> 10, 17a-17o -> 13a-13o, 17p / 17q -> 19a / 19b, 9 -> 17a.
+# TY2026 (V629): Form 1062 (section 1062 installment election for farmland sold to a qualified farmer) - Form 1040 lines 24b / 24c
+# and Schedule 3 line 13e.
 name: 16-tax-taxpayer
 title: "Other tax items"
 multiplicity: single
@@ -56,7 +60,7 @@ sections:
         placeholder: 0.00
         label: Amount to add to this year's tax
         help: This amount will be added directly to the tax on this year's Form 1040 line 16.
-        carryNote: "Batch C2 (2026-11-28): when this question and amount are blank and a 2025 Form 1098-T box 4 shows a refund for a student on last year's education credit here, the app refigures that credit (Instructions for Form 8863, Credit recapture) and uses the rise in last year's tax; a typed answer (or No) wins."
+        carryNote: "Batch C2 (2026-11-28): when this question and amount are blank and a 2026 Form 1098-T box 4 shows a refund for a student on last year's education credit here, the app refigures that credit (Instructions for Form 8863, Credit recapture) and uses the rise in last year's tax; a typed answer (or No) wins."
 
   - name: section962
     title: "Section 962 election (line 16 box 3 '962')"
@@ -128,12 +132,12 @@ sections:
       - name: pficDistributionDate
         type: date
         required: false
-        label: Date of the 2025 distribution (YYYY-MM-DD)
+        label: Date of the 2026 distribution (YYYY-MM-DD)
         showIf: hasForm8621PficTax == true
       - name: pficDistributionAmount
         type: amount
         required: false
-        label: 2025 distribution (Form 8621 line 15a)
+        label: 2026 distribution (Form 8621 line 15a)
         showIf: hasForm8621PficTax == true
       - name: pficPriorThreeYearsDistributions
         type: amount
@@ -157,6 +161,41 @@ sections:
         showIf: hasForm8621PficTax == true
         help: Advanced - enter the line 16e tax directly instead.
 
+  - name: section1062
+    title: Farmland sold to a farmer (Form 1062)
+    multiplicity: single
+    fields:
+      - name: section1062Election
+        type: boolean
+        required: false
+        label: Did you sell qualified farmland to a qualified farmer and want to pay the tax on the gain in 4 yearly installments (section 1062)?
+        help: "V629 (TY2026): Form 1062 line 14 -> Schedule 3 line 13e, line 15 -> Form 1040 line 24b; 24c = 24a + 24b."
+      - name: section1062FarmlandGain
+        type: amount
+        required: false
+        label: Gain on the sale included in income
+        showIf: section1062Election == true
+      - name: section1062GainIsLongTerm
+        type: boolean
+        required: false
+        label: Is the gain a long-term capital gain (land held more than a year)?
+        showIf: section1062Election == true
+      - name: section1062BuyerQualifiedFarmer
+        type: boolean
+        required: false
+        label: Is the buyer a qualified farmer (actively engaged in farming)?
+        showIf: section1062Election == true
+      - name: section1062FarmedTenYears
+        type: boolean
+        required: false
+        label: Was the land used for farming for substantially all of the 10 years before the sale?
+        showIf: section1062Election == true
+      - name: section1062FarmingCovenant
+        type: boolean
+        required: false
+        label: Is the land subject to a covenant that keeps it in farming for 10 years after the sale?
+        showIf: section1062Election == true
+
   - name: schedule2Line23Recaptures
     title: Other recapture and interest amounts (rare - Schedule 2 additions)
     multiplicity: single
@@ -166,71 +205,71 @@ sections:
       - name: schedule2Line14InstallmentLotsTimesharesInterest
         type: amount
         required: false
-        label: Interest on installment income from sale of residential lots or timeshares - Schedule 2 line 14
+        label: Interest on installment income from sale of residential lots or timeshares - Schedule 2 line 7 (2025 line 14)
       - name: schedule2Line15InstallmentOver150kInterest
         type: amount
         required: false
-        label: "Interest on deferred tax on installment sales with sales price over $150,000 - Schedule 2 line 15"
+        label: "Interest on deferred tax on installment sales with sales price over $150,000 - Schedule 2 line 8 (2025 line 15)"
       # schedule2Line16Form8611LihcRecapture: no longer asked (owner 2026-11-07) - figured on LIHC recapture (Form 8611); column kept, ignored by the calculation.
       # schedule2Line17cHsaNonMedicalDistributionTax: no longer asked (owner 2026-11-07) - figured on HSA (Form 8889); column kept, ignored by the calculation.
       # schedule2Line17dHsaNotEligibleIndividualTax: no longer asked (owner 2026-11-07) - figured on HSA (Form 8889); column kept, ignored by the calculation.
       - name: schedule2Line19Form4255NetEpeRecapture
         type: amount
         required: false
-        label: "Recapture of net Elective Payment Election amounts (from Form 4255, line 1d, column (l)) - Schedule 2 line 19"
+        label: "Recapture of net Elective Payment Election amounts (from Form 4255, line 1d, column (l)) - Schedule 2 line 10 (2025 line 19)"
 
   - name: schedule2Line17WriteIns
-    title: Specialized one-off taxes (Schedule 2 line 17 write-ins)
+    title: Specialized one-off taxes (Schedule 2 line 13 - 2025 line 17 - and line 19 write-ins)
     multiplicity: single
     help: Collapsed by default in the UI (disclosure toggle).
     fields:
       - name: schedule2Line17aRecaptureOtherCreditsDescription
         type: text
         required: false
-        label: Line 17a - type of recaptured other credit (description)
+        label: Line 13a (2025 17a) - type of recaptured other credit (description)
       - name: schedule2Line17aRecaptureOtherCreditsAmount
         type: amount
         required: false
-        label: Line 17a - amount of recaptured other credit
+        label: Line 13a (2025 17a) - amount of recaptured other credit
       # schedule2Line17bRecaptureFederalMortgageSubsidy: no longer asked (owner 2026-11-07) - figured on Mortgage subsidy recapture (Form 8828); column kept, ignored by the calculation.
       # schedule2Line17eArcherMsaAdditionalTax: no longer asked (owner 2026-11-07) - figured on Archer MSA / LTC (Form 8853); column kept, ignored by the calculation.
       # schedule2Line17fMedicareAdvantageMsaAdditionalTax: no longer asked (owner 2026-11-07) - figured on Archer MSA / LTC (Form 8853); column kept, ignored by the calculation.
       - name: schedule2Line17gCharitableContributionRecapture
         type: amount
         required: false
-        label: Line 17g - recapture of charitable contribution for fractional interest in tangible property
+        label: Line 13g (2025 17g) - recapture of charitable contribution for fractional interest in tangible property
       - name: schedule2Line17hSection409aAdditionalTax
         type: amount
         required: false
-        label: Line 17h - section 409A additional tax on nonqualified deferred compensation
+        label: Line 13h (2025 17h) - section 409A additional tax on nonqualified deferred compensation
       - name: schedule2Line17iSection457aCompensation
         type: amount
         required: false
-        label: Line 17i - section 457A nonqualified deferred compensation amount
+        label: Line 13i (2025 17i) - section 457A nonqualified deferred compensation amount
       - name: schedule2Line17jSection72m5ExcessBenefitsTax
         type: amount
         required: false
-        label: Line 17j - section 72(m)(5) excess benefits tax (5-percent owners of qualified plans)
+        label: Line 13j (2025 17j) - section 72(m)(5) excess benefits tax (5-percent owners of qualified plans)
       - name: schedule2Line17lTrustAccumulationDistributionTax
         type: amount
         required: false
-        label: Line 17l - tax on accumulation distribution of trusts (Form 4970)
+        label: Line 13l (2025 17l) - tax on accumulation distribution of trusts (Form 4970)
       - name: schedule2Line17mInsiderStockCompensationExciseTax
         type: amount
         required: false
-        label: Line 17m - excise tax on insider stock compensation from an expatriated corporation
+        label: Line 13m (2025 17m) - excise tax on insider stock compensation from an expatriated corporation
       - name: schedule2Line17nLookbackInterestSection167gOr460b
         type: amount
         required: false
-        label: Line 17n - look-back interest under section 167(g) or 460(b) (Form 8697 or 8866)
+        label: Line 13n (2025 17n) - look-back interest under section 167(g) or 460(b) (Form 8697 or 8866)
       - name: schedule2Line17pForm8621Line16fInterest
         type: amount
         required: false
-        label: "Line 17p - interest from Form 8621, line 16f (PFIC section 1291 fund)"
+        label: "Line 19a (2025 17p) - interest from Form 8621, line 16f (PFIC section 1291 fund)"
       - name: schedule2Line17qForm8621Line24Interest
         type: amount
         required: false
-        label: "Line 17q - interest from Form 8621, line 24"
+        label: "Line 19b (2025 17q) - interest from Form 8621, line 24"
 
   - name: form8960Overrides
     title: Net Investment Income Tax overrides (Form 8960 deferred lines)

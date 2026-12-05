@@ -17,7 +17,7 @@ sections:
       - name: hasFarmRental
         type: boolean
         required: true
-        label: Did your spouse receive crop-share or livestock-share rental income (without materially participating) in 2025?
+        label: Did your spouse receive crop-share or livestock-share rental income (without materially participating) in 2026?
 
   - name: property
     title: Property
@@ -36,11 +36,11 @@ sections:
       - name: activeParticipation
         type: boolean
         required: false
-        label: Did you actively participate in the operation of this farm in 2025?  # Form 4835 line A; Yes / No since 2026-11-06
+        label: Did you actively participate in the operation of this farm in 2026?  # Form 4835 line A; Yes / No since 2026-11-06
       - name: fullyDisposedInCurrentYear
         type: boolean
         required: false
-        label: "Did your spouse sell or otherwise dispose of their entire interest in this farm rental in 2025, in a fully taxable sale to an unrelated buyer?"
+        label: "Did your spouse sell or otherwise dispose of their entire interest in this farm rental in 2026, in a fully taxable sale to an unrelated buyer?"
         help: "V552 - Yes releases this farm rental's loss and its carried passive losses in full (section 469(g); FarmRentalDisposition)."
       - name: incomeFromProduction
         type: amount
@@ -93,11 +93,11 @@ sections:
       - name: cropInsuranceDeferElection
         type: boolean
         required: false
-        label: Elect to defer crop insurance proceeds to 2026
+        label: Elect to defer crop insurance proceeds to 2027
       - name: cropInsuranceDeferredAmount
         type: amount
         required: false
-        label: Amount of crop insurance deferred to 2026  # line 5b = 5a less this (FarmRentalCropInsurance, 2026-11-06); next year's 5d
+        label: Amount of crop insurance deferred to 2027  # line 5b = 5a less this (FarmRentalCropInsurance, 2026-11-06); next year's 5d
       - name: otherIncome
         type: amount
         required: false
@@ -150,10 +150,15 @@ sections:
         type: amount
         required: false
         label: Interest - mortgage (line 19a)
+      - name: vehicleLoanInterest
+        type: amount
+        required: false
+        label: Vehicle loan interest - business-use part (line 19b)
+        help: "V643 (TY2026): new 2026 Form 4835 line 19b (i4835: deduct only the business-use portion); advisory CAR_LOAN_INTEREST_MAY_BE_ON_FORM_4835."
       - name: interestOther
         type: amount
         required: false
-        label: Interest - other (line 19b)
+        label: Interest - other (line 19c)
       - name: laborHired
         type: amount
         required: false

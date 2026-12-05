@@ -18,7 +18,7 @@ sections:
         type: boolean
         required: true
         label: >
-          At any time during 2025, did you receive, sell, exchange, or otherwise
+          At any time during 2026, did you receive, sell, exchange, or otherwise
           dispose of any digital asset (such as cryptocurrency or an NFT)?
         help: >
           All filers must answer Yes or No. Digital assets include cryptocurrency
@@ -30,4 +30,4 @@ sections:
       - name: hadDigitalAssetActivity
         type: boolean
         required: true
-        label: "At any time during 2025, did you receive (as a reward, award or payment for property or services), or sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)?"
+        label: "At any time during 2026, did you receive (as a reward, award or payment for property or services), or sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)?"

@@ -16,4 +16,4 @@ sections:
       - name: hasUnreportedTips
         type: boolean
         required: true
-        label: "Did your spouse receive tip income that was not fully reported to their employer in 2025?"
+        label: "Did your spouse receive tip income that was not fully reported to their employer in 2026?"

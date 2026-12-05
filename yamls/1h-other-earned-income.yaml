@@ -164,12 +164,12 @@ sections:
     multiplicity: single
     showIf: taxpayerHasSimpleDeferral
     instructions:
-      - SECURE 2.0 Act §117 makes the elevated $17,600 SIMPLE cap for 2025 (vs. the standard $16,500) AUTOMATIC when the employer has 25 or fewer employees; 26-100-employee employers may also adopt it. We ask about the employer's size/adoption because the W-2 carries no §117 indicator.
+      - SECURE 2.0 Act §117 makes the elevated $18,100 SIMPLE cap for 2026 (vs. the standard $17,000) AUTOMATIC when the employer has 25 or fewer employees; 26-100-employee employers may also adopt it. We ask about the employer's size/adoption because the W-2 carries no §117 indicator.
     fields:
       - name: usesSimple117ElevatedLimits
         type: boolean
         required: false
-        label: Did your employer have 25 or fewer employees, or otherwise offer the higher $17,600 SIMPLE limit?
+        label: Did your employer have 25 or fewer employees, or otherwise offer the higher $18,100 SIMPLE limit?
 
   - name: electiveDeferralsSpouse
     title: Step 2b - SIMPLE plan elevated limit (spouse, §117)
@@ -181,14 +181,14 @@ sections:
       - name: usesSimple117ElevatedLimits
         type: boolean
         required: false
-        label: Did your spouse's employer have 25 or fewer employees, or otherwise offer the higher $17,600 SIMPLE limit?
+        label: Did your spouse's employer have 25 or fewer employees, or otherwise offer the higher $18,100 SIMPLE limit?
 
   - name: special457bTaxpayer
     title: Step 2c - 457(b) 3-year special pre-retirement catch-up (taxpayer)
     multiplicity: single
     showIf: taxpayerHas457bDeferral
     instructions:
-      - IRC §457(b)(3) lets a worker in any of the 3 years before their 457(b) plan's normal retirement age defer up to $47,000 for 2025 (double the regular $23,500 limit). This REPLACES the age-50 or 60-63 catch-up for the 457(b) plan only.
+      - IRC §457(b)(3) lets a worker in any of the 3 years before their 457(b) plan's normal retirement age defer up to $49,000 for 2026 (double the regular $24,500 limit). This REPLACES the age-50 or 60-63 catch-up for the 457(b) plan only.
     fields:
       - name: uses457b3YearSpecialCatchup
         type: boolean
@@ -323,7 +323,7 @@ sections:
       - name: receivedAfterApril15_2025
         type: boolean
         required: false
-        label: "Did you receive this distribution after April 15, 2025? (a prior-year excess received after April 15, 2025 is also 2025 wages - Pub. 525)"
+        label: "Did you receive this distribution after April 15, 2026? (a prior-year excess received after April 15, 2026 is also 2026 wages - Pub. 525)"
         showIf: "correctiveYear == 'prior'"
 
   - name: line1hSummary

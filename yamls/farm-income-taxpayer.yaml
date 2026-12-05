@@ -20,7 +20,7 @@ sections:
       - name: hasFarmIncome
         type: boolean
         required: true
-        label: Did you operate a farm in 2025?
+        label: Did you operate a farm in 2026?
         help: Select Yes if you had farm income reported on Schedule F.
 
   - name: farm
@@ -68,12 +68,12 @@ sections:
         type: amount
         required: false
         showIf: materiallyParticipated == false
-        label: Passive loss from this farm not allowed in 2024 (Form 8582)
+        label: Passive loss from this farm not allowed in 2025 (Form 8582)
         help: V590 (2026-11-27). Filled from last year's return here when blank (this farm's share of the unallowed passive loss, Form 8582 Worksheets 5-6); it joins this year's passive farm loss.
       - name: madePaymentsRequiring1099
         type: boolean
         required: false
-        label: Did you make payments in 2025 that required filing Form(s) 1099? (line F)
+        label: Did you make payments in 2026 that required filing Form(s) 1099? (line F)
       - name: filed1099s
         type: boolean
         required: false
@@ -102,7 +102,7 @@ sections:
       - name: weatherLivestockPriorYearDeferred   # V586
         type: amount
         required: false
-        label: Weather-related livestock income deferred from 2024
+        label: Weather-related livestock income deferred from 2025
         showIf: accountingMethod == cash
         help: "Added to line 2; filled from last year's farm when it was entered here."
       - name: coopDistributions
@@ -136,7 +136,7 @@ sections:
       - name: cropInsuranceReceived
         type: amount
         required: false
-        label: Crop insurance proceeds received in 2025 (line 6a)
+        label: Crop insurance proceeds received in 2026 (line 6a)
       - name: cropInsuranceTaxable
         type: amount
         required: false
@@ -144,11 +144,11 @@ sections:
       - name: cropInsuranceDeferElection
         type: boolean
         required: false
-        label: Elect to defer crop insurance proceeds to 2026 (line 6c)
+        label: Elect to defer crop insurance proceeds to 2027 (line 6c)
       - name: cropInsuranceDeferredAmount
         type: amount
         required: false
-        label: Amount of crop insurance deferred to 2026 (line 6d)
+        label: Amount of crop insurance deferred to 2027 (line 6d)
       - name: customHireIncome
         type: amount
         required: false
@@ -166,12 +166,13 @@ sections:
       - name: vehicles
         multiplicity: multiple
         required: false
-        label: "Vehicles used on the farm (line 10 at 70 cents a mile when Car and truck is blank; Form 4562 Part V)"
-        notes: "#123 (2026-11-30, V603) - FarmVehicles: line 10 = business miles x $0.70 + parking + tolls; Form4562PartV.farmVehicles lists them (Section A (a)-(c), Section B)."
+        label: "Vehicles used on the farm (line 10 at 72.5 / 76 cents a mile when Car and truck is blank; Form 4562 Part V)"
+        notes: "#123 (2026-11-30, V603) - FarmVehicles: line 10 = business miles x $0.725 (to June 30, 2026) / $0.76 (from July 1, 2026) + parking + tolls; Form4562PartV.farmVehicles lists them (Section A (a)-(c), Section B)."
         fields:
           - { name: description, type: text, required: false, label: "Vehicle" }
           - { name: inServiceDate, type: date, required: false, label: "Date placed in service on the farm" }
           - { name: businessMiles, type: number, required: false, label: "Business miles" }
+          - { name: businessMilesJulyToDecember, type: number, required: false, label: "Business miles driven July 1 - December 31, 2026", note: "V634 - at 76 cents a mile, the rest at 72.5 cents" }
           - { name: commutingMiles, type: number, required: false, label: "Commuting miles" }
           - { name: otherMiles, type: number, required: false, label: "Other personal miles" }
           - { name: parkingFees, type: amount, required: false, label: "Business parking fees" }
@@ -225,10 +226,15 @@ sections:
         type: amount
         required: false
         label: Interest - mortgage paid to banks (line 21a)
+      - name: vehicleLoanInterest
+        type: amount
+        required: false
+        label: Vehicle loan interest - business-use part (line 21b)
+        help: "V640 (TY2026): new 2026 Schedule F line 21b. The personal-use part may count for the Schedule 1-A car loan interest deduction (Additional deductions), not both."
       - name: interestOther
         type: amount
         required: false
-        label: Interest - other (line 21b)
+        label: Interest - other (line 21c)
       - name: laborHired
         type: amount
         required: false
@@ -339,7 +345,7 @@ sections:
         type: boolean
         required: false
         showIf: qualifiedJointVenture == true
-        label: "Did your spouse also materially participate in running this farm in 2025?"
+        label: "Did your spouse also materially participate in running this farm in 2026?"
         help: "V553 - No: not a QJV, the Family Head's farm alone (SCHEDULE_F_QJV_SPOUSE_NOT_PARTICIPATING)."
       - name: qjvTaxpayerSharePercent
         type: number
@@ -349,7 +355,7 @@ sections:
       - name: cropInsurancePriorYearDeferred
         type: number
         required: false
-        label: "Crop insurance received in 2024 and deferred to 2025 (Schedule F line 6d)"
+        label: "Crop insurance received in 2025 and deferred to 2026 (Schedule F line 6d)"
       - name: crpPayments
         type: number
         required: false
@@ -364,17 +370,17 @@ sections:
         type: choice [all, part, none]
         required: false
         showIf: "accountingMethod != 'accrual'"
-        label: "Only if supplies prepaid in 2024 were over the 50% limit then: were they used or consumed in 2025?"
-        notes: "#135 (2026-11-29, V602) - last year's excess (kind prepaid) used: on line 32 \"Prepaid farm supplies from 2024\"; the rest carried again (PrepaidSuppliesUsed)."
+        label: "Only if supplies prepaid in 2025 were over the 50% limit then: were they used or consumed in 2026?"
+        notes: "#135 (2026-11-29, V602) - last year's excess (kind prepaid) used: on line 32 \"Prepaid farm supplies from 2025\"; the rest carried again (PrepaidSuppliesUsed)."
       - name: priorYearPrepaidSuppliesUsedAmount
         type: number
         required: false
         showIf: "priorYearPrepaidSuppliesUsed == 'part'"
-        label: "The part used in 2025"
+        label: "The part used in 2026"
       - name: priorYearConservationCarryover
         type: number
         required: false
-        label: "Conservation expenses carried from 2024 (Schedule F line 12) - over the 2024 25% limit"
+        label: "Conservation expenses carried from 2025 (Schedule F line 12) - over the 2025 25% limit"
       - name: allInvestmentAtRisk
         type: boolean
         required: false

@@ -3,6 +3,12 @@
 # form exists so MFJ returns can capture spouse-owned costs and the separate-main-
 # home exception path for Part II without duplicating taxpayer questions.
 # NOTE: Backend-only sections are not rendered in the UI component.
+# TY2026 (owner 2026-12-03, V640): the 2026 Form 5695 is "Carryforward of Residential Energy Credit" - four lines (line 1 the
+# carryforward from the 2025 Form 5695 line 16, line 2 the tax liability limit, line 3 the credit -> Schedule 3 line 5a, line 4 the
+# carryforward to 2027). P.L. 119-21 ended the residential clean energy credit for expenditures after December 31, 2025 and the
+# energy efficient home improvement credit for property placed in service after that date (Schedule 3 line 5b is reserved). On a
+# 2026 return the screen asks only the gate question and the carryforward; every cost section below is hidden (costsEarnCredit is
+# false) - the fields and columns are kept.
 name: energy-credit-spouse
 title: Form 5695 - Energy credit (spouse)
 multiplicity: single
@@ -21,6 +27,14 @@ sections:
         type: boolean
         required: true
         label: Does the spouse tab need to add Form 5695 energy credit inputs?
+        notes: "2026 screen question: Does your spouse have a residential clean energy credit carried over from 2025 that isn't on the Family Head's screen?"
+      - name: spouseLine12PriorYearCarryforward
+        type: amount
+        required: false
+        placeholder: 0.00
+        showIf: spouseHasEnergyCreditInputs == true
+        label: Your spouse's credit carried over from 2025 (2026 line 1)
+        help: "TY2026 item 10: the spouse's own 2025 Form 5695 line 16; on a joint return it is added to the Family Head's."
       - name: spouseSeparateMainHomeForPartII
         type: boolean
         required: false
@@ -29,7 +43,7 @@ sections:
   - name: spouseResidentialCleanEnergyCredit
     title: Part I - Additional spouse-owned clean energy inputs
     multiplicity: single
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: spouseLine1SolarElectricCosts
         type: amount
@@ -98,7 +112,7 @@ sections:
   - name: spousePartIiEligibility
     title: Part II - Additional spouse-home eligibility and allocation inputs
     multiplicity: single
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: spousePartIIInstalledOnMainHomeInUs
         type: boolean
@@ -239,7 +253,7 @@ sections:
   - name: spousePartIiCosts
     title: Part II - Additional spouse-owned direct costs
     multiplicity: single
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: spouseInsulationAirSealingCosts
         type: amount
@@ -305,7 +319,7 @@ sections:
   - name: spouseDoorItems
     title: Part II - Spouse exterior door items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -326,7 +340,7 @@ sections:
   - name: spouseWindowItems
     title: Part II - Spouse window and skylight items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -347,7 +361,7 @@ sections:
   - name: spouseCentralAirItems
     title: Part II - Spouse central air conditioner items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -368,7 +382,7 @@ sections:
   - name: spouseWaterHeaterItems
     title: Part II - Spouse water heater items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -389,7 +403,7 @@ sections:
   - name: spouseFurnaceBoilerItems
     title: Part II - Spouse furnace or boiler items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -410,7 +424,7 @@ sections:
   - name: spouseHeatPumpItems
     title: Part II - Spouse heat pump items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -431,7 +445,7 @@ sections:
   - name: spouseHeatPumpWaterHeaterItems
     title: Part II - Spouse heat pump water heater items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -452,7 +466,7 @@ sections:
   - name: spouseBiomassItems
     title: Part II - Spouse biomass stove or boiler items
     multiplicity: multiple
-    showIf: spouseHasEnergyCreditInputs == true
+    showIf: spouseHasEnergyCreditInputs == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text

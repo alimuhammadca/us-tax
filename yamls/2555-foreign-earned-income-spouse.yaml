@@ -10,7 +10,7 @@ multiplicity: single
 formName: 2555
 category: income
 instructions:
-  - Complete this form if your spouse earned wages or salary from work performed in a foreign country in 2025.
+  - Complete this form if your spouse earned wages or salary from work performed in a foreign country in 2026.
   - The spouse must complete their own Form 2555 independently — qualification answers may differ from the taxpayer form.
   - Shared household facts (same foreign household) must be consistent with the taxpayer form; expenses cannot be duplicated.
   - "Foreign earned income can be wages or the net profit of a business abroad; self-employment tax still applies (Schedule SE)."
@@ -23,8 +23,8 @@ sections:
       - name: spouseHadForeignEarnedIncome
         type: boolean
         required: true
-        label: Did your spouse have foreign earned income in 2025?
-        help: Select Yes if your spouse earned wages or salary from work performed outside the United States during 2025.
+        label: Did your spouse have foreign earned income in 2026?
+        help: Select Yes if your spouse earned wages or salary from work performed outside the United States during 2026.
 
   - name: generalInformation
     title: General information (spouse)
@@ -39,7 +39,7 @@ sections:
         required: true
         placeholder: e.g. Japan
         label: Country where your spouse's tax home was located
-        help: Enter the foreign country where your spouse was regularly stationed or conducted business in 2025.
+        help: Enter the foreign country where your spouse was regularly stationed or conducted business in 2026.
       - name: spouseBfResidenceOrPresenceCountry
         type: text
         required: false
@@ -66,10 +66,10 @@ sections:
         required: true
         placeholder: Select qualifying test
         label: How did your spouse qualify for the exclusion?
-        help: Select the situation that describes how your spouse qualifies. Bona fide residence — they were a resident of a foreign country for all of 2025. Physical presence — they were in a foreign country for at least 330 full days during a 12-month period.
+        help: Select the situation that describes how your spouse qualifies. Bona fide residence — they were a resident of a foreign country for all of 2026. Physical presence — they were in a foreign country for at least 330 full days during a 12-month period.
         options:
           - value: bona_fide_residence
-            label: Spouse lived as a bona fide resident of a foreign country for an uninterrupted period that includes all of 2025
+            label: Spouse lived as a bona fide resident of a foreign country for an uninterrupted period that includes all of 2026
           - value: physical_presence
             label: Spouse was physically present in a foreign country or countries for at least 330 full days during a 12-month period
       - name: spousePpTrips
@@ -93,7 +93,7 @@ sections:
         required: false
         placeholder: YYYY-MM-DD
         label: Date spouse's bona fide residence ended (leave blank if still a resident at year-end)
-        help: Enter the date your spouse's bona fide residence ended, or leave blank if still resident at year-end 2025.
+        help: Enter the date your spouse's bona fide residence ended, or leave blank if still resident at year-end 2026.
       - name: spousePhysPresence12MonthStartDate
         type: date
         required: false

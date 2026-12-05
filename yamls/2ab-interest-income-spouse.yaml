@@ -102,12 +102,12 @@ sections:
       - name: giftLoanStartDate   # #133 (2026-11-29, V598)
         type: date
         required: false
-        label: "Date the loan was made - blank if before 2025"
+        label: "Date the loan was made - blank if before 2026"
         showIf: "giftLoanOutstandingAllYear == false"
       - name: giftLoanEndDate   # #133
         type: date
         required: false
-        label: "Date it was repaid - blank if still owed at the end of 2025"
+        label: "Date it was repaid - blank if still owed at the end of 2026"
         showIf: "giftLoanOutstandingAllYear == false"
         help: The forgone interest is figured for the days outstanding at 4.28% (Jan-Jun) and 4.08% (Jul-Dec), compounded semiannually.
       - name: giftLoanInterestRateCharged
@@ -118,7 +118,7 @@ sections:
       - name: giftLoanBorrowerNetInvestmentIncome
         type: number
         required: false
-        label: "Borrower's 2025 net investment income"
+        label: "Borrower's 2026 net investment income"
         showIf: "(giftLoanAmountOutstanding ?? 0) > 0 && (giftLoanAmountOutstanding ?? 0) <= 100000"
 
   - name: interestAdjustments
@@ -226,7 +226,7 @@ sections:
       - name: bondPremiumCarryforwardFromPriorYear
         type: number
         required: false
-        label: "Excess bond premium carried forward from 2024"
+        label: "Excess bond premium carried forward from 2025"
         showIf: "hasInterestAdjustments == true"
 
   - name: statementUploadCheck
@@ -245,11 +245,11 @@ sections:
       - name: hasForeignAccountForScheduleBPartIII
         type: boolean
         required: false
-        label: "My spouse had a financial account at a foreign bank, brokerage, or investment institution at any time during 2025, or signature authority over such an account"
+        label: "My spouse had a financial account at a foreign bank, brokerage, or investment institution at any time during 2026, or signature authority over such an account"
       - name: hasFbarRequirement
         type: boolean
         required: false
-        label: "Is your spouse required to file FinCEN Form 114 (FBAR) for 2025? (Generally yes if the foreign accounts together exceeded $10,000 at any time in 2025 - see the FinCEN instructions for exceptions.)"
+        label: "Is your spouse required to file FinCEN Form 114 (FBAR) for 2026? (Generally yes if the foreign accounts together exceeded $10,000 at any time in 2026 - see the FinCEN instructions for exceptions.)"
         showIf: "hasForeignAccountForScheduleBPartIII == true"
       # 2026-11-20 (owner-approved): Schedule B line 7b on the spouse's own separate return.
       - name: foreignAccountCountries
@@ -260,7 +260,7 @@ sections:
       - name: hasForeignTrustDistributionOrTransfer
         type: boolean
         required: false
-        label: "During 2025, my spouse received a distribution from, or was the grantor of, or transferor to, a foreign trust"
+        label: "During 2026, my spouse received a distribution from, or was the grantor of, or transferor to, a foreign trust"
 
   # Backend-only statement imports. Not rendered in form component.
   - name: importedStatementFields

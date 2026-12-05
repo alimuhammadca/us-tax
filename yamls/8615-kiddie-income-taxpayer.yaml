@@ -18,7 +18,7 @@ sections:
       - name: parentAliveEndOfYear
         type: boolean
         required: true
-        label: "Was at least one of the child's parents alive at the end of 2025?"
+        label: "Was at least one of the child's parents alive at the end of 2026?"
         help: "Form 8615 Who Must File condition 4 (V436). No: no Form 8615."
 
   - name: scheduleBPartIII
@@ -29,18 +29,18 @@ sections:
       - name: hasForeignAccountForScheduleBPartIII
         type: boolean
         required: false
-        label: "At any time during 2025, did the child have a financial interest in, or signature authority over, a financial account in a foreign country?"
+        label: "At any time during 2026, did the child have a financial interest in, or signature authority over, a financial account in a foreign country?"
         help: "Schedule B line 7a."
       - name: hasFbarRequirement
         type: boolean
         required: false
         showIf: hasForeignAccountForScheduleBPartIII == true
         label: "Is the child required to file FinCEN Form 114 (FBAR) to report that account?"
-        help: "Schedule B line 7a, second question (more than $10,000 in foreign accounts at any time in 2025)."
+        help: "Schedule B line 7a, second question (more than $10,000 in foreign accounts at any time in 2026)."
       - name: hasForeignTrustDistributionOrTransfer
         type: boolean
         required: false
-        label: "During 2025, did the child receive a distribution from, or was the child the grantor of, or transferor to, a foreign trust?"
+        label: "During 2026, did the child receive a distribution from, or was the child the grantor of, or transferor to, a foreign trust?"
         help: "Schedule B line 8."
 
   - name: support
@@ -51,7 +51,7 @@ sections:
       - name: earnedIncomeMoreThanHalfOfSupport
         type: boolean
         required: false
-        label: "Was the child's earned income (pay for work) more than half of the child's own support for 2025?"
+        label: "Was the child's earned income (pay for work) more than half of the child's own support for 2026?"
         help: "Condition 3b / 3c: Yes means no Form 8615 for a child of 18, or a full-time student 19-23."
 
   - name: itemizedDeductions

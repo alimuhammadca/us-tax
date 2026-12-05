@@ -62,12 +62,12 @@ sections:
       - {name: claimedByMfs, type: select, options: [taxpayer, spouse]}
 
   - name: priorYearTax
-    title: 2024 figures for the dependent's underpayment penalty (Form 2210)
+    title: 2025 figures for the dependent's underpayment penalty (Form 2210)
     showIf: "the app prepares the dependent's own return (dependent_own) and the dependent isn't married"
     note: "V481 (owner-approved 2026-11-15): saved to prior-year-tax-dependent (one entry per dependent id, replace-set); the dependent's
       own return reads it (readDependentPriorYearTax). Same worksheet as refund-and-amount-owed-taxpayer.yaml section priorYear."
     fields:
-      - {name: priorYearAgi, type: amount, label: "2024 Form 1040 line 11"}
+      - {name: priorYearAgi, type: amount, label: "2025 Form 1040 line 11a"}
       - {name: priorYearReturnStatus, type: select, options: [FILED, NO_TAX, NOT_FILED]}
       - {name: priorYearTotalTax, type: amount, showIf: "priorYearReturnStatus == FILED"}
       - {name: priorYearEarnedIncomeCredit, type: amount, showIf: "priorYearReturnStatus == FILED"}

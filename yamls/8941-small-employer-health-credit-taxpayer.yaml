@@ -21,7 +21,7 @@ sections:
       - { name: marketplaceIdentifier, label: "string (line A)" }
       - { name: employmentTaxEin, label: "string (line B)" }
       - { name: priorCreditClaimed, label: "boolean (line C)" }
-      - { name: ratingArea, label: "State|County from the 2025 average-premium tables (Worksheet 4 column (c)) - #9, V604" }
+      - { name: ratingArea, label: "State|County from the 2026 average-premium tables (Worksheet 4 column (c)) - #9, V604" }
       - name: employees
         multiplicity: multiple
         label: "Employees (Worksheets 1-4 and 7) - #8 / #9 (2026-11-30): employeesCount, totalHoursOfService, totalWages, premiumsPaid,

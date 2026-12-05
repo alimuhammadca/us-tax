@@ -27,18 +27,18 @@ sections:
       - name: claimedAsDependentOnAnotherReturn
         type: boolean
         required: false
-        label: Are you (the taxpayer) claimed as a dependent on another person's return for 2025?
-        help: Select Yes if you can be claimed as a dependent on someone else's 2025 return. Under Internal Revenue Code section 25A(g)(3), a taxpayer who can be claimed as a dependent cannot claim any education credit; selecting Yes blocks the credit.
+        label: Are you (the taxpayer) claimed as a dependent on another person's return for 2026?
+        help: Select Yes if you can be claimed as a dependent on someone else's 2026 return. Under Internal Revenue Code section 25A(g)(3), a taxpayer who can be claimed as a dependent cannot claim any education credit; selecting Yes blocks the credit.
       - name: taxpayerOrSpouseDisqualifiedAsNonresidentAlien
         type: boolean
         required: false
-        label: Is the taxpayer or spouse a non-resident alien for 2025 without a resident-treatment election in effect?
-        help: Select Yes if either spouse was a non-resident alien for any part of 2025 and the resident-treatment election under Internal Revenue Code section 6013(g) or 6013(h) is NOT in effect. Selecting Yes blocks the education credit under Internal Revenue Code section 25A(g)(7).
+        label: Is the taxpayer or spouse a non-resident alien for 2026 without a resident-treatment election in effect?
+        help: Select Yes if either spouse was a non-resident alien for any part of 2026 and the resident-treatment election under Internal Revenue Code section 6013(g) or 6013(h) is NOT in effect. Selecting Yes blocks the education credit under Internal Revenue Code section 25A(g)(7).
       - name: taxpayerTinIssuedByDueDate
         type: boolean
         required: false
-        label: Was your (the taxpayer's) Social Security Number or Individual Taxpayer Identification Number issued by the due date of the 2025 return, including extensions?
-        help: Select No if your taxpayer identification number was first issued after the due date of the 2025 return (including extensions). Under Internal Revenue Code section 25A(g)(1)(A), an education credit cannot be claimed when the taxpayer identification number was issued after the due date. Leave blank if your taxpayer identification number was already in hand on time.
+        label: Was your (the taxpayer's) Social Security Number or Individual Taxpayer Identification Number issued by the due date of the 2026 return, including extensions?
+        help: Select No if your taxpayer identification number was first issued after the due date of the 2026 return (including extensions). Under Internal Revenue Code section 25A(g)(1)(A), an education credit cannot be claimed when the taxpayer identification number was issued after the due date. Leave blank if your taxpayer identification number was already in hand on time.
 
   - name: statementUploadCheck
     title: Education support upload check
@@ -52,7 +52,7 @@ sections:
         type: boolean
         required: false
         label: Did any of your claimed students receive a 1098-T from their school?
-        help: Select Yes if at least one student claimed for Form 8863 received a 2025 Form 1098-T.
+        help: Select Yes if at least one student claimed for Form 8863 received a 2026 Form 1098-T.
       - name: uploadedAll1098TStatementsForClaimedStudents
         type: boolean
         required: false
@@ -97,24 +97,24 @@ sections:
       - name: under24WasUnder18AtYearEnd
         type: boolean
         required: false
-        label: Were you under age 18 at the end of 2025?
+        label: Were you under age 18 at the end of 2026?
         computed: true   # screen review 2026-11-08: set from the date of birth on Identification, not asked
-        help: Select Yes if the taxpayer was under 18 on December 31, 2025. This is the first of the three age legs of the IRS Form 8863 line 7 compound test (Internal Revenue Code section 25A(i)(1)(A)(ii)).
+        help: Select Yes if the taxpayer was under 18 on December 31, 2026. This is the first of the three age legs of the IRS Form 8863 line 7 compound test (Internal Revenue Code section 25A(i)(1)(A)(ii)).
       - name: under24WasAge18AndEarnedIncomeLtHalfSupport
         type: boolean
         required: false
-        label: Were you exactly age 18 at the end of 2025 AND was your earned income less than half of your support?
+        label: Were you exactly age 18 at the end of 2026 AND was your earned income less than half of your support?
         help: Select Yes only if BOTH conditions held at year end. This is the second of the three age legs of the IRS Form 8863 line 7 compound test.
       - name: under24WasAge19To23FullTimeStudentEarnedIncomeLtHalfSupport
         type: boolean
         required: false
-        label: Were you age 19 through 23 at the end of 2025 AND a full-time student AND your earned income was less than half of your support?
+        label: Were you age 19 through 23 at the end of 2026 AND a full-time student AND your earned income was less than half of your support?
         help: Select Yes only if ALL THREE conditions held at year end. This is the third of the three age legs of the IRS Form 8863 line 7 compound test.
       - name: under24AtLeastOneParentAlive
         type: boolean
         required: false
-        label: Was at least one of your parents alive at the end of 2025?
-        help: Select Yes if at least one biological, adoptive, or step parent was alive on December 31, 2025. The under-24 refundable restriction does NOT apply if both parents were deceased.
+        label: Was at least one of your parents alive at the end of 2026?
+        help: Select Yes if at least one biological, adoptive, or step parent was alive on December 31, 2026. The under-24 refundable restriction does NOT apply if both parents were deceased.
       - name: studentFirstNameLine20
         type: text
         required: true
@@ -136,14 +136,14 @@ sections:
       - name: studentTinIssuedByDueDate
         type: boolean
         required: false
-        label: Was the student's taxpayer identification number issued by the due date of the 2025 return, including extensions?
-        help: Select No only if the student's Social Security Number, Individual Taxpayer Identification Number, or Adoption Taxpayer Identification Number was first issued after the due date of the 2025 return (including extensions). Under Internal Revenue Code section 25A(g)(1)(B), the American Opportunity Credit cannot be claimed for a student whose taxpayer identification number was issued after the due date. The Lifetime Learning Credit does not have this restriction.
+        label: Was the student's taxpayer identification number issued by the due date of the 2026 return, including extensions?
+        help: Select No only if the student's Social Security Number, Individual Taxpayer Identification Number, or Adoption Taxpayer Identification Number was first issued after the due date of the 2026 return (including extensions). Under Internal Revenue Code section 25A(g)(1)(B), the American Opportunity Credit cannot be claimed for a student whose taxpayer identification number was issued after the due date. The Lifetime Learning Credit does not have this restriction.
       - name: studentRelationshipToTaxReturn
         type: select
         required: true
         placeholder: Select
         label: Who is the student?
-        help: Screen review 2026-11-08 - picked by name from Identification (you, your spouse on a joint return) or Dependents; the student's name and SSN are taken from that record. The credit is only for you, your spouse or a dependent you claim (2025 Instructions for Form 8863), so "other eligible student" was removed.
+        help: Screen review 2026-11-08 - picked by name from Identification (you, your spouse on a joint return) or Dependents; the student's name and SSN are taken from that record. The credit is only for you, your spouse or a dependent you claim (2026 Instructions for Form 8863), so "other eligible student" was removed.
         options:
           - value: taxpayer
             label: You (by name)
@@ -195,17 +195,17 @@ sections:
       - name: institution1Received1098T
         type: boolean
         required: true
-        label: Did the primary school issue a 1098-T for this student in 2025?
-        help: Select Yes if the first institution issued a 2025 Form 1098-T for this student.
+        label: Did the primary school issue a 1098-T for this student in 2026?
+        help: Select Yes if the first institution issued a 2026 Form 1098-T for this student.
       - name: institution1PriorYear1098TBox7Checked
         type: boolean
         required: false
-        label: Did the primary school's 2024 1098-T indicate prior-year billing?
+        label: Did the primary school's 2025 1098-T indicate prior-year billing?
         help: Select Yes if the prior-year 1098-T for the first institution had box 7 checked.
       - name: studentHasSecondInstitutionLine22
         type: boolean
         required: false
-        label: Did this student attend a second school or institution in 2025?
+        label: Did this student attend a second school or institution in 2026?
         help: Select Yes only if you need to list a second institution for this student.
       - name: additionalSchools
         type: list
@@ -234,12 +234,12 @@ sections:
       - name: institution2Received1098T
         type: boolean
         required: false
-        label: Did the second school issue a 1098-T for this student in 2025?
-        help: Select Yes if the second institution issued a 2025 Form 1098-T for this student.
+        label: Did the second school issue a 1098-T for this student in 2026?
+        help: Select Yes if the second institution issued a 2026 Form 1098-T for this student.
       - name: institution2PriorYear1098TBox7Checked
         type: boolean
         required: false
-        label: Did the second school's 2024 1098-T indicate prior-year billing?
+        label: Did the second school's 2025 1098-T indicate prior-year billing?
         help: Select Yes if the prior-year 1098-T for the second institution had box 7 checked.
       - name: aotcClaimedFourPriorYearsLine23
         type: boolean
@@ -254,12 +254,12 @@ sections:
       - name: studentCompletedFirstFourYearsBefore2025Line25
         type: boolean
         required: false
-        label: Had the student completed the first four years of postsecondary education before 2025?
-        help: Select Yes if the student had already completed the first four years before the beginning of 2025.
+        label: Had the student completed the first four years of postsecondary education before 2026?
+        help: Select Yes if the student had already completed the first four years before the beginning of 2026.
       - name: studentHadFelonyDrugConvictionLine26
         type: boolean
         required: false
-        label: Did the student have a felony drug conviction before the end of 2025?
+        label: Did the student have a felony drug conviction before the end of 2026?
         help: Select Yes if the student had a felony drug conviction that disqualifies AOTC treatment.
 
   # Backend-only statement imports. Not rendered in the form component.

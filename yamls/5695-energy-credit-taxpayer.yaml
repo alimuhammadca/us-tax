@@ -3,6 +3,12 @@
 # return-level screening, upload confirmation, pooled Part I inputs, shared
 # Part II gating, prior-year carryforward, and special-case flags.
 # NOTE: Backend-only sections are not rendered in the UI component.
+# TY2026 (owner 2026-12-03, V640): the 2026 Form 5695 is "Carryforward of Residential Energy Credit" - four lines (line 1 the
+# carryforward from the 2025 Form 5695 line 16, line 2 the tax liability limit, line 3 the credit -> Schedule 3 line 5a, line 4 the
+# carryforward to 2027). P.L. 119-21 ended the residential clean energy credit for expenditures after December 31, 2025 and the
+# energy efficient home improvement credit for property placed in service after that date (Schedule 3 line 5b is reserved). On a
+# 2026 return the screen asks only the gate question and the carryforward; every cost section below is hidden (costsEarnCredit is
+# false) - the fields and columns are kept.
 name: energy-credit-taxpayer
 title: Form 5695 - Energy credit (taxpayer/family head)
 multiplicity: single
@@ -23,6 +29,7 @@ sections:
         required: true
         label: Will this return claim Form 5695 residential energy credits?
         help: Select Yes if this return will claim the Residential Clean Energy Credit, the Energy Efficient Home Improvement Credit, or both.
+        notes: "2026 screen question: Do you have a residential clean energy credit carried over from 2025 (your 2025 Form 5695 line 16)?"
       - name: claimsResidentialCleanEnergyCredit
         type: boolean
         required: false
@@ -35,11 +42,11 @@ sections:
   - name: residentialCleanEnergyCredit
     title: Part I - Residential Clean Energy Credit
     multiplicity: single
-    showIf: claimsEnergyCreditOnReturn == true && claimsResidentialCleanEnergyCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsResidentialCleanEnergyCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit); line12PriorYearCarryforward is shown with the gate
     instructions:
       - Part I generally uses one pooled set of costs for the return.
       - Fuel cell property is stricter and must be tied to the taxpayer's main home in the United States.
-      - Part I can carry forward; line 12 stores the prior-year carryforward from 2024.
+      - Part I can carry forward; line12PriorYearCarryforward stores the carryforward from 2025 (2026 Form 5695 line 1).
     fields:
       - name: line1SolarElectricCosts
         type: amount
@@ -103,7 +110,8 @@ sections:
         type: amount
         required: false
         placeholder: 0.00
-        label: 2024 carryforward into line 12
+        label: Credit carried over from 2025 (2026 line 1)
+        help: "Your 2025 Form 5695 line 16. Shown on a 2026 return right under the gate question (the only input that earns a 2026 credit)."
       - name: additionalResidenceAddressesText
         type: text
         required: false
@@ -114,7 +122,7 @@ sections:
   - name: partIiEligibility
     title: Part II - Eligibility and home-level facts
     multiplicity: single
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     instructions:
       - Part II generally applies to improvements to your main home in the United States.
       - Enter the shared gating facts first, then the specific cost items below.
@@ -241,7 +249,7 @@ sections:
   - name: partIiCosts
     title: Part II - Direct costs and grouped items
     multiplicity: single
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     instructions:
       - Use the grouped item tables for property that needs individual QMIDs or multiple high-cost entries.
       - Use the "other" cost fields for the remaining qualified costs in the same category.
@@ -311,7 +319,7 @@ sections:
   - name: doorItems
     title: Part II - Exterior door items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -332,7 +340,7 @@ sections:
   - name: windowItems
     title: Part II - Window and skylight items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -353,7 +361,7 @@ sections:
   - name: centralAirItems
     title: Part II - Central air conditioner items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -374,7 +382,7 @@ sections:
   - name: waterHeaterItems
     title: Part II - Water heater items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -395,7 +403,7 @@ sections:
   - name: furnaceBoilerItems
     title: Part II - Furnace or boiler items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -416,7 +424,7 @@ sections:
   - name: heatPumpItems
     title: Part II - Heat pump items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -437,7 +445,7 @@ sections:
   - name: heatPumpWaterHeaterItems
     title: Part II - Heat pump water heater items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -458,7 +466,7 @@ sections:
   - name: biomassItems
     title: Part II - Biomass stove or boiler items
     multiplicity: multiple
-    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true
+    showIf: claimsEnergyCreditOnReturn == true && claimsEnergyEfficientHomeImprovementCredit == true && costsEarnCredit   # false on a 2026 return (costs paid after 2025 earn no credit)
     fields:
       - name: description
         type: text
@@ -508,15 +516,9 @@ sections:
         readOnly: true
         computed: true
         label: Computed number of Form 5695 artifacts
-      - name: computedLine15Schedule3Line5a
+      - name: computedLine3Schedule3Line5a
         type: amount
         required: false
         readOnly: true
         computed: true
-        label: Computed Form 5695 line 15 to Schedule 3 line 5a
-      - name: computedLine32Schedule3Line5b
-        type: amount
-        required: false
-        readOnly: true
-        computed: true
-        label: Computed Form 5695 line 32 to Schedule 3 line 5b
+        label: Computed 2026 Form 5695 line 3 (residential clean energy credit) to Schedule 3 line 5a; line 4 = the carryforward to 2027

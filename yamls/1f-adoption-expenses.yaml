@@ -29,7 +29,7 @@ adoptionBenefits8839:
         - name: claimsAdoptionExpensesOrBenefits
           type: boolean
           required: false
-          label: Did you adopt a child, receive employer adoption assistance, or pay qualified adoption expenses in 2025?
+          label: Did you adopt a child, receive employer adoption assistance, or pay qualified adoption expenses in 2026?
           help: Answer Yes if you received any employer adoption benefits (W-2 box 12 code T), paid qualified adoption expenses, or are carrying forward adoption credit from a prior year.
           exitIfNo: true
           exitMessage: No adoption entries needed.
@@ -62,12 +62,12 @@ adoptionBenefits8839:
         - name: mfsChildLivedWithYouOverHalfYear
           type: boolean
           required: false
-          label: "Only if you file married filing separately: did an eligible child live with you for more than half of 2025?"
+          label: "Only if you file married filing separately: did an eligible child live with you for more than half of 2026?"
 
         - name: mfsPaidOverHalfHomeCost
           type: boolean
           required: false
-          label: "Only if you file married filing separately: did you pay over half the cost of keeping up your home for 2025?"
+          label: "Only if you file married filing separately: did you pay over half the cost of keeping up your home for 2026?"
 
     - name: children
       title: Child information (Part I — up to 6 children)
@@ -95,12 +95,13 @@ adoptionBenefits8839:
           label: Child year of birth
           help: Enter the child's 4-digit birth year (e.g., 2018).
 
-        # Part I line 1(c) checkbox — born before 2008 and disabled (age ≥18 in 2025).
+        # Part I line 1(c) checkbox — born before 2009 and disabled (age ≥18 at the end of 2026). The key keeps its 2025-era name;
+        # the screen shows the tax year less 17.
         - name: bornBefore2008AndDisabled
           type: boolean
           required: false
-          label: Born before 2008 and disabled?
-          help: Select Yes if the child was born before January 1, 2008, AND is disabled (physically or mentally incapable of self-care). If Yes, the child qualifies as an eligible child regardless of age.
+          label: Born before 2009 (18 or older at the end of 2026) and disabled?
+          help: Select Yes if the child was born before January 1, 2009, AND is disabled (physically or mentally incapable of self-care). If Yes, the child qualifies as an eligible child regardless of age.
 
         # Part I line 1(d) checkbox.
         - name: hasSpecialNeeds
@@ -127,18 +128,18 @@ adoptionBenefits8839:
         - name: adoptionFinal2025OrEarlier
           type: boolean
           required: false
-          label: Was the adoption legally finalized in 2025 or earlier?
-          help: Select Yes if the adoption was legally finalized in 2025 or any prior year. Required for the special-needs full-exclusion rule and to determine when foreign-child employer benefits become excludable.
+          label: Was the adoption legally finalized in 2026 or earlier?
+          help: Select Yes if the adoption was legally finalized in 2026 or any prior year. Required for the special-needs full-exclusion rule and to determine when foreign-child employer benefits become excludable.
 
         # The tax year the adoption became final. For a special-needs child the deemed maximum
         # credit/exclusion (§23(a)(2)(B)/§137(a)(2)) is allowed only in the finality year; a value
-        # before 2025 means it belonged to that prior year (carryforward), not the 2025 return.
+        # before 2026 means it belonged to that prior year (carryforward), not the 2026 return.
         - name: adoptionFinalYear
           type: number
           required: false
           showIf: hasSpecialNeeds == true && adoptionFinal2025OrEarlier == true
           label: Year the adoption became final
-          help: Enter the four-digit tax year the adoption became legally final. For a special-needs child the deemed maximum credit and employer-benefit exclusion apply only in the finality year; if before 2025, this year's credit is based on your actual qualified expenses. Leave blank if unsure.
+          help: Enter the four-digit tax year the adoption became legally final. For a special-needs child the deemed maximum credit and employer-benefit exclusion apply only in the finality year; if before 2026, this year's credit is based on your actual qualified expenses. Leave blank if unsure.
 
         # V3: Gate before Part II inputs.
         - name: claimsAdoptionCredit
@@ -168,7 +169,7 @@ adoptionBenefits8839:
               type: amount
               required: false
               label: Child 1 prior-year adoption credit
-              help: Enter the credit claimed for this child on a prior-year Form 8839. Reduces the maximum credit available for 2025.
+              help: Enter the credit claimed for this child on a prior-year Form 8839. Reduces the maximum credit available for 2026.
             - name: child2PriorYearCredit
               type: amount
               required: false
@@ -203,38 +204,68 @@ adoptionBenefits8839:
               type: amount
               required: false
               label: Child 1 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer. Includes adoption fees, attorney fees, court costs, and related travel.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer. Includes adoption fees, attorney fees, court costs, and related travel.
             - name: child2QualifiedExpenses
               type: amount
               required: false
               label: Child 2 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer.
             - name: child3QualifiedExpenses
               type: amount
               required: false
               label: Child 3 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer.
             - name: child4QualifiedExpenses
               type: amount
               required: false
               label: Child 4 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer.
             - name: child5QualifiedExpenses
               type: amount
               required: false
               label: Child 5 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer.
             - name: child6QualifiedExpenses
               type: amount
               required: false
               label: Child 6 qualified adoption expenses
-              help: Enter qualified adoption expenses paid in 2025 or prior years for this child that were not reimbursed by your employer.
+              help: Enter qualified adoption expenses paid in 2026 or prior years for this child that were not reimbursed by your employer.
 
         - name: line15CreditCarryforward
           type: amount
           required: false
           label: Credit carried forward from prior years
           help: Enter the unused adoption credit carried forward from a prior-year Form 8839, if any. Unused credit may be carried forward for up to five years.
+
+        # "Of that carryforward, how much came from each year?" - i8839 Nonrefundable Adoption Credit Carryforward Worksheet lines 2-6
+        # (V418; TY2026 V632 added carryforwardFrom2025). On a 2026 return the slots are 2021-2025; carryforwardFrom2020 is kept but
+        # hidden (expired - a typed amount gets ADOPTION_CARRYFORWARD_TYPED_YEAR_EXPIRED). Any part left unassigned is treated as
+        # carried forward from 2025.
+        - name: carryforwardFrom2021
+          type: amount
+          required: false
+          label: "From 2021"
+          showIf: line15CreditCarryforward > 0
+        - name: carryforwardFrom2022
+          type: amount
+          required: false
+          label: "From 2022"
+          showIf: line15CreditCarryforward > 0
+        - name: carryforwardFrom2023
+          type: amount
+          required: false
+          label: "From 2023"
+          showIf: line15CreditCarryforward > 0
+        - name: carryforwardFrom2024
+          type: amount
+          required: false
+          label: "From 2024"
+          showIf: line15CreditCarryforward > 0
+        - name: carryforwardFrom2025
+          type: amount
+          required: false
+          label: "From 2025"
+          showIf: line15CreditCarryforward > 0
 
         # Shown for an MFS filer with a carryforward (line15CreditCarryforward > 0).
         - name: carryforwardOriginYearMarried
@@ -265,32 +296,32 @@ adoptionBenefits8839:
               type: amount
               required: false
               label: Child 1 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child (from a prior-year W-2 box 12 code T). These reduce the per-child exclusion available in 2025.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child (from a prior-year W-2 box 12 code T). These reduce the per-child exclusion available in 2026.
             - name: child2PriorYearBenefits
               type: amount
               required: false
               label: Child 2 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child.
             - name: child3PriorYearBenefits
               type: amount
               required: false
               label: Child 3 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child.
             - name: child4PriorYearBenefits
               type: amount
               required: false
               label: Child 4 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child.
             - name: child5PriorYearBenefits
               type: amount
               required: false
               label: Child 5 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child.
             - name: child6PriorYearBenefits
               type: amount
               required: false
               label: Child 6 prior-year employer adoption benefits
-              help: Enter employer-provided adoption benefits received in years before 2025 for this child.
+              help: Enter employer-provided adoption benefits received in years before 2026 for this child.
 
         - name: currentYearBenefitsAllocation
           type: group
@@ -299,30 +330,30 @@ adoptionBenefits8839:
             - name: child1Benefits2025
               type: amount
               required: false
-              label: Child 1 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. The amounts across all children must add up to the total shown above.
+              label: Child 1 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. The amounts across all children must add up to the total shown above.
             - name: child2Benefits2025
               type: amount
               required: false
-              label: Child 2 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. All children's amounts must sum to the W-2 box 12 code T total.
+              label: Child 2 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
             - name: child3Benefits2025
               type: amount
               required: false
-              label: Child 3 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. All children's amounts must sum to the W-2 box 12 code T total.
+              label: Child 3 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
             - name: child4Benefits2025
               type: amount
               required: false
-              label: Child 4 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. All children's amounts must sum to the W-2 box 12 code T total.
+              label: Child 4 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
             - name: child5Benefits2025
               type: amount
               required: false
-              label: Child 5 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. All children's amounts must sum to the W-2 box 12 code T total.
+              label: Child 5 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
             - name: child6Benefits2025
               type: amount
               required: false
-              label: Child 6 employer benefits allocated for 2025
-              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2025. All children's amounts must sum to the W-2 box 12 code T total.
+              label: Child 6 employer benefits allocated for 2026
+              help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.

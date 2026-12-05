@@ -6,7 +6,7 @@ multiplicity: single
 formName: Form 4797
 category: income
 instructions:
-  - Enter each piece of business or rental property sold, exchanged or otherwise disposed of in 2025.
+  - Enter each piece of business or rental property sold, exchanged or otherwise disposed of in 2026.
 sections:
   - name: screening
     title: Screening
@@ -15,7 +15,7 @@ sections:
       - name: hasBusinessPropertySale
         type: boolean
         required: true
-        label: Did your spouse sell, exchange or otherwise dispose of business or rental property in 2025?
+        label: Did your spouse sell, exchange or otherwise dispose of business or rental property in 2026?
 
   - name: sale
     title: Sale
@@ -34,10 +34,10 @@ sections:
           - "building"
           - "equipment"
           - "land"
-          - "mineral_1254"   # V545: oil, gas, geothermal or other mineral property (section 1254, Form 4797 line 28)
+          - "mineral_1254"   # V545: oil, gas, geothermal or other mineral property (section 1254, Form 4797 line 30; line 28 on the 2025 form)
           - "timber"         # V547: standing timber (section 631) - depletion not recaptured; reforestation amortization is
           - "unharvested_crop"   # 2026-11-19: a growing crop sold with the farmland (section 1231(b)(4)) - takes the land's dates; costOrBasis = growing costs (section 268)
-          - "real_1245"   # V549: a single-purpose agricultural / horticultural structure or petroleum storage facility - section 1245 (line 25)
+          - "real_1245"   # V549: a single-purpose agricultural / horticultural structure or petroleum storage facility - section 1245 (line 27; line 25 on the 2025 form)
       - name: usedFor
         type: select
         required: false
@@ -50,7 +50,7 @@ sections:
       - name: soldToRelated1239
         type: boolean
         required: false
-        label: "Sold to a related company, trust or estate that will depreciate it? (V546, section 1239 - the whole gain is ordinary, Form 4797 line 10)"
+        label: "Sold to a related company, trust or estate that will depreciate it? (V546, section 1239 - the whole gain is ordinary, Form 4797 line 11; line 10 on the 2025 form)"
         showIf: "propertyType in [building, equipment, cattle_horses, livestock_other, cost_sharing_1255]"
       - name: inherited
         type: boolean
@@ -85,7 +85,7 @@ sections:
       - name: section179Or179dDeduction
         type: amount
         required: false
-        label: "Section 179 or 179D deduction taken on the building, included in depreciationAllowed (V549, section 1245 recapture on Form 4797 line 25 first; the rest section 1250)"
+        label: "Section 179 or 179D deduction taken on the building, included in depreciationAllowed (V549, section 1245 recapture on Form 4797 line 27 first (2025 line 25); the rest section 1250)"
         showIf: "propertyType == building"
       - name: additionalDepreciation1250
         type: amount
@@ -101,12 +101,12 @@ sections:
       - name: reforestationAmortization
         type: amount
         required: false
-        label: "Reforestation costs amortized (section 194) - timber only (V547, section 1245 recapture on Form 4797 line 25)"
+        label: "Reforestation costs amortized (section 194) - timber only (V547, section 1245 recapture on Form 4797 line 27; 2025 line 25)"
         showIf: "propertyType == timber"
       - name: section1254RecaptureAmount
         type: amount
         required: false
-        label: "Drilling, exploration, development and depletion deductions to recapture (V545, Form 4797 line 28a)"
+        label: "Drilling, exploration, development and depletion deductions to recapture (V545, Form 4797 line 30a; 2025 line 28a)"
         showIf: "propertyType == mineral_1254"
       - name: condemned
         type: boolean

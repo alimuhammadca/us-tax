@@ -149,8 +149,8 @@ sections:
       - name: repaidUnemploymentOverpaymentIn2025
         type: boolean
         required: false
-        label: Did you repay unemployment compensation in 2025?
-        help: Select Yes if a 2025 unemployment overpayment was repaid.
+        label: Did you repay unemployment compensation in 2026?
+        help: Select Yes if a 2026 unemployment overpayment was repaid.
       - name: unemploymentRepaymentAdjustment
         type: amount
         required: false
@@ -161,11 +161,11 @@ sections:
       - name: governmentalUnemploymentProgramContributions
         type: amount
         required: false
-        label: "Contributions you made to a governmental unemployment compensation program in 2025 (line 7)"
+        label: "Contributions you made to a governmental unemployment compensation program in 2026 (line 7)"
       - name: priorYearUnemploymentRepaidIn2025
         type: amount
         required: false
-        label: "Unemployment benefits from an earlier year that you paid back in 2025"
+        label: "Unemployment benefits from an earlier year that you paid back in 2026"
 
   - name: schedule1OtherIncome8
     title: Schedule 1 other income (line 8a through line 8v)
@@ -192,7 +192,7 @@ sections:
       - name: farmingLossCarrybackWaived
         type: boolean
         required: false
-        label: "If 2025 ends in a net operating loss from farming: do you elect to waive the 2-year carryback and carry the loss forward only?"
+        label: "If 2026 ends in a net operating loss from farming: do you elect to waive the 2-year carryback and carry the loss forward only?"
       - name: otherIncomeGambling8b
         type: amount
         required: false
@@ -269,7 +269,7 @@ sections:
       - name: codFarmGrossReceiptsTest
         type: boolean
         required: false
-        label: "Did at least 50% of your gross receipts for 2022-2024 come from farming?"
+        label: "Did at least 50% of your gross receipts for 2023-2025 (the 3 years before the tax year) come from farming?"
         showIf: "codExcludeQualifiedFarm == true"
       - name: codFarmQualifiedLender
         type: boolean
@@ -324,7 +324,7 @@ sections:
       - name: codPropertyBasisAfterDischarge
         type: amount
         required: false
-        label: "Total basis of all property you own at the start of 2026 (for the Form 982 line 10a basis reduction)"
+        label: "Total basis of all property you own at the start of 2027 (for the Form 982 line 10a basis reduction)"
         showIf: "otherIncomeCancellationOfDebt8c > 0"
       - name: codMoneyAfterDischarge
         type: amount
@@ -432,7 +432,7 @@ sections:
       - name: qtpQualifiedEducationExpenses
         type: amount
         required: false
-        label: "529 plan or Coverdell ESA (Form 1099-Q): qualified education expenses paid in 2025 (Pub. 970)"
+        label: "529 plan or Coverdell ESA (Form 1099-Q): qualified education expenses paid in 2026 (Pub. 970)"
       - name: qtpTaxFreeEducationAssistance
         type: amount
         required: false
@@ -440,54 +440,54 @@ sections:
       - name: qtpRolledOverOrRecontributedAmount
         type: amount
         required: false
-        label: "Part of your 2025 Form 1099-Q distributions rolled over to another 529 plan or ABLE account, or refunded and recontributed, within 60 days (Pub. 970)"
+        label: "Part of your 2026 Form 1099-Q distributions rolled over to another 529 plan or ABLE account, or refunded and recontributed, within 60 days (Pub. 970)"
       - name: ableRolledOverWithin60DaysAmount
         type: amount
         required: false
-        label: "Part of your 2025 Form 1099-QA distributions rolled over to another ABLE account within 60 days (Pub. 907)"
+        label: "Part of your 2026 Form 1099-QA distributions rolled over to another ABLE account within 60 days (Pub. 907)"
       - name: coverdellPriorYearExcessLine26
         type: amount
         required: false
-        label: "Coverdell ESA: excess contributions carried from 2024 (2024 Form 5329 line 32, when its line 33 was more than zero)"
+        label: "Coverdell ESA: excess contributions carried from 2025 (2025 Form 5329 line 32, when its line 33 was more than zero)"
       - name: coverdellBasisStartOfYear
         type: amount
         required: false
-        label: "Coverdell ESA: basis at the start of 2025 - contributions not yet taken out"
+        label: "Coverdell ESA: basis at the start of 2026 - contributions not yet taken out"
         notes: "#53 (2026-11-29, V602) - Form 1099-Q boxes 2/3 blank: basis part = distributions x (this + Form 5498-ESA box 1) / (distributions + box 5 value); carried to next year (CoverdellBasis)."
       - name: coverdellExcessWithdrawnBeforeJune1
         type: amount
         required: false
-        label: "Coverdell ESA: 2025 excess withdrawn with its earnings before June 1, 2026"
+        label: "Coverdell ESA: 2026 excess withdrawn with its earnings before June 1, 2027"
         notes: "#96 (V602) - line 31, when blank, = Form 5498-ESA box 1 - $2,000 - this; a typed line 31 stands (a contributor's MAGI limit)."
       - name: coverdellExcessContributions2025Line31
         type: amount
         required: false
-        label: "Coverdell ESA: 2025 contributions over the $2,000 limit, not withdrawn before June 1, 2026 (Form 5329 line 31)"
+        label: "Coverdell ESA: 2026 contributions over the $2,000 limit, not withdrawn before June 1, 2027 (Form 5329 line 31)"
       - name: coverdellRolloverOrWithdrawnExcessLine28
         type: amount
         required: false
-        label: "Coverdell ESA: 2025 distributions that were rolled over within 60 days or were withdrawn excess contributions (Form 5329 line 28)"
+        label: "Coverdell ESA: 2026 distributions that were rolled over within 60 days or were withdrawn excess contributions (Form 5329 line 28)"
       - name: coverdellYearEndValue
         type: amount
         required: false
-        label: "Coverdell ESA: value of your Coverdell ESAs on December 31, 2025 (Form 5329 line 33)"
+        label: "Coverdell ESA: value of your Coverdell ESAs on December 31, 2026 (Form 5329 line 33)"
       - name: ableBeneficiaryOwnContributions
         type: amount
         required: false
-        label: "ABLE account: contributions the beneficiary made from their own 2025 pay"
+        label: "ABLE account: contributions the beneficiary made from their own 2026 pay"
       - name: ableExcessReturnedByDueDate
         type: amount
         required: false
         label: "ABLE account: excess contributions the program returned by the due date"
-        notes: "#96 (V602) - line 50, when blank, = Form 5498-QA box 1 - $19,000 - min(own contributions, W-2 wages, poverty line $15,060 / AK $18,810 / HI $17,310; none with a W-2 box 12 D/E/G/AA/BB/EE deferral) - returned."
+        notes: "#96 (V602) - line 50, when blank, = Form 5498-QA box 1 - $20,000 - min(own contributions, W-2 wages, poverty line $15,650 / AK $19,550 / HI $17,990; none with a W-2 box 12 D/E/G/AA/BB/EE deferral) - returned."
       - name: ableExcessContributions2025Line50
         type: amount
         required: false
-        label: "ABLE account: 2025 contributions over the limit, not returned by the due date (Form 5329 line 50)"
+        label: "ABLE account: 2026 contributions over the limit, not returned by the due date (Form 5329 line 50)"
       - name: ableYearEndValue
         type: amount
         required: false
-        label: "ABLE account: value on December 31, 2025 (leave blank to use the Form 5498-QA fair market value) (Form 5329 line 51)"
+        label: "ABLE account: value on December 31, 2026 (leave blank to use the Form 5498-QA fair market value) (Form 5329 line 51)"
       - name: otherIncomeScholarships8r
         type: amount
         required: false

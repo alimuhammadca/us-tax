@@ -13,7 +13,7 @@ sections:
     multiplicity: single
     showIf: "married filing separately"
     fields:
-      - { name: spousePtcClaimsOrReceivedPtc, type: boolean, required: true, label: "Was your spouse enrolled in a health plan through the Marketplace in 2025?" }
+      - { name: spousePtcClaimsOrReceivedPtc, type: boolean, required: true, label: "Was your spouse enrolled in a health plan through the Marketplace in 2026?" }
   - name: household
     title: Tax family
     multiplicity: single

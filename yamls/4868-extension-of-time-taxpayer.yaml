@@ -18,9 +18,9 @@ multiplicity: single
 formName: 4868
 category: applications
 instructions:
-  - Use this form when you need more time to file the federal return for 2025.
-  - Filing Form 4868 extends the filing deadline from April 15 to October 15, 2026.
-  - The extension does NOT extend the time to pay. Tax owed is still due by April 15, 2026.
+  - Use this form when you need more time to file the federal return for 2026.
+  - Filing Form 4868 extends the filing deadline from April 15 to October 15, 2027.
+  - The extension does NOT extend the time to pay. Tax owed is still due by April 15, 2027.
   - One Form 4868 per return. On MFJ, use the spouse form only for spouse-side payment details.
   - The extension payment (line 7) will appear on Schedule 3 line 10 of the actual return.
 sections:
@@ -31,10 +31,10 @@ sections:
       - name: needsExtensionOfTime
         type: boolean
         required: true
-        label: Do you want to request an extension of time to file for 2025?
+        label: Do you want to request an extension of time to file for 2026?
         helpText: >
-          An automatic 6-month extension moves your filing deadline from April 15 to October 15, 2026.
-          The extension only extends time to file — any tax owed is still due April 15, 2026.
+          An automatic 6-month extension moves your filing deadline from April 15 to October 15, 2027.
+          The extension only extends time to file — any tax owed is still due April 15, 2027.
 
   - name: filing
     title: Filing method
@@ -79,7 +79,7 @@ sections:
     multiplicity: single
     showIf: needsExtensionOfTime == true
     instructions:
-      - Line 4 is the estimated total 2025 tax liability (Form 1040 line 24 estimate).
+      - Line 4 is the estimated total 2026 tax liability (Form 1040 line 24 estimate).
       - Line 5 is estimated total payments already made. Do NOT include the extension
         payment itself on line 5. Include withholding and Form 1040-ES payments only.
       - Line 7 is the amount paid with this extension request. This maps to Schedule 3
@@ -89,10 +89,10 @@ sections:
       - name: estimatedTotalTaxLiability2025
         type: amount
         required: false
-        label: Estimated total 2025 tax liability
+        label: Estimated total 2026 tax liability
         placeholder: 0.00
         helpText: >
-          Enter your best estimate of the total tax you will owe for 2025 (roughly Form 1040 line 24).
+          Enter your best estimate of the total tax you will owe for 2026 (roughly Form 1040 line 24).
           This is used only for the extension request and does not affect the actual tax computed later.
       - name: estimatedTotalPaymentsExcludingExtensionPayment
         type: amount
@@ -101,7 +101,7 @@ sections:
         placeholder: 0.00
         helpText: >
           Enter the total of withholding from your W-2 and 1099 forms, plus any estimated tax
-          payments made during 2025. Do not include the payment you are making with this extension.
+          payments made during 2026. Do not include the payment you are making with this extension.
       - name: taxpayerExtensionPaymentAmount
         type: amount
         required: false
@@ -152,10 +152,10 @@ sections:
       - name: outOfCountryFlag
         type: boolean
         required: false
-        label: Were you outside the United States on April 15, 2026?
+        label: Were you outside the United States on April 15, 2027?
         helpText: >
           U.S. citizens and resident aliens living and working outside the U.S. and Puerto Rico
-          automatically get a 2-month extension to June 15, 2026 — no Form 4868 needed for that
+          automatically get a 2-month extension to June 15, 2027 — no Form 4868 needed for that
           initial extension. Check Yes if you qualify for this automatic 2-month extension.
 
   - name: importedSupport

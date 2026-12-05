@@ -11,7 +11,7 @@ instructions:
   - Use this only for spouse-specific Social Security and Railroad Retirement inputs for Form 1040 lines 6a/6b/6c/6d.
   - Return-level upload checks, line 6c election, and line 6d MFS-apart facts stay on social-security-benefits-taxpayer.
   - Supplemental Security Income (SSI) is not taxable and not on Form SSA-1099; nothing is asked about it (owner 2026-11-05).
-  - A Form SSA-1099 with the year at the top left blank is taken as the tax year (2025); advisory SSA_1099_YEAR_BLANK asks the user to enter it (owner 2026-11-22).
+  - A Form SSA-1099 with the year at the top left blank is taken as the tax year (2026); advisory SSA_1099_YEAR_BLANK asks the user to enter it (owner 2026-11-22).
   - The DUPLICATE checkbox of Form RRB-1099 is not saved (V560); two RRB-1099s with the same amounts for one person raise advisory RRB_STATEMENT_ENTERED_TWICE (owner 2026-11-22).
   - "Self-employment income isn't entered here; it goes on Business income (Schedule C) or Farm income (Schedule F)."
 sections:
@@ -34,22 +34,22 @@ sections:
       - name: ssRepaidPriorYearBenefits
         type: amount
         required: false
-        label: "2024 Social Security benefits (net, 2024 SSA-1099 box 5)"
+        label: "2025 Social Security benefits (net, 2025 SSA-1099 box 5)"
         showIf: "hadSocialSecurityBenefits === true && ssRepaymentOver3000"
       - name: ssRepaidPriorYearTaxableBenefits
         type: amount
         required: false
-        label: "2024 taxable Social Security (2024 Form 1040 line 6b)"
+        label: "2025 taxable Social Security (2025 Form 1040 line 6b)"
         showIf: "hadSocialSecurityBenefits === true && ssRepaymentOver3000"
       - name: ssRepaidPriorYearTaxableIncome
         type: amount
         required: false
-        label: "2024 taxable income (2024 Form 1040 line 15)"
+        label: "2025 taxable income (2025 Form 1040 line 15)"
         showIf: "hadSocialSecurityBenefits === true && ssRepaymentOver3000"
       - name: ssRepaidPriorYearFilingStatus
         type: select
         required: false
-        label: "2024 filing status"
+        label: "2025 filing status"
         showIf: "hadSocialSecurityBenefits === true && ssRepaymentOver3000"
         options:
           - value: "Single"
@@ -70,7 +70,7 @@ sections:
       - name: receivedCanadaGermanySocialSecurity
         type: boolean
         required: false
-        label: "Did your spouse get social security benefits from Canada or Germany in 2025?"
+        label: "Did your spouse get social security benefits from Canada or Germany in 2026?"
       - name: canadaGermanySocialSecurityCountry
         type: choice
         required: false
@@ -79,7 +79,7 @@ sections:
       - name: canadaGermanySocialSecurityForeignAmount   # #105 (2026-11-29, V597)
         type: amount
         required: false
-        label: "2025 benefits after repayments, in Canadian dollars or euros"
+        label: "2026 benefits after repayments, in Canadian dollars or euros"
       - name: canadaGermanySocialSecurityAmount
         type: amount
         required: false
@@ -87,7 +87,7 @@ sections:
       - name: usCitizenLivingInTreatyCountry
         type: boolean
         required: false
-        label: "Is your spouse a U.S. citizen who lived outside the United States in 2025?"
+        label: "Is your spouse a U.S. citizen who lived outside the United States in 2026?"
       - name: treatyResidenceCountry
         type: choice
         required: false
@@ -100,7 +100,7 @@ sections:
       - name: livedInTreatyCountryAllYear
         type: boolean
         required: false
-        label: "Did your spouse live there all of 2025?"
+        label: "Did your spouse live there all of 2026?"
       - name: treatyExemptBenefitsAmount
         type: amount
         required: false
@@ -108,7 +108,7 @@ sections:
       - name: livedWithSpouseAnyTimeDuringTaxYear
         type: boolean
         required: false
-        label: "Did your spouse live with you at any time in 2025?"
+        label: "Did your spouse live with you at any time in 2026?"
       - name: livedApartFromSpouseEntireTaxYear
         type: boolean
         required: false

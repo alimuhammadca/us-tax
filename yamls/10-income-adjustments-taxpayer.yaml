@@ -72,7 +72,12 @@ sections:
         type: boolean
         required: false
         label: Are you an active-duty Armed Forces member moving under a military order?
-        help: For tax years 2018-2025, moving expenses are deductible ONLY for members of the Armed Forces on active duty who move pursuant to a military order and permanent change of station (IRC §217(k)). If No, the moving-expense amount above will not be deducted.
+        help: Moving expenses are deductible ONLY for members of the Armed Forces on active duty who move pursuant to a military order and permanent change of station, and (from 2026) members of the intelligence community who move because of a change in assignment (IRC §217(k) as amended by P.L. 119-21). If both answers are No, the moving-expense amount above will not be deducted.
+      - name: isIntelligenceCommunityMoveLine14
+        type: boolean
+        required: false
+        label: Are you a member of the intelligence community (not in the Armed Forces) who moved because of a change in assignment that requires relocation?
+        help: "V626 (TY2026): new for 2026 - Schedule 1 line 14 (2026 Instructions for Form 1040). Shown when isActiveDutyMilitaryMoveLine14 is No."
       - name: penaltyOnEarlyWithdrawalOfSavingsLine18
         type: amount
         required: false
@@ -323,11 +328,16 @@ sections:
       - name: totalMiles
         type: number
         required: false
-        label: "Total miles driven in 2025 (line 12)"
+        label: "Total miles driven in 2026 (line 12)"
       - name: businessMiles
         type: number
         required: false
         label: "Business miles - not commuting (line 13)"
+      - name: businessMilesJulyToDecember
+        type: number
+        required: false
+        label: "Business miles driven July 1 - December 31, 2026"
+        help: "V634 (TY2026): of the business miles, those driven July 1 - December 31, 2026 - taken at 76 cents a mile, the rest at 72.5 cents (StandardMileage; blank = every mile at 72.5 cents)."
       - name: commutingMiles
         type: number
         required: false
@@ -383,16 +393,16 @@ sections:
       - name: traditionalIraContributionAmount
         type: number
         required: false
-        label: "Amount you put into traditional IRAs for 2025"
-        help: "Everything put into traditional IRAs for 2025 (including Jan 1 - Apr 15, 2026 deposits for 2025); compared with the $7,000 ($8,000 age 50+) limit."
+        label: "Amount you put into traditional IRAs for 2026"
+        help: "Everything put into traditional IRAs for 2026 (including Jan 1 - Apr 15, 2027 deposits for 2026); compared with the $7,500 ($8,600 age 50+) limit."
       - name: rothIraContributionAmount
         type: number
         required: false
-        label: "Amount you put into Roth IRAs for 2025"
+        label: "Amount you put into Roth IRAs for 2026"
       - name: iraExcessWithdrawnByDueDate
         type: boolean
         required: false
-        label: "Did you take any of it back out before the return was due (April 15, 2026)?"
+        label: "Did you take any of it back out before the return was due (April 15, 2027)?"
         showIf: "an IRA contribution was entered, or the IRA income screen has a rollover barred by the one-per-year rule (batch E, 2026-11-28)"
       - name: traditionalIraExcessWithdrawnAmount
         type: number
@@ -417,9 +427,9 @@ sections:
       - name: traditionalIraPriorExcessReturned
         type: number
         required: false
-        label: "Of that earlier excess, amount returned to you in 2025"
+        label: "Of that earlier excess, amount returned to you in 2026"
         showIf: "(traditionalIraPriorYearExcess ?? 0) > 0"
-        help: "An excess from an earlier year taken out in 2025 (Form 5329 line 12)."
+        help: "An excess from an earlier year taken out in 2026 (Form 5329 line 12)."
       - name: traditionalIraPriorExcessReturnedDeductible
         type: boolean
         required: false
@@ -428,8 +438,8 @@ sections:
       - name: traditionalIraYearEndValue
         type: number
         required: false
-        label: "Value of your traditional IRAs on December 31, 2025"
-        help: "The line 17 6% tax is limited to 6% of the December 31, 2025 value."
+        label: "Value of your traditional IRAs on December 31, 2026"
+        help: "The line 17 6% tax is limited to 6% of the December 31, 2026 value."
       - name: rothIraPriorYearExcess
         type: number
         required: false
@@ -438,14 +448,14 @@ sections:
       - name: rothIraEntireBalanceWithdrawn
         type: boolean
         required: false
-        label: "Did you withdraw the entire balance of all your Roth IRAs in 2025?"
+        label: "Did you withdraw the entire balance of all your Roth IRAs in 2026?"
         showIf: "(rothIraPriorYearExcess ?? 0) > 0"
         help: "If every Roth IRA was emptied, none of the earlier excess is left (Form 5329 line 20)."
       - name: rothIraYearEndValue
         type: number
         required: false
-        label: "Value of your Roth IRAs on December 31, 2025"
-        help: "The line 25 6% tax is limited to 6% of the December 31, 2025 value."
+        label: "Value of your Roth IRAs on December 31, 2026"
+        help: "The line 25 6% tax is limited to 6% of the December 31, 2026 value."
 
   # Backend-only imported fields. Not rendered in the actual form component.
   - name: importedStatementFields

@@ -76,16 +76,16 @@ sections:
       - name: qualifiedBasisPriorYearEnd
         type: amount
         required: false
-        label: "Qualified basis at the end of 2024 (without additions after the first year)"
+        label: "Qualified basis at the end of 2025 (without additions after the first year)"
       - name: qualifiedBasisCurrentYearEnd
         type: amount
         required: false
-        label: "Qualified basis at the end of 2025 (without additions after the first year)"
+        label: "Qualified basis at the end of 2026 (without additions after the first year)"
       - name: qualifiedBasisAdditionsAfterFirstYear
         type: amount
         required: false
         label: "Additions to qualified basis after the first year of the credit period"
-        notes: "line 6 = max(0, (2024 basis - 2025 basis) - additions) / 2024 basis, 3 places."
+        notes: "line 6 = max(0, (2025 basis - 2026 basis) - additions) / 2025 basis, 3 places."
       - name: line8FlowthroughRecapture
         type: number
         required: false

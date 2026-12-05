@@ -32,13 +32,8 @@ sections:
         type: boolean
         showIf: ctcPreviouslyDenied == true
 
-  - id: actc
-    title: Additional child tax credit (line 28)
-    fields:
-      # Form 1040 line 28: "If you do not want to claim the additional child tax credit, check the box on line 28."
-      - id: electsNoActc
-        label: Leave the additional child tax credit off the return (check the box on line 28)?
-        type: boolean
+  # TY2026 (V623): the 2025 Form 1040 line 28 "don't claim the ACTC" box (electsNoActc) is gone - removed with its column. The 2026
+  # choice is Schedule 3-A line 7 (Federal Public Benefit), asked on Refund and amount owed (wantsFederalPublicBenefit).
 
   - id: puertoRico
     title: Bona fide resident of Puerto Rico

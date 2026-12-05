@@ -6,8 +6,8 @@ multiplicity: single
 formName: 1040
 category: personal
 instructions:
-  - Choose the filing status that applied to you on December 31, 2025.
-  - If your spouse died in 2025 or 2024 and you have a qualifying child, you may be eligible for Qualifying Surviving Spouse status.
+  - Choose the filing status that applied to you on December 31, 2026.
+  - If your spouse died in 2024 or 2025 and you have a qualifying child, you may be eligible for Qualifying Surviving Spouse status.
   - If you are Married Filing Separately, you must enter your spouse's name and SSN below.
 
 sections:
@@ -28,7 +28,7 @@ sections:
           - Nonresident / dual-status alien spouse as a U.S. resident
         help: >
           Your filing status determines your standard deduction, tax bracket, and
-          eligibility for credits. It is determined as of December 31, 2025.
+          eligibility for credits. It is determined as of December 31, 2026.
 
       - name: mfsSpouseName
         type: text
@@ -58,13 +58,13 @@ sections:
       - name: mfsLivedWithSpouseAnyTime
         type: boolean
         required: false
-        label: "Did you and your spouse live together at any time in 2025 (even one day)?"
+        label: "Did you and your spouse live together at any time in 2026 (even one day)?"
         showIf: "filingStatus === 'Married filing separately'"
 
       - name: mfsOrHohLivedApartOrLegallySeparated
         type: boolean
         required: true
-        label: Select yes if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of the tax year, or you are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not live in the same household as your spouse at the end of 2025.
+        label: Select yes if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of the tax year, or you are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not live in the same household as your spouse at the end of 2026.
         showIf: "filingStatus === 'Married filing separately' Or filingStatus === 'Head of household'"
         help: >
           Select yes if you meet the MFS or HOH lived-apart or legally
@@ -96,7 +96,7 @@ sections:
       - name: headKeptUpOwnHome
         type: boolean
         required: true
-        label: "Did you pay more than half the cost of keeping up your home for 2025?"
+        label: "Did you pay more than half the cost of keeping up your home for 2026?"
         showIf: "filingStatus === 'Head of household'"
 
       - name: qssSpouseDateOfDeath
@@ -104,7 +104,7 @@ sections:
         required: true
         label: Date your spouse died
         showIf: "filingStatus === 'Qualifying surviving spouse'"
-        help: QSS is available only if the spouse died in 2023 or 2024.
+        help: QSS is available only if the spouse died in 2024 or 2025.
 
       - name: alienPersonName
         type: text

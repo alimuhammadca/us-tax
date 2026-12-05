@@ -6,7 +6,7 @@ multiplicity: single
 formName: Form 8853
 category: income
 instructions:
-  - "Answer Yes if this person had an Archer MSA or a Medicare Advantage MSA, or received payments under a long-term care insurance contract, during 2025."
+  - "Answer Yes if this person had an Archer MSA or a Medicare Advantage MSA, or received payments under a long-term care insurance contract, during 2026."
   - Form 8853 is computed from the amounts below plus any 1099-SA / 1099-LTC you uploaded.
 
 sections:
@@ -17,7 +17,7 @@ sections:
       - name: hasMsaLtcActivity
         type: boolean
         required: true
-        label: "Did you have an Archer MSA or Medicare Advantage MSA, or receive long-term care insurance contract payments, during 2025?"
+        label: "Did you have an Archer MSA or Medicare Advantage MSA, or receive long-term care insurance contract payments, during 2026?"
 
   - name: archerMsa
     title: Section A - Archer MSA
@@ -70,16 +70,16 @@ sections:
       - name: archerPriorYearExcessContributions
         type: amount
         required: false
-        label: Excess contributions carried from 2024 (2024 Form 5329 line 40)
+        label: Excess contributions carried from 2025 (2025 Form 5329 line 40)
       - name: archerMsaYearEndValue
         type: amount
         required: false
-        label: "Value of your Archer MSAs on December 31, 2025"
-        carryNote: "Batch D (2026-11-28): when blank, box 5 + box 3 of the person's Forms 5498-SA with the Archer MSA box checked (Form 5329 line 41: value on Dec 31 including 2025 contributions made in 2026). A typed amount wins."
+        label: "Value of your Archer MSAs on December 31, 2026"
+        carryNote: "Batch D (2026-11-28): when blank, box 5 + box 3 of the person's Forms 5498-SA with the Archer MSA box checked (Form 5329 line 41: value on Dec 31 including 2026 contributions made in 2027). A typed amount wins."
       - name: eligibleAllTwelveMonths
         type: boolean
         required: false
-        label: "Were you an eligible individual with this coverage for all 12 months of 2025?"
+        label: "Were you an eligible individual with this coverage for all 12 months of 2026?"
       - name: monthsEligibleCount
         type: number
         required: false
@@ -118,17 +118,17 @@ sections:
       - name: maMsaHeldOn20241231
         type: boolean
         required: false
-        label: "Did you have a Medicare Advantage MSA on December 31, 2024?"
+        label: "Did you have a Medicare Advantage MSA on December 31, 2025?"
       - name: maMsaValue20241231
         type: amount
         required: false
-        label: "Value of your Medicare Advantage MSA on December 31, 2024"
-        carryNote: "Batch D (2026-11-28): when blank (and held on 12/31/2024), box 5 of last year's Forms 5498-SA with the MA MSA box checked, entered here for 2024. A typed amount wins."
+        label: "Value of your Medicare Advantage MSA on December 31, 2025"
+        carryNote: "Batch D (2026-11-28): when blank (and held on 12/31/2025), box 5 of last year's Forms 5498-SA with the MA MSA box checked, entered here for 2025. A typed amount wins."
         showIf: maMsaHeldOn20241231 == true
       - name: maMsaHdhpDeductibleJan2025
         type: amount
         required: false
-        label: "Annual deductible of your HDHP policy on January 1, 2025"
+        label: "Annual deductible of your HDHP policy on January 1, 2026"
         showIf: maMsaHeldOn20241231 == true
 
   - name: longTermCare

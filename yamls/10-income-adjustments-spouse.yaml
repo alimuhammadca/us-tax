@@ -147,6 +147,11 @@ sections:
         required: false
         label: "Is your spouse an active-duty Armed Forces member moving under a military order?"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && movingExpensesArmedForcesLine14 !== null && movingExpensesArmedForcesLine14 !== 0"
+      - name: isIntelligenceCommunityMoveLine14
+        type: boolean
+        required: false
+        label: "Is your spouse a member of the intelligence community (not in the Armed Forces) who moved because of a change in assignment that requires relocation?"
+        help: "V626 (TY2026): new for 2026 - Schedule 1 line 14 (2026 Instructions for Form 1040). Shown when isActiveDutyMilitaryMoveLine14 is No."
       - name: movingExpensesStorageFeesOnlyLine14
         type: boolean
         required: false
@@ -190,17 +195,17 @@ sections:
       - name: traditionalIraContributionAmount
         type: amount
         required: false
-        label: "Amount your spouse put into traditional IRAs for 2025"
+        label: "Amount your spouse put into traditional IRAs for 2026"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: rothIraContributionAmount
         type: amount
         required: false
-        label: "Amount your spouse put into Roth IRAs for 2025"
+        label: "Amount your spouse put into Roth IRAs for 2026"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: iraExcessWithdrawnByDueDate
         type: boolean
         required: false
-        label: "Did your spouse take any of it back out before the return was due (April 15, 2026)?"
+        label: "Did your spouse take any of it back out before the return was due (April 15, 2027)?"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && hasIraContribution()"   # batch E: hasIraContribution() includes a barred rollover
       - name: traditionalIraExcessWithdrawnAmount
         type: amount
@@ -225,7 +230,7 @@ sections:
       - name: traditionalIraPriorExcessReturned
         type: amount
         required: false
-        label: "Of that earlier excess, amount returned to you in 2025"
+        label: "Of that earlier excess, amount returned to you in 2026"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && (traditionalIraPriorYearExcess ?? 0) > 0"
       - name: traditionalIraPriorExcessReturnedDeductible
         type: boolean
@@ -235,7 +240,7 @@ sections:
       - name: traditionalIraYearEndValue
         type: amount
         required: false
-        label: "Value of your spouse's traditional IRAs on December 31, 2025"
+        label: "Value of your spouse's traditional IRAs on December 31, 2026"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: rothIraPriorYearExcess
         type: amount
@@ -245,12 +250,12 @@ sections:
       - name: rothIraEntireBalanceWithdrawn
         type: boolean
         required: false
-        label: "Did you withdraw the entire balance of all your spouse's Roth IRAs in 2025?"
+        label: "Did you withdraw the entire balance of all your spouse's Roth IRAs in 2026?"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && (rothIraPriorYearExcess ?? 0) > 0"
       - name: rothIraYearEndValue
         type: amount
         required: false
-        label: "Value of your spouse's Roth IRAs on December 31, 2025"
+        label: "Value of your spouse's Roth IRAs on December 31, 2026"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: studentLoanInterestDeductionLine21
         type: amount
@@ -395,12 +400,18 @@ sections:
       - name: totalMiles
         type: number
         required: false
-        label: "Total miles driven in 2025 (line 12)"
+        label: "Total miles driven in 2026 (line 12)"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: businessMiles
         type: number
         required: false
         label: "Business miles - not commuting (line 13)"
+        showIf: "hadIncomeAdjustmentsForSchedule1 === true"
+      - name: businessMilesJulyToDecember
+        type: number
+        required: false
+        label: "Business miles driven July 1 - December 31, 2026"
+        help: "V634 (TY2026): of the business miles, those driven July 1 - December 31, 2026 - taken at 76 cents a mile, the rest at 72.5 cents (StandardMileage; blank = every mile at 72.5 cents)."
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: commutingMiles
         type: number
@@ -429,7 +440,7 @@ sections:
         showIf: "hadIncomeAdjustmentsForSchedule1 === true"
         options:
           - value: "standardMileage"
-            label: "Standard mileage rate (70 cents a mile)"
+            label: "Standard mileage rate (72.5 cents a mile to June 30, 2026; 76 cents from July 1)"
           - value: "actual"
             label: "Actual expenses"
       - name: gasOilRepairsInsurance

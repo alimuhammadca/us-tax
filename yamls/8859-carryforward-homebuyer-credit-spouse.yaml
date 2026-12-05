@@ -11,5 +11,5 @@ sections:
     title: Unused credit
     multiplicity: single
     fields:
-      - { name: spouseHasCarryforwardHomebuyerCreditInputs, type: boolean, required: true, label: "Joint: Does your spouse have an unused District of Columbia first-time homebuyer credit that isn't in the Family Head's amount? Separate: ...carried forward to 2025?" }
-      - { name: spousePriorYearCarryforwardContribution, type: amount, required: false, showIf: spouseHasCarryforwardHomebuyerCreditInputs == true, label: "Unused credit (line 4 of your spouse's 2024 Form 8859)" }
+      - { name: spouseHasCarryforwardHomebuyerCreditInputs, type: boolean, required: true, label: "Joint: Does your spouse have an unused District of Columbia first-time homebuyer credit that isn't in the Family Head's amount? Separate: ...carried forward to 2026?" }
+      - { name: spousePriorYearCarryforwardContribution, type: amount, required: false, showIf: spouseHasCarryforwardHomebuyerCreditInputs == true, label: "Unused credit (line 4 of your spouse's 2025 Form 8859)" }

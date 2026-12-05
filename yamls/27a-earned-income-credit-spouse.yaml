@@ -18,7 +18,7 @@ sections:
     fields:
       - id: spouseCouldBeQualifyingChildOfAnother
         type: boolean
-        label: "Could your spouse be a qualifying child of another person for 2025? (V459)"
+        label: "Could your spouse be a qualifying child of another person for 2026? (V459)"
 
   - id: qualifyingChildren
     title: Qualifying children (the dependents your spouse claims, plus children not on Dependents)

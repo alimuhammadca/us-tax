@@ -7,7 +7,7 @@
 formId: earned-income-credit-taxpayer
 title: Earned income credit
 description: >
-  Form 1040 line 27a - 2025 earned income credit. The Family Head's copy; on a joint return it is the one credit for both spouses.
+  Form 1040 line 27a - 2026 earned income credit. The Family Head's copy; on a joint return it is the one credit for both spouses.
   On a separate return each spouse's copy is that spouse's own credit.
 
 sections:
@@ -20,9 +20,9 @@ sections:
         type: boolean
         required: false
         showIf: filingStatus != "Married filing jointly"
-        label: "Could you be a qualifying child of another person for 2025? (V459)"
+        label: "Could you be a qualifying child of another person for 2026? (V459)"
         helpText: >
-          2025 Form 1040 instructions, line 27a Step 3 question 6 / Step 4 question 5. Answer No if the other person isn't required
+          2026 Form 1040 instructions, line 27a Step 3 question 6 / Step 4 question 5. Answer No if the other person isn't required
           to file and isn't filing, or files only to claim a refund of tax withheld or paid.
 
   - id: qualifyingChildren
@@ -53,14 +53,14 @@ sections:
         label: Months lived with you in the United States
         type: integer
       - id: isPermanentlyDisabled
-        label: Was the child permanently and totally disabled at any time in 2025?
+        label: Was the child permanently and totally disabled at any time in 2026?
         type: boolean
       - id: isFullTimeStudent
-        label: Was the child a full-time student during some part of 5 months of 2025?
+        label: Was the child a full-time student during some part of 5 months of 2026?
         type: boolean
         showIf: "age 19-23 and not disabled"
       - id: childFiledJointReturn
-        label: Did the child file a joint return for 2025 (other than only to claim a refund)?
+        label: Did the child file a joint return for 2026 (other than only to claim a refund)?
         type: boolean
       # V490 (owner-approved 2026-11-16): a typed child whose SSN isn't valid for work isn't a qualifying child (Pub. 596).
       - id: childSsnNotValidForEmployment
@@ -68,7 +68,7 @@ sections:
         required: false
         label: "Does the child's Social Security card say 'Not valid for employment'?"
       - id: childMarriedAtYearEnd
-        label: Was the child married at the end of 2025?
+        label: Was the child married at the end of 2026?
         type: boolean
       - id: childReleasedToOtherParent
         label: Is the only reason the child is not your dependent that the other parent of the child claims the child (divorced or separated parents)?
@@ -80,7 +80,7 @@ sections:
     showIf: "no counted qualifying child and filing status not MFS or HOH"
     fields:
       - id: mainHomeInUsMoreThanHalfYear
-        label: Was your main home in the United States for more than half of 2025?
+        label: Was your main home in the United States for more than half of 2026?
         type: boolean
         helpText: >
           Step 4 question 3. The age test (25-64) comes from the date of birth and the dependent test from Standard or itemized

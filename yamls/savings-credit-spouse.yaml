@@ -14,7 +14,7 @@ formName: 8880
 category: deductions
 instructions:
   - This form applies only on married filing jointly (MFJ) returns.
-  - Enter your spouse's 2025 retirement contributions and disqualifier information.
+  - Enter your spouse's 2026 retirement contributions and disqualifier information.
   - Taxpayer (column a) contributions and screening are on the taxpayer Savings credit form.
   - One Form 8880 is filed per return; this data populates column (b) of that form.
 sections:
@@ -28,7 +28,7 @@ sections:
         label: Does your spouse have retirement savings contributions to enter?
         helpText: >
           Answer Yes if your spouse contributed to an IRA, ABLE account, 401(k), 403(b),
-          457(b), SEP, SIMPLE, or other qualified employer retirement plan in 2025.
+          457(b), SEP, SIMPLE, or other qualified employer retirement plan in 2026.
           This form applies only on jointly-filed returns.
 
   - name: spouseDisqualifiers
@@ -42,7 +42,7 @@ sections:
         type: boolean
         required: false
         label: >
-          Was your spouse a full-time student during any part of 5 or more calendar months of 2025?
+          Was your spouse a full-time student during any part of 5 or more calendar months of 2026?
         help: >
           Full-time student means enrolled full-time at a school (including technical,
           trade, or mechanical schools). Does not include on-the-job training, correspondence
@@ -52,7 +52,7 @@ sections:
     multiplicity: single
     showIf: spouseHasSavingsCredit == true
     instructions:
-      - Enter your spouse's 2025 IRA, ABLE, and employer plan contributions.
+      - Enter your spouse's 2026 IRA, ABLE, and employer plan contributions.
       - Do not include rollovers, conversions, or returned contributions.
       - For distributions, note that the IRS cross-column rule is handled on the taxpayer form —
         enter only the spouse's own distributions here as a reference; the backend combines them.
@@ -60,11 +60,16 @@ sections:
       - name: spouseDistributions2023
         type: amount
         required: false
-        label: "Own distributions in 2023 (V458)"
+        label: "Own distributions in 2024 (V458)"
       - name: spouseDistributions2024
         type: amount
         required: false
-        label: "Own distributions in 2024 (V458)"
+        label: "Own distributions in 2025 (V458)"
+      - name: spouseDistributions2026ThroughDueDate
+        type: amount
+        required: false
+        label: "Own distributions in 2027, before the return is filed (V458)"
+        help: "Year slots (TY2026): the keys keep their 2025-era names - spouseDistributions2023 = the tax year less 2 (2024), spouseDistributions2024 = the tax year less 1 (2025), spouseDistributions2026ThroughDueDate = the year after the tax year (2027) up to the return's due date."
       - name: deferralAnswers
         type: list
         required: false
@@ -79,7 +84,7 @@ sections:
         label: Spouse ABLE account contributions made by spouse as designated beneficiary
         placeholder: 0.00
         help: >
-          Enter 2025 contributions the spouse made to their own ABLE account as the
+          Enter 2026 contributions the spouse made to their own ABLE account as the
           designated beneficiary. Do not include contributions made by others.
       - name: spouseEmployerPlanDeferrals
         type: amount

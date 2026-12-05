@@ -16,7 +16,7 @@ sections:
       - name: hasInstallmentSale
         type: boolean
         required: true
-        label: Did you sell property in 2025 with at least one payment due after 2025, or receive 2025 payments on an installment sale from an earlier year?
+        label: Did you sell property in 2026 with at least one payment due after 2026, or receive 2026 payments on an installment sale from an earlier year?
 
   - name: sale
     title: Sale
@@ -117,17 +117,17 @@ sections:
       - name: paymentsReceivedThisYear
         type: amount
         required: false
-        label: "Payments received in 2025 (no interest)"
+        label: "Payments received in 2026 (no interest)"
       - name: paymentsReceivedPriorYears
         type: amount
         required: false
-        label: "Payments received before 2025"
-        showIf: "dateSold before 2025"
+        label: "Payments received before 2026"
+        showIf: "dateSold before 2026"
       - name: grossProfitPercentageYearOfSale
         type: decimal
         required: false
         label: "Gross profit percentage from the year of the sale (optional)"
-        showIf: "dateSold before 2025"
+        showIf: "dateSold before 2026"
       - name: recaptureOrdinaryPortion
         type: amount
         required: false
@@ -150,7 +150,7 @@ sections:
       - name: relatedPartyResold
         type: boolean
         required: false
-        label: "Did the related party resell or dispose of the property in 2025?"
+        label: "Did the related party resell or dispose of the property in 2026?"
         showIf: "soldToRelatedParty == true"
       - name: secondDispositionException
         type: select

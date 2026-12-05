@@ -7,7 +7,7 @@ multiplicity: single
 formName: Form 4684
 category: income
 instructions:
-  - Enter each piece of business, rental or investment property damaged, destroyed or stolen in 2025.
+  - Enter each piece of business, rental or investment property damaged, destroyed or stolen in 2026.
 sections:
   - name: screening
     title: Screening
@@ -16,7 +16,7 @@ sections:
       - name: hasBusinessCasualty
         type: boolean
         required: true
-        label: Did business, rental or investment property of yours get damaged, destroyed or stolen in 2025?
+        label: Did business, rental or investment property of yours get damaged, destroyed or stolen in 2026?
 
   - name: property
     title: Property
@@ -30,23 +30,23 @@ sections:
       - name: casualtyDate
         type: date
         required: false
-        label: "Date of the casualty, or the date the theft was discovered (must be in 2025)"
+        label: "Date of the casualty, or the date the theft was discovered (must be in 2026)"
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
       - name: lossSustainedIn2025
         type: boolean
         required: false
-        label: "Was the loss sustained in 2025 - for example a reimbursement claim was settled or denied in 2025?"
-        showIf: "hasBusinessCasualty === true && yearOf(casualtyDate) !== null && yearOf(casualtyDate)! < 2025"
+        label: "Was the loss sustained in 2026 - for example a reimbursement claim was settled or denied in 2026?"
+        showIf: "hasBusinessCasualty === true && yearOf(casualtyDate) !== null && yearOf(casualtyDate)! < 2026"
       - name: electPrecedingYearDisasterLoss
         type: boolean
         required: false
-        label: "Is this a 2026 federally declared disaster loss you elect to deduct on your 2025 return (Form 4684 Section D)?"
-        showIf: "hasBusinessCasualty === true && yearOf(casualtyDate) === 2026"
+        label: "Is this a 2027 federally declared disaster loss you elect to deduct on your 2026 return (Form 4684 Section D)?"
+        showIf: "hasBusinessCasualty === true && yearOf(casualtyDate) === 2027"
       - name: disasterDeclarationNumber
         type: text
         required: false
         label: "FEMA declaration number (for example DR-4901-TX)"
-        showIf: "hasBusinessCasualty === true && ((yearOf(casualtyDate) === 2026 && electPrecedingYearDisasterLoss === true) || usedPartlyPersonally === true)"
+        showIf: "hasBusinessCasualty === true && ((yearOf(casualtyDate) === 2027 && electPrecedingYearDisasterLoss === true) || usedPartlyPersonally === true)"
         carryNote: "#50 (2026-11-28, owner option A): also asked when the property was used partly personally - a number marks the personal part (Form 4684 Section A, added for you) as a federally declared disaster loss."
       - name: propertyDescription
         type: text
@@ -80,7 +80,7 @@ sections:
       - name: usedPersonallyAsHome
         type: boolean
         required: false
-        label: "Is this building a home that you or your family also used personally in 2025? (V536; section 280A(c)(5))"
+        label: "Is this building a home that you or your family also used personally in 2026? (V536; section 280A(c)(5))"
         showIf: "propertyType === 'building' && (usedIn === 'rental' || usedIn === 'schedule_f')"
       - name: rentalPropertyDescription
         type: select
@@ -144,7 +144,7 @@ sections:
       - name: reimbursementNotReceived
         type: amount
         required: false
-        label: "Part of this amount not received in 2025 - coverage not claimed or payment still expected"
+        label: "Part of this amount not received in 2026 - coverage not claimed or payment still expected"
         showIf: "hasBusinessCasualty === true"
       - name: totallyDestroyedOrStolen
         type: boolean

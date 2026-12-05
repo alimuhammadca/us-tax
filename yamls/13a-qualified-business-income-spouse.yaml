@@ -1,8 +1,11 @@
-# Line 13a - Qualified business income deduction (the spouse). Component: form-qbi-deduction.component.ts. Screen review 2026-11-10: removed
+# Line 13b (2026; line 13a on the 2025 form) - Qualified business income deduction (the spouse). Component: form-qbi-deduction.component.ts. Screen review 2026-11-10: removed
 # with their columns (V454, owner 2026-11-10) - the upload confirmation (it blocked the return), the Schedule C / F question (not read),
 # the cooperative patron question (Form 1099-PATR box 7 decides) and two notes fields; the screening answer is worked out.
+# TY2026 (V638): Form 8995 line 15 = QBI deduction before the minimum, 16 = the $400 minimum deduction for active QBI of $1,000 or
+# more (advisory LINE13B_QBI_MINIMUM_DEDUCTION_400), 17 = the deduction (was 2025 line 15); Form 8995-A lines 39 / 40 / 41 (was 39).
+# The deduction goes to 2026 Form 1040 line 13b (Schedule 1-A moved to line 13a).
 name: qbi-deduction-spouse
-title: Qualified business income deduction (line 13a)
+title: Qualified business income deduction (line 13b)
 multiplicity: single
 formName: Form 8995 / Form 8995-A
 category: deductions
@@ -23,12 +26,12 @@ sections:
       - { name: statementASstb, type: boolean, showIf: "a K-1", label: "Specified service trade or business?" }
       - { name: groupLabel, type: string, label: "Aggregation group (optional)" }
   - name: carryforward
-    title: Losses carried forward from 2024
+    title: Losses carried forward from 2025
     multiplicity: single
     fields:
-      - { name: spouseHasPriorYearQbiLossCarryforward, type: boolean, required: false, label: "Is there a qualified business net loss carried forward from 2024?" }
+      - { name: spouseHasPriorYearQbiLossCarryforward, type: boolean, required: false, label: "Is there a qualified business net loss carried forward from 2025?" }
       - { name: spousePriorYearQbiLossCarryforwardAmount, type: amount, required: false, showIf: spouseHasPriorYearQbiLossCarryforward == true, label: "Loss carried forward", note: "blank: filled from last year's return done here" }
-      - { name: spouseHasPriorYearReitPtpLossCarryforward, type: boolean, required: false, label: "Is there a REIT dividend / PTP net loss carried forward from 2024?" }
+      - { name: spouseHasPriorYearReitPtpLossCarryforward, type: boolean, required: false, label: "Is there a REIT dividend / PTP net loss carried forward from 2025?" }
       - { name: spousePriorYearReitPtpLossCarryforwardAmount, type: amount, required: false, showIf: spouseHasPriorYearReitPtpLossCarryforward == true, label: "Loss carried forward" }
   - name: patron
     title: Cooperative patron (Form 8995-A Schedule D)

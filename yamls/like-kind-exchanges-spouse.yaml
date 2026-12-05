@@ -15,7 +15,7 @@ sections:
       - name: hasLikeKindExchange
         type: boolean
         required: true
-        label: Did your spouse exchange real property for other real property (a section 1031 like-kind exchange) in 2025, or in 2023 or 2024 with a related party?
+        label: Did your spouse exchange real property for other real property (a section 1031 like-kind exchange) in 2026, or in 2024 or 2025 with a related party?
 
   - name: exchange
     title: Exchange

@@ -14,7 +14,7 @@ sections:
       - name: hasUnreportedTips
         type: boolean
         required: false
-        label: Did you receive tip income that was not fully reported to your employer in 2025?
+        label: Did you receive tip income that was not fully reported to your employer in 2026?
         help: Answer Yes if you received cash tips, charge tips, allocated tips (W-2 box 8), or non-cash tips (property at fair market value) that were not already included in W-2 box 1.
 
   - name: unreportedTipsByEmployer
@@ -96,9 +96,9 @@ sections:
       - name: rRTACompensationW2Box14
         type: amount
         required: false
-        placeholder: Enter amount from W-2 Box 14 if RRTA comp
-        label: RRTA compensation (W-2 box 14)
-        help: If your W-2 box 14 shows Railroad Retirement Tax Act (RRTA) compensation, enter the amount here. It is added to the Social Security wage base on Form 4137 line 8 to prevent your tips from being taxed twice on the portion already covered by railroad retirement taxes.
+        placeholder: Enter amount from W-2 Box 14a if RRTA comp
+        label: RRTA compensation (W-2 box 14; box 14a Other on the 2026 Form W-2)
+        help: If your W-2 box 14 (2026 box 14a) shows Railroad Retirement Tax Act (RRTA) compensation, enter the amount here. It is added to the Social Security wage base on Form 4137 line 8 to prevent your tips from being taxed twice on the portion already covered by railroad retirement taxes.
       - name: socialSecurityWagesW2Box3
         type: amount
         required: false

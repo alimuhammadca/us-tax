@@ -16,7 +16,7 @@ sections:
     fields:
       - name: elects
         type: boolean
-        label: "Do you elect to report the child's interest and dividends on your return for 2025?"
+        label: "Do you elect to report the child's interest and dividends on your return for 2026?"
         note: "Saved as electsForm8814 since V525 (owner-approved 2026-11-19): true = elected; false = the parents answered No (the entry is
           kept so the answer is remembered; not used by the calculation, no reminder); an older entry without it is an election."
       - name: childFirstName
@@ -46,14 +46,14 @@ sections:
   - name: eligibility
     title: "Eligibility"
     fields:
-      - { name: childFiledJointReturnForTaxYear, type: boolean, label: "Does the child file a joint return for 2025?" }
-      - { name: childHadEstimatedTaxPayments, type: boolean, label: "Were any estimated tax payments made for the child for 2025, including a 2024 refund applied to them?" }
+      - { name: childFiledJointReturnForTaxYear, type: boolean, label: "Does the child file a joint return for 2026?" }
+      - { name: childHadEstimatedTaxPayments, type: boolean, label: "Were any estimated tax payments made for the child for 2026, including a 2025 refund applied to them?" }
 
   - name: parent
     title: "Which parent can elect"
     showIf: "the parents don't file jointly"
     fields:
-      - { name: parentIsCustodialParent, type: boolean, label: "Did the child live with you for most of 2025 (you are the custodial parent)?" }
+      - { name: parentIsCustodialParent, type: boolean, label: "Did the child live with you for most of 2026 (you are the custodial parent)?" }
       - { name: otherParentHasHigherTaxableIncome, type: boolean, label: "Only if you file separately from your spouse, or you and the child's other parent never married and lived together all year: does the other parent have the higher taxable income?" }
 
   - name: other

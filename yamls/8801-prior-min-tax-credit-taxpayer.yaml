@@ -14,7 +14,7 @@ sections:
     fields:
       - { name: claimsPriorMinTaxCredit, type: boolean, required: true, label: "Did you pay alternative minimum tax for the prior year, or have a minimum tax credit carried forward?" }
   - name: amt
-    title: 2024 alternative minimum tax
+    title: 2025 alternative minimum tax
     showIf: claimsPriorMinTaxCredit == true
     multiplicity: single
     fields:

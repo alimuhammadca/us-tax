@@ -26,53 +26,53 @@ sections:
         label: "Worked out - Yes when any payment or applied refund is entered (question removed 2026-11-10)"
 
   - name: installments
-    title: 2025 Quarterly Payments
+    title: 2026 Quarterly Payments
     fields:
       - name: installment1Amount
         type: decimal
-        label: Payment for January – March 2025
-        help: Due April 15, 2025. Enter the amount your spouse actually paid for this period. Leave blank if no payment was made.
+        label: Payment for January – March 2026
+        help: Due April 15, 2026. Enter the amount your spouse actually paid for this period. Leave blank if no payment was made.
         placeholder: "0.00"
         required: false
       - name: installment2Amount
         type: decimal
-        label: Payment for April – May 2025
-        help: Due June 16, 2025 (June 15 was a Sunday). Leave blank if no payment was made for this period.
+        label: Payment for April – May 2026
+        help: Due June 15, 2026. Leave blank if no payment was made for this period.
         placeholder: "0.00"
         required: false
       - name: installment3Amount
         type: decimal
-        label: Payment for June – August 2025
-        help: Due September 15, 2025. Leave blank if no payment was made for this period.
+        label: Payment for June – August 2026
+        help: Due September 15, 2026. Leave blank if no payment was made for this period.
         placeholder: "0.00"
         required: false
       - name: installment4Amount
         type: decimal
-        label: Payment for September – December 2025
-        help: Due January 15, 2026. Not required if the return is filed and the full balance paid by February 2, 2026.
+        label: Payment for September – December 2026
+        help: Due January 15, 2027. Not required if the return is filed and the full balance paid by February 1, 2027 (January 31, 2027 is a Sunday).
         placeholder: "0.00"
         required: false
 
   - name: priorYearCredits
-    title: 2024 Refund Applied to 2025
+    title: 2025 Refund Applied to 2026
     fields:
       - name: priorYearOverpaymentCredited
         type: decimal
-        label: 2024 refund applied to 2025 taxes
-        help: If your spouse's 2024 return showed a refund and they elected to apply it toward 2025 taxes rather than receive a check, enter that amount here.
+        label: 2025 refund applied to 2026 taxes
+        help: If your spouse's 2025 return showed a refund and they elected to apply it toward 2026 taxes rather than receive a check, enter that amount here.
         placeholder: "0.00"
         required: false
       - name: amendedReturnOverpaymentCredited
         type: decimal
-        label: Additional refund from a corrected 2024 return applied to 2025
-        help: If a corrected 2024 return was filed and the extra refund was applied toward 2025 taxes instead of being paid out, enter it here.
+        label: Additional refund from a corrected 2025 return applied to 2026
+        help: If a corrected 2025 return was filed and the extra refund was applied toward 2026 taxes instead of being paid out, enter it here.
         placeholder: "0.00"
         required: false
       - name: amendedReturnOverpaymentDate
         type: date
         required: false
         showIf: amendedReturnOverpaymentCredited > 0
-        label: Date of the 2024 tax payment it came from, if after April 15, 2025
+        label: Date of the 2025 tax payment it came from, if after April 15, 2026
 
   - name: withholdingTiming
     title: Withholding Timing (Optional)
@@ -83,7 +83,7 @@ sections:
     fields:
       - name: withholdingActualDates
         type: boolean
-        label: Was most of your 2025 tax withholding taken out early in the year?
+        label: Was most of your 2026 tax withholding taken out early in the year?
         required: false
       - name: withholdingActualDatesKind
         type: enum
@@ -94,21 +94,21 @@ sections:
         required: false
       - name: withheldPeriod1Amount
         type: decimal
-        label: Withheld January 1 - April 15, 2025
+        label: Withheld January 1 - April 15, 2026
         showIf: withholdingActualDates == true
         required: false
       - name: withheldPeriod2Amount
         type: decimal
-        label: Withheld April 16 - June 15, 2025
+        label: Withheld April 16 - June 15, 2026
         showIf: withholdingActualDates == true
         required: false
       - name: withheldPeriod3Amount
         type: decimal
-        label: Withheld June 16 - September 15, 2025
+        label: Withheld June 16 - September 15, 2026
         showIf: withholdingActualDates == true
         required: false
       - name: withheldPeriod4Amount
         type: decimal
-        label: Withheld September 16 - December 31, 2025
+        label: Withheld September 16 - December 31, 2026
         showIf: withholdingActualDates == true
         required: false

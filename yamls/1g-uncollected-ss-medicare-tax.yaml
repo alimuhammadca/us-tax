@@ -157,4 +157,4 @@ uncollectedSSMedicareWages8919:
           type: amount
           computed: true
           readOnly: true
-          label: Line 13 total uncollected SS/Medicare tax (to Schedule 2 line 6)
+          label: Line 13 total uncollected SS/Medicare tax (to Schedule 2 line 16b; line 6 on the 2025 form)

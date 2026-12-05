@@ -6,7 +6,7 @@ multiplicity: single
 formName: Form 4563
 category: income
 instructions:
-  - Answer Yes only if you lived in a U.S. territory in 2025 and some of your income is excluded from U.S. tax.
+  - Answer Yes only if you lived in a U.S. territory in 2026 and some of your income is excluded from U.S. tax.
   - Amounts entered here are excluded income from sources within the territory.
 
 sections:
@@ -17,7 +17,7 @@ sections:
       - name: hasPossessionExcludedIncome
         type: boolean
         required: true
-        label: "Did you have income from living in a US territory in 2025?"
+        label: "Did you have income from living in a US territory in 2026?"
 
   - name: territory
     title: "Which territory?"
@@ -38,11 +38,11 @@ sections:
       - name: isBonaFideResidentEntireTaxYear
         type: boolean
         required: true
-        label: "Were you a permanent (bona fide) resident of the territory for all of 2025?"
+        label: "Were you a permanent (bona fide) resident of the territory for all of 2026?"
       - name: priorYearWasBonaFideResident
         type: boolean
         required: false
-        label: "Were you a permanent resident of the territory in 2024?"
+        label: "Were you a permanent resident of the territory in 2025?"
         help: Asked for a part-year resident claiming a large exclusion.
       - name: typeOfLivingQuarters
         type: select
@@ -53,7 +53,7 @@ sections:
       - name: familyLivedWithYou
         type: boolean
         required: false
-        label: "Did any of your family live with you in American Samoa during any part of 2025?"
+        label: "Did any of your family live with you in American Samoa during any part of 2026?"
         showIf: "possession == 'american_samoa'"
       - name: familyLivedWithYouDates
         type: text

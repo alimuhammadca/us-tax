@@ -22,7 +22,7 @@ sections:
       - name: hasSeDeductions
         type: boolean
         required: true
-        label: Did your spouse pay self-employed health insurance or make self-employed retirement contributions in 2025?
+        label: Did your spouse pay self-employed health insurance or make self-employed retirement contributions in 2026?
 
   - name: health
     title: Self-employed health insurance (Form 7206)

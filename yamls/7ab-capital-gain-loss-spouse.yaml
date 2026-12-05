@@ -470,10 +470,10 @@ sections:
         label: Box C - mixed straddle account election
 
   - name: section1256ContractsWithout1099B
-    title: Section 1256 contracts not on a 2025 Form 1099-B (Form 6781 line 1)
+    title: Section 1256 contracts not on a 2026 Form 1099-B (Form 6781 line 1)
     multiplicity: multiple
     showIf: hadCapitalGainOrLoss == true
-    help: "Futures, foreign currency or nonequity option contracts with no 2025 Form 1099-B; enter each one's 2025 gain or loss (negative for a loss), including contracts still open at year end."
+    help: "Futures, foreign currency or nonequity option contracts with no 2026 Form 1099-B; enter each one's 2026 gain or loss (negative for a loss), including contracts still open at year end."
     fields:
       - name: identification
         type: text
@@ -540,7 +540,7 @@ sections:
       - name: fmvLastBusinessDay
         type: amount
         required: false
-        label: Fair market value on the last business day of 2025
+        label: Fair market value on the last business day of 2026
       - name: costOrBasis
         type: amount
         required: false

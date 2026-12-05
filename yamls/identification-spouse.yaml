@@ -86,13 +86,18 @@ sections:
         type: boolean
         required: false
         label: "Does your spouse's Social Security card say 'Not valid for employment'? (blank = No; Yes - no EIC, no Schedule 1-A tips / overtime / senior deduction)"
+      - name: usCitizenNationalOrQualifiedAlien
+        type: boolean
+        required: false
+        label: Is your spouse a U.S. citizen, U.S. national or qualified alien?
+        help: "V623 (TY2026): Schedule 3-A line 8 (Federal Public Benefit) - the same plain key on both copies; on a joint return a Yes from either spouse. A No moves the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit to Form 1040 line 32b."
       - name: servedInCombatZone2025
         type: boolean
         required: false
-        label: Did your spouse serve in a combat zone during 2025?
+        label: Did your spouse serve in a combat zone during 2026?
         help: >
           Answer Yes only if your spouse served in a designated combat zone or a qualified
-          hazardous duty area during 2025. On a joint return, either spouse's service checks
+          hazardous duty area during 2026. On a joint return, either spouse's service checks
           the "combat zone" box at the top of Form 1040 (semantic field top_combat_zone), an
           automatic filing-deadline-extension marker under IRS Publication 3, section 7. It does
           not change tax, credits, AGI, or refund. Uses the same plain servedInCombatZone2025

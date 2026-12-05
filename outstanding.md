@@ -90,29 +90,28 @@ the remaining items keep their numbers.
     - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
       prebuilt-tax.us.1040 schema targeted is 2024-11-30 - 2025 layout DONE (aabcfbd1: Azure returns tax.us.1040.2025 with renamed fields - first names, dependents, 11a/11b, 12e, 27a, Apt. no. on the street line - parser reads both).
 
-58. **Left from the 2026-12-04 feeder-form round (decide)** - agents' recommendations in brackets:
-    - Form 2441 under-13 test: keep "qualifies through the day before the 13th birthday" (Rev. Rul. 2003-72 reads "attains age" as
-      the birthday; the day-before rule is only where the IRS says so) [keep - no change].
-    - Form 8863 SSN-valid-for-work rule on a joint return: at least one spouse (implemented) or both [keep one until the 2026 i8863].
-    - Form 8911: refuse refueling property placed in service in another year [small check + advisory].
-    - Form 6765 Section G (business components), required from 2026: user-attached or new inputs [user-attached].
-    - Form 1099-R box 7c (Trump account) still flows as an IRA distribution into Form 8606 [leave it out of 8606, 4a/4b no basis].
-    - Form 5329 Part X (excess Trump account contributions, the child's tax) not computed [out of scope + advisory for a dependent].
-    - Form 5329 exception 24 (LTC) only for employer DC plans and the spouse's coverage only on a joint return - not enforced [advisory].
-    - Qualified tips deducted on Schedule 1-A not taken out of a business's QBI (i8995 2026 reminder) [per business, BusinessTipsLimit].
-    - Form 8960 section 68 cut kept on lines 9a/9c, not the draft's line 10 [keep until final].
-    - Model renumbers to 2026 lines: Form 8959 (#50), Form 8995 15-19 / 8995-A 39-43, Form 4797 (new 7 / 18, Part III 21-37),
-      Form 8990 (lines 1-41), Form 5695 (lines 1-4), Schedule F line 21b/c, Form 4562-B for amortization from 2026 [one pass with the
-      2026 semantic PDFs / CSVs]. New lines not computed: Schedule F 21b / Schedule E 13a vehicle loan interest, Form 4797 QPP
-      change-in-use recapture, Form 1116 line i 904(b)(6) and PTEP columns, Form 8582 SE-tax-as-passive choice.
-    - Schedule A mortgage insurance premiums on a home-office house: business share not taken out of line 8d [Schedule A owner].
-    - K-1 clean vehicle credit (codes AY / AZ) not blocked for vehicles bought after 9/30/2025; 2026 Form 8949 code Z (QOF) row not
-      challenged; K-1 1065 code I biofuel to Form 3800 line 4c (reserved per the 1120-S draft) [re-check with finals].
-    - Line 12f and K-1 cash gifts (#55): the 2026 Form 1040 and K-1 instructions are silent; 702(a)(4) suggests code A counts
-      [wait for the 2026 Pub. 526 / an IRS FAQ; if now, code A only].
-    - Business meals at employer facilities 0% from 2026 [help note only]. Section 448(c) gross receipts $32 million (UI text; RE-CHECK).
-    - ReferenceData.F2210_PENALTY_ANNUAL_RATE / DAILY_RATE no longer used (Form2210Rates) [delete].
-    - Form 5329 Part XI lines 62-63 and the new Form 5329 rows have no preview / PDF boxes yet.
+58. **Left from the 2026-12-04 feeder-form round** - worked 2026-12-05 (owner: "ok start with #58 and #60"; backend be702edf, ui 85589a5):
+    - NO CHANGE: Form 2441 under-13 test (day before the 13th birthday); Form 6765 Section G (user-attached).
+    - KEEP UNTIL FINAL: Form 8863 SSN rule on a joint return (one spouse); Form 8960 section 68 cut on lines 9a/9c; K-1 codes AY / AZ,
+      Form 8949 code Z, K-1 1065 code I biofuel [re-check with finals]; line 12f and K-1 cash gifts (#55).
+    - DONE: Form 1099-R box 7c Trump account off Form 8606 (0cdfeda4); ReferenceData F2210 rate constants already deleted; Form 5329
+      Part XI preview boxes (renumbering round); model renumbers (renumbering round fedb6401 / 038cb0d3 / 7d3daeb1); Schedule F 21b /
+      Schedule E 13a vehicle loan interest (renumbering round).
+    - DONE (4f5c2012): Form 8911 - no credit for property placed in service in another year (i8911: "property you placed in service
+      during your tax year"). Form 5329 advisories (Form5329Advisories): exception 24 on an IRA / on a separate return, Part X is the
+      Trump account beneficiary's tax (W-2 box 12 code TA). Qualified tips deducted on Schedule 1-A taken out of the business's QBI
+      (i8995a 2026: "Do not include in QBI amounts that were deducted under IRC 224"; BusinessTipsLimit, pro rata when the cap /
+      phase-out cuts line 15). Schedule A line 8d mortgage insurance: only the personal part with one actual-expense home office
+      (i8829 2026; HomeOfficeMortgageInsurance + advisory). Schedule C line 24b meals help (i1040sc 2026).
+      Not covered: tips not tied to a business with several businesses, QJVs, K-1 businesses; mortgage insurance with 2+ home offices.
+    - DONE (8f6f5eb6, V646): Form 1116 line i "904(b)(6)" answer and Part II PTEP columns (p)(1)/(p)(2), (u)(1)/(u)(2) with the group
+      code (Foreign tax credit screen, Form1116Ptep, FORM_1116_PTEP_GROUP_CODE_MISSING).
+    - WAITING (2026 i4797 not published - the repo's i4797 is the 2025 edition): Form 4797 line 27 change-in-use of qualified
+      production property checkbox and its recapture.
+    - NEEDS THE OWNER: Form 8582 - the 2026 choice to treat the deductible part of SE tax attributable to a passive activity as a
+      passive deduction (i8582 2026; an election: yes/no + the amount per activity; moves part of Schedule 1 line 15 into the passive
+      pool). The MAGI rule (line 6, no SE add-back) is already in place.
+    - WAITING: Form 4562-B (not in docs/IRS-Forms/2026). Section 448(c) $32 million (RE-CHECK).
 59. **Feeder-round RE-CHECK list (2026 drafts / unpublished)**: Form 5329 exception 24 cap $2,600 (2025 Notice 2024-80 figure),
     ABLE $20,000, Archer MSA 2,900 / 4,400 / 5,850 / 8,750, HSA 4,400 / 8,750; mileage 72.5 / 76 cents; Form 8582 line 6 (no SE-tax
     add-back); 168(k) phase-down 20% / 40% for pre-1/20/2025 property placed in service in 2026 (no 2026 i4562); Form 2441 line 8 table;
@@ -145,6 +144,16 @@ the remaining items keep their numbers.
       line 4c for a rollover to an ABLE account, the Form 5329 Part IX RMD check, Form 8880 for an inherited account - keep today's
       IRA behaviour. Form 8919 tips are in the Schedule 1-A line 4 total with no per-firm row on the preview.
       scripts/ty2026/logic-review/review-lines-10-15.md still mentions W2Box14Answers (stale note).
+    - 2026-12-05 (#58 / #60 round): DONE (013a55e4, V644; ui c9c98aa) Schedule 1-A line 4 per employer - rows 4a-4e columns (i)-(v),
+      line 5 = sum of the larger of code TP / Form 4137 col (c) per employer (TipsByEmployer), SCHEDULE_1A_LINE4_MORE_THAN_FIVE_EMPLOYERS;
+      the Forms 4070 tip total input and columns removed (tips reported to the employer are in code TP, unreported tips go on Form
+      4137). Form 8919 firm tips are an employer row in column (iii) - OWNER TO CONFIRM the column (the 2026 text says only "report
+      those tips on line 4"). OPEN: a W-2 with box 14b showing a non-tipped code beside a tipped one - the whole code TP counts (no
+      input for the qualified part; W2_BOX14B_TIPS_PARTLY_QUALIFIED asks for a corrected W-2). Stale review note annotated.
+      DONE: YAML intake specs (C:/us-tax/yamls, 93 files) moved to 2026 years, amounts, lines and fields.
+      UI texts still behind 2026 (found by the YAML sweep): Form 8396 screen "2022 / 2023 / 2024 credit" (2026: 2023-2025); line-16
+      screen uses 2025 Schedule 2 line numbers; casualty section titled "line 15" (2026 Schedule A line 16); RRTA label "W-2 box 14"
+      (2026 box 14a); Schedule 1-A preview / model 2025 line numbers - check each against the 2026 forms.
 
 ### 1B. Missing features (not supported today)
 

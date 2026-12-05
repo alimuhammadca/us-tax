@@ -12,6 +12,7 @@ category: deductions
 instructions:
   - Use this taxpayer/family head form for the return-level line 12 deduction choice, taxpayer indicators, and Schedule A inputs.
   - Form 1040 line 12e is selected here and may use the standard deduction, itemized deductions, or the larger amount when auto-select is chosen.
+  - "2026 Form 1040 line 12f (V622): a non-itemizer deducts up to $1,000 ($2,000 MFJ) of cash gifts, not to a donor-advised fund or a section 509(a)(3) organization; the 12e choice compares itemized deductions with 12e + 12f; line 14 = 12e + 12f + 13a + 13b."
   - Spouse-only line 12 indicators are captured in the spouse form.
 sections:
   - name: deductionElection
@@ -39,7 +40,7 @@ sections:
       - name: someoneIsClaimingYou
         type: boolean
         required: false
-        label: "Is someone actually claiming you as a dependent on their 2025 return?"
+        label: "Is someone actually claiming you as a dependent on their 2026 return?"
         showIf: "!isSpouse && someoneCanClaimYou === true"
       - name: youWereDualStatusAlien
         type: boolean
@@ -54,7 +55,7 @@ sections:
       - name: someoneIsClaimingSpouse
         type: boolean
         required: false
-        label: "Is someone actually claiming your spouse as a dependent on their 2025 return?"
+        label: "Is someone actually claiming your spouse as a dependent on their 2026 return?"
         showIf: "isSpouse && someoneCanClaimSpouse === true"
       - name: spouseItemizesSeparateReturn
         type: boolean
@@ -89,7 +90,7 @@ sections:
       - name: medicalMilesDriven
         type: number
         required: false
-        label: "Miles driven for medical care in 2025"
+        label: "Miles driven for medical care in 2026"
         showIf: "!isSpouse && showScheduleA && hasMedicalExpenses === true"
       # IRC 213(d)(10) (V382, owner-approved 2026-10-23): long-term care premiums per insured person, capped by age at the end
       # of the year (480 / 900 / 1,800 / 4,810 / 6,020); ages from the dates of birth on file.
@@ -148,7 +149,7 @@ sections:
       - name: medicalReimbursementsReceived
         type: amount
         required: false
-        label: "Insurance or other repayments you received for these 2025 medical bills"
+        label: "Insurance or other repayments you received for these 2026 medical bills"
         showIf: "!isSpouse && showScheduleA && hasMedicalExpenses === true"
       - name: medicalCoverageEmployerPaid
         type: select
@@ -214,12 +215,12 @@ sections:
       - name: stateLocalIncomeTaxPaidForPriorYears
         type: amount
         required: false
-        label: "State or local income tax paid in 2025 for an earlier year (balance due, not interest)"
+        label: "State or local income tax paid in 2026 for an earlier year (balance due, not interest)"
         showIf: "!isSpouse && showScheduleA && hasTaxesPaid === true && stateLocalTaxChoice !== 'Sales'"
       - name: stateLocalEstimatedTaxPaid2025
         type: amount
         required: false
-        label: "State or local estimated tax payments made during 2025"
+        label: "State or local estimated tax payments made during 2026"
         showIf: "!isSpouse && showScheduleA && hasTaxesPaid === true && stateLocalTaxChoice !== 'Sales'"
       - name: stateLocalSalesTaxesPaid
         type: number
@@ -344,7 +345,7 @@ sections:
       - name: homeMortgagePointsMonthsThisYear
         type: number
         required: false
-        label: "Months the loan was in effect during 2025"
+        label: "Months the loan was in effect during 2026"
         showIf: "!isSpouse && showScheduleA && hasInterestExpenses === true && homeMortgagePointsPaid && homeMortgagePointsType === 'AMORTIZE'"
       - name: homeMortgagePointsImprovementPercent
         type: percent
@@ -354,7 +355,7 @@ sections:
       - name: priorLoanUndeductedPoints
         type: amount
         required: false
-        label: "Points from an earlier loan you were still spreading and had not yet deducted, if that loan was paid off in 2025"
+        label: "Points from an earlier loan you were still spreading and had not yet deducted, if that loan was paid off in 2026"
         showIf: "!isSpouse && showScheduleA && hasInterestExpenses === true"
       - name: priorLoanRefinancedWithSameLender
         type: boolean
@@ -365,6 +366,11 @@ sections:
         type: number
         required: false
         label: Charitable cash contributions
+      - name: charitableCashDafOr509a3
+        type: amount
+        required: false
+        label: "Of the cash gifts, given to a donor-advised fund or supporting organization"
+        help: "V622 (TY2026): this part doesn't count for the 2026 Form 1040 line 12f non-itemizer deduction (2026 Instructions for Form 1040, line 12f). Shown when charitableCashContributions > 0."
       # Added 2026-11-10 (screen review, V455 - owner sign-off): the calculation read it and no screen set it.
       - name: charitableCashPrivateFoundation
         type: amount
@@ -463,13 +469,19 @@ sections:
         type: number
         required: false
         label: Gambling losses
-        help: Enter your total gambling losses for the year. These are deductible only up to the gambling winnings you reported as income (Schedule 1 line 8b), per IRC §165(d). Any excess is automatically dropped.
+        help: Enter your total gambling losses for the year (Schedule A line 17a). From 2026 only 90% of the losses count, and no more than the gambling winnings you reported as income (Schedule 1 line 8b), per IRC §165(d) as amended by P.L. 119-21. Any excess is automatically dropped.
       - name: otherAllowedItemizedDeductions
         type: number
         required: false
-        label: Other allowed itemized deductions (such as attorney fees from unlawful discrimination claims, amortizable bond premium, or other Schedule A line 16 write-ins)
-        help: For impairment-related work expenses, estate tax on income in respect of a decedent, a claim-of-right repayment, or an investment-property casualty/theft loss, use the dedicated fields below instead.
-      # Schedule A line 16 structured "Other Itemized Deductions" — items that survive the 2018-2025
+        label: Other line 17 deductions (amortizable bond premium 17f, contingent payment / inflation-indexed debt instrument loss 17g, unrecovered investment in a pension 17i)
+        help: For impairment-related work expenses (17j), estate tax on income in respect of a decedent (17e), a claim-of-right repayment (17h), or an investment-property casualty/theft loss (17d), use the dedicated fields below instead.
+      - name: otherItemizedDeductionsLine
+        type: select
+        required: false
+        options: ["17f", "17g", "17i"]
+        label: "What it is (V641, TY2026): Amortizable bond premium (line 17f) / Loss on a contingent payment or inflation-indexed debt instrument (line 17g) / Unrecovered investment in a pension (line 17i)"
+        help: "The 2026 Schedule A prints each line 17 item on its own line (17a-17k, total 17z). Shown when otherAllowedItemizedDeductions is not 0; blank blocks (SCHEDULE_A_OTHER_ITEMIZED_LINE_REQUIRED)."
+      # Schedule A line 17 (2026; line 16 on the 2025 form) structured "Other Itemized Deductions" — items that survive the
       # misc-2%/personal-casualty suspensions. Each is deductible in full (no floors) (V226).
       - name: hasImpairmentRelatedWorkExpenses
         type: boolean
@@ -478,7 +490,7 @@ sections:
       - name: impairmentRelatedWorkExpenses
         type: number
         required: false
-        label: Impairment-related work expenses (Schedule A line 16)
+        label: Impairment-related work expenses (Schedule A line 17j)
         help: Attendant care at your workplace and similar expenses needed for a person with a disability to work are deductible in full with NO 2%-of-AGI floor (IRC §67(d)). Enter only the impairment-related portion.
         showIf: hasImpairmentRelatedWorkExpenses == true
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
@@ -509,7 +521,7 @@ sections:
       - name: estateTaxOnIrdDeduction
         type: number
         required: false
-        label: Estate tax attributable to income in respect of a decedent (Schedule A line 16)
+        label: Estate tax attributable to income in respect of a decedent (Schedule A line 17e)
         help: The federal estate tax attributable to the IRD you reported (IRC §691(c)) — the estate tax computed WITH the IRD minus the estate tax computed WITHOUT it. Relieves the estate + income double tax.
         showIf: receivedIrdWithEstateTaxPaid == true
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
@@ -531,8 +543,8 @@ sections:
       - name: claimOfRightRepaymentDeduction
         type: number
         required: false
-        label: Claim-of-right repayment over $3,000 — deduction method (Schedule A line 16)
-        help: If you repaid more than $3,000 that you included in income in an earlier year under a claim of right, you may deduct it here (IRC §1341). Alternatively you can take the §1341 credit (Schedule 3 line 13b) — use whichever gives the lower tax. Repayments of $3,000 or less are not deductible for 2025.
+        label: Claim-of-right repayment over $3,000 — deduction method (Schedule A line 17h)
+        help: If you repaid more than $3,000 that you included in income in an earlier year under a claim of right, you may deduct it here (IRC §1341). Alternatively you can take the §1341 credit (Schedule 3 line 13b) — use whichever gives the lower tax. Repayments of $3,000 or less are not deductible for 2026.
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
       # Added 2026-11-10 (screen review, V455 - owner sign-off): the section 1341 credit uses that year's rates.
       - name: claimOfRightPriorYear
@@ -570,7 +582,7 @@ sections:
       - name: section250DeductionAmount
         type: number
         required: false
-        label: Section 250 deduction amount (DO NOT report on line 12e; routes to line 16 with an explanatory statement)
+        label: Section 250 deduction amount (DO NOT report on line 12e; routes to Schedule A line 17 with an explanatory statement)
 
   # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
   # Added 2026-10-28 (D-k1-1041-11b, V424): Schedule K-1 (Form 1041) box 11 code B breakdown from the fiduciary's statement.
@@ -604,7 +616,7 @@ sections:
       - name: k1ExcessDeductionsOtherLine16
         type: amount
         required: false
-        label: "Other itemized deductions - Schedule A line 16"
+        label: "Other itemized deductions - Schedule A line 17 (2026; line 16 on the 2025 form)"
   - name: casualtyAndTheftLosses
     title: "Casualty and theft losses"
     multiplicity: single
@@ -649,6 +661,12 @@ sections:
         required: false
         label: "Potential insurance / SIPC recovery (line 49)"
         showIf: "!isSpouse && showScheduleA && ((investmentTheftLossAmount || 0) > 0 && investmentTheftForProfit === true) && ponziSafeHarbor === true"
+      - name: casualtyIsStateDeclaredDisaster
+        type: boolean
+        required: false
+        label: "Was it declared by your state's governor only (a State declared disaster, not a federal one)?"
+        help: "V627 (TY2026): from 2026 a personal casualty loss in a State declared disaster is deductible like one in a federally declared disaster (IRC 165(h)(5) as amended by P.L. 119-21; 2026 Schedule A line 16); it is never a qualified disaster loss. Each additionalCasualtyEvents row asks the same (casualtyEventIsStateDeclaredDisaster, when casualtyEventIsFederallyDeclaredDisaster is No)."
+        showIf: "!isSpouse && showScheduleA && hasCasualtyLoss === true"
       - name: casualtyPropertyAdjustedBasis
         type: amount
         required: false
@@ -677,7 +695,7 @@ sections:
       - name: casualtyReimbursementNotReceived
         type: amount
         required: false
-        label: "Part of this amount not received in 2025 - coverage not claimed or payment still expected"
+        label: "Part of this amount not received in 2026 - coverage not claimed or payment still expected"
         showIf: "!isSpouse && showScheduleA && hasCasualtyLoss === true"
       - name: casualtyFmvBefore
         type: amount
@@ -702,12 +720,12 @@ sections:
       - name: casualtyElectPrecedingYearDisasterLoss
         type: boolean
         required: false
-        label: "This is a 2026 federally declared disaster loss I elect to deduct on my 2025 return (Form 4684 Section D)"
+        label: "This is a 2027 federally declared disaster loss I elect to deduct on my 2026 return (Form 4684 Section D)"
         showIf: "!isSpouse && showScheduleA && hasCasualtyLoss === true"
       - name: casualtyPrecedingYearDisasterDate
         type: date
         required: false
-        label: "Date of the 2026 disaster loss"
+        label: "Date of the 2027 disaster loss"
         showIf: "!isSpouse && showScheduleA && hasCasualtyLoss === true && casualtyElectPrecedingYearDisasterLoss === true"
       - name: casualtyDisasterDeclarationDate
         type: date

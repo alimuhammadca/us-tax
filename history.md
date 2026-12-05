@@ -1,3 +1,16 @@
+## 2026-12-05T13:00
+TY2026 outstanding #58 / #60 round (owner: "ok start with #58 and #60"; build only what a 2026 IRS text settles).
+- Schedule 1-A line 4 per employer (013a55e4, V644; ui c9c98aa): rows 4a-4e columns (i)-(v) filled, line 5 = sum of the larger of
+  W-2 code TP / Form 4137 col (c) per employer; Form 8919 firm tips as an employer row; the Forms 4070 tip total input removed.
+- #58 (4f5c2012; ui b949798): Form 8911 no credit for property placed in service in another year; Form 5329 advisories (exception 24,
+  Part X Trump account); Schedule 1-A tips out of business QBI (i8995a 2026); Schedule A line 8d mortgage insurance personal part with
+  a home office (i8829 2026); Schedule C meals help.
+- Form 1116 (8f6f5eb6, V646; ui db917bc): line i "904(b)(6)" and Part II PTEP columns with the group code.
+- Not built: Form 4797 line 27 QPP change in use (2026 i4797 not out), Form 8582 SE-tax passive election (owner), Form 4562-B (no form).
+- YAML intake specs (C:/us-tax/yamls, 93 files) moved to 2026.
+- Verification: unit suite green, UI build green; e2e 27 related specs 129 passed + 1 known save race (foreign-tax-credit-screen spouse
+  test; rerun 3/3 passed). Backend be702edf, UI 85589a5 pushed.
+
 ## 2026-12-05T09:30
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47529169499 on c21abe49 - revision ca-ustax-be--0000715 serving

@@ -137,13 +137,13 @@ the remaining items keep their numbers.
     - DONE (0cdfeda4, V643; ui 10c63f3): 1099-R box 7c Trump account on lines 4a/4b (box 2a), never Form 8606 (TrumpAccountIra);
       1099-MISC golden parachute columns dropped (1099-NEC box 3 only); Form 4835 line 19b vehicle loan interest (Farm rental
       screen) + CAR_LOAN_INTEREST_MAY_BE_ON_FORM_4835.
-    - SKIPPED (needs a decision): retire the old combined statement address fields; build Form 4562-B (new 2026 form); update
-      the YAML intake specs (C:/us-tax/yamls) to the 2026 line names.
-    - OPEN (needs the owner): a Forms 4070 tip total typed on Additional deductions still replaces the W-2 code TP total (2025
-      workaround; no 2026 text found supporting it). Trump account cases the 2026 texts don't settle - QCD from a Trump account,
-      line 4c for a rollover to an ABLE account, the Form 5329 Part IX RMD check, Form 8880 for an inherited account - keep today's
-      IRA behaviour. Form 8919 tips are in the Schedule 1-A line 4 total with no per-firm row on the preview.
-      scripts/ty2026/logic-review/review-lines-10-15.md still mentions W2Box14Answers (stale note).
+    - RESOLVED 2026-12-05 by the owner's rule (no 2026 text -> the 2025 one applies until the IRS publishes): Form 4562-B is not
+      in docs/IRS-Forms/2026, so amortization stays on Form 4562 Part VI; the Trump account cases the 2026 texts don't settle (QCD,
+      line 4c ABLE rollover, Form 5329 Part IX RMD, Form 8880 inherited) keep today's IRA treatment; Form 8919 firm tips stay in
+      Schedule 1-A line 4 column (iii) (amount-neutral: column (v) is the larger of (iii) / (iv), (iv) is 0 without Form 4137).
+      YAML specs DONE (below); Forms 4070 total removed (below); stale review note fixed.
+    - OPEN (owner's call, not an IRS question): retire the old combined statement address fields (recommendation: backend reads
+      the 2026 split fields first, the UI stops writing the combined ones).
     - 2026-12-05 (#58 / #60 round): DONE (013a55e4, V644; ui c9c98aa) Schedule 1-A line 4 per employer - rows 4a-4e columns (i)-(v),
       line 5 = sum of the larger of code TP / Form 4137 col (c) per employer (TipsByEmployer), SCHEDULE_1A_LINE4_MORE_THAN_FIVE_EMPLOYERS;
       the Forms 4070 tip total input and columns removed (tips reported to the employer are in code TP, unreported tips go on Form
@@ -155,10 +155,15 @@ the remaining items keep their numbers.
       (8919 -> 16b, HSA 13c/13d, 453A 8, LIHC 9, 8828 13b, other-tax lines 13a-13n / 19a-19b, household 17a), Form 1040 (24a, 11a,
       12e, prior-year 2025 11a / 7a / 27a), Schedule A (casualty 16, charity 11-15, other 17 / 17d / 17f / 17j), W-2 RRTA box 14a,
       and the matching backend messages. Schedule 1-A / 1040 / Schedule 2 / 3 / A previews already print the 2026 forms.
-      OPEN: Schedule A preview printed line 13 (Charitable Contribution Limitation Worksheet line 6) never filled, and the carryover
-      on printed line 14 (field line13_charitable_carryover_from_prior_year) is always blank. Preview hover tooltips on Schedules
-      2 / 3 come from field-map names in the old numbering (e.g. 13a hovers "Line17a"). The 2025 prior-year tax worksheet doesn't ask
-      for 2025 line 30 (refundable adoption credit).
+      DONE 2026-12-05 (be 0a7fc259 - a6a3ba1e / 7408223f V647, 0755b892 V648; ui 6dae13a): W-2 box 14b and Form 1099-NEC / MISC / K
+      occupation code "000" next to a listed code -> only the part the person enters on Additional deductions counts (iw2w3 / i1099mec
+      2026; advisories W2_BOX14B_TIPS_PARTLY_QUALIFIED, FORM_1099_TTOC_TIPS_PARTLY_QUALIFIED); prior-year (2025) tax worksheet
+      subtracts 2025 line 30 refundable adoption credit (2026 i1040 line 38); Schedule A preview lines 11-15 filled (line 14 = the
+      carryover deducted this year, CharitableCarryoverUsed; line 13 = 15 - 14); 2026 hover tooltips on the Form 1040, Schedule 1-A,
+      2, 3 and A previews. Schedule 3 line 13b (section 1341 credit) stays subtracted (2025 i2210 lists it; the i1040 list is "for
+      most people").
+      RE-CHECK with the 2026 Schedule A worksheet / Pub. 526: whether the 0.5% floor applies before the line 14 carryover (today it
+      applies to the total; if the floor is above this year's gifts the printed line 13 shows a negative).
 
 ### 1B. Missing features (not supported today)
 

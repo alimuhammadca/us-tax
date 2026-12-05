@@ -1,3 +1,12 @@
+## 2026-12-05T15:10
+Outstanding #60 finished (owner: "fix outstanding #60").
+- Qualified tips with occupation code "000" beside a listed code (W-2 box 14b, 1099-NEC box 1c, 1099-MISC box 13b, 1099-K box 1d):
+  only the part entered on Additional deductions counts (V647 pf_additional_deductions_tip_part; advisories with the screen link).
+- Prior-year (2025) tax worksheet: 2025 Form 1040 line 30 refundable adoption credit subtracted (V647).
+- Schedule A preview lines 13 / 14 filled (V648, CharitableCarryoverUsed); 2026 hover tooltips on the 1040, 1-A, 2, 3, A previews.
+- Resolved by the owner's rule (2025 text until the IRS publishes 2026): Form 4562-B, Trump account open cases, Form 8919 column.
+- Verification: full unit suite + UI build green; e2e 13 related specs 114 passed. Backend 0a7fc259, UI 6dae13a pushed (not deployed).
+
 ## 2026-12-05T14:00
 UI texts moved to the 2026 IRS forms (owner: "fix the UI texts. Do not count on YAML. Your reference should be IRS instructions and
 forms"; no 2026 edition -> the 2025 one applies until the IRS publishes 2026).

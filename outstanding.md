@@ -370,6 +370,63 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     or section 1250 gain the order also changes the result. Rare. Proposed: pass the worksheet a reduced copy of the Schedule D figures
     (gain first, then qualified dividends, then lines 18 / 19) when figuring FEITW line 4.
 
+78. **D26-5b-6 - the public safety officer (PSO) $3,000 exclusion comes off the person's whole taxable pension** (owner decision: a
+    pick on the pension screen). i1040gi (2026 draft) p.31: "The distribution must be from the plan maintained by the employer from which
+    you retired as a public safety officer ... You can make this election only for amounts that would otherwise be included in your
+    income." The app subtracts min(premiums, $3,000) from the person's total taxable pension; the plan answer is a yes/no with no link to
+    a Form 1099-R, so an insurance annuity's taxable amount can absorb the exclusion when the city plan's own taxable part is smaller.
+    Rare. Proposed: "which Form 1099-R is the PSO plan's distribution" pick; the exclusion is capped at that distribution's taxable amount.
+79. **D26-rrb-1099-r-3 - four Form RRB-1099-R inputs are not saved** (owner decision: four new columns). The RRB-1099-R prints the
+    payer's identifying number, the recipient's name and address, box 10 rate of tax and box 11 country; the screen shows inputs for
+    them (`form-rrb-1099-r.component.ts` payer_id, recipient_address, box10_rate, box11_country) but `se_rrb_1099_r` has no columns and
+    `FormRrb1099RMapper` drops them, so they are lost on save and `PersonNameMatch` never matches the recipient name. Proposed: add the
+    four columns (Liquibase, entity, mapper), or remove the four inputs from the screen.
+80. **D26-4972-7 - the Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins** (owner decision: new output fields
+    and preview overlays). f4972 (2026) p.3-4: with the NUA included, write "NUA" and the amount next to lines 6 / 8; for a multiple
+    recipient distribution write "MRD" on the dotted line next to line 29. The 2026 semantic field map has no such fields. Proposed: output
+    fields for the line E / line F amounts and an MRD flag, drawn as text overlays on the preview and PDF.
+81. **D26-6a-1 - excess Social Security repayment (method 2): the earlier year is refigured without its tax-exempt interest and with a
+    $0 base for every earlier separate return** (owner decision: two new Social Security screen fields). Pub. 17 (2025) p.68 - refigure
+    the earlier year's taxable benefits "as if your total benefits for the year were reduced"; that year's worksheet line 4 is its tax-
+    exempt interest (i1040gi 2026 p.35), and the base is "$25,000 if you are married filing separately and lived apart from your spouse
+    for all of [the year]" (p17 p.65). `refigurePriorYearSocialSecurity` / `taxableSocialSecurityPub915` leave both out. Example: 2025
+    single, benefits 20,000, other income 30,000, tax-exempt interest 5,000, repayment 4,000 -> part included 1,700, app 4,000. Rare
+    (repayments over $3,000). Proposed: "2025 tax-exempt interest (Form 1040 line 2a)" (prefilled from last year's return) and, when 2025
+    was married filing separately, "Did you live apart from your spouse all of 2025?" in "Benefits repaid for an earlier year".
+82. **D26-6b-1 - three hidden "imported return worksheet" fields still replace Social Security Benefits Worksheet lines 3, 4 and 7**
+    (owner decision: drop fields). i1040gi (2026 draft) p.35: worksheet lines 3, 4 and 6 are the return's own Form 1040 / Schedule 1
+    figures. `importedReturnWorksheetLine3IncomeTotal`, `...Line4TaxExemptInterest`, `...Line6AdjustmentsTotal` (columns on
+    `pf_social_security_benefits`) replace them when present; no screen or import sets them (latent; only a direct API save). Proposed:
+    stop reading them (advisory when a saved value exists) and drop the three columns.
+83. **D26-4797-5 - 2026 Form 4797 line 27 (change in use of qualified production property) is not supported** (owner decision; waits
+    for the 2026 Form 4797 instructions; see also item 58). f4797 (2026 draft) p.2: "Check the box if the disposition is a change in use
+    of qualified production property"; i4562 (2025) p.8 - ceasing QPP use within 10 years recaptures "the entire allowance as ordinary
+    income". The box is left blank and the allowance is not recaptured. Rare. Proposed: once the instructions are published, a "change in
+    use of qualified production property" answer and the allowance amount on Business property sales, figuring lines 27 / 27a / 27b.
+84. **D26-4797-6 - a qualified opportunity fund (QOF) deferral of a section 1231 gain is not supported** (owner decision: a new field).
+    i4797 (2025) p.4: "A taxpayer may elect to temporarily defer a qualified section 1231 gain ... on Form 4797, line 2 ... 'QOF investment
+    to defer gain' ... as a (loss) in column (g)" (Form 8997). Business property sales has no QOF input. Low. Proposed: a per-sale QOF
+    amount capped at the section 1231 part, giving a line 2 row and a Form 8997 row (as `Form8824Qof` does).
+85. **D26-8824-4 - Form 8824 lines 25a-25c are blank when investment property is traded for a rental building** (owner decision: a
+    yes/no question). f8824 (2026) p.2 Note: "Complete lines 25a, 25b, and 25c if property received in the exchange is like-kind section
+    1250, 1245 ... property"; i8824 p.6. The app fills line 25a only when the property given up was business use. Display only this year.
+    Proposed: "Will the property received be depreciated (a rental or business building)?" (default: the given-up property's use).
+86. **D26-4684-4 - the fraudulent-scheme operator's name, TIN and address are not asked or printed** (owner decision: new fields).
+    i4684 (2025) p.10, line 19: "you must enter the name, taxpayer identification number (if known), and address (if known) of the
+    individual or entity that conducted the fraudulent arrangement"; f4684 (2026) p.3 Section C Part II. No inputs exist; the
+    `sectionc_part2_*` fields are never filled. Proposed: operator name / TIN / address (and Section C Part II's prior-return list) on the
+    Theft from an investment questions (Liquibase), printed on Section B line 19 / Section C Part II.
+87. **D26-4684-6 - the personal part of a mixed-use business casualty has no "State declared disaster" answer** (owner decision: a new
+    yes/no). f4684 (2026) p.1: personal casualty losses are deductible only for a "federally declared or State declared disaster"; i4684
+    p.7 (personal part in Section A). `MixedUseSplit` treats the personal part as a disaster only with a FEMA number. Low (workaround: enter
+    the personal part on the deductions screen). Proposed: "State declared disaster?" on a partly personal Business casualties row, copied
+    to `casualtyEventIsStateDeclaredDisaster`.
+88. **D26-1099-s-1 - separate returns: a jointly owned sale reported on one spouse's Form 1099-S** (owner decision: a new field).
+    i1099s (2026) p.3: "If the transferors were spouses who held the property as joint tenants ... treat them as a single transferor.
+    Only one Form 1099-S showing either spouse as the transferor is required." On MFS the other spouse's 1099-S is dropped, so this
+    spouse's row is held back (`PROPERTY_SALE_WITHOUT_1099S_PROCEEDS`), while the named spouse reports 100% of box 2a. Proposed: "Your
+    share of this sale (%)" on the Home and land sales rows; on MFS match the other spouse's 1099-S and use box 2a (and box 4) x share.
+
 ---
 
 ## 2. Parked — waiting on the owner or something outside the app
@@ -406,6 +463,64 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q76 (line 2b, item 76).** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
   Head's Interest income screen ask only about "you"; the spouse's screen asks them only on a separate return. **On a joint return,
   word both questions and their help "you or your spouse", so the joint Schedule B answers for both?**
+- **Q78 (line 5b, item 78).** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
+  "which Form 1099-R is the PSO plan's distribution" to the PSO part of the pension screen, so the exclusion is limited to that
+  distribution's taxable amount?**
+- **Q79 (line 5a, item 79).** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
+  rate of tax, box 11 country) are dropped on save. **Add four columns to save them (or remove the four inputs from the screen)?**
+- **Q80 (line 5b, item 80).** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
+  fields and preview text overlays)?**
+- **Q81 (line 6a, item 81).** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
+  that year's tax-exempt interest and with a $0 base for any separate return. **Add two questions to "Benefits repaid for an earlier
+  year" - the 2025 tax-exempt interest (Form 1040 line 2a, prefilled from last year's return) and, when 2025 was filed separately,
+  "Did you live apart from your spouse all of 2025?"**
+- **Q82 (line 6b, item 82).** Three hidden "imported return worksheet" fields (Social Security worksheet lines 3, 4, 7) that no screen
+  fills still replace the worksheet's own figures when present. **Stop using them and drop the three columns?**
+- **Q83 (line 7a, item 83).** 2026 Form 4797 line 27 (change in use of qualified production property) is not supported. **When the
+  2026 Form 4797 instructions are published, add that answer (and the allowance amount) to Business property sales so line 27 and its
+  recapture are figured?**
+- **Q84 (line 7a, item 84).** A section 1231 gain cannot be deferred by a qualified opportunity fund investment. **Add a QOF
+  investment amount to each Business property sale (Form 4797 line 2 "QOF investment to defer gain", Form 8997)?**
+- **Q85 (line 7a, item 85).** Form 8824 lines 25a-25c stay blank when investment property is traded for a rental building. **Add the
+  yes/no "Will the property received be depreciated (a rental or business building)?" to the Like-kind exchanges screen?**
+- **Q86 (line 7a, item 86).** The operator of a fraudulent investment scheme (name, TIN, address) is not asked or printed on Form
+  4684. **Add those fields (and Section C Part II's prior-return list) to the Theft from an investment questions?**
+- **Q87 (line 7a, item 87).** The personal part of a partly personal business casualty counts as a disaster loss only with a FEMA
+  number. **Add a "State declared disaster?" yes/no to such a Business casualties and thefts row?**
+- **Q88 (line 7a, item 88).** On separate returns, a jointly owned property sold on one Form 1099-S naming one spouse leaves the other
+  spouse's share unreported. **Add a "your share of this sale (%)" field to the Home and land sales (Form 1099-S) rows?**
+
+#### 2A-2. More owner questions from the parallel analyses (2026-12-07)
+
+Not blocking: the rebuild continues without these; each item stays unbuilt until answered. Detail, IRS source and proposed fix:
+the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
+
+- **Q-D26-3b-3 (line 3b).** Add a Dividend income screen field for ESOP (section 404(k)) dividends paid directly to you, so they stay
+  out of investment income (Form 4952 line 4a) and get the Form 8960 line 7 adjustment? [step14-15_3bc.md]
+- **Q-D26-8814-1 (Form 8814, optional).** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
+  line 2b cap and help fix go ahead without it.) [step14-15_3bc.md]
+- **Q-D26-8814-5 (Form 8814).** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
+  required to file (threshold $3,400)? [step14-15_3bc.md]
+- **Q-D26-8814-8 (Form 8814).** Add a PTEP question for a child's Schedule K-1 dividends (or a help sentence only)? [step14-15_3bc.md]
+- **Q-D26-1099misc-1 (line 8 / Schedule C).** Add a "box 3 is business income" answer to Form 1099-MISC so box 3 goes to Schedule C
+  instead of Schedule 1 line 8z? [step28a_8-sch1-1to3.md]
+- **Q-D26-1099g-1 (line 8).** Add a "grant is for my business or farm" answer to Form 1099-G box 6, so the grant is not dropped
+  whenever a business or farm exists? [step28a_8-sch1-1to3.md]
+- **Q-D26-4562-4 (Form 4562).** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
+  always 50%)? [step28a_8-sch1-1to3.md]
+- **Q-D26-8829-2 (Form 8829).** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
+  1987, ...)? [step28a_8-sch1-1to3.md]
+- **Q-D26-8829-5 (Form 8829).** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
+  [step28a_8-sch1-1to3.md]
+- **Q-D26-8829-6 (Form 8829).** Allow a second home-office method per business (simplified for one home, Form 8829 for the other)?
+  [step28a_8-sch1-1to3.md]
+- **Q-D26-k1-gambling (K-1 1065 / 1120-S).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
+  of gambling?" so its code K goes to Schedule E line 28 instead of Schedule 1 line 8b / Schedule A? [step28b_8-sch1-4to7.md]
+- **Q-D26-1099c-1 (line 8c).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
+  goes to Schedule F line 8 / Schedule C line 6 instead of Schedule 1 line 8c? [step28c_8-sch1-8a-8z.md]
+- **Q-D26-3903-1 (line 10, Form 3903).** Add "Miles driven after June 30, 2026" to the moving section of Income adjustments so both
+  2026 rates apply (20.5 / 23.5 cents)? If No, all miles use 20.5 cents with a note. [step30_10.md]
+- (Existing item 58: the 2026 election to treat the SE-tax deduction as a passive deduction on Form 8582 - still open.)
 
 ### 2B. Other parked items
 

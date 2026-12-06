@@ -1,4 +1,17 @@
 ## 2026-12-06T23:59
+2026 documentation rebuild, step 9 (Form 1040 line 1i): lines_2026 / knowledge_2026 / flowcharts_2026 1i written from the 2026 IRS
+texts (Form 1040 (2026) final; i1040gi 2026 draft p. 26, 28, 44, 46-47, 49-51, 99, 102; iw2w3 2026 p. 22; i1040s8 and i2441 2026
+drafts; Schedule A instructions 2025 edition) and the current code; the W-2 code Q mapping row updated. The 2025 deviations
+(D-1i-1 ... 3) were already fixed. Every consumer of combat pay checked: EIC (line 1i), Schedule 8812 line 18b, IRA compensation,
+Form 5329, sales tax table income (all code Q); Form 2441 is the line 1e owner decision Q69.
+- Fixed (backend, 94d9ac03): on a head of household, single or qualifying surviving spouse return, a spouse on file who answered Yes
+  on the Combat pay screen put $0 on line 1i; only a joint return carries the spouse's election now (ReturnStatementOwners.spouseOffReturn).
+- Fixed (UI, a07d51f): Combat pay help says the answer is for the earned income credit only - Form 2441 has its own choice and the
+  IRA limit always counts combat pay; sources named for 2026.
+- Tests: Line1iRebuild2026Test (3, new) and the related unit classes (1,519 tests) passed; e2e line1i-combat-pay (16, one new),
+  combat-pay-screen (2) and mfs-spouse-combat-pay passed (60b782d1).
+
+## 2026-12-06T23:59
 2026 documentation rebuild, step 8 (Form 1040 line 1h and Form 2106): lines_2026 / knowledge_2026 / flowcharts_2026 1h and the new
 forms/2106 written from the 2026 IRS texts (i1040gi 2026 draft p. 26-28, 31-32; iw2w3 and i1099r 2026 final; Form 3903 2026; Form
 2106 (2026) final and its 2026 draft instructions; Form 8958 Rev. 11-2023 p. 3; Pub. 525 2025) and the current code. The 2025

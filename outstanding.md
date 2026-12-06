@@ -332,6 +332,19 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     per diem cap (lines 3 / 5) and the vehicle cap (line 1, D26-2106-2) inside `form2106Line10`, while the copy prints lines 1-9 as
     entered (`AdjustmentFormFields.note2106`), so the printed line 10 is less than line 9 A + B. Schedule 1 line 12 is right. Proposed:
     print line 10 uncapped (the form's arithmetic) and apply both caps only to the Schedule 1 line 12 part (`Wave2FieldsW6.line12Part`).
+73. **D26-1z-4 - Form 2441 earned income is still rebuilt per person from the W-2 list** (deferred, low). i2441 (2026 draft) p.4,
+    lines 4 and 5: "The amount shown on Form 1040 ... line 1z, minus any amount" excluded on Form 2555 or also on Schedule SE. The
+    per-person rebuild (`Line1WageComputations.java:2313-2366`) reads W-2 box 1 by SSN + Form 4852 - inmate wages + the per-person
+    lines 1b-1h: the Form 2106 line 8 excess (in line 1a) and the wages of a chapter 11 bankruptcy estate (off line 1a) are kept only
+    as return totals (`Form2106Excess.EXCESS`, `Wave2FieldsW0.CHAPTER11`), so they are not applied per person, and a W-2 with a blank
+    box a counts only when no W-2 has an SSN. Proposed: keep both amounts per person and apply them in the rebuild. Rare (Form 2441
+    with a chapter 11 case or a reservist / performing-artist reimbursement excess).
+74. **D26-1z-5 - community property: the copy of the other spouse's statutory-employee W-2 is treated as ordinary wages**
+    (deferred; needs Pub. 555). i1040gi (2026 draft) p.28: a statutory employee's W-2 box 1 goes on Schedule C, not line 1a;
+    p.26: community income is split on separate returns (Form 8958, Pub. 555). `CommunityProperty.withCommunityPropertySplit`
+    copies only payer and amount keys onto the share of the other spouse's W-2 - not `statutoryEmployee` - so half of the other
+    spouse's statutory pay lands on this return's line 1a, while the filer's own statutory W-2 (halved) goes to Schedule C. Proposed
+    once Pub. 555 is in the sources: carry the statutory box onto the share so it follows the filer's own statutory pay (Schedule C).
 
 ---
 

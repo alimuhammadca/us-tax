@@ -1,4 +1,20 @@
 ## 2026-12-06T23:59
+2026 documentation rebuild, step 10 (Form 1040 line 1z): lines_2026 / knowledge_2026 / flowcharts_2026 1z written from the 2026 IRS
+texts (Form 1040 (2026) final; i1040gi 2026 draft p. 26-28, 35, 38, 46-47, 51; i1040s8 2026 draft p. 8; i2441, i8615, i8839, i8582
+2026 drafts; i4562 2025 edition) and the current code. Every reader of line 1z checked; the Social Security worksheet and IRA
+modified-AGI copies already equal line 1z, the rental allowance uses the finished AGI.
+- Fixed (backend, 935f57a1): the earned income credit started from its own W-2 rebuild, not line 1z - a W-2 with a blank box a was
+  left out on a return other than a joint one, a chapter 11 estate's wages were counted, the Form 2106 excess was missing. Step 5
+  line 1 is now line 1z (plus a statutory employee's W-2, Worksheet B line 3).
+- Fixed (backend, 6b39d1d2): the section 179 business income limit (Form 4562 line 11) counted inmate wages; it now uses line 1a.
+- Fixed (backend, 45869901): on a community-property separate return Schedule 8812 line 18a used the split line 1z; the worksheet
+  says to disregard community property, so it now uses the filer's own earnings (each line 1 split records its shift).
+- Tests: Line1zRebuild2026Test (5, new) and the related unit classes (1,524 tests) passed; e2e line1z-total-wages (two new tests,
+  b85be1ec) and 10 related specs (92 tests) passed.
+- Deferred: D26-1z-4 (Form 2441 per-person earned income rebuild; outstanding 73), D26-1z-5 (other spouse's statutory W-2 share on a
+  community-property separate return; outstanding 74).
+
+## 2026-12-06T23:59
 2026 documentation rebuild, step 9 (Form 1040 line 1i): lines_2026 / knowledge_2026 / flowcharts_2026 1i written from the 2026 IRS
 texts (Form 1040 (2026) final; i1040gi 2026 draft p. 26, 28, 44, 46-47, 49-51, 99, 102; iw2w3 2026 p. 22; i1040s8 and i2441 2026
 drafts; Schedule A instructions 2025 edition) and the current code; the W-2 code Q mapping row updated. The 2025 deviations

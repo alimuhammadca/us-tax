@@ -196,8 +196,9 @@ the remaining items keep their numbers.
       FormCtcActcScreeningComponent (Puerto Rico 2025 -> 2026 text), FormForm8862Component x2, FormRefundAndAmountOwedComponent x3
       (2024 -> 2025 prior-year wording), FormStandardDeductionsComponent (mortgage balance wording).
     - RRB-1099 / RRB-1099-R / SSA-1099 have no current reference copy in docs (2016 RRB-1099-R sample, 2019 SSA-1099-SM draft).
-    - Online vs print offsets still not decided: Schedule D lines 6 / 14 (2pt) and its 2 print-only boxes, Form 4797 line 12 (4pt),
-      Form 6251 lines 2b / 2f / 2s (2.7pt).
+    - Online vs print offsets - **DONE 2026-12-06**: Schedule D lines 6 / 14, Form 4797 line 12 and Form 6251 lines 2b / 2f / 2s
+      now use the IRS field boxes online (print already did); the Schedule D 1a / 8a column (g) shaded cells got their outline. The
+      2 print-only Schedule D boxes are IRS read-only fields over those shaded cells, never filled and invisible in print - kept.
 
 ### 1B. Missing features (not supported today)
 

@@ -1,3 +1,6 @@
+## 2026-12-06T13:00
+Online-vs-print offsets fixed (outstanding #62): the online previews of Schedule D lines 6 / 14 (2pt), Form 4797 line 12 (4pt) and Form 6251 lines 2b / 2f / 2s (2.7pt) now use the IRS 2026 field boxes, which print already used. The Schedule D lines 1a / 8a column (g) shaded cells got the IRS 0.5pt outline. The two print-only Schedule D boxes are IRS read-only fields over those shaded cells, so they were kept. line7ab-capital-gain-loss passed (12 tests) and screenshots were checked. UI commit noted in git.
+
 ## 2026-12-06T12:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47645007743 on 57ea4503 - revision ca-ustax-be--0000716 serving 100%

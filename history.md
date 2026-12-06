@@ -1,3 +1,23 @@
+## 2026-12-07T00:30
+2026 documentation rebuild, step 13 (Form 1040 line 3a): lines_2026 / knowledge_2026 / flowcharts_2026 3a and mappings_2026 1099-div
+written from the 2026 IRS texts (Form 1040 and Form 4952 (2026) final; i1040gi, i8814, i8615, i6251, i1116, i8995, i8960 and the K-1
+instructions 2026 drafts; Form 1099-DIV and its instructions Rev. January 2024; Schedule D instructions still 2025) and the current
+code. The 2025 line 3a / 3b and 1099-DIV deviations were already fixed; the line itself matches.
+- Fixed (backend, d91829df): a blank Form 4952 line 4b was the raw Form 1099-DIV box 1b. Form 4952 line 4b uses the Form 1040 line 3a
+  definition, so the nominee part and the dividends that aren't qualified (stock not held long enough, payments in lieu, ...) now stay
+  off 4b, and line 4a takes the Dividend income screen's amounts (no-form dividends in, nominee share and PFIC excess out). Example:
+  box 1a 4,000 / 1b 2,500, nominee 1,000 (300 qualified), payments in lieu 200: 4a 4,000 -> 3,000, 4b 2,500 -> 2,000.
+- Fixed (backend, ca2684a7): Form 4952 line 4g is limited to line 4b + line 4e ("don't enter more than the sum of lines 4b and 4e"),
+  with the advisory FORM_4952_LINE_4G_LIMITED (UI link 741fe9e).
+- Fixed (backend, 08548871): Form 1099-DIV return-of-capital / liquidation rows judged long- or short-term with a fixed 2025 / 2024;
+  the years now follow the return (a 2025 purchase on a 2026 return is long-term with an advisory).
+- e2e (64a1fe8a): form4952-line4a-from-statements - line 3a 2,000, Form 4952 4a 3,000 / 4b 2,000, 4g limited to 2,000.
+- UI: Interest income help no longer quotes the 2026 section 7872 rates (Rev. Ruls. 2026-2 / 2026-12 are not in the source folders;
+  1063d4d); Dividend income help cites the 2026 Form 1040 instructions for the box 1b exceptions (8839b80); the Investment interest
+  screen says a blank 4a / 4b takes the Dividend income screen's changes (bae957b).
+- Deferred: D26-3a-3 (Foreign Earned Income Tax Worksheet takes the capital gain excess off the qualified dividends first; outstanding
+  77). No owner decision.
+
 ## 2026-12-06T23:59
 2026 documentation rebuild, step 12 (Form 1040 line 2b): lines_2026 / knowledge_2026 / flowcharts_2026 2b and the forms Schedule B and
 Form 8815 written from the 2026 IRS texts (Form 1040, Schedule B, Schedule 1, Form 8815 (2026) final; Instructions for Schedule B 2026

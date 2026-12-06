@@ -357,6 +357,18 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     Family Head's Interest income screen asks about "you" (`form-interest-income-taxpayer.component.ts:1006`, `:1046`); the spouse's
     screen asks the questions only on a separate return; Form 8938 foreign accounts (either spouse) already answer line 7a Yes.
     Proposed: on a joint return word the two questions and their help "you or your spouse".
+77. **D26-3a-3 - the Foreign Earned Income Tax Worksheet takes the "capital gain excess" off the qualified dividends first, and off the
+    gain only through line 7a** (deferred, line 16 / Form 2555). i1040gi (2026 draft) p.40, footnote to the worksheet: "1. Reduce (but
+    not below zero) the amount you would otherwise enter on line 3 of your Qualified Dividends and Capital Gain Tax Worksheet or line 9
+    of your Schedule D Tax Worksheet by your capital gain excess. 2. Reduce ... line 2 of your Qualified Dividends and Capital Gain Tax
+    Worksheet or line 6 of your Schedule D Tax Worksheet by any of your capital gain excess not used in (1) above. 3. Reduce ... your
+    Schedule D, line 18, by your capital gain excess. 4. Include your capital gain excess as a loss on line 16 of your Unrecaptured
+    Section 1250 Gain Worksheet." `ForeignEarnedIncomeWorksheet.withoutCapitalGainExcess` takes the excess off the qualified dividends
+    first, then off the line 7a amount - which the QDCG and Schedule D Tax Worksheets ignore when Schedule D is filed (they read
+    Schedule D lines 15 / 16), and Schedule D lines 18 / 19 are not reduced. Effect: when a Form 2555 filer's excess is larger than
+    the qualified dividends and Schedule D is filed, too much stays at the 0 / 15 / 20% rates on FEITW line 4 (tax too low); with 28%
+    or section 1250 gain the order also changes the result. Rare. Proposed: pass the worksheet a reduced copy of the Schedule D figures
+    (gain first, then qualified dividends, then lines 18 / 19) when figuring FEITW line 4.
 
 ---
 

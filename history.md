@@ -1,3 +1,19 @@
+## 2026-12-06T23:59
+2026 documentation rebuild, step 7 (Form 1040 line 1g and Form 8919): lines_2026 / knowledge_2026 / flowcharts_2026 1g and the new
+forms/8919 written from the 2026 IRS texts (Form 8919 (2026) final p. 1-2; i1040gi 2026 draft p. 13, 26-27, 69, 99, 107-109, 116;
+Schedule 2 and Schedule SE (2026); Form 8958 Rev. 11-2023 p. 3) and the current code. The 2025 deviations (D-1g-1 ... 9) were already
+fixed; the wage base $184,500 and Schedule 2 line 16b were already in the compute.
+- Fixed (backend, 38fcfb97): on a separate return in a community property state, Form 8919 wages are now split on line 1g like other
+  wages (Form 8958: wages "are community income and must be evenly split"), with Form 8958 rows. Form 8919 and its tax stay with the
+  earner. Before, the earner kept all of it and the other spouse's return had none.
+- Fixed (backend, e3a5c3b9): Form 8919 line 8 counts RRTA compensation only up to $184,500 (the form's line 8 instruction). The tax
+  was already the same; the printed line 8 now matches.
+- Fixed (UI, 5d9a363): the Uncollected Social Security screen's wage-limit banner and live preview used the 2025 base of $176,100.
+- Tests: Line1gRebuild2026Test (4, new), TaxReturnComputeServiceTest and 11 related classes passed; e2e line1g-2026-rebuild (2, new,
+  be 99733fb5), line1g-uncollected-ss-medicare, uncollected-ss-medicare-screen, form8958-community-property - 23 passed (one screen
+  test failed in the batch and passed when run alone).
+- No deviation left open; no owner decision.
+
 ## 2026-12-06T23:00
 2026 documentation rebuild, step 6 (Form 1040 line 1f and Form 8839): lines_2026 / knowledge_2026 / flowcharts_2026 1f and the new
 forms/8839 written from the 2026 IRS texts (Form 8839 and its instructions, 2026 drafts; i1040gi 2026 draft p. 6-7, 26-27, 34, 65-66,

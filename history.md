@@ -1,3 +1,34 @@
+## 2026-12-07T18:00
+2026 documentation rebuild, fixes for steps 28-31 (Form 1040 line 8 / Schedule 1 Part I with Schedules C, SE, E, F and their forms, line 9,
+line 10 / Schedule 1 Part II, line 11a) from `lines_2026/_findings/step28a_8-sch1-1to3.md`, `step28b_8-sch1-4to7.md`,
+`step28c_8-sch1-8a-8z.md`, `step29-31_9-11a.md`, `step30_10.md`, each re-checked against the 2026 IRS text first.
+- Schedule 1 line 1: an advisory lists the nine Pub. 525 cases (and names exception 9 / 3 when last year's data shows them); the
+  tax-benefit advisory is only for a typed amount and names the $40,000 2025 SALT limit; the 2025 separate-return spouse-box rule is
+  explained (backend 30ab42b1, 1df17d5e, b9851096).
+- Schedule C / SE / Form 8829 / Form 4562: Form 8990 line 1 adds the line 16b car-loan interest; Form 8829 first-year tests follow the
+  return year, line 42 = line 40 x 2.564%, the Line 11 Worksheet iterates until MAGI settles; help texts for 2026 ($2,000 Forms 1099
+  threshold, line 16c, special allowance 100% / 20%, mortgage insurance premiums) (backend e5286d57, c543c36b, e11248ea, 5985f19e,
+  7437e71c, 1563c2db; UI 54437d7, f6204c4, 75d1bd4, ea723f5, d557d94).
+- Schedule E / F, Forms 8582, 6198, 4835, K-1s: Form 8582 line 6 is the full MAGI (special allowance and professional losses added
+  back) and printed; Schedule E line 28 (b) P / S in the right box and line 21 after the at-risk limit; Form 6198 includes the prior
+  at-risk loss and adds rental and business limits; Form 4835 line 32 never a loss; box 19 codes F / G reduce partner basis; the 25%
+  conservation limit counts statement-filled farm income; advisory years follow the return year; NIL royalties and $2,000 in help
+  (backend aea77b7b, 3f862709, 21738578, 0f64bd85, 50792ae4, 15939ecf, e3bc017c, b91b7672, 8b52a08a, a0e12634, 222dfe94; UI 42b1438,
+  68b541a).
+- Lines 8a-8z: QPRI limit once per joint return; farm debt exclusion capped also with nothing entered; CCC loan found by box 6; the NOL
+  carryover uses Form 172 Part II line 9; Form 461 also for a single loss over $128,000; the excess business loss carries to 2027;
+  Form 1099-SA code 6 - only the earnings since death on line 8z; help for W-2G ($2,000, 90% losses), 1099-C (student loans), LTC $430
+  (backend 654a0a2a, ce949180, 1c6235c6, d08767d7, d3f94ffb, 61cb2132, a9963969, 3aaaa3b0, 80ff0195, c83ad3a5; UI 261432e, 955c9f9,
+  bdc6c37).
+- Lines 9 / 10 / 11a: the territory deduction fraction uses gross income; Form 8962 line 2b's dependent filing test uses Chart B income;
+  IRA compensation on a community-property separate return uses own W-2 wages; Form 3903 miles at 20.5 cents with an advisory, the
+  certification box checked; S corporation shareholder line 17 limited by W-2 box 5 with the month rules; Form 8615 line 1 is the
+  child's AGI without earned income; 2026 help for line 10 (backend 09b1ce17, 672673fa, 8dd3a8f0, c84c9b77, 8f4829c3, e0a85608,
+  b866c976; UI dc5bf73).
+- Deferred: outstanding 1F 97-105. Owner questions stay in 2A-2 (no new ones). Tests: `Line8to11Rebuild2026Test` (32 cases) and the
+  related unit classes; e2e business-income-screen, line8-other-incomes, schedule-e-rental-income, low-medium-a2 / g1, section172 / NOL
+  bridges, dependent-own kiddie / Form 8615, PTC dependents bridges, line 10 specs.
+
 ## 2026-12-07T09:00
 2026 documentation rebuild, fixes for steps 14-18 and 26a (Form 1040 lines 3b, 3c / Form 8814, 4a-4c / Form 8606, Forms 1099-R and
 5498, and lines 7a / 7b with Schedule D, Form 8949, Forms 1099-B, 1099-DA, 2439, 1099-CAP) from `lines_2026/_findings/step14-15_3bc.md`,

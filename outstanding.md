@@ -459,6 +459,39 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     adjustment for the stock disposed of in the same year; the rest still counts. The "disqualifying disposition same year" box drops
     the whole Form 3921 from line 2i; without it all of box 5 counts. Proposed: when a Capital gain/loss form picks the Form 3921 and
     the exercise was this year, line 2i uses box 5 less the shares sold (`isoSharesSoldCount`), and the advisory names the box and pick.
+97. **D26-sch-c-1 - the Form 8990 section 163(j) disallowance reaches Schedule 1 line 3 only** (deferred, wrong amount, rare: a Schedule C
+    filer that is not a small business taxpayer). i1040sc (2026) p.8: "figure the limit ... on Form 8990 before completing lines 16a,
+    16b, and 16c ... report the reduced interest"; p.14 line 31 also to Schedule SE line 2. The adjustment (`Schedule1Computations`
+    `form8990InterestIncomeAdjustment`) is added after Schedule SE, QBI and the attached Schedule C. Proposed: share it to the
+    businesses / farms by their line 16 interest, reduce lines 16a-16c / 31 (and Schedule F line 21), and re-run Schedule SE and QBI
+    (Form 8990 pass before Schedule SE, `Form8990TwoPass`), in a helper. Needs a careful re-ordering - too large for this step.
+98. **D26-4562-3 - separate return: Form 4562 line 2 leaves out the other spouse's section 179 property** (deferred, rare: over $4,090,000
+    of property). i4562 (2025 edition) p.4 line 2: include the spouse's section 179 property "even if you are filing a separate return".
+    On MFS the spouse's depreciation form is not passed (`computeScheduleC`), and with community property its slot holds the share copies
+    (`CommunityProperty.shareRentals`). Proposed: read the other spouse's own asset list for line 2 only.
+99. **D26-sch-e-2 - Schedule E line 27 Yes / No, the "PYA" rows and columns (e) / (f) are never filled** (deferred, display). i1040se
+    (2026 draft) p.12 line 27; p.10 columns (e) / (f). Proposed in `step28b_8-sch1-4to7.md`: a separate PYA row for the released prior
+    at-risk / basis loss, line 27 Yes / No, column (e) for an S corporation loss, (f) for an at-risk-limited K-1.
+100. **D26-k1-1065-3 / D26-k1-1120s-3 - distributions over basis are not treated as gain** (deferred, rare). i1065sk1 (2026) p.25 box 19
+    code A "Gain"; i1120ssk p.15 box 16 code D. Basis is floored at zero (`PartnershipBasisRoll`, `SCorpBasisLimit`). Proposed: the excess
+    as a capital gain on Form 8949 Part II (box F), holding period by advisory (a field may be wanted - owner).
+101. **D26-sch-f-2 - the 25% conservation limit leaves out gains from raised draft / breeding / dairy livestock** (deferred, low). Pub. 225
+    (2025) p.32. The Form 4797 livestock gains are figured after the limit; proposed: add the farm's Form 4797 livestock gains to the
+    `ConservationLimit` base (needs the Form 4797 pass first).
+102. **D26-sch-f-3 - Schedule F line 34 prints the net before the at-risk and passive limits** (deferred, display; Schedule 1 line 6 is
+    right). i1040sf (2026) p.11 line 34: "don't enter your loss on line 34 until you have applied the at-risk rules and the passive
+    activity loss rules"; "PAL" with prior losses. `ScheduleFFormFields.note` is called before the cap (`computeScheduleF`); the passive
+    limit is applied in aggregate later. Proposed: a line 34 value per farm after both limits.
+103. **D26-7206-2 - Form 7206 line 12 (Form 2555 line 45 attributable to the business) is never subtracted** (deferred, rare: a
+    self-employed Form 2555 filer with health insurance). f7206 (2026) line 12 / 13; i1040gi (2026) p.99. Proposed: Form 2555 line 45 x
+    (this business's foreign earned income / total), capped at line 10 / 11, off the line 17 ceiling; `computeSeDeductions` must run after
+    Form 2555.
+104. **D26-7206-3 - no Form 7206 preview for the S corporation path** (deferred, display). i7206 (2026) p.2 (required with LTC premiums or
+    several sources). `computeSeDeductions` returns before `AdjustmentFormFields.note7206`. Proposed: an S corporation variant filling
+    lines 1-3, 11, 13, 14.
+105. **D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**
+    (deferred, low). Form 8958 instructions (Rev. November 2023) p.3 - the IRA deduction is figured without community property laws. The
+    W-2 part was fixed (be 8dd3a8f0); `nonW2Compensation` still reads the split per-person Form 8919 / tips / household amounts.
 
 ---
 

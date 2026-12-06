@@ -32,7 +32,7 @@ Column 3 (code x446-468, amount x468-574):
 | Line18 / f1_84 | 18 row 1 | `part3Line18Row1Code` / `part3Line18Row1Amount` | `K1TaxExemptInterest`, `PartnershipBasisRoll` |
 | f1_85 / f1_86 | 18 row 2 | `part3Line18Row2Code` / `part3Line18Row2Amount` | same |
 | f1_87 / f1_88 | 18 row 3 | `part3Line18Row3Code` / `part3Line18Row3Amount` | same |
-| Line19 / f1_89 | 19 row 1 | `part3Line19Row1Code` / `part3Line19Row1Amount` | `PartnershipBasisRoll` (codes A, C - see D26-k1-1065-2) |
+| Line19 / f1_89 | 19 row 1 | `part3Line19Row1Code` / `part3Line19Row1Amount` | **Status 2026-12-07: D26-k1-1065-2: Fixed be b91b7672** (was: `PartnershipBasisRoll` (codes A, C - see D26-k1-1065-2)) |
 | f1_90 / f1_91 | 19 row 2 | `part3Line19Row2Code` / `part3Line19Row2Amount` | same |
 | Line20 / f1_92 | 20 row 1 | `part3Line20Row1Code` / `part3Line20Row1Amount` | `K1OtherInformation.K1065_BOX20`, `K1QbiInputs` |
 | f1_93 / f1_94 | 20 row 2 | `part3Line20Row2Code` / `part3Line20Row2Amount` | same |

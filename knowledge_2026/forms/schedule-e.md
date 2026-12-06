@@ -23,13 +23,13 @@ All eight 2025 deviations (D-sch-e-1 ... D-sch-e-8: K-1 royalties on line 4, Par
 25 / 43, Form 1098 before the day split, REMIC, joint real estate professional, basis limits) were fixed in October 2026. This step
 found **four** new ones, all "Deviation - fix pending" (findings `C:/us-tax/lines_2026/_findings/step28b_8-sch1-4to7.md`):
 
-- **D26-sch-e-1** (form display) - line 28 column (b) "P" / "S" is written to the column (c) foreign-partnership **checkbox** key (the
+- **D26-sch-e-1** (form display) - line 28 column (b) "P" / "S" is written to the column (c) foreign-partnership **checkbox** key (the **Status 2026-12-07: D26-sch-e-1: Fixed be 21738578.**
   field-map names of the two boxes are swapped), so column (b) prints blank.
-- **D26-sch-e-2** (form display) - line 27 is never answered, prior-year at-risk / basis losses now allowed are netted into the K-1's
+- **D26-sch-e-2** (form display) - line 27 is never answered, prior-year at-risk / basis losses now allowed are netted into the K-1's **Status 2026-12-07: D26-sch-e-2: Deferred (outstanding 1F 99).**
   own row instead of a separate "PYA" row, and columns (e) (basis computation) and (f) (amount not at risk) are never checked.
-- **D26-sch-e-3** (form display) - line 21 prints the loss **before** Form 6198; for an at-risk-limited royalty line 25 then uses that
+- **D26-sch-e-3** (form display) - line 21 prints the loss **before** Form 6198; for an at-risk-limited royalty line 25 then uses that **Status 2026-12-07: D26-sch-e-3: Fixed be 0f64bd85.**
   larger loss, so lines 24 + 25 do not equal line 26.
-- **D26-sch-e-4** (text) - the royalty choices / help don't mention the 2026 name, image and likeness (NIL) royalties.
+- **D26-sch-e-4** (text) - the royalty choices / help don't mention the 2026 name, image and likeness (NIL) royalties. **Status 2026-12-07: D26-sch-e-4: Fixed ui 42b1438.**
 
 The 2026 amounts (mileage, $2,000 line A threshold, section 179 limits) are in the code; line 13a and the Schedule 1-A tie are built
 (`MS/VehicleLoanInterestEF.java`).
@@ -144,11 +144,11 @@ Not pinned: the line 28 column (b) letter (D26-sch-e-1), PYA rows (D26-sch-e-2),
 | 2 | Line A threshold $2,000 (`i1040se.pdf p. 5`) | Advisory text $2,000 | Match |
 | 3 | Line 1b codes, line 2 days and QJV (`i1040se.pdf p. 6`) | `typeCode`, `line2` | Match |
 | 4 | Under 15 days / 14-day-or-10% test / allocation by days (`i1040se.pdf p. 6`) | Engine | Match |
-| 5 | Line 21 = Form 6198 deductible loss, "Form 6198" to the left (`i1040se.pdf p. 9`) | Prints the raw loss; royalty line 25 uses it | **Deviation - fix pending D26-sch-e-3** (display) |
+| 5 | Line 21 = Form 6198 deductible loss, "Form 6198" to the left (`i1040se.pdf p. 9`) | Prints the raw loss; royalty line 25 uses it | **Status 2026-12-07: D26-sch-e-3: Fixed be 0f64bd85** (was: Deviation - fix pending D26-sch-e-3 (display)) |
 | 6 | Line 22 after Form 8582; blank for royalties (`i1040se.pdf p. 9`) | Per property share; blank for royalties | Match |
 | 7 | Lines 23a-26 (`f1040se.pdf p. 1-2`) | `SEP:276-285` | Match (except row 5) |
-| 8 | Line 28 column (b) P / S (`f1040se.pdf p. 2`) | Letter written to the column (c) checkbox key | **Deviation - fix pending D26-sch-e-1** (display) |
-| 9 | Line 27; PYA rows not netted; columns (e) / (f) checked (`i1040se.pdf p. 10, 12, 13`) | Not filled; carried losses netted into the K-1 row | **Deviation - fix pending D26-sch-e-2** (display) |
+| 8 | Line 28 column (b) P / S (`f1040se.pdf p. 2`) | Letter written to the column (c) checkbox key | **Status 2026-12-07: D26-sch-e-1: Fixed be 21738578** (was: Deviation - fix pending D26-sch-e-1 (display)) |
+| 9 | Line 27; PYA rows not netted; columns (e) / (f) checked (`i1040se.pdf p. 10, 12, 13`) | Not filled; carried losses netted into the K-1 row | **Status 2026-12-07: D26-sch-e-2: Deferred (outstanding 1F 99)** (was: Deviation - fix pending D26-sch-e-2 (display)) |
 | 10 | UPE separate row (`i1040se.pdf p. 12`) | UPE row | Match |
 | 11 | Basis, then at risk, then passive (`i1040se.pdf p. 3, 10`) | Order in `prepare` | Match |
 | 12 | Real estate professional, joint either spouse (`i1040se.pdf p. 4`) | `RentalProfessionalStatus` | Match |
@@ -158,7 +158,7 @@ Not pinned: the line 28 column (b) letter (D26-sch-e-1), PYA rows (D26-sch-e-2),
 | 16 | Line 41 = 26 + 32 + 37 + 39 + 40 (`f1040se.pdf p. 3`) | Same | Match |
 | 17 | Line 42 codes 1065 14B, 1120-S 17AN, 1041 14F (`f1040se.pdf p. 3`) | Same codes | Match |
 | 18 | Line 43 (`f1040se.pdf p. 3`) | Professional rentals + K-1 box 2 | Match |
-| 19 | NIL royalties on line 4 when not SE income (`i1040se.pdf p. 7`) | No mention in choices / help | **Deviation - fix pending D26-sch-e-4** (text) |
+| 19 | NIL royalties on line 4 when not SE income (`i1040se.pdf p. 7`) | No mention in choices / help | **Status 2026-12-07: D26-sch-e-4: Fixed ui 42b1438** (was: Deviation - fix pending D26-sch-e-4 (text)) |
 | 20 | Excess business loss not on Schedule E (`i1040se.pdf p. 3`) | Form 461 -> Schedule 1 line 8p | Match |
 | 21 | Gambling partnership 90% (`i1040se.pdf p. 12`) | K-1 code K loss to Schedule A line 17a (`MS/K1CodedItems.java:116`); no trade-or-business gambling partnership row | Not supported (rare) - see `schedule-k1-1065.md` |
 

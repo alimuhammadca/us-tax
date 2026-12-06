@@ -22,13 +22,13 @@ All nine 2025 deviations (D-sch-f-1 ... D-sch-f-9) are fixed in the code (Octobe
 other interest, line 6d "deferred from 2025", 72.5 / 76 cent mileage. This review found **5 differences, all "Deviation - fix
 pending"** (no code changed - parallel analysis step):
 
-- **D26-sch-f-1** - the person-level 25% conservation limit is set from the farm rows **before** the statement fill, so 1099-G /
+- **D26-sch-f-1** - the person-level 25% conservation limit is set from the farm rows **before** the statement fill, so 1099-G / **Status 2026-12-07: D26-sch-f-1: Fixed be a0e12634.**
   1099-MISC / 1099-A / 1099-PATR amounts and the "taxable = total" fallbacks are left out of gross income from farming (limit too low).
-- **D26-sch-f-2** - that gross income also leaves out gains from sales of raised draft / breeding / dairy livestock (Pub. 225).
-- **D26-sch-f-3** - the Schedule F preview prints line 34 before the at-risk and passive limits (and with no "PAL"); Schedule 1 line 6
+- **D26-sch-f-2** - that gross income also leaves out gains from sales of raised draft / breeding / dairy livestock (Pub. 225). **Status 2026-12-07: D26-sch-f-2: Deferred (outstanding 1F 101).**
+- **D26-sch-f-3** - the Schedule F preview prints line 34 before the at-risk and passive limits (and with no "PAL"); Schedule 1 line 6 **Status 2026-12-07: D26-sch-f-3: Deferred (outstanding 1F 102).**
   gets the limited amount.
-- **D26-sch-f-4** - advisory texts name fixed years (2024 / 2025 / 2026) instead of the return year.
-- **D26-sch-f-5** - line F question and help still say "$600 or more"; 2026 is $2,000.
+- **D26-sch-f-4** - advisory texts name fixed years (2024 / 2025 / 2026) instead of the return year. **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94.**
+- **D26-sch-f-5** - line F question and help still say "$600 or more"; 2026 is $2,000. **Status 2026-12-07: D26-sch-f-5: Fixed ui 68b541a.**
 
 ## 2. Where the user enters it
 
@@ -37,7 +37,7 @@ pending"** (no code changed - parallel analysis step):
 | Incomes | Farm income (Schedule F) (`farm-income-taxpayer` / `-spouse`) | Did ... operate a farm in 2026? | `hasFarmIncome` | gate |
 | | per farm | Principal crop or activity; activity code (Part IV list); method; EIN | `principalProduct`, `activityCode`, `accountingMethod`, `ein` | A, B, C, D |
 | | | Material participation | `materiallyParticipated` | E (No = passive) |
-| | | Payments requiring Forms 1099 ("for example $600 or more", **D26-sch-f-5**, `FARM-UI:135`); filed them | `madePaymentsRequiring1099`, `filed1099s` | F, G |
+| | | Payments requiring Forms 1099 ("for example $600 or more", **D26-sch-f-5**, `FARM-UI:135`); filed them | `madePaymentsRequiring1099`, `filed1099s` | **Status 2026-12-07: D26-sch-f-5: Fixed ui 68b541a** (was: F, G) |
 | | | QJV election, share %, spouse participated | `qualifiedJointVenture`, `qjvTaxpayerSharePercent`, `qjvSpouseMateriallyParticipated` | QJV |
 | | Part I | lines 1a-8, deferral election and amount, deferred from 2025 | `livestockResaleSales` ... `otherIncome` (negative allowed for a hedging loss, `FARM-UI:104`), `cropInsuranceDeferElection`, `cropInsuranceDeferredAmount`, `cropInsurancePriorYearDeferred` | 1a-9 |
 | | | Weather-related livestock classes; deferred from 2025 | `weather_livestock_classes_json`, `weatherLivestockPriorYearDeferred` | 2 |
@@ -105,12 +105,12 @@ QJV marking (`TRCS:4904`), the section 179 limit in `computeScheduleC`, `compute
 |---|---|---|---|
 | `SCHEDULE_F_FILLED_FROM_STATEMENTS_*`, `SCHEDULE_F_STATEMENT_DIFFERS_*`, `SCHEDULE_F_STATEMENTS_SEVERAL_FARMS_*` | No | Statement fill | `MS/ScheduleFIncomeFill.java:73-88`, `:162-175` |
 | `SCHEDULE_F_TAXABLE_AMOUNT_ASSUMED_*` | No | Blank taxable box | `MS/ScheduleFIncomeFill.java:89-92` |
-| `SCHEDULE_F_CROP_DEFERRAL_IN_LINE_6B_*`, `SCHEDULE_F_CROP_DEFERRED_TO_2026_*` | No | Deferral election (texts say 2025 / 2026 - **D26-sch-f-4**) | `MS/ScheduleFIncomeFill.java:138-148` |
+| `SCHEDULE_F_CROP_DEFERRAL_IN_LINE_6B_*`, `SCHEDULE_F_CROP_DEFERRED_TO_2026_*` | No | Deferral election (texts say 2025 / 2026 - **D26-sch-f-4**) | **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94** (was: `MS/ScheduleFIncomeFill.java:138-148`) |
 | `FORM_1099PATR_*` | No | PATR routing / mismatch / line 3b filled | `TRCS:26122-26213` |
-| `FARM_CONSERVATION_EXPENSES_CARRYFORWARD` ("carries to 2026" - **D26-sch-f-4**), `FARM_CONSERVATION_CARRYOVER_FROM_PRIOR_YEAR` | No | Over the 25% limit / carryover filled | `MS/ConservationLimit.java:114-121` |
+| `FARM_CONSERVATION_EXPENSES_CARRYFORWARD` ("carries to 2026" - **D26-sch-f-4**), `FARM_CONSERVATION_CARRYOVER_FROM_PRIOR_YEAR` | No | Over the 25% limit / carryover filled | **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94** (was: `MS/ConservationLimit.java:114-121`) |
 | `SCHEDULE_F_PREPAID_SUPPLIES_*` | No | 50% limit / prior-year excess | `MS/Wave2FieldsW4.java:736-744`, `MS/PrepaidSuppliesUsed.java` |
-| `SCHEDULE_F_WEATHER_LIVESTOCK_DEFERRED_*` ("reported in 2026", "deferred from 2025" - **D26-sch-f-4**) | No | Weather livestock postponed | `MS/FarmWeatherLivestock.java:80-88` |
-| `PASSIVE_BUSINESS_LOSS_SUSPENDED` ("carries to 2026" - **D26-sch-f-4**) | No | Passive farm loss over passive income | `MS/PassiveBusinessLimit.java:101-106` |
+| `SCHEDULE_F_WEATHER_LIVESTOCK_DEFERRED_*` ("reported in 2026", "deferred from 2025" - **D26-sch-f-4**) | No | Weather livestock postponed | **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94** (was: `MS/FarmWeatherLivestock.java:80-88`) |
+| `PASSIVE_BUSINESS_LOSS_SUSPENDED` ("carries to 2026" - **D26-sch-f-4**) | No | Passive farm loss over passive income | **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94** (was: `MS/PassiveBusinessLimit.java:101-106`) |
 | `SCHEDULE_F_QJV_*` | No | QJV answers | `MS/Wave2FieldsW4.java` |
 | `SCHEDULE_F_CAR_TRUCK_FIGURED`, `SCHEDULE_F_STANDARD_MILEAGE_NOT_ALLOWED` | No | Vehicles / five or more at once | `MS/FarmVehicles.java` |
 | `FARM_QBI_W2_WAGES_FROM_LABOR_HIRED` | No | QBI wages fell back to line 22 | QBI |
@@ -143,20 +143,20 @@ the printed line 34 of an at-risk-limited or passive farm (D26-sch-f-3).
 | 3 | Taxable columns; 3b leaves out personal / capital patronage (`i1040sf.pdf p. 5`) | Fallback with advisory; PATR fill advisory | Match (D-sch-f-5 fixed) |
 | 4 | Information-return table (`i1040sf.pdf p. 5`) | 1099-PATR / G / MISC / A fill one farm | Match (D-sch-f-6 fixed) |
 | 5 | Line 12: 25% of gross income from farming, carryover (`i1040sf.pdf p. 7`) | Limit and carryover per person | Match (D-sch-f-3 fixed) - but see rows 6-7 |
-| 6 | The 25% base is the year's gross income from farming (`i1040sf.pdf p. 7`) | Base read before the statement fill / taxable fallback (`TRCS:4697-4701` before `:4892`) | **Deviation - fix pending D26-sch-f-1** |
-| 7 | Base includes gains from sales of draft, breeding or dairy livestock (Pub. 225 (2025) p. 32) | Schedule F + Form 4835 gross only | **Deviation - fix pending D26-sch-f-2** |
+| 6 | The 25% base is the year's gross income from farming (`i1040sf.pdf p. 7`) | Base read before the statement fill / taxable fallback (`TRCS:4697-4701` before `:4892`) | **Status 2026-12-07: D26-sch-f-1: Fixed be a0e12634** (was: Deviation - fix pending D26-sch-f-1) |
+| 7 | Base includes gains from sales of draft, breeding or dairy livestock (Pub. 225 (2025) p. 32) | Schedule F + Form 4835 gross only | **Status 2026-12-07: D26-sch-f-2: Deferred (outstanding 1F 101)** (was: Deviation - fix pending D26-sch-f-2) |
 | 8 | Prepaid supplies 50% (`i1040sf.pdf p. 7`) | `Wave2FieldsW4.prepaidSuppliesExcess` | Match (D-sch-f-8 fixed) |
 | 9 | Hedging loss in parentheses (line 8); 263A on 32f (`i1040sf.pdf p. 6, 10`) | Negative line 8 and line 32 rows allowed | Match (D-sch-f-8 fixed) |
 | 10 | Line 21b vehicle loan, not also on Schedule 1-A (`i1040sf.pdf p. 9`) | `vehicleLoanInterest` key; preview `f1_35` | Match |
 | 11 | Line 34 -> Schedule SE whatever line E says (`i1040sse.pdf`: "even if you paid another person (an agent)") | `se = true` | Match (D-sch-f-1 fixed) |
 | 12 | Line E "No": Form 8582; PAL on a profit (`i1040sf.pdf p. 4, 11`) | `PassiveBusinessLimit` with per-farm prior loss | Match (D-sch-f-2 fixed) |
 | 13 | At risk, box 36b, carry to 2027 (`i1040sf.pdf p. 11-12`) | Cap and carryover per farm | Match |
-| 14 | Line 34 is the loss after Form 6198 and Form 8582, "PAL" marked (`i1040sf.pdf p. 11`) | Preview prints the unlimited net; Schedule 1 line 6 correct | **Deviation - fix pending D26-sch-f-3** (form display) |
+| 14 | Line 34 is the loss after Form 6198 and Form 8582, "PAL" marked (`i1040sf.pdf p. 11`) | Preview prints the unlimited net; Schedule 1 line 6 correct | **Status 2026-12-07: D26-sch-f-3: Deferred (outstanding 1F 102)** (was: Deviation - fix pending D26-sch-f-3 (form display)) |
 | 15 | Schedule F filed with the return (`f1040sf.pdf p. 1`) | One copy per farm | Match (D-sch-f-7 fixed) |
 | 16 | QJV: each spouse a Schedule F and SE with their share (`i1040sf.pdf p. 3`) | Two copies, split SE / QBI, joint only | Match (D-sch-f-9 fixed) |
 | 17 | CRP for a social security recipient: Schedule SE line 1b, no Schedule F change (`i1040sf.pdf p. 11`) | `crpPayments` to SE only | Match |
-| 18 | Line F threshold $2,000 for 2026 (`i1040sf.pdf p. 1, 4`) | UI question and help say $600 | **Deviation - fix pending D26-sch-f-5** (text) |
-| 19 | 2026 deferral texts: defer to 2027, line 6d "deferred from 2025" (`f1040sf.pdf p. 1`; `i1040sf.pdf p. 5`) | Several advisories hard-code 2024 / 2025 / 2026 | **Deviation - fix pending D26-sch-f-4** (text) |
+| 18 | Line F threshold $2,000 for 2026 (`i1040sf.pdf p. 1, 4`) | UI question and help say $600 | **Status 2026-12-07: D26-sch-f-5: Fixed ui 68b541a** (was: Deviation - fix pending D26-sch-f-5 (text)) |
+| 19 | 2026 deferral texts: defer to 2027, line 6d "deferred from 2025" (`f1040sf.pdf p. 1`; `i1040sf.pdf p. 5`) | Several advisories hard-code 2024 / 2025 / 2026 | **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94** (was: Deviation - fix pending D26-sch-f-4 (text)) |
 | 20 | Mileage 72.5 / 76 cents (`i1040sf.pdf p. 7`) | `MS/ReferenceData.java:182`, UI vehicles | Match |
 | 21 | MFS: own farms; community income (`i1040sf.pdf p. 3, 11`) | Spouse farm ignored on MFS; community split | Match |
 | 22 | Order: at risk, passive, Form 461 (`i1040sf.pdf p. 10`) | Same order | Match |

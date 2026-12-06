@@ -42,7 +42,7 @@ Whose K-1: `recipientTIN` / item E; on an MFS leg the other spouse's K-1s are dr
 | 7 | Royalties | `part3Line7Royalties` | Schedule E line 4 (`p. 15`) | Part I column "From Schedule K-1"; Schedule 1 line 5 | Match |
 | 8 / 9a / 9b / 9c | Capital gains | `part3Line8...`, `part3Line9a...`, `part3Line9b...`, `part3Line9c...` | Schedule D lines 5 / 12; 28% and section 1250 worksheets (`p. 15-16`) | Schedule D (`CapitalOwnStatements`) | Match |
 | 10 | Net section 1231 gain (loss) | `part3Line10NetSection1231GainLoss` | Form 4797 line 2; passive via Form 8582 (`p. 16`) | `K1PassThroughAmounts`, `K1Passive1231` | Match |
-| 11 | Other income (loss), 2 rows | `part3Line11Code/Amount`, `part3Line11Row2Code/Amount` | By code (`p. 16-18`) | `K1CodedItems.withOtherIncome`, Form 6781 (C), Form 4797 (L, R); advisories | Match except code K in a gambling business (**D26-k1-1065-1**) |
+| 11 | Other income (loss), 2 rows | `part3Line11Code/Amount`, `part3Line11Row2Code/Amount` | By code (`p. 16-18`) | `K1CodedItems.withOtherIncome`, Form 6781 (C), Form 4797 (L, R); advisories | **Status 2026-12-07: D26-k1-1065-1: Owner decision (Q-D26-k1-gambling)** (was: Match except code K in a gambling business (D26-k1-1065-1)) |
 | 12 | Section 179 deduction | `part3Line12Section179DeductionAmount` | Form 4562 line 6 (`p. 18`) | `K1Section179`, Schedule E column (j) | Match |
 | 13 | Other deductions, 3 rows | `part3Line13Row1Code/Amount` ... `Row3` | By code (`p. 18-21`) | `K1CodedItems` (A-G Schedule A, H Form 4952, K Form 8990, L not for Form 1040 filers, M, N, O ...) | Match |
 | 14 | Self-employment earnings, 2 rows | `part3Line14Code` / `part3Line14SelfEmploymentEarningsLossAmount`, `part3Line14Row2*` | A Schedule SE; B line 42 / Form 2210-F; C gross nonfarm (`p. 21`) | `K1Form1065Rows.box14A`, `K1SeGross`, `Form2210FGrossIncome` | Match |
@@ -50,7 +50,7 @@ Whose K-1: `recipientTIN` / item E; on an MFS leg the other spouse's K-1s are dr
 | 16 | Schedule K-3 attached | `part3Line16ScheduleK3Attached` | Use Schedule K-3 (`p. 24`) | Stored; Form 1116 notice | Match |
 | 17 | AMT items, 3 rows | `part3Line17Code/...Amount`, `part3Line17Row2*`, `part3Line17Row3*` | Form 6251 (`p. 24`) | AMT readers, `K1AmtCodes` | Match |
 | 18 | Tax-exempt income / nondeductible expenses, 3 rows | `part3Line18Row1-3*` | A line 2a; B, C basis (`p. 24-25`) | `K1TaxExemptInterest`; basis roll | Match |
-| 19 | Distributions, 2 rows | `part3Line19Row1-2*` | Basis; excess over basis is gain (`p. 25-27`) | Basis roll subtracts codes A and C only | **D26-k1-1065-2** (F, G); **D26-k1-1065-3** (gain) |
+| 19 | Distributions, 2 rows | `part3Line19Row1-2*` | Basis; excess over basis is gain (`p. 25-27`) | Basis roll subtracts codes A and C only | **Status 2026-12-07: D26-k1-1065-2: Fixed be b91b7672; D26-k1-1065-3: Deferred (outstanding 1F 100)** (was: D26-k1-1065-2 (F, G); D26-k1-1065-3 (gain)) |
 | 20 | Other information, 4 rows | `part3Line20Row1-4*` | By code (`p. 27-32`) | `K1OtherInformation` (A / B Form 4952, Z QBI, AQ SE, B line 42 ...), advisories | Match |
 | 21 | Foreign taxes | `part3Line21Row1Amount` | Use Schedule K-3, not this box (`p. 32`) | Notice only (`Form1116Inputs.java:300`) | Match |
 | 22 / 23 | More than one activity (at risk / passive) | `part3Line22...`, `part3Line23...` | Statement (`p. 32`) | Stored; one row per K-1 | Not used (statement detail not entered) |
@@ -73,9 +73,9 @@ at-risk losses, starting basis (rolled forward next year), disposed in full.
 
 | Id | Difference | Status |
 |---|---|---|
-| D26-k1-1065-1 | Box 11 code K of a partnership **in the trade or business of gambling** belongs on Schedule E line 28 column (k) / (i) (`i1065sk1.pdf p. 17`; `i1040se.pdf p. 12`); the app always uses Schedule 1 line 8b / Schedule A line 17a | Owner decision (new question) |
-| D26-k1-1065-2 | Box 19 codes F and G (2026: distributions for services) are not subtracted in the basis roll (`PartnershipBasisRoll.java:54`), so the basis that limits losses is too high | Deviation - fix pending |
-| D26-k1-1065-3 | Cash / marketable-security distributions over basis are gain (Form 8949 / Schedule D) (`i1065sk1.pdf p. 25`) - not figured | Not supported |
+| D26-k1-1065-1 | Box 11 code K of a partnership **in the trade or business of gambling** belongs on Schedule E line 28 column (k) / (i) (`i1065sk1.pdf p. 17`; `i1040se.pdf p. 12`); the app always uses Schedule 1 line 8b / Schedule A line 17a | **Status 2026-12-07: D26-k1-1065-1: Owner decision (Q-D26-k1-gambling)** (was: Owner decision (new question)) |
+| D26-k1-1065-2 | Box 19 codes F and G (2026: distributions for services) are not subtracted in the basis roll (`PartnershipBasisRoll.java:54`), so the basis that limits losses is too high | **Status 2026-12-07: D26-k1-1065-2: Fixed be b91b7672** (was: Deviation - fix pending) |
+| D26-k1-1065-3 | Cash / marketable-security distributions over basis are gain (Form 8949 / Schedule D) (`i1065sk1.pdf p. 25`) - not figured | **Status 2026-12-07: D26-k1-1065-3: Deferred (outstanding 1F 100)** (was: Not supported) |
 
 The 2025 deviations (D-k1-1065-1 slot map, -2 guaranteed payments, -4 / -5 / -6 coded boxes, -8 box 20, -9 blank TIN) are fixed.
 

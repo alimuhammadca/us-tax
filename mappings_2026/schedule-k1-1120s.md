@@ -22,7 +22,7 @@ at risk, passive, excess business loss (`i1120ssk.pdf p. 2-3`). S corporation in
 | C, D, G, H | IRS center, shares, allocation % | `part1C*`, `part1D*`, `part2GCurrentYearAllocationPercentage`, `part2H*` | Informational | Stored | Not used |
 | E / F1-F3 | Shareholder number, name, entity | `part2EShareholderIdentifyingNumber` (-> `recipientTIN`), `part2F*` | Whose K-1 | Person filter | Match |
 | I | Loans from shareholder | `part2ILoansFromShareholderBeginning/Ending` | Debt basis (Form 7203) | Stored; basis is the typed `shareholderStockAndDebtBasis` | Match (basis typed) |
-| - | Stock and debt basis before losses (app field) | `shareholderStockAndDebtBasis` | Form 7203 | `SCorpBasisLimit` (box 1 and coded losses pro rata) | Match; advisory years text **D26-k1-1120s-2** |
+| - | Stock and debt basis before losses (app field) | `shareholderStockAndDebtBasis` | Form 7203 | `SCorpBasisLimit` (box 1 and coded losses pro rata) | **Status 2026-12-07: D26-k1-1120s-2: Fixed be 8b52a08a** (was: Match; advisory years text D26-k1-1120s-2) |
 | - | Material participation; professional safe harbor | `materiallyParticipatedInActivity`, `reProNiitSafeHarbor500Hours` | Passive or not (`i1120ssk.pdf p. 6`) | Blank / No = passive | Match |
 | 1 | Ordinary business income (loss) | `part3Line1OrdinaryBusinessIncomeLoss` | Schedule E line 28 (`p. 6`) | Basis, passive; Part II row "S" | Match |
 | 2 / 3 | Net rental real estate; other net rental | `part3Line2...`, `part3Line3...` | Schedule E line 28, passive / allowance / professional (`p. 6`) | `K1PassiveClasses` | Match |
@@ -31,13 +31,13 @@ at risk, passive, excess business loss (`i1120ssk.pdf p. 2-3`). S corporation in
 | 6 | Royalties | `part3Line6Royalties` | Schedule E line 4 (`p. 7`) | Part I "From Schedule K-1" column | Match |
 | 7 / 8a / 8b / 8c | Capital gains | `part3Line7...`, `part3Line8a...`, `part3Line8b...`, `part3Line8c...` | Schedule D, worksheets (`p. 7-8`) | Schedule D | Match |
 | 9 | Net section 1231 gain (loss) | `part3Line9NetSection1231GainLoss` | Form 4797 (`p. 8`) | `K1PassThroughAmounts`, `K1Passive1231` | Match |
-| 10 | Other income (loss), rows | `part3Line10RowNCode/Amount` | By code (`p. 8-10`) | `K1CodedItems` (A 8z, C 6781, E 8o, F / G 8n, J 8z, K 8b / 17a) | Match except code K in a gambling business (**D26-k1-1120s-1**) |
+| 10 | Other income (loss), rows | `part3Line10RowNCode/Amount` | By code (`p. 8-10`) | `K1CodedItems` (A 8z, C 6781, E 8o, F / G 8n, J 8z, K 8b / 17a) | **Status 2026-12-07: D26-k1-1120s-1: Owner decision (Q-D26-k1-gambling)** (was: Match except code K in a gambling business (D26-k1-1120s-1)) |
 | 11 | Section 179 deduction | `part3Line11Section179Deduction` | Form 4562 (`p. 10`) | `K1Section179`, Schedule E column (j) | Match |
 | 12 | Other deductions, rows | `part3Line12RowNCode/Amount` | By code (`p. 10-12`) | `K1CodedItems` (A-G Schedule A, H Form 4952, L Schedule A ...) | Match |
 | 13 | Credits, rows | `part3Line13CreditsRowNCode/Amount` | By code (`p. 12-15`) | `K1CodedItems`, `K1PartIIICredits` | Match |
 | 14 | Schedule K-3 attached | `part3Line14ScheduleK3Attached` | Schedule K-3 | Stored | Match |
 | 15 | AMT items | `part3Line15AmtRowNCode/Amount` | Form 6251 (`p. 15`) | `K1AmtCodes`, AMT readers | Match |
-| 16 | Items affecting basis (5 rows; row 5 saved as `part3Line17OtherInformationRow1`) | `part3Line16ItemsAffectingBasisRowN*` | A line 2a; B-C basis; D distributions (excess over basis = gain, `p. 15`); F foreign taxes -> Schedule K-3 | `K1TaxExemptInterest` (A), Form 1116 notice (F) | Code D excess: **D26-k1-1120s-3** |
+| 16 | Items affecting basis (5 rows; row 5 saved as `part3Line17OtherInformationRow1`) | `part3Line16ItemsAffectingBasisRowN*` | A line 2a; B-C basis; D distributions (excess over basis = gain, `p. 15`); F foreign taxes -> Schedule K-3 | `K1TaxExemptInterest` (A), Form 1116 notice (F) | **Status 2026-12-07: D26-k1-1120s-3: Deferred (outstanding 1F 100)** (was: Code D excess: D26-k1-1120s-3) |
 | 17 | Other information (rows 2-11) | `part3Line17OtherInformationRowNCode/Amount` | By code (`p. 15-18`); AN gross farming / fishing -> Schedule E line 42 | `K1OtherInformation`, `K1QbiInputs` (V), `Form2210FGrossIncome` (AN) | Match |
 | 18 / 19 | More than one activity | `part3Line18...`, `part3Line19...` | Statement | Stored | Not used |
 
@@ -56,9 +56,9 @@ losses screen).
 
 | Id | Difference | Status |
 |---|---|---|
-| D26-k1-1120s-1 | Box 10 code K from a corporation in the gambling business goes on Schedule E line 28; the app always uses Schedule 1 line 8b / Schedule A line 17a | Owner decision (new question) |
-| D26-k1-1120s-2 | Advisory `SCORP_LOSS_LIMITED_BY_BASIS` says "not deductible in 2025; it carries to 2026" (`SCorpBasisLimit.java:30-33`) - fixed years | Deviation - fix pending (text) |
-| D26-k1-1120s-3 | Box 16 code D distributions over stock basis are capital gain (`i1120ssk.pdf p. 15`) - not figured | Not supported |
+| D26-k1-1120s-1 | Box 10 code K from a corporation in the gambling business goes on Schedule E line 28; the app always uses Schedule 1 line 8b / Schedule A line 17a | **Status 2026-12-07: D26-k1-1120s-1: Owner decision (Q-D26-k1-gambling)** (was: Owner decision (new question)) |
+| D26-k1-1120s-2 | Advisory `SCORP_LOSS_LIMITED_BY_BASIS` says "not deductible in 2025; it carries to 2026" (`SCorpBasisLimit.java:30-33`) - fixed years | **Status 2026-12-07: D26-k1-1120s-2: Fixed be 8b52a08a** (was: Deviation - fix pending (text)) |
+| D26-k1-1120s-3 | Box 16 code D distributions over stock basis are capital gain (`i1120ssk.pdf p. 15`) - not figured | **Status 2026-12-07: D26-k1-1120s-3: Deferred (outstanding 1F 100)** (was: Not supported) |
 
 The 2025 deviations D-k1-1120s-1 ... -7 are fixed (row map, coded boxes, box 17 codes, basis).
 

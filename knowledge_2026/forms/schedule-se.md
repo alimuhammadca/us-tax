@@ -95,14 +95,14 @@ E2E: `schedule-c-se-tax.spec.ts`, `schedule-se-line8bc.spec.ts`, `se-clergy-nota
 | # | IRS rule (source) | What the app does | Result |
 |---|---|---|---|
 | 1 | One Schedule SE per person; combined tax on Schedule 2 line 4 (`i1040sse.pdf p. 2`) | Per person, summed | Match |
-| 2 | Line 2 = Schedule C line 31 + K-1 14A; statutory / notary out (`f1040sse.pdf p. 1`; `p. 5`) | As figured | Match (Form 8990 part: see D26-sch-c-1) |
+| 2 | Line 2 = Schedule C line 31 + K-1 14A; statutory / notary out (`f1040sse.pdf p. 1`; `p. 5`) | As figured | **Status 2026-12-07: D26-sch-c-1: Deferred (outstanding 1F 97)** (was: Match (Form 8990 part: see D26-sch-c-1)) |
 | 3 | Line 1a / 1b CRP with SS benefits; $434 test (`p. 3-4`) | Figured | Match |
 | 4 | 92.35%, $400 floor, church $108.28 / 5b under $100 (`f1040sse.pdf p. 1`; `p. 1`) | Figured, printed-line rounding | Match |
 | 5 | Line 7 $184,500; line 8a boxes 3 + 7 + RRTA tier 1; 8b / 8c (`f1040sse.pdf p. 1`) | `ReferenceData.java:41`, `ScheduleSeLine8a` | Match |
 | 6 | Optional methods $7,560 / $11,340 / $8,186 / 72.189%; 2-of-3, 5 times; not below actual nonfarm (`f1040sse.pdf p. 2`; `p. 6`) | `ReferenceData.java:58-66`, gates | Match |
 | 7 | Ministers, Form 4361 line A, Form 4029, totalization (`p. 1-2`) | Figured | Match |
 | 8 | Community income: SE follows the spouse who runs the business (`p. 3`) | SE before the income-tax split | Match |
-| 9 | 2026 texts | Help / javadoc cite 2025 instructions, "a 2025 agreement", $176,100 (`se-tax-options-help.ts:2`, `:22`, `:94`; `TRCS:27796`) | **Deviation D26-sch-se-1 - fix pending (text only)** |
+| 9 | 2026 texts | Help / javadoc cite 2025 instructions, "a 2025 agreement", $176,100 (`se-tax-options-help.ts:2`, `:22`, `:94`; `TRCS:27796`) | **Status 2026-12-07: D26-sch-se-1: Fixed ui f6204c4, be 7437e71c** (was: Deviation D26-sch-se-1 - fix pending (text only)) |
 
 ## 9. Limits and out of scope
 

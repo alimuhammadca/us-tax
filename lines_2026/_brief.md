@@ -49,6 +49,8 @@ When the code differs from the 2026 IRS text, the IRS text wins (owner rule) - f
 - If a fix is too large or risky for this step, record it in `C:/us-tax/outstanding.md` (section "2026 documentation
   rebuild") with the line and the IRS source, and list it in the knowledge file section 8 as a Deviation with an id
   `D26-<line>-<n>`.
+- Every item that needs an owner decision also goes, as a yes/no question, into `C:/us-tax/outstanding.md` section
+  "2A. Owner decisions needed - 2026 documentation rebuild (questions)" as `Q<item number> (line <line>, item <n>)`.
 
 ## Commits (owner rules)
 

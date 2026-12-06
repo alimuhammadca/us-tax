@@ -1,3 +1,21 @@
+## 2026-12-06T21:30
+2026 documentation rebuild, step 5 (Form 1040 line 1e and Form 2441): lines_2026 / knowledge_2026 / flowcharts_2026 1e and the new
+forms/2441 written from the 2026 IRS texts (Form 2441 and its instructions, 2026 drafts; i1040gi 2026 draft p. 7, 23-27; iw2w3
+2026 p. 19) and the current code. The 2026 law changes ($7,500 / $3,750 exclusion, credit 50% down to 20% with joint / other
+schedules) were already in the code; the 2025 deviations (D-1e-1 ... 11, D-2441-1 ... 9) were already fixed.
+- Fixed (backend, 8e0afc57): a married-filing-separately filer who is not "considered unmarried" now gets the $250 / $500 a month
+  deemed earned income for their own student / disabled months on Form 2441 line 18 (2026 i2441 line 19 instructions).
+- Fixed (backend, 22cfe0ef): such a filer still takes a Form 2441 line 9b credit for 2025 care paid in 2026 - line 9a 0, lines
+  9b-11 completed, line A checked (new 2026 Line A instruction). Before, Part II stopped and the credit was lost.
+- Fixed (UI, 101ec1c): the help for the other spouse's earned income on a separate return says to count their student months.
+- Fixed (UI, 4ddc525): "earned income not in Form W-2 box 1" (where an elected combat pay goes) is asked without employer benefits
+  too, so a credit-only filer can use it; the help names the combat-pay election.
+- Fixed (UI, 33a0c32): the Worksheet A help no longer promises "a safe estimate" for missing 2025 figures; the 2025 AGI label says
+  line 11a.
+- Tests: Line1eRebuild2026Test (2, new), TaxReturnComputeServiceTest and 17 related classes passed; e2e line1e-dependent-care (3 new
+  checks), mfs-spouse-childcare-credit, form2441-earned-income-1g-1h, form2441-mfs-spouse-earned-income-blocks - 33 passed.
+- Deferred (owner decision): outstanding.md 1F item 69 / Q69 (D26-2441-4, one combat-pay election for the credit and the exclusion).
+
 ## 2026-12-06T20:00
 2026 documentation rebuild, step 4 (Form 1040 line 1d): lines_2026 / knowledge_2026 / flowcharts_2026 1d written from the 2026 IRS
 texts (i1040gi 2026 draft p. 27 line 1d, p. 96 Schedule 1 line 8s, p. 46 EIC Step 5; i1040s8 p. 8; i1040sc p. 5-6, 16; iw2w3 2026

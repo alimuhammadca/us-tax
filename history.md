@@ -1,3 +1,25 @@
+## 2026-12-07T09:00
+2026 documentation rebuild, fixes for steps 14-18 and 26a (Form 1040 lines 3b, 3c / Form 8814, 4a-4c / Form 8606, Forms 1099-R and
+5498, and lines 7a / 7b with Schedule D, Form 8949, Forms 1099-B, 1099-DA, 2439, 1099-CAP) from `lines_2026/_findings/step14-15_3bc.md`,
+`step16-18_4abc.md`, `step26a_7ab.md`, each re-checked against the 2026 IRS text and the code first.
+- Fixed (backend c417e7ab): a Form 1099-DIV showing only the last four digits of the TIN counts for its owner when the Dividend income
+  screen is not Yes (f1099div p.5). 3a3ca3bb: a PFIC excess distribution comes off the dividends of the spouse whose Form 1099-DIV shows
+  it, with a Schedule B subtraction row (i8621 p.14); 0e2cff80: the line 8z PFIC row names the return year.
+- Fixed (backend 7c93f120, 7dcad6c8, 89047be0, f20633e4, b912c468; UI a291e8b): Form 8814 line 2b is never more than line 2a; lines
+  7 / 8 rounded to the 4 places printed; a child's statement with a last-four TIN is found; Form 8960 line 7 leaves out the Alaska
+  Permanent Fund part of line 12 (i8960 p.13); Form 4952 line 4a takes the child's income (i8814 p.2); help text for 2026.
+- Fixed (backend 1e86a8f3, c3bb571a, 3a79ce58, 8672292d, 07298236, ebab2496, 9c53dcde, de1052d2; UI 6d8c1af): two box 7a codes typed
+  together route a Roth IRA Form 1099-R to line 4a; codes 8 + J (Roth contribution returned) tax only the earnings and are not on Form
+  8606; a code T distribution comes off Form 8606 line 19 beside a code J one; no empty Form 8606 for a recharacterization; the RMD
+  balance is filled from last year's Forms 5498 again (the query read the printed year); "SIE" is not a second line 4c exception; the
+  breakout statement QCD stays within $111,000; IRA screens warn at $111,000 / $55,000 and ask about 2021.
+- Fixed (backend 0311bd26, caa4a832, d9c25c5e, c05e7b7e, c728258c): capital statements with a last-four or blank TIN are reported with
+  the capital screen unanswered; an "Ordinary" box sale stays on Form 8949 (code O for a gain; a 1099-DA gain on Schedule 1 line 8v);
+  the joint carryover notice names 2026; on a separate return the other spouse's Forms 1099-B / 1099-DA no longer reach this return's
+  checks or Schedule B; a Form 1099-CAP exchange with no sale reported gets an advisory.
+- Owner decisions (already in outstanding.md 2A-2): ESOP dividends field (D26-3b-3), blind child (D26-8814-5), child K-1 PTEP
+  (D26-8814-8), optional Form 8814 nominee-qualified field (D26-8814-1). No deferrals.
+
 ## 2026-12-07T06:00
 2026 documentation rebuild, fixes for steps 19-26 (Form 1040 lines 5a-5c, 6a-6d and the line 7a feeder forms 4797, 6781, 8824, 6252,
 4684, 1099-S, 3921) from `lines_2026/_findings/step19-21_5abc.md`, `step22-25_6abcd.md`, `step26b_7a-forms.md`, each re-checked

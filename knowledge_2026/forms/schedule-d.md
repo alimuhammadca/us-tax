@@ -22,7 +22,7 @@ The 2026 Schedule D draft has the same lines as 2025, so no layout change was ne
 when adjusted, `CGLC:345-352`; QOF box Yes only for a disposal; lines 17 / 22 answered only when the form says so; line 20 with Form
 4952).
 
-Open at form level (fix pending, no owner decision): **D26-7a-4** - on a married-filing-separately return the QOF question reads
+At form level (both fixed 2026-12-06, be c05e7b7e / caa4a832): **D26-7a-4** - on a married-filing-separately return the QOF question reads
 the other spouse's Forms 1099-B / 1099-DA (`CGLC:727` passes the unfiltered lists to `qofDisposedThisYear`,
 `MS/LowIrsFixesChunk2.java:450-472`). **D26-7a-2** - an "Ordinary"-box loss can be counted on line 1a / 8a (`TRCS:23384-23387`,
 `:23530-23532`).
@@ -91,12 +91,12 @@ See `7a.md` section 5 (upload, carryover, QOF / Form 8997, 28% typed amount, dou
 
 | # | IRS rule (source) | What the app does | Result |
 |---|---|---|---|
-| 1 | Line 1a / 8a: basis reported, no 1f / 1g / 1h / 1i, Ordinary and QOF unchecked, not collectibles (`i1040sd.pdf p. 10`) | Box A/G/D/J rows with no code or adjustment, no QOF; collectibles get code C so they stay off; an Ordinary-box **loss** row can still be eligible | Match except **D26-7a-2 Deviation - fix pending** |
+| 1 | Line 1a / 8a: basis reported, no 1f / 1g / 1h / 1i, Ordinary and QOF unchecked, not collectibles (`i1040sd.pdf p. 10`) | Box A/G/D/J rows with no code or adjustment, no QOF; collectibles get code C so they stay off; an Ordinary-box **loss** row can still be eligible | Match - D26-7a-2 fixed 2026-12-06 (be caa4a832) |
 | 2 | Lines 1b-3, 8b-10 = Form 8949 totals by box pair (`f1040sd.pdf p. 1`) | Same | Match |
 | 3 | Lines 4, 5, 11, 12 sources (`f1040sd.pdf p. 1`) | Same | Match |
 | 4 | Lines 6 / 14 from the carryover worksheet (`i1040sd.pdf p. 10`) | Typed / imported; line 21 alone blocks | Match |
 | 5 | Line 13 your share + Form 8814 line 10 (`i1040sd.pdf p. 2`; `i8814.pdf p. 4`) | Same | Match |
-| 6 | QOF question = a disposal during the year (`i1040sd.pdf p. 10`) | Code Y or a QOF box - but from the household lists on MFS | **D26-7a-4 Deviation - fix pending** (form display) |
+| 6 | QOF question = a disposal during the year (`i1040sd.pdf p. 10`) | Code Y or a QOF box - but from the household lists on MFS | Match - D26-7a-4 fixed 2026-12-06 (be c05e7b7e) |
 | 7 | Lines 16-22 routing (`f1040sd.pdf p. 2`) | Same | Match |
 | 8 | 28% and section 1250 worksheets (`i1040sd.pdf p. 11-13`) | Same, incl. caps and offsets | Match |
 | 9 | Line 20 "and you are not filing Form 4952" (`f1040sd.pdf p. 2`) | `line20WithForm4952` | Match |
@@ -113,6 +113,7 @@ See `7a.md` section 5 (upload, carryover, QOF / Form 8997, 28% typed amount, dou
 
 | Date | Entry |
 |---|---|
+| 2026-12-06 | Fix round: D26-7a-1, -2, -3, -4 and D26-1099-cap-1 fixed (be 0311bd26, caa4a832, d9c25c5e, c05e7b7e, c728258c) |
 | 2026-11-28 | Schedule D Tax Worksheet lines moved to `ScheduleDTaxWorksheetLines` (batch G #118) |
 | 2026-10-26 / 28 | D-sch-d-1 ... 6 fixed |
 | 2026-10-21 | B115 - Schedule D whenever Exception 1 fails |

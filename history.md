@@ -1,3 +1,18 @@
+## 2026-12-06T17:00
+2026 documentation rebuild, step 2 (Form 1040 line 1b): lines_2026 / knowledge_2026 / flowcharts_2026 1b written from the 2026 IRS
+texts (i1040gi 2026 draft p. 27: no W-2 required under $3,000; i1040sh 2026 final p. 2-5; f8919 2026) and the current code.
+- Fixed (backend): on a married-filing-separately return in a community property state, household pay that a household employer
+  paid on a Form 1099 under the $3,000 test stays on line 1b (no social security / Medicare is owed), but the community split
+  still treated it as Form 8919 pay - the earner kept it whole and the other spouse got none. It is now split like other line 1b
+  wages; only a 1099 row of $3,000 or more is left whole. New test Line1bRebuild2026Test (4).
+- Fixed (UI): the Employment screen told the user to move every 1099-paid household row to Form 8919 / line 1g; under $3,000 it
+  now says the wages stay on line 1b. The Employment help and the Household employees (Schedule H) screen said $2,800; now $3,000.
+- Tests: Line1bRebuild2026Test, LowIrsFixesChunk0Test, MediumIrsFixesTest, community property tests, TaxReturnComputeServiceTest
+  (1,158) passed; e2e line1b-household (15, one new), employment-help-screen, household-employees-screen, mfs-spouse-employment
+  passed; UI unit household-employees-screen.spec passed.
+- Deferred: outstanding.md 1F item 65 (D26-1b-1, a 1099-paid household row goes to Form 8919 by its total pay without the $3,000
+  test's cash-only and family / age rules - needs new fields, owner decision).
+
 ## 2026-12-06T16:00
 2026 documentation rebuild, step 1 (Form 1040 line 1a): lines_2026 / knowledge_2026 / flowcharts_2026 1a and mappings_2026 w-2,
 w-2-gu, w-2-vi, w-2-as written from the 2026 IRS texts (i1040gi 2026 draft, iw2w3 / fw2 2026 final) and the current code.

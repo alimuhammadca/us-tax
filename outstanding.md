@@ -272,6 +272,16 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     as a foreign tax credit (p.17). The app keeps W-2GU / W-2VI / W-2AS box 2 off line 25a (right), deducts it on Schedule A when
     chosen, and otherwise raises TERRITORY_W2_TAX_WITHHELD_NOT_CREDITED; Forms 5074 / 8689 are not produced and the tax is not put
     on Form 1116. Refund understated unless the user acts.
+65. **D26-1b-1 - a household row paid on a Form 1099 is sent to Form 8919 by its total pay, without the $3,000 test's cash-only and
+    family rules** (owner decision: new Employment-screen fields). 2026 i1040sh p.4 (line A: cash wages only; not wages from the
+    employer who is the worker's spouse, the parent of a worker under 21, the worker's child (with exceptions), or for a worker
+    under 18 who is a student) and p.5 ($3,000 test); f8919 (2026) p.1 - Form 8919 only when the firm "didn't withhold your share of
+    social security and Medicare taxes". The app compares the row's single "Wages" amount (cash plus noncash) with $3,000
+    (`contractorHouseholdRowGoesTo8919`), and does not know the worker's relationship to, or age with, the employer. Effect: a row
+    of $3,000+ that owes no social security / Medicare (for example $2,500 cash + $800 meals, or a 17-year-old student) is taken off
+    line 1b and the blocker asks for a Form 8919 row that would charge 7.65% not owed; line 1z is unchanged. Rare (it needs a 1099
+    from a household employer). Proposed: per row "cash part of these wages" and "this employer is my parent / spouse / child, or I
+    was under 18 and a student" - the same tests the Household employees (Schedule H) screen already asks the employer.
 
 ---
 

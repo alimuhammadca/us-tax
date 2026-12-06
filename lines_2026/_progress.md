@@ -14,7 +14,7 @@ that uses it).
 | # | Line | Also writes (forms/ and mappings) | Status | Code fixes (commits) | Deferred / owner decisions |
 |---|---|---|---|---|---|
 | 1 | 1a | mappings: w-2, w-2-as, w-2-gu, w-2-vi | DONE 2026-12-06 | be d757b02f (MFS: line 1a copies, line 8t, Sch 3 line 11, 8812 line 21, Sch 2 13k, statutory Sch C read only this return's W-2s; copies add Form 2106 excess / take off chapter 11 estate wages) | D26-1a-1 owner decision (new W-2 field for a box 1 NQDC distribution with blank box 11; outstanding 63); D26-1a-2 territory tax credit not supported (outstanding 64). Note: 2026 Schedule 2 renumbered (code K -> 13k, codes A/B/M/N -> 17c) - check at the Schedule 2 lines |
-| 2 | 1b | | | | |
+| 2 | 1b | (no statement - no mapping) | DONE 2026-12-06 | be 3aa42991 (community-property split of 1099-paid household rows under $3,000), be 836a543a (e2e); ui 1edfe68 ($3,000 in Employment help and Household employees screen), ui 3b22f78 (Employment screen 1099 hint follows the $3,000 rule) | D26-1b-1 owner decision (Form 8919 routing by total pay, no $3,000-test family / age / cash-only rules; outstanding 65). Note: household employer taxes are Schedule 2 line 17a in 2026 (was line 9) |
 | 3 | 1c | | | | |
 | 4 | 1d | | | | |
 | 5 | 1e | forms: 2441 | | | |

@@ -294,6 +294,15 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     ... or complete and attach line 1 of additional Form(s) 4137." Lines 2-13 include every row (right); the preview
     (form-tax-return-4137.base.ts) prints rows A-E only and offers no statement. Proposed: a continuation page listing rows F onward
     (name, EIN, columns (c), (d)) on the Form 4137 preview and its PDF.
+68. **D26-1d-4 - the Medicaid waiver head-count limit is tested per person, not per foster home** (owner decision: a joint-return
+    question). Notice 2014-7 p.2: "In the case of any foster home, difficulty of care payments are not excludable to the extent that
+    the payments are for more than 10 qualified foster individuals who have not attained age 19 or 5 qualified foster individuals
+    who have attained age 19"; p.7: qualified Medicaid waiver payments "are subject to these limits"; Pub. 525 (2025) p.33. The app
+    asks the counts on each spouse's Medicaid waiver screen and tests each alone (`Line1WageComputations.computeMedicaidForPerson`),
+    so two spouses caring for different people in one home (3 + 3 adults = 6) exclude everything where 1/6 is taxable. Adding the
+    two counts would be wrong when both care for the same people. Rare (more than 5 adults or 10 children in one home). Proposed: on
+    a joint return where both spouses report qualified payments, ask once "How many people under 19 / 19 or older were cared for in
+    your home in total?" and apply the limit to the combined qualified amounts.
 
 ---
 

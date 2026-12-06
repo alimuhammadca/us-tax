@@ -1,3 +1,19 @@
+## 2026-12-06T20:00
+2026 documentation rebuild, step 4 (Form 1040 line 1d): lines_2026 / knowledge_2026 / flowcharts_2026 1d written from the 2026 IRS
+texts (i1040gi 2026 draft p. 27 line 1d, p. 96 Schedule 1 line 8s, p. 46 EIC Step 5; i1040s8 p. 8; i1040sc p. 5-6, 16; iw2w3 2026
+p. 3, 23; i1099mec 2026 p. 9; Notice 2014-7) and the current code. Line 1d and line 8s are unchanged from 2025; the seven 2025
+deviations (D-1d-1 ... 7) were already fixed.
+- Fixed (backend, 19877e9c): with "No" to living with the care recipient, the Notice 2014-7 home-sharing blocker now also counts a
+  qualified payment on a Form 1099-MISC / 1099-NEC, which is backed out on Schedule 1 line 8s with or without the election.
+- Fixed (backend, 85917a43): a 1099-MISC Medicaid waiver row saved without the payer EIN no longer leaves that 1099-MISC's box 3 on
+  Schedule 1 line 8z as well (it was counted on line 1d and line 8z). Matched by payer TIN, else payer name.
+- Fixed (UI, 66f6ff6): the Medicaid waiver help cited the 2025 W-2 instructions and an "EIC Worksheet A line 2"; now the tax year and
+  the earned income credit Step 5 line 2.
+- Tests: Line1dRebuild2026Test (5, new), TaxReturnComputeServiceTest, MedicaidWaiverPayerNotWithoutBusinessTest,
+  MedicaidHomeSharingMessageTest, Batch609/613/614, MiscBoxes10And11Test, LowIrsFixesChunk6Test passed; e2e
+  line1d-medicaid-waiver-2026 (new, 2), open-questions-b83, mfs-spouse-medicaid-waiver passed; medicaid-waiver, medicaid-waiver-screen, medicaid-waiver-w2-reconcile - 58 passed.
+- Deferred (owner decision): outstanding.md 1F item 68 (D26-1d-4, the head-count limit is tested per person, not per foster home).
+
 ## 2026-12-06T18:30
 2026 documentation rebuild, step 3 (Form 1040 line 1c): lines_2026 / knowledge_2026 / flowcharts_2026 1c and the new forms/4137
 written from the 2026 IRS texts (i1040gi 2026 draft p. 27; Form 4137 2026 final with its instructions; iw2w3 2026 p. 19; Pub. 531

@@ -1,3 +1,28 @@
+## 2026-12-06T03:10
+Visual comparison of the 2026 statements and tax-return previews against the IRS 2026 forms, drafts included (owner: "perform
+visual comparison of the new statements and tax return forms even draft versions. Identify the discrepencies and fix them").
+Method: every statement screen (50) and preview page (91 previews, ~180 pages; Schedules F / J by geometry) screenshotted and paired
+with the IRS 2026 page (Copy B for statements); text, rules, shading, boxes and pages compared; online checked against print.
+- Statements (layout and text only, no data fields): right column cut off on 1098, 1098-C, 1098-Q, 1097-BTC, 1042-S, the 5498
+  family and 499R-2/W-2PR - now zoomed to fit (FitWidthDirective / ResizeObserver); clipped or overlapping labels and titles on
+  1099-DIV, 1099-K, 1099-LTC, 1099-NEC, 1099-OID, 1099-PATR, 1099-QA, 1099-R, 1099-SA, 1099-SB, 1099-INT, 2439, 3921; 1042-S "$"
+  signs the IRS form doesn't print; 1095-A/B/C agency line, footer, 1095-C month headings; 1098-C attachment sequence 155A; W-2
+  family "12a See instructions for box 12"; RRB-1099-R boxes 10 Rate of tax / 11 Country / 12 Medicare total and title; SSA-1099
+  year text and footer; K-1 (1041 / 1065 / 1120-S) words run together, "20 26", the reverse-video statement row. CORRECTED /
+  DUPLICATE kept on RRB-1099 / RRB-1099-R (owner 2026-12-06).
+- Previews: missing text (Form 4563 instructions block), rules and boxes (8606, 8880, 8824, 8888 comb cells, Schedules 1-A VIN
+  cells, B, C, E, R, 3, 8933, 8938, 8962 column separators, 1040 margin-note boxes, 1040-SR/SS direct deposit border); reserved /
+  no-entry cells drawn as inputs now grey (461, 4835, 1040-NR, 2106, 2210-F, Schedules 1, 3, 8812, E, 8949, 8962, 8995-A, 8933);
+  garbled rotated "Form" and Deceased date hints on 1040-NR / SR / SS; braces stretched to the printed size (1040-SR, 2555, 3800,
+  4684, 4835, 6251); Form 4868 icons; Form 8826 lines 2 / 4 pre-printed amounts online; extra instruction pages dropped from print
+  (4563, 4952, 6252, 6781, 8826, 8834); "4 a" line numbers; overlapping text on 1040, 4562, 4684, 4797 and others.
+- Shared renderer (pure-pdf-preview): IRS font styles read from the style suffix (BdCn / BlkCn / CnO / Demi showed regular), runs
+  wider than their printed rect squeezed to it, rules over 1pt at their width, shaded checkboxes, Times bold / italic.
+- Form 8995-A page 2: the 15 read-only display boxes on lines 20-24 columns A-C removed online and in print (owner 2026-12-06).
+- Verification: all 50 statements and 91 previews re-screenshotted after the fixes; UI build green; e2e 9 related specs 43 passed
+  (1 skipped). UI unit tests: 8 failures in personal-form specs that predate this work (outstanding #62). UI c3b2692 pushed. Not
+  deployed.
+
 ## 2026-12-05T17:30
 Online preview = print copy for the owner's five items (owner: "fix the following ... ensure that the online version looks the same as
 the print version as much as possible").

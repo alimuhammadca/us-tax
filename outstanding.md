@@ -187,6 +187,17 @@ the remaining items keep their numbers.
       carryforward-only, i5695 asks for no statement; the backend stopped building it). STILL OPEN (not asked): online vs print box
       offsets of 2-4pt on Schedule D lines 6 / 14, Form 4797 line 12, Form 6251 lines 2b / 2f / 2s.
 
+62. **2026 visual comparison of statements and previews** - owner 2026-12-05: "perform visual comparison of the new statements and
+    tax return forms even draft versions. Identify the discrepencies and fix them". DONE 2026-12-06 (ui c3b2692; see history
+    2026-12-06T03:10). Owner decisions: RRB-1099 / RRB-1099-R CORRECTED / DUPLICATE kept; Form 8995-A lines 20-24 A-C display boxes
+    removed. STILL OPEN:
+    - 8 UI unit tests fail on main from the earlier 2026 rounds (screens changed, specs not): FormBondCreditComponent,
+      FormCtcActcScreeningComponent (Puerto Rico 2025 -> 2026 text), FormForm8862Component x2, FormRefundAndAmountOwedComponent x3
+      (2024 -> 2025 prior-year wording), FormStandardDeductionsComponent (mortgage balance wording).
+    - RRB-1099 / RRB-1099-R / SSA-1099 have no current reference copy in docs (2016 RRB-1099-R sample, 2019 SSA-1099-SM draft).
+    - Online vs print offsets still not decided: Schedule D lines 6 / 14 (2pt) and its 2 print-only boxes, Form 4797 line 12 (4pt),
+      Form 6251 lines 2b / 2f / 2s (2.7pt).
+
 ### 1B. Missing features (not supported today)
 
 18. **Form 3800 credits for the filer's own business** - **DONE 2026-11-25**: Forms 8881 (V565), 6765 / 8826 / 8844 / 8941 (V570),

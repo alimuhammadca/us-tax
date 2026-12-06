@@ -255,6 +255,24 @@ the remaining items keep their numbers.
 45. **Refund and amount owed screen lacks OnPush change detection** - **DONE 2026-11-26**: OnPush added (the screen already read the
     return through signals and called markForCheck after every async step); unit 8/8, e2e 20/20, build. UI b1e8c14.
 
+### 1F. 2026 documentation rebuild
+
+Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/`, `mappings_2026/` line by line (owner request
+2026-12-06; progress in `lines_2026/_progress.md`). Ids `D26-<line>-<n>` also appear in `knowledge_2026/<line>.md` section 8.
+
+63. **D26-1a-1 - a Form W-2 box 1 NQDC distribution with a blank box 11 cannot reach Schedule 1 line 8t** (owner decision: new W-2
+    field). 2026 i1040gi p.96, line 8t: "If you received such an amount but box 11 is blank, contact your employer or the payer for
+    the amount received"; iw2w3 (2026) p.33 Examples 5, 7, 8 - box 11 is left blank when distributions and reportable deferrals fall
+    in one year. The app takes box 11 off line 1a and onto 8t; with box 11 blank there is no input that does it (the Other incomes 8t
+    field is for payments "not on a Form W-2" and adds to 8t without taking the amount off line 1a, so it double counts). Effect:
+    line 1a / 1z too high and 8t too low by the same amount (total income right); EIC and Form 2441 earned income too high.
+    Proposed: a W-2 screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11.
+64. **D26-1a-2 - territory income tax withheld is not credited** (not supported; advisory). Pub. 570 (2025): Guam tax counts in
+    total payments with Form 5074 (p.25), USVI tax through Form 8689 lines 40 / 45 on Form 1040 line 33 (p.27), American Samoa tax
+    as a foreign tax credit (p.17). The app keeps W-2GU / W-2VI / W-2AS box 2 off line 25a (right), deducts it on Schedule A when
+    chosen, and otherwise raises TERRITORY_W2_TAX_WITHHELD_NOT_CREDITED; Forms 5074 / 8689 are not produced and the tax is not put
+    on Form 1116. Refund understated unless the user acts.
+
 ---
 
 ## 2. Parked — waiting on the owner or something outside the app

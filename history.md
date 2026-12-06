@@ -1,3 +1,17 @@
+## 2026-12-06T16:00
+2026 documentation rebuild, step 1 (Form 1040 line 1a): lines_2026 / knowledge_2026 / flowcharts_2026 1a and mappings_2026 w-2,
+w-2-gu, w-2-vi, w-2-as written from the 2026 IRS texts (i1040gi 2026 draft, iw2w3 / fw2 2026 final) and the current code.
+- Fixed (backend): on a married-filing-separately return the W-2 list still holds the other spouse's Forms W-2 (kept for the
+  community-property split). Line 1a drops them, but the readers that rebuild line 1a earlier, or read other W-2 boxes, did not:
+  the other spouse's wages entered this return's Social Security worksheet and the line 9 / rental modified AGI rebuilds, their
+  box 11 this return's Schedule 1 line 8t, their box 4 Schedule 3 line 11 (excess social security), their boxes 4 and 6 Schedule
+  8812 line 21, their code K Schedule 2 line 13k, and their statutory-employee W-2 this filer's Schedule C fill and block. Those
+  readers now use the same list as line 1a (Line1aW2s). The line 1a copies also add the Form 2106 line 8 excess and take off the
+  chapter 11 estate's wages, as line 1a does (2026 Form 2106 line 8; i1040gi p.26). New test Line1aRebuild2026Test (5); one MFS
+  fixture gained its box a. Unit suite 4,699 passed; related e2e passed.
+- Deferred: outstanding.md 1F items 63 (D26-1a-1, box 1 NQDC distribution with a blank box 11 - needs a new W-2 field, owner
+  decision) and 64 (D26-1a-2, territory income tax credit not produced; advisory).
+
 ## 2026-12-06T13:00
 Online-vs-print offsets fixed (outstanding #62): the online previews of Schedule D lines 6 / 14 (2pt), Form 4797 line 12 (4pt) and Form 6251 lines 2b / 2f / 2s (2.7pt) now use the IRS 2026 field boxes, which print already used. The Schedule D lines 1a / 8a column (g) shaded cells got the IRS 0.5pt outline. The two print-only Schedule D boxes are IRS read-only fields over those shaded cells, so they were kept. line7ab-capital-gain-loss passed (12 tests) and screenshots were checked. UI commit noted in git.
 

@@ -1,0 +1,48 @@
+# 2026 documentation rebuild - progress
+
+Owner request 2026-12-06: learn `lines/`, `flowcharts/`, `knowledge/`, `mappings/` (tax year 2025), then rebuild them as
+`lines_2026/`, `flowcharts_2026/`, `knowledge_2026/`, `mappings_2026/` from the 2026 IRS forms, instructions and statements,
+going through the 2026 Form 1040 lines **one at a time, in order** (no parallel work), and fixing the implementation where a
+discrepancy is found.
+
+The 2026 Form 1040 income section has the same lines as 2025 (1a-1i, 1z, 2a-11a), so the set of files is the same.
+
+Each step writes, for its line: `lines_2026/<line>.md`, `knowledge_2026/<line>.md`, `flowcharts_2026/<line>.md` (+ `.drawio`),
+plus the `forms/` files and `mappings_2026/` files listed against it below (a form or statement is written with the first line
+that uses it).
+
+| # | Line | Also writes (forms/ and mappings) | Status | Code fixes (commits) | Deferred / owner decisions |
+|---|---|---|---|---|---|
+| 1 | 1a | mappings: w-2, w-2-as, w-2-gu, w-2-vi | DONE 2026-12-06 | be d757b02f (MFS: line 1a copies, line 8t, Sch 3 line 11, 8812 line 21, Sch 2 13k, statutory Sch C read only this return's W-2s; copies add Form 2106 excess / take off chapter 11 estate wages) | D26-1a-1 owner decision (new W-2 field for a box 1 NQDC distribution with blank box 11; outstanding 63); D26-1a-2 territory tax credit not supported (outstanding 64). Note: 2026 Schedule 2 renumbered (code K -> 13k, codes A/B/M/N -> 17c) - check at the Schedule 2 lines |
+| 2 | 1b | | | | |
+| 3 | 1c | | | | |
+| 4 | 1d | | | | |
+| 5 | 1e | forms: 2441 | | | |
+| 6 | 1f | forms: 8839 | | | |
+| 7 | 1g | | | | |
+| 8 | 1h | forms: 2106 | | | |
+| 9 | 1i | | | | |
+| 10 | 1z | | | | |
+| 11 | 2a | mappings: 1099-int, 1099-oid | | | |
+| 12 | 2b | forms: schedule-b, 8815 | | | |
+| 13 | 3a | mappings: 1099-div | | | |
+| 14 | 3b | | | | |
+| 15 | 3c | forms: 8814 | | | |
+| 16 | 4a | mappings: 1099-r, 5498 | | | |
+| 17 | 4b | forms: 8606 | | | |
+| 18 | 4c | | | | |
+| 19 | 5a | mappings: rrb-1099-r | | | |
+| 20 | 5b | forms: 4972 | | | |
+| 21 | 5c | | | | |
+| 22 | 6a | mappings: ssa-1099, rrb-1099 | | | |
+| 23 | 6b | | | | |
+| 24 | 6c | | | | |
+| 25 | 6d | | | | |
+| 26 | 7a | forms: schedule-d, 8949, 4797, 6781, 8824, 6252, 4684; mappings: 1099-b, 1099-da, 1099-s, 2439, 3921, 3922, 1099-cap | | | |
+| 27 | 7b | | | | |
+| 28 | 8 | forms: schedule-c, schedule-e, schedule-f, schedule-se, 4835, 8582, 6198, 172, 461, 982, 8853, 8889, 2555, 4562, 8829, 7206, 3903; mappings: 1099-g, 1099-k, 1099-nec, 1099-misc, 1099-c, 1099-a, 1099-ltc, 1099-sa, 1099-q, 1099-qa, 1099-ls, 1099-sb, 1099-ptr, w-2g, 1042-s, schedule-k1-1041, schedule-k1-1065, schedule-k1-1065-slot-map-correct, schedule-k1-1120s, 5498-sa, 5498-esa, 5498-qa | | | |
+| 29 | 9 | | | | |
+| 30 | 10 | mappings: 1098-e, 1098-t, 1098, 1098-c, 1098-q, 1095-a, 1095-b, 1095-c, 1097-btc | | | |
+| 31 | 11a | | | | |
+
+Line 8 may be split into several sequential steps (8a-8z groups) because of its size.

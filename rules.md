@@ -1,3 +1,10 @@
+**On a separate return the W-2 list still holds the other spouse's Forms W-2 - read it through `Line1aW2s.ofThisReturn` (2026-12-06).**
+`ownEntriesBeforeSplit(uid, "w-2")` keeps both spouses' W-2s on an MFS return for the community-property split; only line 1a
+(`computeLine1aWages`) drops the other spouse's by box a. Any new reader that sums W-2 boxes for THIS return (a copy of line 1a,
+box 4 / 6, a box 12 code) passes `Line1aW2s.ofThisReturn(w2Entries, filingStatus, spouse)`; only readers that need the other
+spouse on purpose (IRA spouse coverage, Form 2441 spouse earned income) take the full list. A copy of line 1a goes through
+`sumW2WagesAfterCarveOuts`, which also adds the Form 2106 excess and takes off the chapter 11 estate wages, as line 1a does.
+
 **An inline comment goes at the END of a line - after a scripted spec edit, list the specs (2026-12-04).** Agents re-pinning
 specs inserted `// 2026: ...` in the middle of object literals, commenting out the rest of the line: 3 files stopped parsing and 8
 tests silently lost inputs (a dropped `propertyDescription` unlinked a casualty, a dropped `sellingExpenses` changed a sale). After

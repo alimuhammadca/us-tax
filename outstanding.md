@@ -308,6 +308,30 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 
 ## 2. Parked — waiting on the owner or something outside the app
 
+### 2A. Owner decisions needed - 2026 documentation rebuild (questions)
+
+Raised while rebuilding the 2026 docs line by line; the detail and IRS sources are in 1F under the same number. Answer each
+with yes / no (or a different choice); nothing is built until then.
+
+- **Q63 (line 1a, item 63).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
+  distribution in box 1 with box 11 left blank; the app then cannot move it from line 1a to Schedule 1 line 8t. **Add a W-2
+  screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11?**
+- **Q64 (line 1a, item 64).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
+  Form 1116 credit are not produced; an advisory says so). **Build that support, or keep it as an accepted limit?**
+- **Q65 (line 1b, item 65).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
+  cash-only and family exceptions. **Add per-row Employment-screen fields: the cash part of the pay, and whether the employer is
+  the worker's spouse / parent (worker under 21) / child, or the worker was a student under 18?**
+- **Q66 (line 1c, item 66).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
+  a per-row Tips-screen answer "These tips are from railroad (RRTA) work" - Yes keeps them on line 1c, off Form 4137, with an
+  advisory to report them to the employer?**
+- **Q67 (line 1c, item 67).** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
+  the Form 4137 preview and its PDF?**
+- **Q68 (line 1d, item 68).** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
+  spouse, not per home. **On a joint return where both spouses report qualified payments, ask once for the total number of
+  people cared for in the home?**
+
+### 2B. Other parked items
+
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)
 2. **No Form 8615 preview or PDF** - **DONE 2026-11-27** (owner-approved, staged), see Part 4.
 3. **Section 1062 farmland installment election (Form 1062)** - **DONE 2026-12-03** (V629; intake on the line 16 tax screen, 1040 24b / 24c, Schedule 3 13e); re-check against the published form (1A #48).

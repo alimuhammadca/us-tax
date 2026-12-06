@@ -282,6 +282,18 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     line 1b and the blocker asks for a Form 8919 row that would charge 7.65% not owed; line 1z is unchanged. Rare (it needs a 1099
     from a household employer). Proposed: per row "cash part of these wages" and "this employer is my parent / spouse / child, or I
     was under 18 and a student" - the same tests the Household employees (Schedule H) screen already asks the employer.
+66. **D26-1c-3 - tips from railroad (RRTA-covered) work are taxed on Form 4137** (owner decision: a per-row answer). f4137 (2026)
+    p.2: "Don't use Form 4137 to report tips received for work covered by the RRTA. To get railroad retirement credit, you must report
+    these tips to your employer"; i1040gi (2026 draft) p.116, Schedule 2 line 16a: "If you owe RRTA tax, contact your employer." The
+    Tips screen row marked as a railroad employer (RRTA compensation, W-2 box 14a) still puts its unreported tips on Form 4137 lines
+    1-13 at 6.2% + 1.45% (Schedule 2 line 16a). Line 1c is right. The RRTA amount on the row also feeds Form 4137 line 8, so the row
+    alone does not say the tips themselves were railroad work. Proposed: per row "These tips are from railroad (RRTA) work" - Yes keeps
+    the tips on line 1c, leaves them off Form 4137 and gives an advisory to report them to the employer. Rare.
+67. **D26-1c-4 - Form 4137 preview: no continuation statement for more than five employers** (owner decision: preview structure).
+    f4137 (2026) p.2, line 1: "If you had more than five employers in 2026, attach a statement that contains all of the information
+    ... or complete and attach line 1 of additional Form(s) 4137." Lines 2-13 include every row (right); the preview
+    (form-tax-return-4137.base.ts) prints rows A-E only and offers no statement. Proposed: a continuation page listing rows F onward
+    (name, EIN, columns (c), (d)) on the Form 4137 preview and its PDF.
 
 ---
 

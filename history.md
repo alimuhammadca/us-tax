@@ -1,3 +1,18 @@
+## 2026-12-06T18:30
+2026 documentation rebuild, step 3 (Form 1040 line 1c): lines_2026 / knowledge_2026 / flowcharts_2026 1c and the new forms/4137
+written from the 2026 IRS texts (i1040gi 2026 draft p. 27; Form 4137 2026 final with its instructions; iw2w3 2026 p. 19; Pub. 531
+Rev. 12-2024) and the current code. The five 2025 deviations (D-1c-1 ... 5) were already fixed; the 2026 form changes (wage base
+$184,500, tax on Schedule 2 line 16a) were already in.
+- Fixed (backend, 43ace966): Form 4137 line 1 lists only employers "to whom you were required to but didn't report all your tips";
+  a fully reported Tips row was on line 1 and in lines 2/3, and its blank EIN blocked the return. Line 1c unchanged.
+- Fixed (backend, 91f0f5ae): Form 4137 line 8 counts RRTA compensation up to $184,500 only (printed line; the tax is unchanged).
+- Fixed (UI, 945ce4d): the Tips help told users to add W-2 box 8 into the tips received, which counted it twice on line 1c.
+- Tests: TaxReturnComputeServiceTest tips tests (two new), LowIrsFixesChunk0Test, MediumIrsFixesTest, Schedule1ATipsLinesTest,
+  TipsByEmployerTest passed; e2e tips-screen (help pinned), line1c-tip-income, line1c-tip-income-overflow, mfs-spouse-tips,
+  open-questions-b86 - 23 passed.
+- Deferred (owner decisions): outstanding.md 1F item 66 (D26-1c-3, tips from railroad work are taxed on Form 4137) and item 67
+  (D26-1c-4, the Form 4137 preview has no continuation statement for more than five employers).
+
 ## 2026-12-06T17:00
 2026 documentation rebuild, step 2 (Form 1040 line 1b): lines_2026 / knowledge_2026 / flowcharts_2026 1b written from the 2026 IRS
 texts (i1040gi 2026 draft p. 27: no W-2 required under $3,000; i1040sh 2026 final p. 2-5; f8919 2026) and the current code.

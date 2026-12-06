@@ -1,3 +1,7 @@
+## 2026-12-06T11:00
+Full e2e regression after the visual-comparison fixes: 2730 passed, 2 failed, 1 flaky (get-started statement selection, passed on retry), 336 skipped (7.1 h).
+- Both failures were tests still expecting 2025 values; the code was right for 2026. Coverdell excess withdrawn "before June 1, 2027" (i5329 line 31) and the Schedule SE optional-method maximum of $7,560 (SE tax $1,156; the spec was renamed se-optional-method-max.spec.ts). Rerun: 5 passed. Backend 57ea4503.
+
 ## 2026-12-06T03:10
 Visual comparison of the 2026 statements and tax-return previews against the IRS 2026 forms, drafts included (owner: "perform
 visual comparison of the new statements and tax return forms even draft versions. Identify the discrepencies and fix them").

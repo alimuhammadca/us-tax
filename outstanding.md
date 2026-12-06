@@ -326,6 +326,12 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     Form 1040 instructions (i1040gi p.27, line 1f) nor the 2026 Form 8839 instructions ask for a write-in; f8839 (2026) line 31 says
     only "Enter the result as a negative number. Also, enter the result on line 1f". The preview (`form-tax-return-1040.component.ts`
     PYAB overlay, 1f Gap #7) draws "PYAB" on the dotted line. Cosmetic. Proposed: remove the write-in.
+72. **D26-2106-3 - the printed Form 2106 copy does not add up for a capped reservist** (deferred, low, preview only). i2106 (2026
+    draft) p.3: "The amount of expenses you can deduct on Schedule 1 (Form 1040), line 12, is limited to the regular federal per diem
+    rate ... and the standard mileage rate (for car expenses)" - the limit is on the Schedule 1 line 12 amount. The app applies the
+    per diem cap (lines 3 / 5) and the vehicle cap (line 1, D26-2106-2) inside `form2106Line10`, while the copy prints lines 1-9 as
+    entered (`AdjustmentFormFields.note2106`), so the printed line 10 is less than line 9 A + B. Schedule 1 line 12 is right. Proposed:
+    print line 10 uncapped (the form's arithmetic) and apply both caps only to the Schedule 1 line 12 part (`Wave2FieldsW6.line12Part`).
 
 ---
 

@@ -1,4 +1,24 @@
 ## 2026-12-06T23:59
+2026 documentation rebuild, step 8 (Form 1040 line 1h and Form 2106): lines_2026 / knowledge_2026 / flowcharts_2026 1h and the new
+forms/2106 written from the 2026 IRS texts (i1040gi 2026 draft p. 26-28, 31-32; iw2w3 and i1099r 2026 final; Form 3903 2026; Form
+2106 (2026) final and its 2026 draft instructions; Form 8958 Rev. 11-2023 p. 3; Pub. 525 2025) and the current code. The 2025
+deviations (D-1h-1 ... 15, D-2106-1 ... 6) were already fixed; the 2026 Trump account excess and mileage rates were already in code.
+- Fixed (backend, 04bedf14): the age 60-63 catch-up for SIMPLE plans with the higher limit is $5,250 (the 2026 instructions give one
+  SIMPLE amount); it was $5,775.
+- Fixed (backend, 2be6508d): on a separate return in a community property state, line 1h is now split - its pay part (excess
+  deferrals, Trump account excess, strike pay, foreign employer pay, Form 3903 excess, minister's excess allowance) like wages, its
+  Form 1099-R part (disability pension, corrective distributions) by each owner's pension percentage - with Form 8958 rows; the other
+  spouse's disability-pension share no longer lands on line 5b. The late code P write-in names the return year and the Trump account
+  write-in fits the line.
+- Fixed (backend, 3cb4d65f): a reservist's actual-expense car on Form 2106 is capped at the standard mileage rate for Schedule 1
+  line 12 (i2106); a Form 2106 flag said "not deductible for 2025".
+- Fixed (UI, 3257f57): the Other earned income screen and help showed the 2025 limits ($16,500 / $17,600 / $47,000 / $7,500 /
+  $26,500); now 2026, and the help names code TA. Schedule H help comment: $184,500 wage base.
+- Deferred: D26-2106-3 (printed Form 2106 lines do not show the reservist caps; outstanding.md item 72).
+- Tests: Line1hRebuild2026Test (4, new), Form2106Rebuild2026Test (2, new), TaxReturnComputeServiceTest (re-pinned 650) and the
+  related classes passed; e2e line1h-2026-rebuild (2, new) and 9 related specs passed (line1h-other-earned-income re-pinned to 650).
+
+## 2026-12-06T23:59
 2026 documentation rebuild, step 7 (Form 1040 line 1g and Form 8919): lines_2026 / knowledge_2026 / flowcharts_2026 1g and the new
 forms/8919 written from the 2026 IRS texts (Form 8919 (2026) final p. 1-2; i1040gi 2026 draft p. 13, 26-27, 69, 99, 107-109, 116;
 Schedule 2 and Schedule SE (2026); Form 8958 Rev. 11-2023 p. 3) and the current code. The 2025 deviations (D-1g-1 ... 9) were already

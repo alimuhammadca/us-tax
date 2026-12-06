@@ -4,7 +4,7 @@ Deployed latest code to production (Azure, via the manual GitHub Actions workflo
   traffic, image ustax-be:57ea450; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
 - Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47645009803 on 840cbf62 - live at https://www.taxbeans.com
   (bundle main-O3XYWYED.js).
-- Prod Postgres pg-ustax-9u14g left running (the stop was not permitted in this session; owner to decide).
+- Prod Postgres pg-ustax-9u14g stopped on the owner's request after the deploy (state Stopped).
 
 ## 2026-12-06T11:00
 Full e2e regression after the visual-comparison fixes: 2730 passed, 2 failed, 1 flaky (get-started statement selection, passed on retry), 336 skipped (7.1 h).

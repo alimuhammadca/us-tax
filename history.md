@@ -1,3 +1,21 @@
+## 2026-12-06T23:00
+2026 documentation rebuild, step 6 (Form 1040 line 1f and Form 8839): lines_2026 / knowledge_2026 / flowcharts_2026 1f and the new
+forms/8839 written from the 2026 IRS texts (Form 8839 and its instructions, 2026 drafts; i1040gi 2026 draft p. 6-7, 26-27, 34, 65-66,
+100, 119; iw2w3 2026 p. 8, 22) and the current code. The 2026 amounts ($17,670 per child, phase-out $265,080-$305,080, $5,120
+refundable) were already in the code; the 2025 deviations (D-1f-1 ... 10, D-8839-1 ... 10) were already fixed.
+- Fixed (backend, e6b58d52): employer adoption benefits for a foreign child whose adoption is not final now stay on Form 8839 line 22 /
+  23 with nothing excluded and reach line 31 and Form 1040 line 1f. Before, they dropped out of line 1f and the allocation check
+  blocked the return.
+- Fixed (UI, cfdb656): the Adoption expenses screen saves such a child (it refused to); the warning says the benefits are taxed this year.
+- Fixed (backend, bc2d4225): Form 8839 line 5 used 2025 as the return's finality year, so an adoption final in 2025 counted its 2025
+  expenses again on the 2026 return.
+- Fixed (backend, 423e092a; UI 9b2a36a): texts still naming 2025; the eligible-child birth year is year-relative; the help cites the
+  2026 instructions, tribal special-needs parity since 2025 and the corrected 2025 refundable credit.
+- Fixed (UI, 05e66be): the Form 8839 preview prints the new line 18b (carryforward to 2027).
+- Tests: Line1fRebuild2026Test (6, new), TaxReturnComputeServiceTest and 14 related classes passed; e2e line1f-adoption-benefits (1
+  updated, 2 new), form8839-adoption-credits, mfs-spouse-adoption-benefits, adoption-screen - 44 passed, 1 flaky (passed on retry).
+- Deferred (owner decision): outstanding.md 1F items 70 / 71, Q70 (worksheet line 9 on line 1f), Q71 (PYAB write-in).
+
 ## 2026-12-06T21:30
 2026 documentation rebuild, step 5 (Form 1040 line 1e and Form 2441): lines_2026 / knowledge_2026 / flowcharts_2026 1e and the new
 forms/2441 written from the 2026 IRS texts (Form 2441 and its instructions, 2026 drafts; i1040gi 2026 draft p. 7, 23-27; iw2w3

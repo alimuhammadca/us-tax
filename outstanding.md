@@ -312,6 +312,20 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     18 / 19 together. Electing for both is usually best, but with the 2026 50% credit rate a low-income filer with benefits can do
     better electing for the credit only. Rare (military filer with dependent care benefits and low other earned income). Proposed:
     a second amount "combat pay to include for the credit only" (or per-election Yes / No answers using W-2 box 12 code Q).
+70. **D26-1f-2 - Form 8839 Exclusion of Prior Year Benefits Worksheet line 9 has no place on the return** (owner decision). i8839
+    (2026 draft) p.6: worksheet line 9 "Prior year excluded benefits. Subtract line 8 of this worksheet from line 7. If zero or less,
+    stop; you can't exclude any of your prior year benefits" - no line named; p.3: "If your employer makes adoption assistance payments
+    in a year before the adoption of a foreign child is final, you must include the payments in your income in the year of the
+    payment. Then, on your return for the year the adoption becomes final, you can make an adjustment to take the exclusion." The app
+    keeps line 31 / line 1f at the worksheet line 6 amount (never negative, D-1f-10) and shows the line 9 amount only in the advisory
+    ADOPTION_PRIOR_YEAR_EXCLUDED_BENEFITS_NO_2025_LINE (`HeldTriage3Fixes.priorYearBenefitsWorksheetLine31`; its text no longer
+    suggests amended returns). Effect: a foreign adoption final in 2026 with employer benefits taxed in earlier years gets no
+    exclusion for them on this return. Rare. Proposed: enter worksheet line 9 as a negative amount on line 1f (the form's line 31 "Yes"
+    rule), or keep the advisory.
+71. **D26-1f-3 - the Form 1040 preview prints "PYAB" next to a negative line 1f** (owner decision: preview structure). Neither the 2026
+    Form 1040 instructions (i1040gi p.27, line 1f) nor the 2026 Form 8839 instructions ask for a write-in; f8839 (2026) line 31 says
+    only "Enter the result as a negative number. Also, enter the result on line 1f". The preview (`form-tax-return-1040.component.ts`
+    PYAB overlay, 1f Gap #7) draws "PYAB" on the dotted line. Cosmetic. Proposed: remove the write-in.
 
 ---
 
@@ -341,6 +355,11 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q69 (line 1e, item 69).** The Child and dependent care screen has one field for nontaxable combat pay, used for both the
   credit (Form 2441 lines 4 / 5) and the benefits exclusion (lines 18 / 19); the IRS lets each be elected separately. **Add a
   separate "combat pay for the credit only" amount (or Yes / No per election from W-2 box 12 code Q)?**
+- **Q70 (line 1f, item 70).** For a foreign adoption final in 2026, the Form 8839 prior-year benefits worksheet line 9 (employer
+  benefits taxed in earlier years that can now be excluded) is shown only in an advisory; the instructions say an "adjustment" can be
+  made on the final-year return but name no line. **Enter worksheet line 9 as a negative amount on Form 1040 line 1f?**
+- **Q71 (line 1f, item 71).** The Form 1040 preview writes "PYAB" next to a negative line 1f, which no 2026 IRS text asks for.
+  **Remove the PYAB write-in from the preview?**
 
 ### 2B. Other parked items
 

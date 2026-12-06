@@ -1,4 +1,23 @@
 ## 2026-12-06T23:59
+2026 documentation rebuild, step 11 (Form 1040 line 2a): lines_2026 / knowledge_2026 / flowcharts_2026 2a and the statement mappings
+mappings_2026/1099-int and 1099-oid written from the 2026 IRS texts (Form 1040 (2026) and Schedule B (2026) final; Instructions for
+Forms 1099-INT and 1099-OID Rev. December 2026 final, forms Rev. January 2024; i1040gi 2026 draft p. 12-13, 26, 28, 35, 42, 44; i6251,
+i8814, i8962, i8828, i8615, i8960 and the K-1 instructions 2026 drafts; Pub. 17 and Schedule A instructions 2025 editions) and the
+current code. The 2025 deviations (D-2a-1 ... 4, D-1099-oid-1 and the 1099-INT / 1099-OID box items) were already fixed. Every reader
+of line 2a checked: Social Security worksheet line 4, EIC investment income ($12,200), Form 8962, Form 8828, sales-tax table income.
+- Fixed (backend, 5ea455c6): on a tax-exempt OID bond the Form 1099-OID box 10 bond premium now reduces the box 2 tax-exempt interest
+  and box 6 the box 11 OID, each on its own; both used to come off box 11 together, so a premium larger than the OID was lost and
+  line 2a kept the gross interest (box 2 1,000, box 10 300, box 11 100: 1,000, now 800). Same for a child's Form 8814 line 1b.
+- Fixed (backend, 224a4c7d): Form 8962 line 2b now includes a Form 8814 child (line 4 over $1,350): the child's tax-exempt interest
+  plus the lesser of line 4 or $2,700 (Instructions for Form 8962, Worksheet 1-2), with an advisory.
+- Fixed (backend, 64165ac3): the Form 8962 dependents' filing test (Chart B) caps earned income at $15,650 before adding $450.
+- Fixed (UI, 6304b65): Interest income screen - the tax-exempt estimate nets box 13 and counts tax-exempt OID; help on tax-exempt
+  OID premiums.
+- Tests: Line2aRebuild2026Test (6, new) and the related unit classes (1,299 tests) passed; e2e line2ab-interest-income-low (one new
+  test, 9c52e6c1) and 5 related specs (62 tests) passed.
+- Nothing deferred; no owner decision.
+
+## 2026-12-06T23:59
 2026 documentation rebuild, step 10 (Form 1040 line 1z): lines_2026 / knowledge_2026 / flowcharts_2026 1z written from the 2026 IRS
 texts (Form 1040 (2026) final; i1040gi 2026 draft p. 26-28, 35, 38, 46-47, 51; i1040s8 2026 draft p. 8; i2441, i8615, i8839, i8582
 2026 drafts; i4562 2025 edition) and the current code. Every reader of line 1z checked; the Social Security worksheet and IRA

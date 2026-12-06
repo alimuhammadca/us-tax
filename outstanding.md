@@ -345,6 +345,18 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     copies only payer and amount keys onto the share of the other spouse's W-2 - not `statutoryEmployee` - so half of the other
     spouse's statutory pay lands on this return's line 1a, while the filer's own statutory W-2 (halved) goes to Schedule C. Proposed
     once Pub. 555 is in the sources: carry the statutory box onto the share so it follows the filer's own statutory pay (Schedule C).
+75. **D26-8815-4 - Form 8815 line 9 step 6 ("dummy" Form 4952 for royalty interest) is not figured** (deferred, rare). 2026
+    Instructions for Form 8815 (draft) p.2, line 9 step 6: with interest expense deductible on Schedule E for royalties, figure the
+    deductible interest on a "dummy" Form 4952 that includes all series EE / I bond interest in net investment income, and use that
+    net royalty income only for line 9. The app's line 9 starts from the return's AGI, so it uses the actual royalty income. Proposed:
+    when Form 8815 is claimed and Form 4952 line 8 has a royalty part, refigure that part with the bond interest added to line 4a.
+76. **D26-sch-b-1 - joint return: Schedule B Part III asks the Family Head only about "you"** (owner decision; no field change).
+    Schedule B (2026) Part III asks "did you have a financial interest in or signature authority over a financial account ... located
+    in a foreign country?" and "did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?"
+    on the joint return; the 2026 Schedule B instructions do not say in words how a spouse's own account or trust is answered. The
+    Family Head's Interest income screen asks about "you" (`form-interest-income-taxpayer.component.ts:1006`, `:1046`); the spouse's
+    screen asks the questions only on a separate return; Form 8938 foreign accounts (either spouse) already answer line 7a Yes.
+    Proposed: on a joint return word the two questions and their help "you or your spouse".
 
 ---
 
@@ -379,6 +391,9 @@ with yes / no (or a different choice); nothing is built until then.
   made on the final-year return but name no line. **Enter worksheet line 9 as a negative amount on Form 1040 line 1f?**
 - **Q71 (line 1f, item 71).** The Form 1040 preview writes "PYAB" next to a negative line 1f, which no 2026 IRS text asks for.
   **Remove the PYAB write-in from the preview?**
+- **Q76 (line 2b, item 76).** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
+  Head's Interest income screen ask only about "you"; the spouse's screen asks them only on a separate return. **On a joint return,
+  word both questions and their help "you or your spouse", so the joint Schedule B answers for both?**
 
 ### 2B. Other parked items
 

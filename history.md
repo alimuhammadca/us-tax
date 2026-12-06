@@ -1,4 +1,25 @@
 ## 2026-12-06T23:59
+2026 documentation rebuild, step 12 (Form 1040 line 2b): lines_2026 / knowledge_2026 / flowcharts_2026 2b and the forms Schedule B and
+Form 8815 written from the 2026 IRS texts (Form 1040, Schedule B, Schedule 1, Form 8815 (2026) final; Instructions for Schedule B 2026
+final; Instructions for Forms 1099-INT and 1099-OID and for Form 1099-G Rev. December 2026; i1040gi, i8815 (new separate booklet),
+i8814, i8960, the K-1 instructions and Schedule A 2026 drafts; Pub. 17 2025) and the current code; mappings 1099-int / 1099-oid
+updated. The 2025 deviations (D-2b-1 ... 8, D-sch-b-1 ... 6, D-8815-1 ... 5) were already fixed.
+- Fixed (backend, 98797e33): on a taxable bond the Form 1099-OID box 10 bond premium reduces the box 2 interest (Schedule B "ABP
+  Adjustment"), not the OID; with no OID on the form it was ignored (box 2 1,000, box 10 300: line 2b 1,000, now 700); the part
+  beyond the interest goes to Schedule A line 17f, whose advisory said "line 16". Same for a child's Form 8814 line 1a.
+- Fixed (backend, f299acdc): Form 8815 line 2 takes off only the education-credit expenses of the students listed on line 1.
+- Fixed (backend, 15cf415a): Form 8815 line 9 is figured with the educator expenses not reduced by the exclusion (the second pass
+  used to raise line 9, so the printed line 14 was smaller than the amount taken off line 2b).
+- Fixed (backend, c1516fac): a Form 8815 claim without the bond proceeds or interest (lines 5 / 6) now gets an advisory.
+- Fixed (backend, 85251ded): the TIPS deflation carryforward advisory names the return year (said 2025).
+- Fixed (UI, f6cf64e, eb6346e): Interest income help - 2026 Form 8815 limits ($116,800 / $182,650), 2026 section 7872 rates
+  (3.60% / 3.96%, blended 3.82%), interest on a tax refund reported on Form 1099-INT from $2,000; Form 8815 line 6 must be entered.
+- Tests: Line2bRebuild2026Test (9, new) and the related unit classes (1,322 tests) passed; e2e line2ab-interest-income-low (one new
+  test, 1df0e360) and 7 related specs (69 tests) passed.
+- Deferred: D26-8815-4 (Form 8815 line 9 "dummy" Form 4952 for royalty interest; outstanding 75). Owner decision: D26-sch-b-1 (joint
+  return Schedule B Part III wording; outstanding 76 / Q76).
+
+## 2026-12-06T23:59
 2026 documentation rebuild, step 11 (Form 1040 line 2a): lines_2026 / knowledge_2026 / flowcharts_2026 2a and the statement mappings
 mappings_2026/1099-int and 1099-oid written from the 2026 IRS texts (Form 1040 (2026) and Schedule B (2026) final; Instructions for
 Forms 1099-INT and 1099-OID Rev. December 2026 final, forms Rev. January 2024; i1040gi 2026 draft p. 12-13, 26, 28, 35, 42, 44; i6251,

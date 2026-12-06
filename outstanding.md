@@ -191,7 +191,8 @@ the remaining items keep their numbers.
     tax return forms even draft versions. Identify the discrepencies and fix them". DONE 2026-12-06 (ui c3b2692; see history
     2026-12-06T03:10). Owner decisions: RRB-1099 / RRB-1099-R CORRECTED / DUPLICATE kept; Form 8995-A lines 20-24 A-C display boxes
     removed. STILL OPEN:
-    - 8 UI unit tests fail on main from the earlier 2026 rounds (screens changed, specs not): FormBondCreditComponent,
+    - DONE 2026-12-06 (owner: "fix the 8 failing unit tests"; ui 840cbf6, 800 green): 8 UI unit tests failed on main from the
+      earlier 2026 rounds (screens changed, specs not); the bond credit screen also stopped asking "credit figured" when it is figured: FormBondCreditComponent,
       FormCtcActcScreeningComponent (Puerto Rico 2025 -> 2026 text), FormForm8862Component x2, FormRefundAndAmountOwedComponent x3
       (2024 -> 2025 prior-year wording), FormStandardDeductionsComponent (mortgage balance wording).
     - RRB-1099 / RRB-1099-R / SSA-1099 have no current reference copy in docs (2016 RRB-1099-R sample, 2019 SSA-1099-SM draft).

@@ -427,6 +427,39 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     spouse's row is held back (`PROPERTY_SALE_WITHOUT_1099S_PROCEEDS`), while the named spouse reports 100% of box 2a. Proposed: "Your
     share of this sale (%)" on the Home and land sales rows; on MFS match the other spouse's 1099-S and use box 2a (and box 4) x share.
 
+89. **D26-5b-5 - the Simplified-Method-required test is not checked** (deferred, low; advisory only). i1040gi (2026 draft) p.32: the
+    Simplified Method must be used for a qualified plan annuity starting after November 18, 1996 when under 75 or fewer than 5 years
+    are guaranteed; otherwise the General Rule. The user picks either method; the help states the rule. Proposed: an advisory when the
+    General Rule is chosen, the starting date is after 1996-11-18, the Form 1099-R code is not D and the age at the start is under 75.
+90. **D26-4972-3 - multiple recipients with a death benefit exclusion: one typed amount used for Death Benefit Worksheet line D and
+    Form 4972 line 9** (deferred, rare). f4972 (2026) p.3 footnote and p.4 line 9 - line 9 is the full exclusion, the worksheet line D
+    the recipient's share. `Wave2FieldsW5.deathBenefitWorksheet` uses the typed amount for both; the help says to type the share.
+    Example: full 5,000, share 50%, box 2a 40,000, box 3 10,000, Parts II + III -> line 6 9,375 (app 8,750), line 9 3,750.
+    Proposed: treat the typed amount as the full exclusion, D = full x share, pass the box 9a share in, reword the help.
+91. **D26-4797-3 - inherited livestock is always section 1231 property** (deferred, low). i4797 (2025) p.6: cattle and horses "held
+    for 24 months or more from acquisition date", other livestock 12 months. `Form4797SalesCompute` stores "INHERITED" and drops the
+    date the screen asks; `Wave2FieldsW4.livestockLongTerm` returns long for inherited. Proposed: keep the date for inherited
+    `cattle_horses` / `livestock_other` in an internal key and use it for the holding period; column (b) stays "INHERITED".
+92. **D26-4797-4 - Form 4797 line 20a (loss from income-producing property to Schedule A line 17d) is not figured** (deferred, rare).
+    i4797 (2025) p.9 (2026 line 20a): with a casualty gain on line 3, a loss on line 12 and a Form 4684 line 35 column (b)(ii) loss,
+    the smaller goes to Schedule A. The app's line 20b = line 19 and the whole loss goes to Schedule 1 line 4. Proposed: line 20a =
+    min(|line 8|, Form 4684 (b)(ii) loss) moved to Schedule A line 17d; line 20b = line 19 - line 20a.
+93. **D26-6781-1 - Schedule D adds per-entry rounded 40% / 60% Form 6781 amounts; the printed form rounds once** (deferred, $1
+    display). f6781 (2026) p.1 lines 8 / 9. Each source (1099-B per payer, K-1 code C, contracts without a 1099-B, line 4, carryback)
+    is split and rounded on its own (`Form6781Compute`, `Wave2FieldsW3b`, `Form6781Extras`), so Schedule D lines 4 / 11 can differ
+    by $1 from Form 6781 lines 8 / 9. Proposed: split the person's unrounded line 7 once (`Form6781Compute.scheduleDSplit`).
+94. **D26-6781-2 - the Form 6781 box D carryback is not limited by the capital loss carryover** (deferred, rare). f6781 (2026) p.3,
+    box D: the net section 1256 loss carried back is the smaller of the excess over gains plus $3,000 ($1,500 MFS) and the capital loss
+    carryovers to 2027 figured as if line 6 were zero. Only the first test is applied (`Wave2FieldsW3b.java:89-112`; the advisory
+    FORM_6781_LINE6_LIMITED asks the filer to check). Proposed: cap line 6 at the pass-1 carryover via a ThreadLocal and rerun.
+95. **D26-8824-2 - a business section 1043 sale (Form 8824 Part IV) is printed on Form 4797 lines 5 / 17 instead of lines 2 / 11**
+    (deferred, display; tax right). i8824 (2026) p.7: line 35 "on Form 4797, line 11 ... 'From Form 8824, line 35'"; line 36 for
+    business property on Form 4797 line 2 or 11. Proposed: mark the 1043 entry and print line 2 / line 11 rows instead of lines 5 / 17.
+96. **D26-3921-3 - a same-year sale of part of the ISO shares; line 2i advisory** (deferred, AMT, rare). i6251 (2026 draft) p.4 - no
+    adjustment for the stock disposed of in the same year; the rest still counts. The "disqualifying disposition same year" box drops
+    the whole Form 3921 from line 2i; without it all of box 5 counts. Proposed: when a Capital gain/loss form picks the Form 3921 and
+    the exercise was this year, line 2i uses box 5 less the shares sold (`isoSharesSoldCount`), and the advisory names the box and pick.
+
 ---
 
 ## 2. Parked — waiting on the owner or something outside the app

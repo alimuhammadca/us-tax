@@ -31,14 +31,14 @@ that uses it).
 | 16 | 4a | mappings: 1099-r, 5498 | | | |
 | 17 | 4b | forms: 8606 | | | |
 | 18 | 4c | | | | |
-| 19 | 5a | mappings: rrb-1099-r | | | |
-| 20 | 5b | forms: 4972 | | | |
-| 21 | 5c | | | | |
-| 22 | 6a | mappings: ssa-1099, rrb-1099 | | | |
-| 23 | 6b | | | | |
-| 24 | 6c | | | | |
-| 25 | 6d | | | | |
-| 26 | 7a | forms: schedule-d, 8949, 4797, 6781, 8824, 6252, 4684; mappings: 1099-b, 1099-da, 1099-s, 2439, 3921, 3922, 1099-cap | | | |
+| 19 | 5a | mappings: rrb-1099-r | DONE (analysis + fixes) 2026-12-07 | be 624cb73d (MFS: other spouse's RRB-1099-R off lines 5a / 5b), be 2b2bfd87 (its box 10 Medicare premiums off Schedule A) | D26-rrb-1099-r-3 owner decision (Q79) |
+| 20 | 5b | forms: 4972 | DONE (analysis + fixes) 2026-12-07 | be 9b02c4da (survivor's age), be 6a677399 (box 9b + prior recovery), be cff4a12d (stream inputs), be fd94975b (Form 8960 line 3 code D), be 44bf4b5d / cf44e324 / cd152999 (Form 4972: line 5b removal, NUA election, Form 1116 worksheet, preview skips, header); ui 1813f90 (Form 4972 texts) | D26-5b-5 deferred (89), D26-4972-3 deferred (90); D26-5b-6 owner (Q78), D26-4972-7 owner (Q80) |
+| 21 | 5c |  | DONE (analysis + fixes) 2026-12-07 | none needed (no finding) | None |
+| 22 | 6a | mappings: ssa-1099, rrb-1099 | DONE (analysis + fixes) 2026-12-07 | be 2b8a6b9c (excess-repayment messages); ui 1813f90 (RRB-1099 box 2 placeholder) | D26-6a-1 owner (Q81) |
+| 23 | 6b |  | DONE (analysis + fixes) 2026-12-07 | - | D26-6b-1 owner (Q82) |
+| 24 | 6c |  | DONE (analysis + fixes) 2026-12-07 | be 2b8a6b9c (lump-sum not-beneficial message) | None |
+| 25 | 6d |  | DONE (analysis + fixes) 2026-12-07 | none needed (no finding) | None |
+| 26 | 7a | forms: schedule-d, 8949, 4797, 6781, 8824, 6252, 4684; mappings: 1099-b, 1099-da, 1099-s, 2439, 3921, 3922, 1099-cap | DONE (analysis + fixes) 2026-12-07 for the step 26b forms (4797, 6781, 8824, 6252, 4684, 1099-S, 3921, 3922) | be 90f8fe20 (unrecaptured 1250 worksheet lines 7-9), abba3606 (lookback oldest first), 45194739 (qualified disaster permanent; Section D year), 8f024d51 (State declared on Section A preview), 2dd91e70 / 77bd04f6 (ISO same-year sale; line 2k corrected basis), cb357bd5 (Form 8824 window from last transfer), ccf7d53d (Form 6252 line 12), 882a2e46 (Form 4797 line 10 skip, texts); ui 62fa7a3, 5c39326, 7aed0bd, c95109f, 1813f90 | Deferred items 91-96 (D26-4797-3, -4797-4, -6781-1, -6781-2, -8824-2, -3921-3); owner Q83-Q88 (D26-4797-5, -4797-6, -8824-4, -4684-4, -4684-6, -1099-s-1). Schedule D / 8949 / 1099-B part (step 26a) not in this fix round |
 | 27 | 7b | | | | |
 | 28 | 8 | forms: schedule-c, schedule-e, schedule-f, schedule-se, 4835, 8582, 6198, 172, 461, 982, 8853, 8889, 2555, 4562, 8829, 7206, 3903; mappings: 1099-g, 1099-k, 1099-nec, 1099-misc, 1099-c, 1099-a, 1099-ltc, 1099-sa, 1099-q, 1099-qa, 1099-ls, 1099-sb, 1099-ptr, w-2g, 1042-s, schedule-k1-1041, schedule-k1-1065, schedule-k1-1065-slot-map-correct, schedule-k1-1120s, 5498-sa, 5498-esa, 5498-qa | | | |
 | 29 | 9 | | | | |

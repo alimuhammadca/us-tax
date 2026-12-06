@@ -1,3 +1,37 @@
+## 2026-12-07T06:00
+2026 documentation rebuild, fixes for steps 19-26 (Form 1040 lines 5a-5c, 6a-6d and the line 7a feeder forms 4797, 6781, 8824, 6252,
+4684, 1099-S, 3921) from `lines_2026/_findings/step19-21_5abc.md`, `step22-25_6abcd.md`, `step26b_7a-forms.md`, each re-checked
+against the 2026 IRS text and the code first.
+- Fixed (backend 624cb73d): on a separate return the other spouse's Form RRB-1099-R was counted on this filer's lines 5a / 5b
+  (Pub. 17 - report only your own income); 2b2bfd87: its box 10 Medicare premiums no longer join this filer's Schedule A line 1.
+- Fixed (backend 9b02c4da): Simplified Method - a survivor (Form 1099-R code 4) keeps the typed retiree's age (i1040gi p.32).
+- Fixed (backend 6a677399): a Form 1099-R box 9b cost adds back the amounts recovered tax free in earlier years (i1099r p.17: box 9b
+  leaves them out); e2e sc_00193 Run C line 5b 43,200 -> 43,057.
+- Fixed (backend cff4a12d): an annuity stream's blank payment count comes from its starting date; a stream still missing its cost /
+  age / expected return blocks (PENSION_SIMPLIFIED_METHOD_INPUTS_MISSING_*) instead of being silently fully taxable.
+- Fixed (backend fd94975b): Form 8960 line 3 takes a code D Form 1099-R with box 2a blank (box 1, less box 5 with box 2b).
+- Fixed (backend 44bf4b5d): Form 4972 takes off line 5b what line 5b held for its Form 1099-R - box 1 when box 2a is blank - and the
+  NUA follows the Lump-sum distributions screen's election (Part II only keeps box 2a - box 3 + NUA line F); cf44e324: the Form 1116
+  lump-sum worksheet adds the other participants' Forms 4972; cd152999: the Form 4972 preview skips lines 13-16 from $70,000 and
+  26-28 when line 11 is zero, the taxpayer's copy names the recipient only.
+- Fixed (backend 90f8fe20): unrecaptured section 1250 gain = min(worksheet line 6, Form 4797 line 7) less the whole lookback
+  (Schedule D worksheet lines 7-9); stale e2e 10,000 -> 0. abba3606: the lookback balance uses the oldest loss first (i4797 example).
+- Fixed (backend 45194739, UI 62fa7a3): qualified disaster losses are no longer limited to the 2025 window (P.L. 119-108, i6251
+  2026 p.1); the Form 4684 Section D election is checked against the return year (it blocked every 2026 election). 8f024d51: the
+  Section A preview / Schedule D gain treat a State declared casualty as declared.
+- Fixed (backend 2dd91e70, 77bd04f6): ISO shares exercised and sold in the same year have no AMT basis; Form 6251 line 2k uses the
+  regular basis with the filer's Form 8949 column (g) correction.
+- Fixed (backend cb357bd5): Form 8824 related-party 2-year window from the last transfer; ccf7d53d: Form 6252 line 12 - section 1245
+  uses the Part III figure on both forms, real property's line 12 becomes the Form 4797 additional depreciation.
+- Text / display: 882a2e46 (Form 4797 preview line 10 only with prior losses, advisory line 28a, Form 6781 straddle year, State
+  declared texts), 2b8a6b9c (Social Security excess-repayment and lump-sum messages), UI 5c39326 / 7aed0bd / c95109f / 1813f90 (2026
+  Form 4797 line numbers in help, Form 1062 available, Form 4797 Part III wording, straddle and ISO help, Form 4972 (2026) / box 7a,
+  RRB-1099 box 2 placeholder).
+- Deferred: outstanding items 89-96 (D26-5b-5, D26-4972-3, D26-4797-3, D26-4797-4, D26-6781-1, D26-6781-2, D26-8824-2, D26-3921-3).
+- Owner questions: Q78-Q88 (PSO plan pick, RRB-1099-R inputs, Form 4972 NUA / MRD write-ins, Social Security repayment refigure
+  fields, hidden imported worksheet fields, Form 4797 line 27 and QOF, Form 8824 line 25a question, Form 4684 operator fields and
+  mixed-use State declared answer, MFS Form 1099-S share).
+
 ## 2026-12-07T00:30
 2026 documentation rebuild, step 13 (Form 1040 line 3a): lines_2026 / knowledge_2026 / flowcharts_2026 3a and mappings_2026 1099-div
 written from the 2026 IRS texts (Form 1040 and Form 4952 (2026) final; i1040gi, i8814, i8615, i6251, i1116, i8995, i8960 and the K-1

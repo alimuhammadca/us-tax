@@ -1,3 +1,11 @@
+## 2026-12-06T12:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47645007743 on 57ea4503 - revision ca-ustax-be--0000716 serving 100%
+  traffic, image ustax-be:57ea450; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47645009803 on 840cbf62 - live at https://www.taxbeans.com
+  (bundle main-O3XYWYED.js).
+- Prod Postgres pg-ustax-9u14g left running (the stop was not permitted in this session; owner to decide).
+
 ## 2026-12-06T11:00
 Full e2e regression after the visual-comparison fixes: 2730 passed, 2 failed, 1 flaky (get-started statement selection, passed on retry), 336 skipped (7.1 h).
 - Both failures were tests still expecting 2025 values; the code was right for 2026. Coverdell excess withdrawn "before June 1, 2027" (i5329 line 31) and the Schedule SE optional-method maximum of $7,560 (SE tax $1,156; the spec was renamed se-optional-method-max.spec.ts). Rerun: 5 passed. Backend 57ea4503.

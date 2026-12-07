@@ -1,3 +1,12 @@
+## 2026-12-07T22:45:00
+Deferred item 1F 97 (D26-sch-c-1), checked against the 2026 Schedule C instructions (p. 8: "figure the limit on your business interest
+expenses on Form 8990 before completing lines 16a, 16b, and 16c ... report the reduced interest"; p. 14: line 31 goes to Schedule SE line
+2): when Form 8990 limits business interest (or releases a carryforward), the return is now figured once more with the change shared
+over the businesses and farms by their own interest, so Schedule C line 16 / line 31, Schedule F, Schedule SE and the QBI deduction all
+use the reduced interest; Form 8990 line 1 still shows the full interest and Schedule 1 line 3 no longer gets a separate adjustment.
+Example: 50,000 of interest, 45,000 allowed -> Schedule C line 16 45,000, line 31 155,000, self-employment tax 21,901 (was 21,194).
+Full backend unit suite 5,014 passed. No screen or form layout change. Backend 8c649192.
+
 ## 2026-12-07T22:25:00
 Deferred item 1F 109 (D26-8615-2), checked against the 2026 Instructions for Form 8615 (p. 4 line 4 and p. 12 line 18 "Child files
 Form 2555"; p. 5 line 6 and p. 10 line 10 "Parent files Form 2555"): a child who excludes foreign earned income now has Form 8615 line 4

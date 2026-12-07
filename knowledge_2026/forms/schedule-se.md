@@ -20,8 +20,8 @@ All nine 2025 deviations (D-sch-se-1 ... D-sch-se-9) are fixed in the code. The 
 ($184,500; $7,560 / $8,186 / $11,340 / 72.189%; $108.28; 0.9235).
 
 **2026 findings (1):** D26-sch-se-1 text only - the Self-employment tax options help names the 2025 instructions and "a 2025
-agreement", and a javadoc still gives the $176,100 base (no computation effect). D26-sch-c-1 (the Form 8990 disallowance never reaches
-line 2) is recorded with Schedule C.
+agreement", and a javadoc still gives the $176,100 base (no computation effect). D26-sch-c-1 (the Form 8990 disallowance never reached
+line 2; fixed 8c649192) is recorded with Schedule C.
 
 ## 2. Where the user enters it
 
@@ -95,7 +95,7 @@ E2E: `schedule-c-se-tax.spec.ts`, `schedule-se-line8bc.spec.ts`, `se-clergy-nota
 | # | IRS rule (source) | What the app does | Result |
 |---|---|---|---|
 | 1 | One Schedule SE per person; combined tax on Schedule 2 line 4 (`i1040sse.pdf p. 2`) | Per person, summed | Match |
-| 2 | Line 2 = Schedule C line 31 + K-1 14A; statutory / notary out (`f1040sse.pdf p. 1`; `p. 5`) | As figured | **Status 2026-12-07: D26-sch-c-1: Deferred (outstanding 1F 97)** (was: Match (Form 8990 part: see D26-sch-c-1)) |
+| 2 | Line 2 = Schedule C line 31 + K-1 14A; statutory / notary out (`f1040sse.pdf p. 1`; `p. 5`) | As figured | **Status 2026-12-07: D26-sch-c-1: Fixed (8c649192)** (was: Match (Form 8990 part: see D26-sch-c-1)) |
 | 3 | Line 1a / 1b CRP with SS benefits; $434 test (`p. 3-4`) | Figured | Match |
 | 4 | 92.35%, $400 floor, church $108.28 / 5b under $100 (`f1040sse.pdf p. 1`; `p. 1`) | Figured, printed-line rounding | Match |
 | 5 | Line 7 $184,500; line 8a boxes 3 + 7 + RRTA tier 1; 8b / 8c (`f1040sse.pdf p. 1`) | `ReferenceData.java:41`, `ScheduleSeLine8a` | Match |

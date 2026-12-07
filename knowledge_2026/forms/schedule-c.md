@@ -24,7 +24,7 @@ personal items, 1099-MISC boxes 5 / 6, statutory and hobby auto-fill, section 17
 depreciation advisory, QJV participation, line labels). The 2026 law changes are in: mileage 72.5 / 76 cents (`MS/StandardMileage.java`),
 line 16b / 16c, section 179 $2,560,000 / $4,090,000, wagering 90%, de minimis and section 481(a) items (`MS/ScheduleCElections.java`).
 
-**2026 findings (3):** D26-sch-c-1 the Form 8990 section 163(j) disallowance is added to Schedule 1 line 3 only - the attached
+**2026 findings (3):** D26-sch-c-1 (fixed 8c649192, `Form8990ScheduleC`) the Form 8990 section 163(j) disallowance was added to Schedule 1 line 3 only - the attached
 Schedule C lines 16a-16c / 31, Schedule SE and QBI keep the full interest (wrong tax amount, rare: only filers that are not small
 business taxpayers); D26-sch-c-2 Form 8990 line 1 leaves out Schedule C line 16b vehicle loan interest (wrong tax amount, rare);
 D26-sch-c-3 the screen and help still say $600 for Forms 1099 and call "Other interest" line 16b (text only).
@@ -167,7 +167,7 @@ with a Schedule C business (D26-sch-c-1 / -2).
 | 5 | New line 16b business share of vehicle loan interest; 16c other (`f1040sc.pdf p. 1`; `p. 8`) | Computed 16b; typed 16c; form boxes placed | Match |
 | 6 | Line 24b 50% / 80% / 100%; no employer eating-facility / convenience meals after 2025 (`p. 9-10`) | Rates and fully deductible part; help tells the user to leave the 0% meals out | Match |
 | 7 | Line 27a 179D only for construction begun before July 1, 2026 (`p. 10`) | Typed amount (Form 7205 not checked here) | Match (user figure) |
-| 8 | Form 8990 limit figured first; reduced interest on lines 16a-16c, so line 31 and Schedule SE line 2 reflect it (`p. 7-8`, `p. 14`) | Adjustment only on Schedule 1 line 3; Schedule C copy, Schedule SE and QBI keep the full interest (`MS/Schedule1Computations.java:392-394`; SE at `TRCS:5013` before Form 8990 at `TRCS:5402`) | **Status 2026-12-07: D26-sch-c-1: Deferred (outstanding 1F 97)** (was: Deviation D26-sch-c-1 - fix pending) |
+| 8 | Form 8990 limit figured first; reduced interest on lines 16a-16c, so line 31 and Schedule SE line 2 reflect it (`p. 7-8`, `p. 14`) | The return is figured once more with the adjustment on the businesses' / farms' interest (`Form8990ScheduleC`); Schedule 1 line 3 keeps only a residual | **Status 2026-12-07: D26-sch-c-1: Fixed (8c649192)** (was: Deviation D26-sch-c-1 - fix pending) |
 | 9 | All business interest of the trade, including line 16b, is Form 8990 line 1 business interest (`p. 7-8`) | `deriveBusinessInterest8990` reads `vehicleLoanInterest`, which Schedule C rows don't have (`TRCS:9483-9491`) | **Status 2026-12-07: D26-sch-c-2: Fixed be e5286d57** (was: Deviation D26-sch-c-2 - fix pending) |
 | 10 | Line I: 2026 threshold $2,000, Forms 1099-NEC for $2,000 or more (`p. 1, p. 5, p. 7`); 16a without Form 1098 -> 16c (`p. 8`) | Screen: "for example $600 or more" (`BIZ-UI:118`); help "$600" (`BIZ-HELP:103`, `:153`), "Without a Form 1098, use line 16b" and "Other interest" labelled 16b (`BIZ-HELP:163-164`) | **Status 2026-12-07: D26-sch-c-3: Fixed ui 54437d7, be 1563c2db (e2e)** (was: Deviation D26-sch-c-3 - fix pending (text only)) |
 | 11 | Line 30 after section 179; simplified method (`p. 10-14`) | Pub. 946 order; worksheet | Match (see `forms/8829.md`) |

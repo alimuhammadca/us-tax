@@ -463,7 +463,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     adjustment for the stock disposed of in the same year; the rest still counts. The "disqualifying disposition same year" box drops
     the whole Form 3921 from line 2i; without it all of box 5 counts. Proposed: when a Capital gain/loss form picks the Form 3921 and
     the exercise was this year, line 2i uses box 5 less the shares sold (`isoSharesSoldCount`), and the advisory names the box and pick.
-97. **D26-sch-c-1 - the Form 8990 section 163(j) disallowance reaches Schedule 1 line 3 only** (deferred, wrong amount, rare: a Schedule C
+97. **DONE 8c649192 / no UI change - D26-sch-c-1 - the Form 8990 section 163(j) disallowance reaches Schedule 1 line 3 only** (deferred, wrong amount, rare: a Schedule C
     filer that is not a small business taxpayer). i1040sc (2026) p.8: "figure the limit ... on Form 8990 before completing lines 16a,
     16b, and 16c ... report the reduced interest"; p.14 line 31 also to Schedule SE line 2. The adjustment (`Schedule1Computations`
     `form8990InterestIncomeAdjustment`) is added after Schedule SE, QBI and the attached Schedule C. Proposed: share it to the

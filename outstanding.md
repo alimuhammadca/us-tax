@@ -407,25 +407,25 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     of qualified production property"; i4562 (2025) p.8 - ceasing QPP use within 10 years recaptures "the entire allowance as ordinary
     income". The box is left blank and the allowance is not recaptured. Rare. Proposed: once the instructions are published, a "change in
     use of qualified production property" answer and the allowance amount on Business property sales, figuring lines 27 / 27a / 27b.
-84. **D26-4797-6 - a qualified opportunity fund (QOF) deferral of a section 1231 gain is not supported** (owner decision: a new field).
+84. **DONE 04ab5d9b / 0958c28 - D26-4797-6 - a qualified opportunity fund (QOF) deferral of a section 1231 gain is not supported** (owner decision: a new field).
     i4797 (2025) p.4: "A taxpayer may elect to temporarily defer a qualified section 1231 gain ... on Form 4797, line 2 ... 'QOF investment
     to defer gain' ... as a (loss) in column (g)" (Form 8997). Business property sales has no QOF input. Low. Proposed: a per-sale QOF
     amount capped at the section 1231 part, giving a line 2 row and a Form 8997 row (as `Form8824Qof` does).
-85. **D26-8824-4 - Form 8824 lines 25a-25c are blank when investment property is traded for a rental building** (owner decision: a
+85. **DONE 527f654f / 3fe973c - D26-8824-4 - Form 8824 lines 25a-25c are blank when investment property is traded for a rental building** (owner decision: a
     yes/no question). f8824 (2026) p.2 Note: "Complete lines 25a, 25b, and 25c if property received in the exchange is like-kind section
     1250, 1245 ... property"; i8824 p.6. The app fills line 25a only when the property given up was business use. Display only this year.
     Proposed: "Will the property received be depreciated (a rental or business building)?" (default: the given-up property's use).
-86. **D26-4684-4 - the fraudulent-scheme operator's name, TIN and address are not asked or printed** (owner decision: new fields).
+86. **DONE 6c837d7c / af17f6f - D26-4684-4 - the fraudulent-scheme operator's name, TIN and address are not asked or printed** (owner decision: new fields).
     i4684 (2025) p.10, line 19: "you must enter the name, taxpayer identification number (if known), and address (if known) of the
     individual or entity that conducted the fraudulent arrangement"; f4684 (2026) p.3 Section C Part II. No inputs exist; the
     `sectionc_part2_*` fields are never filled. Proposed: operator name / TIN / address (and Section C Part II's prior-return list) on the
     Theft from an investment questions (Liquibase), printed on Section B line 19 / Section C Part II.
-87. **D26-4684-6 - the personal part of a mixed-use business casualty has no "State declared disaster" answer** (owner decision: a new
+87. **DONE 390091dd / eb2e28f - D26-4684-6 - the personal part of a mixed-use business casualty has no "State declared disaster" answer** (owner decision: a new
     yes/no). f4684 (2026) p.1: personal casualty losses are deductible only for a "federally declared or State declared disaster"; i4684
     p.7 (personal part in Section A). `MixedUseSplit` treats the personal part as a disaster only with a FEMA number. Low (workaround: enter
     the personal part on the deductions screen). Proposed: "State declared disaster?" on a partly personal Business casualties row, copied
     to `casualtyEventIsStateDeclaredDisaster`.
-88. **D26-1099-s-1 - separate returns: a jointly owned sale reported on one spouse's Form 1099-S** (owner decision: a new field).
+88. **DONE e4be6ae2 / 7d32c22 - D26-1099-s-1 - separate returns: a jointly owned sale reported on one spouse's Form 1099-S** (owner decision: a new field).
     i1099s (2026) p.3: "If the transferors were spouses who held the property as joint tenants ... treat them as a single transferor.
     Only one Form 1099-S showing either spouse as the transferor is required." On MFS the other spouse's 1099-S is dropped, so this
     spouse's row is held back (`PROPERTY_SALE_WITHOUT_1099S_PROCEEDS`), while the named spouse reports 100% of box 2a. Proposed: "Your
@@ -604,15 +604,15 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q83 (line 7a, item 83).** **ANSWERED 2026-12-07: YES - build once the 2026 Form 4797 instructions are published.** 2026 Form 4797 line 27 (change in use of qualified production property) is not supported. **When the
   2026 Form 4797 instructions are published, add that answer (and the allowance amount) to Business property sales so line 27 and its
   recapture are figured?**
-- **Q84 (line 7a, item 84).** **ANSWERED 2026-12-07: YES - per-sale QOF amount.** A section 1231 gain cannot be deferred by a qualified opportunity fund investment. **Add a QOF
+- **Q84 (line 7a, item 84).** **DONE 04ab5d9b / 0958c28 - ANSWERED 2026-12-07: YES - per-sale QOF amount.** A section 1231 gain cannot be deferred by a qualified opportunity fund investment. **Add a QOF
   investment amount to each Business property sale (Form 4797 line 2 "QOF investment to defer gain", Form 8997)?**
-- **Q85 (line 7a, item 85).** **ANSWERED 2026-12-07: YES - add the yes/no.** Form 8824 lines 25a-25c stay blank when investment property is traded for a rental building. **Add the
+- **Q85 (line 7a, item 85).** **DONE 527f654f / 3fe973c - ANSWERED 2026-12-07: YES - add the yes/no.** Form 8824 lines 25a-25c stay blank when investment property is traded for a rental building. **Add the
   yes/no "Will the property received be depreciated (a rental or business building)?" to the Like-kind exchanges screen?**
-- **Q86 (line 7a, item 86).** **ANSWERED 2026-12-07: YES - add operator name / TIN / address and the prior-return list.** The operator of a fraudulent investment scheme (name, TIN, address) is not asked or printed on Form
+- **Q86 (line 7a, item 86).** **DONE 6c837d7c / af17f6f - ANSWERED 2026-12-07: YES - add operator name / TIN / address and the prior-return list.** The operator of a fraudulent investment scheme (name, TIN, address) is not asked or printed on Form
   4684. **Add those fields (and Section C Part II's prior-return list) to the Theft from an investment questions?**
-- **Q87 (line 7a, item 87).** **ANSWERED 2026-12-07: YES - add State declared disaster yes/no.** The personal part of a partly personal business casualty counts as a disaster loss only with a FEMA
+- **Q87 (line 7a, item 87).** **DONE 390091dd / eb2e28f - ANSWERED 2026-12-07: YES - add State declared disaster yes/no.** The personal part of a partly personal business casualty counts as a disaster loss only with a FEMA
   number. **Add a "State declared disaster?" yes/no to such a Business casualties and thefts row?**
-- **Q88 (line 7a, item 88).** **ANSWERED 2026-12-07: YES - add Your share of this sale (%).** On separate returns, a jointly owned property sold on one Form 1099-S naming one spouse leaves the other
+- **Q88 (line 7a, item 88).** **DONE e4be6ae2 / 7d32c22 - ANSWERED 2026-12-07: YES - add Your share of this sale (%).** On separate returns, a jointly owned property sold on one Form 1099-S naming one spouse leaves the other
   spouse's share unreported. **Add a "your share of this sale (%)" field to the Home and land sales (Form 1099-S) rows?**
 
 #### 2A-2. More owner questions from the parallel analyses (2026-12-07)
@@ -678,6 +678,13 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   to Refund and amount owed, so the January 15 installment carries no penalty when Yes? [step38_34-38.md]
 - **Q-D26-2210-5 (line 38, Form 2210 Schedule AI).** Add per-period itemized deductions and per-period net self-employment earnings
   (periods ending March 31, May 31 and August 31, 2026) so the annualized method is figured exactly? [step38_34-38.md]
+- **Q-D26-4797-qof-1 (line 7a, Form 4797 / Form 8949; found building Q84).** A business-property owner who invests part of a sale's
+  section 1231 gain in a qualified opportunity fund now gets the Form 4797 line 2 "QOF investment to Form 8949" (loss) row, but the
+  election itself is two Form 8949 Part II rows the Instructions for Form 8949 require ("QOF INVESTMENT FROM FORM 4797", code O,
+  +amount; and the fund's EIN, the date invested, code Z, -amount) - today an advisory tells the filer to type them on Capital
+  gain/loss. Example: land gain 100,000, 30,000 invested -> line 2 (30,000) is printed; the two 30,000 Form 8949 rows are not. **Add
+  "Fund's EIN" and "Date invested" to that Business property sales part so the two Form 8949 rows are made for you?** (Changes:
+  Business property sales screen, Form 8949 preview; no tax amount changes - the two rows net to zero.)
 
 ### 2B. Other parked items
 

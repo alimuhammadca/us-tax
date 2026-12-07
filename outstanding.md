@@ -293,7 +293,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     1-13 at 6.2% + 1.45% (Schedule 2 line 16a). Line 1c is right. The RRTA amount on the row also feeds Form 4137 line 8, so the row
     alone does not say the tips themselves were railroad work. Proposed: per row "These tips are from railroad (RRTA) work" - Yes keeps
     the tips on line 1c, leaves them off Form 4137 and gives an advisory to report them to the employer. Rare.
-67. **D26-1c-4 - Form 4137 preview: no continuation statement for more than five employers** (owner decision: preview structure).
+67. **DONE d4a0d74d / 5948cfe - D26-1c-4 - Form 4137 preview: no continuation statement for more than five employers** (owner decision: preview structure).
     f4137 (2026) p.2, line 1: "If you had more than five employers in 2026, attach a statement that contains all of the information
     ... or complete and attach line 1 of additional Form(s) 4137." Lines 2-13 include every row (right); the preview
     (form-tax-return-4137.base.ts) prints rows A-E only and offers no statement. Proposed: a continuation page listing rows F onward
@@ -572,7 +572,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q66 (line 1c, item 66).** **DONE 9e3e1fc8 / b2895c1 - ANSWERED 2026-12-07: YES - build it (user input screen only).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
   a per-row Tips-screen answer "These tips are from railroad (RRTA) work" - Yes keeps them on line 1c, off Form 4137, with an
   advisory to report them to the employer?**
-- **Q67 (line 1c, item 67).** **ANSWERED 2026-12-07: YES - add the continuation page to the Form 4137 preview and PDF, with unit tests proving it works.** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
+- **Q67 (line 1c, item 67).** **DONE d4a0d74d / 5948cfe - ANSWERED 2026-12-07: YES - add the continuation page to the Form 4137 preview and PDF, with unit tests proving it works.** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
   the Form 4137 preview and its PDF?**
 - **Q68 (line 1d, item 68).** **DONE 344fb0e0 / a34ca10 - ANSWERED 2026-12-07: YES - one joint-return question on the Medicaid waiver screen.** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
   spouse, not per home. **On a joint return where both spouses report qualified payments, ask once for the total number of

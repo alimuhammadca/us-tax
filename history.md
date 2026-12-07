@@ -1,3 +1,12 @@
+## 2026-12-07T22:30:00
+Deployed latest code to production (Azure) - owner-answered decision batches 7-9. Full backend unit suite before it: 5,001 passed, 0 failed.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47915273559 on 445af25e - revision ca-ustax-be--0000721 serving
+  100% traffic, image ustax-be:445af25; /q/health/ready UP (migrations through V690 applied). (Earlier the same day, run 47899586659
+  on 18697130 deployed batch 8.)
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47915121015 on db45e46 - live at https://www.taxbeans.com
+  (bundle main-46FGR25T.js). Run 47900343440 (f17e75a) stuck queued in the GitHub Actions outage; cancel refused (409), superseded.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped), as the owner asked.
+
 ## 2026-12-08T01:25:00
 Owner answer Q-D26-982-biz: a canceled debt (Form 1099-C) ticked to a business or farm on Business income / Farm income now still goes through the Form 982 exclusion questions on Other incomes (insolvency, qualified farm debt, qualified real property business debt). The exclusions are figured once over all the canceled debt; the part excluded from a business or farm debt comes off Schedule C line 6 / Schedule F line 8 instead of line 8c, and Form 982 shows the whole exclusion. Qualified farm debt is taken from farm debt first, qualified real property business debt from business debt first, the main-home exclusion only from line 8c, and insolvency / bankruptcy share pro rata. Example: business debt 5,000, insolvent by 3,000 - Schedule C line 6 2,000, Form 982 line 2 3,000 (was 5,000 taxed, no Form 982). No new fields (be 535ab48b). Tests: OwnerAnswersD26Batch5Test, Form 982 tests, TaxReturnComputeServiceTest (1,160 passed); e2e owner-answers-d26-batch5.spec.ts.
 

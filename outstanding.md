@@ -444,7 +444,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     for 24 months or more from acquisition date", other livestock 12 months. `Form4797SalesCompute` stores "INHERITED" and drops the
     date the screen asks; `Wave2FieldsW4.livestockLongTerm` returns long for inherited. Proposed: keep the date for inherited
     `cattle_horses` / `livestock_other` in an internal key and use it for the holding period; column (b) stays "INHERITED".
-92. **D26-4797-4 - Form 4797 line 20a (loss from income-producing property to Schedule A line 17d) is not figured** (deferred, rare).
+92. **DONE 4e68a41a / no UI change - D26-4797-4 - Form 4797 line 20a (loss from income-producing property to Schedule A line 17d) is not figured** (deferred, rare).
     i4797 (2025) p.9 (2026 line 20a): with a casualty gain on line 3, a loss on line 12 and a Form 4684 line 35 column (b)(ii) loss,
     the smaller goes to Schedule A. The app's line 20b = line 19 and the whole loss goes to Schedule 1 line 4. Proposed: line 20a =
     min(|line 8|, Form 4684 (b)(ii) loss) moved to Schedule A line 17d; line 20b = line 19 - line 20a.

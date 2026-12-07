@@ -1,3 +1,11 @@
+## 2026-12-08T00:55:00
+Deferred item 1F 92 (D26-4797-4), checked against the 2026 Form 4797 (draft, lines 20a / 20b) and its instructions (2025, the latest
+edition, p. 9): when a business casualty / theft netting includes a loss on income-producing (investment) property and the year's
+section 1231 total on Form 4797 is a loss, the smaller of that loss and the investment-property loss now moves from Schedule 1 line 4 to
+Schedule A (line 17d) - Form 4797 line 20a is filled and line 20b is line 19 without it. Example: a 40,000 investment theft inside a
+4,000 net casualty gain and a 40,000 loss on a machine sale -> line 12 (36,000), line 20a (36,000) to Schedule A, Schedule 1 line 4
+16,000 (was (20,000)). No screen or form layout change (the existing line 20a box is filled). Backend 4e68a41a.
+
 ## 2026-12-08T00:35:00
 Deferred item 1F 91 (D26-4797-3), checked against the Form 4797 instructions (2025, the latest edition, p. 6: cattle and horses used
 for draft, breeding, dairy or sport are section 1231 property only when "held for 24 months or more from acquisition date", other

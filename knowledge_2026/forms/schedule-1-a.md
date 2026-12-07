@@ -118,8 +118,8 @@ E2E: `line13b-additional-deductions.spec.ts`, `additional-deductions-screen.spec
 | 12 | Column (ii) interest deducted elsewhere off (p. 111) | Schedule C / E / F share off (B68, V640) | Match |
 | 13 | $10,000; $200 per $1,000 or part over $100k / $200k (lines 30-36) | CEILING buckets | Match |
 | 14 | Born before January 2, 1962; death before 65 out; $6,000 - 6% (lines 37-43; pp. 111-112) | `isBornBeforeAge65Cutoff` (TAX_YEAR - 64), `age65AtDeath` | Match |
-| 15 | VIN, columns (ii) / (iii) and the Yes / No boxes on the return (pp. 109, 111) | Preview leaves line 28 blank | **Deviation D26-sch-1a-1 - deferred (outstanding 107)** |
-| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Blank on the preview | **Deviation D26-sch-1a-2 - deferred (outstanding 108)** |
+| 15 | VIN, columns (ii) / (iii) and the Yes / No boxes on the return (pp. 109, 111) | `line28Vehicles` (VIN, (ii), (iii), Yes / Yes per counted vehicle; note over two) | **Deviation D26-sch-1a-1 - Fixed 2026-12-07 (be ed9b99da, ui de81595; V652)** |
+| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Rows 16a-16e / 18a-18e filled (`Schedule1AOvertimeRows`, reconciled to lines 17 / 19; line 18 (i) / (ii) blank); rows 6a-6e still blank | **Deviation D26-sch-1a-2 - partly fixed 2026-12-07 (be a1461e83, ui 898c2f1; V653); line 6 rows and Form 8919 firm overtime on line 16 deferred (outstanding 1F 108)** |
 | 17 | Line 44 -> Form 1040 line 13a | `additionalDeductions` -> printed 13a box | Match |
 
 ## 9. Limits and out of scope

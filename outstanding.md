@@ -496,17 +496,17 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 105. **D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**
     (deferred, low). Form 8958 instructions (Rev. November 2023) p.3 - the IRA deduction is figured without community property laws. The
     W-2 part was fixed (be 8dd3a8f0); `nonW2Compensation` still reads the split per-person Form 8919 / tips / household amounts.
-106. **D26-8995-1 - Form 8995 preview line 1 (each business: name, TIN, QBI) is blank** (deferred, display). f8995 (2026) line 1 rows
+106. **DONE 2026-12-07 (be f7ffc81c, ui 0485795; V651)** ~~D26-8995-1 - Form 8995 preview line 1 (each business: name, TIN, QBI) is blank~~ (deferred, display). Left: a Schedule C without an EIN leaves 1(b) blank (i8995 p. 4 says enter your SSN). f8995 (2026) line 1 rows
     1i-1v, line 2 = their sum; i8995 (2026) p.4 (more than five: attach a statement). The rows exist in compute (`mergedActivities` in
     `computeLine13a`, label "name|TIN"). Proposed: a `line1Rows` list on `Form8995` persisted as JSON on `out_form_8995` (Liquibase,
     V644 pattern; needs a backend restart, so not done in the fix step), a remainder row for typed QBI, an advisory over five rows,
     and the preview filling `line1_row1..5`.
-107. **D26-sch-1a-1 - Schedule 1-A line 28 (VIN, columns (ii) / (iii), original-use and final-assembly boxes) is blank on the preview**
+107. **DONE 2026-12-07 (be ed9b99da, ui de81595; V652)** ~~D26-sch-1a-1 - Schedule 1-A line 28 (VIN, columns (ii) / (iii), original-use and final-assembly boxes) is blank on the preview~~
     (deferred, display; the VIN is required on the return). i1040gi (2026) pp. 109, 111; f1040s1a (2026) p.3 lines 28a / 28b. The
     vehicles are entered (`carLoanVehicles`). Proposed: a `line28Vehicles` list built in `Schedule1AComputations` (VIN; (ii) interest
     deducted on Schedule C / E / F; (iii) the rest after the refinance share; the two answers), JSON column on `out_schedule_1a`, preview
     rows 28a / 28b, advisory over two vehicles; line 29 = sum of (iii).
-108. **D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview** (deferred, display; lines 7 / 17 / 19
+108. **PART DONE 2026-12-07 (be a1461e83, ui 898c2f1; V653): rows 16a-16e / 18a-18e filled (line 18 columns (i) / (ii) blank - a Form 1099 isn't tied to a business). STILL OPEN: rows 6a-6e (business tips, 13 columns: the BusinessTipsLimit / Schedule1ATradeTipsLimit paths - typed limit, tips with no business named, sole-business fallback - don't break the amount down per business, and the business name / EIN aren't carried there; needs a per-business record in BusinessTipsLimit.trade plus a JSON column) and a Form 8919 firm's 1099 overtime moved from line 18 to line 16 (i1040gi 2026 p. 109 TIP; display only, lines 17 + 19 unchanged).** D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview (deferred, display; lines 7 / 17 / 19
     right). f1040s1a (2026) pp. 1-2; i1040gi (2026) pp. 107-109. Proposed: per-business / per-W-2 / per-1099 row lists (JSON columns,
     V644 pattern) from `BusinessTipsLimit` and `Schedule1AStatementCodes.withStatementOvertime`; Form 8919 firm overtime on line 16.
 109. **D26-8615-2 - Form 8615 together with Form 2555 (child or parent) is not applied** (deferred, rare). i8615 (2026) p. 4 line 4
@@ -520,12 +520,12 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     Schedule 2 line 1z). `computeLine17` tests `line16 + 8962 line 27 - Form 4972` before Form 1116 runs and never re-tests. Proposed:
     keep the "tentative minimum tax without lines 2c-3" on the stub and re-test in `correctLine17ForFtc` / `AmtLine10Schedule2.apply`
     with the final line 10, dropping the stub when no other trigger holds.
-111. **D26-16-1 (rest) - Form 1040 line 16 box 3 amounts for 962 / 1291TAX / Form 8978 / 965INC are not persisted** (deferred, display;
+111. **DONE 2026-12-07 (be e212580d; V649)** ~~D26-16-1 (rest) - Form 1040 line 16 box 3 amounts for 962 / 1291TAX / Form 8978 / 965INC are not persisted~~ (deferred, display;
     needs migration + backend restart). i1040gi (2026) p. 39 ("enter the amount and '962'" etc.). The UI now prints "<code> <amount>"
     (ui 71d5506), but only `ecrBox3Tax` has a column on `out_form_1040`; `section962Box3Tax`, `form8621Box3Tax`, `form8978Box3Tax`,
     `section965iBox3Tax` are on the compute response only, so a reloaded return shows those codes without the amount. Proposed: four
     columns on `out_form_1040` (Liquibase V###, `Form1040OutputMapper` write / read).
-112. **D26-27abc-2 - Form 1040 line 27c is checked on every return without an EIC** (deferred, display; needs migration + backend restart).
+112. **DONE 2026-12-07 (be a689bf78, ui fc6f521; V650 - EicLine27c, payments.eicLine27cChecked)** ~~D26-27abc-2 - Form 1040 line 27c is checked on every return without an EIC~~ (deferred, display; needs migration + backend restart).
     i1040gi (2026) p. 47, Line 27c: "Check the box ... if you do not want to claim the earned income credit or if you have been
     instructed to check the box in the instructions for line 27a" - the instruction is given only at Step 1 Q2 (no valid SSN, p. 44),
     Nonresident aliens (p. 48), Step 3 Q6 / Step 4 Q5 (could be a qualifying child of another person, pp. 45-46), Step 4 Q3 (main home

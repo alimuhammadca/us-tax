@@ -1,3 +1,17 @@
+## 2026-12-08T00:30
+2026 documentation rebuild, the deferred items that needed new output columns (outstanding.md 1F 106-112), each re-checked against the
+2026 IRS text; Liquibase V649-V653, applied with a full dev-backend restart.
+- Form 1040 line 16 box 3: the 962 / 1291TAX / Form 8978 / 965INC amounts are kept with the return (V649), so a reopened return prints
+  "<code> <amount>" (be e212580d).
+- Form 1040 line 27c: checked only where the line 27a instructions say "Check the box on line 27c" (no SSN valid for work, nonresident
+  alien, qualifying child of another person, main home outside the U.S., Worksheet A line 2 / Worksheet B lines 4b, 5, 7), walked in the
+  flowchart's order; no longer on every return without an EIC (V650; be a689bf78, ui fc6f521).
+- Form 8995 line 1 rows: name, TIN and QBI per business or aggregation, adding up to line 2; a note over five (V651; be f7ffc81c,
+  ui 0485795).
+- Schedule 1-A line 28: each vehicle's VIN, column (ii) / (iii) and the Yes boxes; a note over two (V652; be ed9b99da, ui de81595).
+- Schedule 1-A rows 16a-16e (W-2 code TT) and 18a-18e (Form 1099 overtime), reconciled to lines 17 / 19 (V653; be a1461e83, ui 898c2f1).
+- Still open (outstanding 1F 108): Schedule 1-A rows 6a-6e (business tips) and a Form 8919 firm's overtime on line 16.
+
 ## 2026-12-07T23:59
 2026 documentation rebuild, fixes for steps 37-38 (Form 1040 lines 25a-38: payments, refundable credits, refund, amount owed, estimated
 tax penalty) from `lines_2026/_findings/step37_25-33.md` and `step38_34-38.md`, each re-checked against the 2026 IRS text first.

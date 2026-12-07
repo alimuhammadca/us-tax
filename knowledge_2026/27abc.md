@@ -8,7 +8,7 @@ Tax year 2026. IRS rules: `C:/us-tax/lines_2026/27abc.md`. Picture: `C:/us-tax/f
 
 Supported: Steps 1-6 (the "credit figured by the IRS" choice is not offered), Worksheets A and B through the 2026 EIC Table parameters,
 Schedule EIC, Form 8862 gates and bans, line 27b (clergy) and line 27c. The 2026 amounts are in the code. **Deviations: D26-27abc-1** (ban
-years counted from a fixed 2025 - also CTC / ACTC / AOTC), **D26-27abc-2** (line 27c checked on every return without an EIC),
+years counted from a fixed 2025 - also CTC / ACTC / AOTC), **D26-27abc-2** (fixed 2026-12-07, be a689bf78 / V650 - was: line 27c checked on every return without an EIC),
 **D26-27abc-3** (text: a 2026 constant named `_2025`, code comments citing the 2025 instructions).
 
 ## 2. Where the user enters it
@@ -84,7 +84,7 @@ pension), `mfs-eic-blocked.spec.ts`, `dependent-own-eic-ineligible.spec.ts`, `op
 | Childless age: born after 12/31/1961 and before 1/2/2002 (`p. 45`) | `meetsChildlessEicAgeTest` with `computeYear()` | Match |
 | Step 5 line 1 = line 1z; Medicaid waiver; combat pay; Worksheet B SE (`p. 46, 51`) | As described | Match |
 | Clergy box 27b (`p. 47`) | `ClergyLine27b` | Match |
-| Line 27c: "do not want to claim ... or ... instructed" - instructed only at Step 1 Q2, nonresident alien, Step 3 Q6, Step 4 Q3 / Q5, Worksheet A line 2 = 0, Worksheet B line 4b / Part 4 line 5 / line 7 (`p. 44-52`) | Checked whenever 27a is blank - also AGI or earned income over the limit, Form 2555, investment income, MFS without the exception, childless HOH / age / dependent, Form 8862 not filed | **Deviation D26-27abc-2 - deferred (outstanding 1F 112: needs an output column, migration + backend restart)** (form display) |
+| Line 27c: "do not want to claim ... or ... instructed" - instructed only at Step 1 Q2, nonresident alien, Step 3 Q6, Step 4 Q3 / Q5, Worksheet A line 2 = 0, Worksheet B line 4b / Part 4 line 5 / line 7 (`p. 44-52`) | Checked whenever 27a is blank - also AGI or earned income over the limit, Form 2555, investment income, MFS without the exception, childless HOH / age / dependent, Form 8862 not filed | **Deviation D26-27abc-2 - Fixed 2026-12-07 (be a689bf78, ui fc6f521; V650)**: `EicLine27c` walks the flowchart in its order and sets `payments.eicLine27cChecked` only at the instructed stops; the preview prints it (old saved returns: no line 27a) (form display) |
 | Ban: 2 / 10 years from the final determination; i8862 example: December 2025 determination bars 2025 and 2026 (`i8862.pdf p. 1-2`) | Counts `detYear .. detYear + n - 1` but compares with a fixed **2025** (`TRCS:45583`; shared `priorDisallowanceOutcome` `TRCS:11452` for CTC / ACTC / AOTC and `Form8862Facts.needed`) - a 2024 determination still bars 2026 | **Deviation D26-27abc-1 - Fixed 2026-12-07 with D26-19-4 (be e4bd94e4; ui 4692c97)**: the 2026 i8862 example (the 2025 claim, denied December 2026, bars 2026 and 2027) counts the ban from the tax year of the claim - the year the screens ask for - so it is Y + 1 ... Y + N, now tested against `ReferenceData.computeYear()`; the EIC calls the shared `priorDisallowanceOutcome` |
 | Schedule EIC line 3 "born after 2007" (`f1040sei.pdf`) | "after 2006" | D26-sch-eic-1 - Fixed 2026-12-07 (be 481511f3), see `forms/schedule-eic.md` |
 | Schedule 3-A for an EIC claim (`p. 44`) | Line 27a enters `Schedule3AFederalPublicBenefit` | see `32abc.md` |

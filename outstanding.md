@@ -380,7 +380,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     income." The app subtracts min(premiums, $3,000) from the person's total taxable pension; the plan answer is a yes/no with no link to
     a Form 1099-R, so an insurance annuity's taxable amount can absorb the exclusion when the city plan's own taxable part is smaller.
     Rare. Proposed: "which Form 1099-R is the PSO plan's distribution" pick; the exclusion is capped at that distribution's taxable amount.
-79. **D26-rrb-1099-r-3 - four Form RRB-1099-R inputs are not saved** (owner decision: four new columns). The RRB-1099-R prints the
+79. **DONE 88d1c56f - D26-rrb-1099-r-3 - four Form RRB-1099-R inputs are not saved** (owner decision: four new columns). The RRB-1099-R prints the
     payer's identifying number, the recipient's name and address, box 10 rate of tax and box 11 country; the screen shows inputs for
     them (`form-rrb-1099-r.component.ts` payer_id, recipient_address, box10_rate, box11_country) but `se_rrb_1099_r` has no columns and
     `FormRrb1099RMapper` drops them, so they are lost on save and `PersonNameMatch` never matches the recipient name. Proposed: add the
@@ -591,7 +591,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q78 (line 5b, item 78).** **DONE 6d59e1c4 / bce0c0a - ANSWERED 2026-12-07: YES - add the "which Form 1099-R is the PSO plan" pick.** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
   "which Form 1099-R is the PSO plan's distribution" to the PSO part of the pension screen, so the exclusion is limited to that
   distribution's taxable amount?**
-- **Q79 (line 5a, item 79).** **ANSWERED 2026-12-07: A - add the four columns so they save.** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
+- **Q79 (line 5a, item 79).** **DONE 88d1c56f / - (no UI change) - ANSWERED 2026-12-07: A - add the four columns so they save.** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
   rate of tax, box 11 country) are dropped on save. **Add four columns to save them (or remove the four inputs from the screen)?**
 - **Q80 (line 5b, item 80).** **DONE 30d295da / 8ca4034 - ANSWERED 2026-12-07: YES - print NUA / MRD on the Form 4972 preview and PDF.** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
   fields and preview text overlays)?**

@@ -1,3 +1,12 @@
+## 2026-12-07T21:00:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows) - the 25 owner-answered decision items
+(Q63-Q88 and the 2A-2 items, incl. the new Forms 5074 / 8689). Full backend unit suite before it: 4,952 passed, 0 failed.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47874191374 on 7cb3acf6 - revision ca-ustax-be--0000719 serving
+  100% traffic, image ustax-be:7cb3acf; /q/health/ready UP (migrations V654-V674 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47877203214 on b3fee1a - live at https://www.taxbeans.com
+  (bundle main-462TW2GM.js).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped), as the owner asked.
+
 ## 2026-12-07T18:40:00
 Owner answer Q64 (D26-1a-2): income tax withheld on Forms W-2GU / W-2VI / W-2AS is now credited. Guam (and CNMI) tax: Form 5074 (Allocation of Individual Income Tax to Guam or the CNMI, 2026) is figured - Part I income (box 1 of the W-2GU, or the typed territory income), Part II (the self-employment and IRA shares from the instructions), Part III payments (box 2 on line 34, estimated tax paid to Guam on line 31); line 35 joins total payments on Schedule 3 line 13z "Form 5074" (Pub. 570: Guam tax counts in total payments; the 2026 Form 1040 instructions name no line, so the line 13z write-in that the 2026 Form 8689 uses). USVI tax: Form 8689 (2026) - line 35 = USVI AGI / AGI (3 places), line 36 = (total tax - line 32 amounts) x line 35, lines 41 + 46 on Schedule 3 line 13z "Form 8689". American Samoa tax: a general category Form 1116 row for American Samoa, as for Puerto Rico. Example: single, W-2 50,000 + W-2VI 100,000 with 9,000 USVI tax - tax 24,734, line 35 0.667, line 36 16,498, line 13z 16,498. Income earned in a US territory has a new section for someone who wasn't a bona fide resident of Guam / CNMI / USVI all year (territory income by form line, estimated tax paid, USVI extension payment - new fields V674). Two new tax-return forms (Form 5074, Form 8689; pure HTML, Save as PDF). TERRITORY_W2_TAX_WITHHELD_NOT_CREDITED now only for a joint return with one bona fide resident (higher-AGI rule not applied) and American Samoa tax with the foreign tax credit answered No (be 7cb3acf6, ui b3fee1a). Tests: TerritoryAllocationTest (8), TaxReturnComputeServiceTest (1,160 passed), e2e territory-allocation-forms-5074-8689.spec.ts (3 passed).
 

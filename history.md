@@ -1,3 +1,11 @@
+## 2026-12-08T00:20:00
+Deferred item 1F 77 (D26-3a-3), checked against the 2026 Form 1040 instructions (draft, p. 40, footnote to the Foreign Earned Income
+Tax Worksheet): when a Form 2555 filer's qualified dividends and capital gains are more than the taxable income, the "capital gain
+excess" now comes off the capital gain first, then off the qualified dividends, and also cuts Schedule D line 18 (28% gain) and line 19
+(unrecaptured section 1250 gain) - before, it came off the dividends first and, when Schedule D was filed, the gain cut was lost.
+Example: taxable income 30,000, 100,000 excluded, Schedule D gain 50,000 (20,000 of it section 1250 gain), dividends 10,000 -> the
+worksheet's line 6 tax is 4,500. No screen or form layout change. Backend cb9e8643.
+
 ## 2026-12-07T23:59:00
 Deployed the backend to production (Azure) - deferred 1F batch 1 (items 97, 98, 100, 101, 103, 105, 109). Full backend unit suite
 before it: 5,014 passed, 0 failed (run by the fixer after the last item).

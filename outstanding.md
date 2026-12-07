@@ -361,7 +361,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     Family Head's Interest income screen asks about "you" (`form-interest-income-taxpayer.component.ts:1006`, `:1046`); the spouse's
     screen asks the questions only on a separate return; Form 8938 foreign accounts (either spouse) already answer line 7a Yes.
     Proposed: on a joint return word the two questions and their help "you or your spouse".
-77. **D26-3a-3 - the Foreign Earned Income Tax Worksheet takes the "capital gain excess" off the qualified dividends first, and off the
+77. **DONE cb9e8643 / no UI change - D26-3a-3 - the Foreign Earned Income Tax Worksheet takes the "capital gain excess" off the qualified dividends first, and off the
     gain only through line 7a** (deferred, line 16 / Form 2555). i1040gi (2026 draft) p.40, footnote to the worksheet: "1. Reduce (but
     not below zero) the amount you would otherwise enter on line 3 of your Qualified Dividends and Capital Gain Tax Worksheet or line 9
     of your Schedule D Tax Worksheet by your capital gain excess. 2. Reduce ... line 2 of your Qualified Dividends and Capital Gain Tax

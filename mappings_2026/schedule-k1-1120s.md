@@ -58,7 +58,7 @@ losses screen).
 |---|---|---|
 | D26-k1-1120s-1 | Box 10 code K from a corporation in the gambling business goes on Schedule E line 28; the app always uses Schedule 1 line 8b / Schedule A line 17a | **Status 2026-12-07: D26-k1-1120s-1: Owner decision (Q-D26-k1-gambling)** (was: Owner decision (new question)) |
 | D26-k1-1120s-2 | Advisory `SCORP_LOSS_LIMITED_BY_BASIS` says "not deductible in 2025; it carries to 2026" (`SCorpBasisLimit.java:30-33`) - fixed years | **Status 2026-12-07: D26-k1-1120s-2: Fixed be 8b52a08a** (was: Deviation - fix pending (text)) |
-| D26-k1-1120s-3 | Box 16 code D distributions over stock basis are capital gain (`i1120ssk.pdf p. 15`) - not figured | **Status 2026-12-07: D26-k1-1120s-3: Deferred (outstanding 1F 100)** (was: Not supported) |
+| D26-k1-1120s-3 | Box 16 code D distributions over stock basis are capital gain (`i1120ssk.pdf p. 15`) - not figured | **Status 2026-12-07: D26-k1-1120s-3: Deferred - needs a stock-basis-before-distributions field (owner question Q-D26-k1-3, outstanding 2A-2)** (was: Not supported) |
 
 The 2025 deviations D-k1-1120s-1 ... -7 are fixed (row map, coded boxes, box 17 codes, basis).
 

@@ -1,3 +1,12 @@
+## 2026-12-07T21:20:00
+Deferred item 1F 100 (D26-k1-1065-3), checked against the 2026 Partner's Instructions for Schedule K-1 (Form 1065) (p. 25 box 19 code
+A, p. 26 code F: cash over the basis immediately before the distribution "is treated as gain from the sale or exchange of your
+partnership interest ... Form 8949 and the Schedule D"): when the app rolls a partner's basis from the starting basis on Suspended
+passive losses, money distributed over the basis (box 19 codes A and F, plus a decrease in the share of liabilities) is now a long-term
+gain row on Form 8949 Part II (box F) and Schedule D, and the basis advisory explains it (short-term if held a year or less; the section
+751 part is ordinary). A typed basis before losses makes no row (it is already after distributions). The S corporation side (box 16 code
+D) needs a new "stock basis before distributions" entry - owner question Q-D26-k1-3. No layout change. Backend e4a3a1c6.
+
 ## 2026-12-07T21:06:00
 Deferred item 1F 98 (D26-4562-3), checked against the Form 4562 instructions in the 2026 folder (the 2025 edition, p. 4, line 2: "Any
 property placed in service by your spouse, even if you are filing a separate return"): on a married-filing-separately return, Form 4562

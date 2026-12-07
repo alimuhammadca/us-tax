@@ -1,3 +1,6 @@
+## 2026-12-07T17:40:00
+Owner answer Q-D26-4562-4 (D26-4562-4): on separate returns the spouses share one section 179 dollar limit, 50% each unless they both elect another split (Instructions for Form 4562, line 5). Depreciable assets now asks, on a separate return, "Your share of the section 179 limit (%)" (blank = 50%). Form 4562 line 5, and the cap on a Schedule K-1 section 179 deduction, use that share. Example: 2026 limit 2,560,000, share 70% - line 5 1,792,000 (was 1,280,000). New field V672 (be 8ecaebe6, ui 41085a7). Tests: OwnerAnswersD26Batch2Test.
+
 ## 2026-12-07T17:30:00
 Owner answer Q-D26-1099g-1 (D26-1099g-1, option B, no new field): taxable grants on Form 1099-G box 6 were left off the return whenever any business or farm was entered (only a notice). Now, with exactly one business (Schedule C) and no farm, the grants are added to that business's other income (Schedule C line 6) with a notice; otherwise they go on Schedule 1 line 8z with the existing notice that a business grant belongs to that business. They are never dropped. Example: box 6 4,000, one business with receipts 10,000 - Schedule C net profit 14,000 (was 10,000 and the grant missing); two businesses - line 8z 4,000. (be c81a1846, ui a96c323). Tests: OwnerAnswersD26Batch2Test, LowIrsFixesChunk1Test, FlagFormLinksDriftTest.
 

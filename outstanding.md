@@ -631,7 +631,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   instead of Schedule 1 line 8z? [step28a_8-sch1-1to3.md]
 - **Q-D26-1099g-1 (line 8).** **DONE c81a1846 / a96c323 - ANSWERED 2026-12-07: B - automatic, no new field: one business and no farm -> that business's Schedule C line 6; otherwise line 8z plus the advisory.** Add a "grant is for my business or farm" answer to Form 1099-G box 6, so the grant is not dropped
   whenever a business or farm exists? [step28a_8-sch1-1to3.md]
-- **Q-D26-4562-4 (Form 4562).** **ANSWERED 2026-12-07: YES - add Your share of the section 179 limit (%) on separate returns.** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
+- **Q-D26-4562-4 (Form 4562).** **DONE 8ecaebe6 / 41085a7 - ANSWERED 2026-12-07: YES - add Your share of the section 179 limit (%) on separate returns.** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
   always 50%)? [step28a_8-sch1-1to3.md]
 - **Q-D26-8829-2 (Form 8829).** **ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
   1987, ...)? [step28a_8-sch1-1to3.md]

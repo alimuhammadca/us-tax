@@ -1,3 +1,6 @@
+## 2026-12-07T09:04:57
+Owner answer Q66 (D26-1c-3): each Tips screen row of a railroad employer now asks 'These tips are from railroad (RRTA) work'. With Yes the tips not reported to the employer stay income on Form 1040 line 1c but are left off Form 4137, which the IRS says not to use for them (Form 4137 (2026) page 2), and a notice says to report them to the employer (and to contact the employer about any railroad retirement tax). New field V656 (be 9e3e1fc8, ui b2895c1). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts and line1c-tip-income.spec.ts.
+
 ## 2026-12-07T09:04:33
 Owner answer Q65 (D26-1b-1): on the Employment screen, a household employer row paid on a Form 1099 now asks for the cash part of the wages and whether the employer is the worker's spouse, parent (worker under 21) or child, or the worker was under 18 and a student. The $3,000 test that sends the row to Form 8919 counts cash wages only and never applies to that family / student pay (2026 Instructions for Schedule H, pages 4-5), so such pay stays on Form 1040 line 1b with no 7.65% charged. New fields V655 (be db5906c6, ui a27eaab). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts and line1b-household.spec.ts (15 passed).
 

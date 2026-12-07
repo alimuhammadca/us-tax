@@ -286,7 +286,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     line 1b and the blocker asks for a Form 8919 row that would charge 7.65% not owed; line 1z is unchanged. Rare (it needs a 1099
     from a household employer). Proposed: per row "cash part of these wages" and "this employer is my parent / spouse / child, or I
     was under 18 and a student" - the same tests the Household employees (Schedule H) screen already asks the employer.
-66. **D26-1c-3 - tips from railroad (RRTA-covered) work are taxed on Form 4137** (owner decision: a per-row answer). f4137 (2026)
+66. **DONE 9e3e1fc8 / b2895c1 - D26-1c-3 - tips from railroad (RRTA-covered) work are taxed on Form 4137** (owner decision: a per-row answer). f4137 (2026)
     p.2: "Don't use Form 4137 to report tips received for work covered by the RRTA. To get railroad retirement credit, you must report
     these tips to your employer"; i1040gi (2026 draft) p.116, Schedule 2 line 16a: "If you owe RRTA tax, contact your employer." The
     Tips screen row marked as a railroad employer (RRTA compensation, W-2 box 14a) still puts its unreported tips on Form 4137 lines
@@ -569,7 +569,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q65 (line 1b, item 65).** **DONE db5906c6 / a27eaab - ANSWERED 2026-12-07: YES - build it (user input screen only).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
   cash-only and family exceptions. **Add per-row Employment-screen fields: the cash part of the pay, and whether the employer is
   the worker's spouse / parent (worker under 21) / child, or the worker was a student under 18?**
-- **Q66 (line 1c, item 66).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
+- **Q66 (line 1c, item 66).** **DONE 9e3e1fc8 / b2895c1 - ANSWERED 2026-12-07: YES - build it (user input screen only).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
   a per-row Tips-screen answer "These tips are from railroad (RRTA) work" - Yes keeps them on line 1c, off Form 4137, with an
   advisory to report them to the employer?**
 - **Q67 (line 1c, item 67).** **ANSWERED 2026-12-07: YES - add the continuation page to the Form 4137 preview and PDF, with unit tests proving it works.** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to

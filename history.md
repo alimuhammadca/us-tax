@@ -1,3 +1,6 @@
+## 2026-12-07T09:05:21
+Owner answer Q68 (D26-1d-4): the Medicaid waiver limit (payments for up to 10 people under 19 and 5 people 19 or older) is per foster home (Notice 2014-7). On a joint return where both spouses have payments, the taxpayer's Medicaid waiver screen now asks once how many people the two of them cared for in their home in total, and the limit is applied to their combined qualified payments (example: 3 + 3 adults = 6, so 1/6 of the payments is taxable). Left blank, each spouse's own counts are used as before. New fields V657 (be 344fb0e0, ui a34ca10). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts, line1d-medicaid-waiver-2026.spec.ts and medicaid-waiver-screen.spec.ts.
+
 ## 2026-12-07T09:04:57
 Owner answer Q66 (D26-1c-3): each Tips screen row of a railroad employer now asks 'These tips are from railroad (RRTA) work'. With Yes the tips not reported to the employer stay income on Form 1040 line 1c but are left off Form 4137, which the IRS says not to use for them (Form 4137 (2026) page 2), and a notice says to report them to the employer (and to contact the employer about any railroad retirement tax). New field V656 (be 9e3e1fc8, ui b2895c1). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts and line1c-tip-income.spec.ts.
 

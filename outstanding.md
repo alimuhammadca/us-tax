@@ -298,7 +298,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     ... or complete and attach line 1 of additional Form(s) 4137." Lines 2-13 include every row (right); the preview
     (form-tax-return-4137.base.ts) prints rows A-E only and offers no statement. Proposed: a continuation page listing rows F onward
     (name, EIN, columns (c), (d)) on the Form 4137 preview and its PDF.
-68. **D26-1d-4 - the Medicaid waiver head-count limit is tested per person, not per foster home** (owner decision: a joint-return
+68. **DONE 344fb0e0 / a34ca10 - D26-1d-4 - the Medicaid waiver head-count limit is tested per person, not per foster home** (owner decision: a joint-return
     question). Notice 2014-7 p.2: "In the case of any foster home, difficulty of care payments are not excludable to the extent that
     the payments are for more than 10 qualified foster individuals who have not attained age 19 or 5 qualified foster individuals
     who have attained age 19"; p.7: qualified Medicaid waiver payments "are subject to these limits"; Pub. 525 (2025) p.33. The app
@@ -574,7 +574,7 @@ with yes / no (or a different choice); nothing is built until then.
   advisory to report them to the employer?**
 - **Q67 (line 1c, item 67).** **ANSWERED 2026-12-07: YES - add the continuation page to the Form 4137 preview and PDF, with unit tests proving it works.** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
   the Form 4137 preview and its PDF?**
-- **Q68 (line 1d, item 68).** **ANSWERED 2026-12-07: YES - one joint-return question on the Medicaid waiver screen.** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
+- **Q68 (line 1d, item 68).** **DONE 344fb0e0 / a34ca10 - ANSWERED 2026-12-07: YES - one joint-return question on the Medicaid waiver screen.** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
   spouse, not per home. **On a joint return where both spouses report qualified payments, ask once for the total number of
   people cared for in the home?**
 - **Q69 (line 1e, item 69).** **ANSWERED 2026-12-07: YES - add "combat pay to count for the credit only" to the Child and dependent care screen.** The Child and dependent care screen has one field for nontaxable combat pay, used for both the

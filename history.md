@@ -1,3 +1,11 @@
+## 2026-12-08T03:35:00
+Deferred item 1F 75 (D26-8815-4), checked against the 2026 Form 8815 instructions (draft, p. 2, line 9 step 6): when investment
+interest is deducted against royalties (Form 4952 line 8 royalty part), the modified AGI on Form 8815 line 9 must use the royalty
+interest figured on a "dummy" Form 4952 that counts all of the series EE / I bond interest as investment income. The app now does that
+on the pass with the exclusion applied. Example: interest 10,000, typed investment income 6,000, royalty part 8,000, 3,000 of bond
+interest excluded -> dummy royalty interest 8,000 instead of 6,000 -> line 9 71,000 (was 73,000). When line 4a comes from the
+statements it already includes all the bond interest, so nothing changes there. No screen or form layout change. Backend db80f85d.
+
 ## 2026-12-08T03:20:00
 Deferred item 1F 74 (D26-1z-5), checked against the 2026 Form 1040 instructions (draft, p. 28: a statutory employee's W-2 pay goes on
 Schedule C, not line 1a) and Pub. 555 (December 2024, the latest edition: on a separate return each spouse lists their share "on the

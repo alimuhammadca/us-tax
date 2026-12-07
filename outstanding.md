@@ -349,7 +349,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     copies only payer and amount keys onto the share of the other spouse's W-2 - not `statutoryEmployee` - so half of the other
     spouse's statutory pay lands on this return's line 1a, while the filer's own statutory W-2 (halved) goes to Schedule C. Proposed
     once Pub. 555 is in the sources: carry the statutory box onto the share so it follows the filer's own statutory pay (Schedule C).
-75. **D26-8815-4 - Form 8815 line 9 step 6 ("dummy" Form 4952 for royalty interest) is not figured** (deferred, rare). 2026
+75. **DONE db80f85d / no UI change - D26-8815-4 - Form 8815 line 9 step 6 ("dummy" Form 4952 for royalty interest) is not figured** (deferred, rare). 2026
     Instructions for Form 8815 (draft) p.2, line 9 step 6: with interest expense deductible on Schedule E for royalties, figure the
     deductible interest on a "dummy" Form 4952 that includes all series EE / I bond interest in net investment income, and use that
     net royalty income only for line 9. The app's line 9 starts from the return's AGI, so it uses the actual royalty income. Proposed:

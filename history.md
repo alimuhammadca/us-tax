@@ -1,3 +1,10 @@
+## 2026-12-08T02:50:00
+Deferred item 1F 72 (D26-2106-3), checked against the 2026 Form 2106 instructions (draft, p. 3, Armed Forces reservist: the per diem
+and standard mileage limits apply to "the amount of expenses you can deduct on Schedule 1 (Form 1040), line 12"): the Form 2106 preview
+printed lines 1-9 as entered but line 10 after the reservist limits, so the printed form did not add up. Line 10 is now line 9 column A
++ column B as printed, and only the Schedule 1 line 12 amount is limited. Example: travel 1,500, meals 400, per diem 1,000 -> printed
+line 10 1,700 (was 894), Schedule 1 line 12 still 894. No screen or form layout change. Backend 94a63c93.
+
 ## 2026-12-08T02:35:00
 Deferred item 1F 113 (D26-2210-5, the rest), checked against the 2026 Form 2210 (draft, Schedule AI lines 14 and 18) and its
 instructions (2025, the latest edition, p. 10): with the annualized income method, each period's tax (line 14) now uses the Qualified

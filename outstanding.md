@@ -667,7 +667,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
 - **Q-D26-23-4 (line 23, Schedule 2 line 13z).** **DONE 999859c3 / efcf8cb - ANSWERED 2026-12-07: YES - add a repeatable type-and-amount list for Schedule 2 line 13z to Other tax items.** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
   penalties) to Other tax items? [step36_23-24c.md]
-- **Q-D26-5329-1 (line 23, Form 5329 Part X).** **ANSWERED 2026-12-07: YES - add Form 5329 Part X inputs (excess contributions, distributions of the excess, year-end value) so the 6% tax is figured.** Add Trump account inputs (excess contributions, distributions of the excess,
+- **Q-D26-5329-1 (line 23, Form 5329 Part X).** **DONE 2432cfe4 / f17e75a - ANSWERED 2026-12-07: YES - add Form 5329 Part X inputs (excess contributions, distributions of the excess, year-end value) so the 6% tax is figured.** Add Trump account inputs (excess contributions, distributions of the excess,
   year-end value) so the 6% tax is figured instead of only an advisory? [step36_23-24c.md]
 - **Q-D26-32abc-2 (line 32b, Schedule 3-A line 8).** **ANSWERED 2026-12-07: YES - block the return (non-overrideable) when the question is unanswered and part of those credits would be refunded.** When the citizen / national / qualified-alien question is unanswered and part of
   the EIC / ACTC / AOTC / adoption credit would be refunded, should the return be blocked until it is answered? (Today: figured as

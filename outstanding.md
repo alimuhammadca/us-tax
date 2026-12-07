@@ -622,7 +622,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 - **Q-D26-3b-3 (line 3b).** **DONE 98f339fc / e3f345d - ANSWERED 2026-12-07: YES - add the ESOP dividends amount.** Add a Dividend income screen field for ESOP (section 404(k)) dividends paid directly to you, so they stay
   out of investment income (Form 4952 line 4a) and get the Form 8960 line 7 adjustment? [step14-15_3bc.md]
-- **Q-D26-8814-1 (Form 8814, optional).** **ANSWERED 2026-12-07: YES - add the qualified part of nominee dividends field.** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
+- **Q-D26-8814-1 (Form 8814, optional).** **DONE c5c3b882 / 3d1fe00 - ANSWERED 2026-12-07: YES - add the qualified part of nominee dividends field.** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
   line 2b cap and help fix go ahead without it.) [step14-15_3bc.md]
 - **Q-D26-8814-5 (Form 8814).** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
   required to file (threshold $3,400)? [step14-15_3bc.md]

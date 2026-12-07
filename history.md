@@ -1,3 +1,11 @@
+## 2026-12-07T22:05:00
+Deferred item 1F 105 (D26-10-1, the rest), checked against the Form 8958 instructions (Rev. November 2023, still the current edition,
+p. 3: the IRA deduction "is figured separately and without regard to community property laws"): on a separate return in a community
+property state, IRA compensation now uses the filer's own household wages (line 1b), unreported tips (line 1c) and Form 8919 wages
+(line 1g) instead of the community halves, as it already did for Form W-2 wages. Example: own Form 8919 wages 10,000 (line 1g 5,000 after
+the split) and a 7,000 traditional IRA contribution - no "IRA deduction more than compensation" flag (was flagged). Also used by the
+Form 5329 excess contribution test. No screen or form layout change. Backend 4ba05449.
+
 ## 2026-12-07T21:50:00
 Deferred item 1F 103 (D26-7206-2), checked against the 2026 Form 7206 (line 12 "Enter any amount from Form 2555, line 45,
 attributable to the amount entered on line 4 or 11"; line 13 = line 10 - line 12) and its 2026 instructions (p. 2: Form 2555 filers

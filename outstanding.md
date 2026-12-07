@@ -493,7 +493,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 104. **D26-7206-3 - no Form 7206 preview for the S corporation path** (deferred, display). i7206 (2026) p.2 (required with LTC premiums or
     several sources). `computeSeDeductions` returns before `AdjustmentFormFields.note7206`. Proposed: an S corporation variant filling
     lines 1-3, 11, 13, 14.
-105. **D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**
+105. **DONE 4ba05449 / no UI change - D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**
     (deferred, low). Form 8958 instructions (Rev. November 2023) p.3 - the IRA deduction is figured without community property laws. The
     W-2 part was fixed (be 8dd3a8f0); `nonW2Compensation` still reads the split per-person Form 8919 / tips / household amounts.
 106. **DONE 2026-12-07 (be f7ffc81c, ui 0485795; V651)** ~~D26-8995-1 - Form 8995 preview line 1 (each business: name, TIN, QBI) is blank~~ (deferred, display). Left: a Schedule C without an EIN leaves 1(b) blank (i8995 p. 4 says enter your SSN). f8995 (2026) line 1 rows

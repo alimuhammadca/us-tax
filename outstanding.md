@@ -354,7 +354,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     deductible interest on a "dummy" Form 4952 that includes all series EE / I bond interest in net investment income, and use that
     net royalty income only for line 9. The app's line 9 starts from the return's AGI, so it uses the actual royalty income. Proposed:
     when Form 8815 is claimed and Form 4952 line 8 has a royalty part, refigure that part with the bond interest added to line 4a.
-76. **D26-sch-b-1 - joint return: Schedule B Part III asks the Family Head only about "you"** (owner decision; no field change).
+76. **DONE 54dbf736 / 5945fc1 - D26-sch-b-1 - joint return: Schedule B Part III asks the Family Head only about "you"** (owner decision; no field change).
     Schedule B (2026) Part III asks "did you have a financial interest in or signature authority over a financial account ... located
     in a foreign country?" and "did you receive a distribution from, or were you the grantor of, or transferor to, a foreign trust?"
     on the joint return; the 2026 Schedule B instructions do not say in words how a spouse's own account or trust is answered. The
@@ -585,7 +585,7 @@ with yes / no (or a different choice); nothing is built until then.
   made on the final-year return but name no line. **Enter worksheet line 9 as a negative amount on Form 1040 line 1f?**
 - **Q71 (line 1f, item 71).** **CLOSED - no change, owner kept PYAB - ANSWERED 2026-12-07: NO - keep the PYAB write-in (no change; close item 71).** The Form 1040 preview writes "PYAB" next to a negative line 1f, which no 2026 IRS text asks for.
   **Remove the PYAB write-in from the preview?**
-- **Q76 (line 2b, item 76).** **ANSWERED 2026-12-07: YES - reword "you or your spouse" on a joint return.** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
+- **Q76 (line 2b, item 76).** **DONE 54dbf736 / 5945fc1 - ANSWERED 2026-12-07: YES - reword "you or your spouse" on a joint return.** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
   Head's Interest income screen ask only about "you"; the spouse's screen asks them only on a separate return. **On a joint return,
   word both questions and their help "you or your spouse", so the joint Schedule B answers for both?**
 - **Q78 (line 5b, item 78).** **ANSWERED 2026-12-07: YES - add the "which Form 1099-R is the PSO plan" pick.** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick

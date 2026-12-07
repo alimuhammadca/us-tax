@@ -120,7 +120,7 @@ E2E: `line2ab-interest-income.spec.ts` (Schedule B flow, nominee trigger, FBAR a
 | 8 | Taxable 1099-OID box 10 is an ABP Adjustment against the box 2 interest (`f1099oid.pdf p. 7`) | Since D26-2b-1 | **Fixed D26-2b-1** |
 | 9 | Seller-financed interest first with buyer's name, address, SSN (`i1040sb.pdf p. 1`) | Listed first, blocks when incomplete | Match |
 | 10 | Line 3 = Form 8815 line 14; line 4 -> line 2b (`f1040sb.pdf`) | Second pass | Match |
-| 11 | Joint return: one set of Part III answers for the return (`f1040sb.pdf` asks "did you"; the instructions do not say how a spouse's own account is answered) | Family Head screen asks about "you" only; the spouse's own account is asked only on a separate return (and through Form 8938) | **Owner decision D26-sch-b-1** (outstanding 76 / Q76) |
+| 11 | Joint return: one set of Part III answers for the return (`f1040sb.pdf` asks "did you"; the instructions do not say how a spouse's own account is answered) | On a joint return the Family Head screen asks about "you or your spouse" (questions and help); the spouse's screen asks only on a separate return | **Fixed D26-sch-b-1** (owner answer Q76; Fixed (54dbf736 / 5945fc1)) |
 | 12 | Brokerage firm listed as the payer (form margin note) | Statement payer name used | Match |
 
 ## 9. Limits and out of scope

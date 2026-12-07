@@ -431,7 +431,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     spouse's row is held back (`PROPERTY_SALE_WITHOUT_1099S_PROCEEDS`), while the named spouse reports 100% of box 2a. Proposed: "Your
     share of this sale (%)" on the Home and land sales rows; on MFS match the other spouse's 1099-S and use box 2a (and box 4) x share.
 
-89. **D26-5b-5 - the Simplified-Method-required test is not checked** (deferred, low; advisory only). i1040gi (2026 draft) p.32: the
+89. **DONE 15b08805 / dc9e671 - D26-5b-5 - the Simplified-Method-required test is not checked** (deferred, low; advisory only). i1040gi (2026 draft) p.32: the
     Simplified Method must be used for a qualified plan annuity starting after November 18, 1996 when under 75 or fewer than 5 years
     are guaranteed; otherwise the General Rule. The user picks either method; the help states the rule. Proposed: an advisory when the
     General Rule is chosen, the starting date is after 1996-11-18, the Form 1099-R code is not D and the age at the start is under 75.

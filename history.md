@@ -1,3 +1,11 @@
+## 2026-12-08T03:50:00
+Deferred item 1F 89 (D26-5b-5), checked against the 2026 Form 1040 instructions (draft, p. 32: the Simplified Method must be used
+for an annuity from a qualified plan that started after November 18, 1996 when the annuitant was under 75 or fewer than 5 years of
+payments were guaranteed): the app now gives an advisory when the General Rule is picked for such an annuity (started after November
+18, 1996, annuitant under 75, no Form 1099-R code D), for the person or for one annuity row, linked to the Pension and annuity income
+screen. The 75-or-over / fewer-than-5-years case is not tested, since the guaranteed years aren't asked. Tax amounts are unchanged.
+Backend 15b08805, UI dc9e671.
+
 ## 2026-12-08T03:35:00
 Deferred item 1F 75 (D26-8815-4), checked against the 2026 Form 8815 instructions (draft, p. 2, line 9 step 6): when investment
 interest is deducted against royalties (Form 4952 line 8 royalty part), the modified AGI on Form 8815 line 9 must use the royalty

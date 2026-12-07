@@ -1,3 +1,11 @@
+## 2026-12-08T04:50:00
+Deferred item 1F 104 (D26-7206-3), checked against the 2026 Form 7206 (line 4: "If the business is an S corporation, skip to line
+11"; lines 11, 13 and 14) and its instructions (p. 2: Form 7206 is required with long-term care premiums or more than one source):
+for a more-than-2% S corporation shareholder the Form 7206 copy was never made. The existing Form 7206 preview is now filled for that
+path - lines 1-3 (premiums), 11 and 13 (Medicare wages from the S corporation) and 14 (the Schedule 1 line 17 deduction); lines 4-10
+stay blank as the form says. Same form, same boxes, no layout change. Example: premiums 8,000, Medicare wages 60,000 -> line 14
+8,000. Backend 27b78517.
+
 ## 2026-12-08T04:35:00
 Deferred item 1F 102 (D26-sch-f-3), checked against the 2026 Schedule F instructions (draft, p. 11, line 34: don't enter a loss on
 line 34 until the at-risk and passive activity loss rules are applied; with prior-year passive losses, line 34 includes the part Form

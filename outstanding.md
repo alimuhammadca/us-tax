@@ -490,7 +490,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     self-employed Form 2555 filer with health insurance). f7206 (2026) line 12 / 13; i1040gi (2026) p.99. Proposed: Form 2555 line 45 x
     (this business's foreign earned income / total), capped at line 10 / 11, off the line 17 ceiling; `computeSeDeductions` must run after
     Form 2555.
-104. **D26-7206-3 - no Form 7206 preview for the S corporation path** (deferred, display). i7206 (2026) p.2 (required with LTC premiums or
+104. **DONE 27b78517 / no UI change - D26-7206-3 - no Form 7206 preview for the S corporation path** (deferred, display). i7206 (2026) p.2 (required with LTC premiums or
     several sources). `computeSeDeductions` returns before `AdjustmentFormFields.note7206`. Proposed: an S corporation variant filling
     lines 1-3, 11, 13, 14.
 105. **DONE 4ba05449 / no UI change - D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**

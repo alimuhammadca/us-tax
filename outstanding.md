@@ -624,9 +624,9 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   out of investment income (Form 4952 line 4a) and get the Form 8960 line 7 adjustment? [step14-15_3bc.md]
 - **Q-D26-8814-1 (Form 8814, optional).** **DONE c5c3b882 / 3d1fe00 - ANSWERED 2026-12-07: YES - add the qualified part of nominee dividends field.** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
   line 2b cap and help fix go ahead without it.) [step14-15_3bc.md]
-- **Q-D26-8814-5 (Form 8814).** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
+- **Q-D26-8814-5 (Form 8814).** **ANSWERED 2026-12-07: YES - add Is this child blind? to the Dependent screen; $3,400 filing test for Form 8814.** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
   required to file (threshold $3,400)? [step14-15_3bc.md]
-- **Q-D26-8814-8 (Form 8814).** Add a PTEP question for a child's Schedule K-1 dividends (or a help sentence only)? [step14-15_3bc.md]
+- **Q-D26-8814-8 (Form 8814).** **ANSWERED 2026-12-07: A - add a PTEP part amount to the Child's interest & dividends screen.** Add a PTEP question for a child's Schedule K-1 dividends (or a help sentence only)? [step14-15_3bc.md]
 - **Q-D26-1099misc-1 (line 8 / Schedule C).** **DONE e7b07937 / 20674d7 - ANSWERED 2026-12-07: B - on the Business income screen, pick which Form 1099-MISC box 3 amounts belong to the business (no statement change).** Add a "box 3 is business income" answer to Form 1099-MISC so box 3 goes to Schedule C
   instead of Schedule 1 line 8z? [step28a_8-sch1-1to3.md]
 - **Q-D26-1099g-1 (line 8).** **DONE c81a1846 / a96c323 - ANSWERED 2026-12-07: B - automatic, no new field: one business and no farm -> that business's Schedule C line 6; otherwise line 8z plus the advisory.** Add a "grant is for my business or farm" answer to Form 1099-G box 6, so the grant is not dropped
@@ -635,18 +635,18 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   always 50%)? [step28a_8-sch1-1to3.md]
 - **Q-D26-8829-2 (Form 8829).** **DONE 0dbbb888 / 090d59d - ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
   1987, ...)? [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-5 (Form 8829).** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
+- **Q-D26-8829-5 (Form 8829).** **ANSWERED 2026-12-07: YES - add the simplified-method worksheet lines 1B / 1D amounts to Business income.** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
   [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-6 (Form 8829).** Allow a second home-office method per business (simplified for one home, Form 8829 for the other)?
+- **Q-D26-8829-6 (Form 8829).** **ANSWERED 2026-12-07: NO - leave one method per business (no change).** Allow a second home-office method per business (simplified for one home, Form 8829 for the other)?
   [step28a_8-sch1-1to3.md]
-- **Q-D26-k1-gambling (K-1 1065 / 1120-S).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
+- **Q-D26-k1-gambling (K-1 1065 / 1120-S).** **ANSWERED 2026-12-07: NO - keep treating K-1 gambling as personal gambling (no change).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
   of gambling?" so its code K goes to Schedule E line 28 instead of Schedule 1 line 8b / Schedule A? [step28b_8-sch1-4to7.md]
-- **Q-D26-1099c-1 (line 8c).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
+- **Q-D26-1099c-1 (line 8c).** **ANSWERED 2026-12-07: B - on the Business income and Farm income screens, tick which Forms 1099-C belong to that business / farm (no statement change).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
   goes to Schedule F line 8 / Schedule C line 6 instead of Schedule 1 line 8c? [step28c_8-sch1-8a-8z.md]
-- **Q-D26-3903-1 (line 10, Form 3903).** Add "Miles driven after June 30, 2026" to the moving section of Income adjustments so both
+- **Q-D26-3903-1 (line 10, Form 3903).** **ANSWERED 2026-12-07: B - add Miles driven after June 30, 2026 to the moving section of Income adjustments (20.5 / 23.5 cents).** Add "Miles driven after June 30, 2026" to the moving section of Income adjustments so both
   2026 rates apply (20.5 / 23.5 cents)? If No, all miles use 20.5 cents with a note. [step30_10.md]
 - (Existing item 58: the 2026 election to treat the SE-tax deduction as a passive deduction on Form 8582 - still open.)
-- **Q-D26-sch-a-2 (line 12e, Schedule A line 8).** Add a question "Was all of the home loan used to buy, build or improve the home?"
+- **Q-D26-sch-a-2 (line 12e, Schedule A line 8).** **ANSWERED 2026-12-07: YES - ask whether all of the home loan was used to buy, build or improve the home, and the part not so used; check the Schedule A line 8 box.** Add a question "Was all of the home loan used to buy, build or improve the home?"
   (with the part not so used) so the line 8 box is checked and that part's interest is figured as the IRS says? [step32_11b-12e.md]
 - **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** Add a field for gambling winnings reported on Schedule C or E, used in the line
   17a limit and its checkbox? (Best decided once the 2026 Schedule A instructions are out.) [step32_11b-12e.md]

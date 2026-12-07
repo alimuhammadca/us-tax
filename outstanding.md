@@ -374,7 +374,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     or section 1250 gain the order also changes the result. Rare. Proposed: pass the worksheet a reduced copy of the Schedule D figures
     (gain first, then qualified dividends, then lines 18 / 19) when figuring FEITW line 4.
 
-78. **D26-5b-6 - the public safety officer (PSO) $3,000 exclusion comes off the person's whole taxable pension** (owner decision: a
+78. **DONE 6d59e1c4 / bce0c0a - D26-5b-6 - the public safety officer (PSO) $3,000 exclusion comes off the person's whole taxable pension** (owner decision: a
     pick on the pension screen). i1040gi (2026 draft) p.31: "The distribution must be from the plan maintained by the employer from which
     you retired as a public safety officer ... You can make this election only for amounts that would otherwise be included in your
     income." The app subtracts min(premiums, $3,000) from the person's total taxable pension; the plan answer is a yes/no with no link to
@@ -588,7 +588,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q76 (line 2b, item 76).** **DONE 54dbf736 / 5945fc1 - ANSWERED 2026-12-07: YES - reword "you or your spouse" on a joint return.** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
   Head's Interest income screen ask only about "you"; the spouse's screen asks them only on a separate return. **On a joint return,
   word both questions and their help "you or your spouse", so the joint Schedule B answers for both?**
-- **Q78 (line 5b, item 78).** **ANSWERED 2026-12-07: YES - add the "which Form 1099-R is the PSO plan" pick.** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
+- **Q78 (line 5b, item 78).** **DONE 6d59e1c4 / bce0c0a - ANSWERED 2026-12-07: YES - add the "which Form 1099-R is the PSO plan" pick.** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
   "which Form 1099-R is the PSO plan's distribution" to the PSO part of the pension screen, so the exclusion is limited to that
   distribution's taxable amount?**
 - **Q79 (line 5a, item 79).** **ANSWERED 2026-12-07: A - add the four columns so they save.** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10

@@ -1,3 +1,11 @@
+## 2026-12-08T02:10:00
+Deferred item 1F 110 (D26-6251-2), checked against the 2026 Form 6251 instructions (draft, p. 1, "Who Must File" statement 4) and the
+2026 Form 6251 line 10 (line 16 less any Form 4972 tax, plus Schedule 2 line 1z, less Schedule 3 line 1 and a negative Form 8978): when
+the alternative minimum tax is zero and the AMT adjustments on lines 2c-3 are negative, whether Form 6251 must be attached is now decided
+with the final line 10 (after the foreign tax credit and every Schedule 2 line 1 addition), not an early estimate. Example: line 7
+without those adjustments 28,574, line 16 37,000, foreign tax credit 30,000 -> line 10 7,000 -> Form 6251 attached (was left off).
+Display only - no tax change, no layout change. Backend 18e384ef.
+
 ## 2026-12-08T01:50:00
 Deferred item 1F 96 (D26-3921-3), checked against the 2026 Form 6251 instructions (draft, p. 4, line 2i: "If you acquired stock by
 exercising an ISO and you disposed of that stock in the same year ... no adjustment is required" - only for the stock sold): when the

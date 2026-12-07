@@ -515,7 +515,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     uses only a typed `childFinalTaxLine18`; `computeForm8615` sets line 4 = line 15; the parent's line 6 / 10 are seeded from the parent's
     line 15. Proposed: a `Form8615Feitw` helper that figures Form 8615 with line 4 = FEITW line 3 and passes the figured line 18 into
     `computeForeignEarnedIncomeTaxWorksheet`; seed the parent's FEITW line 3 / line 4 when the parent's return used the FEITW.
-110. **D26-6251-2 - Form 6251 "Who Must File" statement 4 is tested with an approximate line 10** (deferred, display: Form 6251 attached
+110. **DONE 18e384ef / no UI change - D26-6251-2 - Form 6251 "Who Must File" statement 4 is tested with an approximate line 10** (deferred, display: Form 6251 attached
     or not, no tax change). i6251 (2026) p. 1 statement 4; f6251 line 10 (less Schedule 3 line 1 and a negative Form 8978, plus all of
     Schedule 2 line 1z). `computeLine17` tests `line16 + 8962 line 27 - Form 4972` before Form 1116 runs and never re-tests. Proposed:
     keep the "tentative minimum tax without lines 2c-3" on the stub and re-test in `correctLine17ForFtc` / `AmtLine10Schedule2.apply`

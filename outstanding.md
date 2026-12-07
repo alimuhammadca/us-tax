@@ -561,58 +561,58 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 Raised while rebuilding the 2026 docs line by line; the detail and IRS sources are in 1F under the same number. Answer each
 with yes / no (or a different choice); nothing is built until then.
 
-- **Q63 (line 1a, item 63).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
+- **Q63 (line 1a, item 63).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
   distribution in box 1 with box 11 left blank; the app then cannot move it from line 1a to Schedule 1 line 8t. **Add a W-2
   screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11?**
-- **Q64 (line 1a, item 64).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
+- **Q64 (line 1a, item 64).** **ANSWERED 2026-12-07: BUILD IT - new tax-return forms 5074 + 8689, new input questions; Form 1116 values only (American Samoa as a country).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
   Form 1116 credit are not produced; an advisory says so). **Build that support, or keep it as an accepted limit?**
-- **Q65 (line 1b, item 65).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
+- **Q65 (line 1b, item 65).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
   cash-only and family exceptions. **Add per-row Employment-screen fields: the cash part of the pay, and whether the employer is
   the worker's spouse / parent (worker under 21) / child, or the worker was a student under 18?**
-- **Q66 (line 1c, item 66).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
+- **Q66 (line 1c, item 66).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add
   a per-row Tips-screen answer "These tips are from railroad (RRTA) work" - Yes keeps them on line 1c, off Form 4137, with an
   advisory to report them to the employer?**
-- **Q67 (line 1c, item 67).** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
+- **Q67 (line 1c, item 67).** **ANSWERED 2026-12-07: YES - add the continuation page to the Form 4137 preview and PDF, with unit tests proving it works.** The Form 4137 preview prints employers A-E only. **Add a continuation page (employers F onward) to
   the Form 4137 preview and its PDF?**
-- **Q68 (line 1d, item 68).** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
+- **Q68 (line 1d, item 68).** **ANSWERED 2026-12-07: YES - one joint-return question on the Medicaid waiver screen.** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
   spouse, not per home. **On a joint return where both spouses report qualified payments, ask once for the total number of
   people cared for in the home?**
-- **Q69 (line 1e, item 69).** The Child and dependent care screen has one field for nontaxable combat pay, used for both the
+- **Q69 (line 1e, item 69).** **ANSWERED 2026-12-07: YES - add "combat pay to count for the credit only" to the Child and dependent care screen.** The Child and dependent care screen has one field for nontaxable combat pay, used for both the
   credit (Form 2441 lines 4 / 5) and the benefits exclusion (lines 18 / 19); the IRS lets each be elected separately. **Add a
   separate "combat pay for the credit only" amount (or Yes / No per election from W-2 box 12 code Q)?**
-- **Q70 (line 1f, item 70).** For a foreign adoption final in 2026, the Form 8839 prior-year benefits worksheet line 9 (employer
+- **Q70 (line 1f, item 70).** **ANSWERED 2026-12-07: YES - enter worksheet line 9 as a negative amount on line 1f.** For a foreign adoption final in 2026, the Form 8839 prior-year benefits worksheet line 9 (employer
   benefits taxed in earlier years that can now be excluded) is shown only in an advisory; the instructions say an "adjustment" can be
   made on the final-year return but name no line. **Enter worksheet line 9 as a negative amount on Form 1040 line 1f?**
-- **Q71 (line 1f, item 71).** The Form 1040 preview writes "PYAB" next to a negative line 1f, which no 2026 IRS text asks for.
+- **Q71 (line 1f, item 71).** **ANSWERED 2026-12-07: NO - keep the PYAB write-in (no change; close item 71).** The Form 1040 preview writes "PYAB" next to a negative line 1f, which no 2026 IRS text asks for.
   **Remove the PYAB write-in from the preview?**
-- **Q76 (line 2b, item 76).** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
+- **Q76 (line 2b, item 76).** **ANSWERED 2026-12-07: YES - reword "you or your spouse" on a joint return.** On a joint return the Schedule B Part III questions (foreign account, foreign trust) on the Family
   Head's Interest income screen ask only about "you"; the spouse's screen asks them only on a separate return. **On a joint return,
   word both questions and their help "you or your spouse", so the joint Schedule B answers for both?**
-- **Q78 (line 5b, item 78).** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
+- **Q78 (line 5b, item 78).** **ANSWERED 2026-12-07: YES - add the "which Form 1099-R is the PSO plan" pick.** The public safety officer $3,000 exclusion comes off the person's whole taxable pension. **Add a pick
   "which Form 1099-R is the PSO plan's distribution" to the PSO part of the pension screen, so the exclusion is limited to that
   distribution's taxable amount?**
-- **Q79 (line 5a, item 79).** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
+- **Q79 (line 5a, item 79).** **ANSWERED 2026-12-07: A - add the four columns so they save.** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
   rate of tax, box 11 country) are dropped on save. **Add four columns to save them (or remove the four inputs from the screen)?**
-- **Q80 (line 5b, item 80).** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
+- **Q80 (line 5b, item 80).** **ANSWERED 2026-12-07: YES - print NUA / MRD on the Form 4972 preview and PDF.** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
   fields and preview text overlays)?**
-- **Q81 (line 6a, item 81).** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
+- **Q81 (line 6a, item 81).** **ANSWERED 2026-12-07: YES - add both questions.** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
   that year's tax-exempt interest and with a $0 base for any separate return. **Add two questions to "Benefits repaid for an earlier
   year" - the 2025 tax-exempt interest (Form 1040 line 2a, prefilled from last year's return) and, when 2025 was filed separately,
   "Did you live apart from your spouse all of 2025?"**
-- **Q82 (line 6b, item 82).** Three hidden "imported return worksheet" fields (Social Security worksheet lines 3, 4, 7) that no screen
+- **Q82 (line 6b, item 82).** **ANSWERED 2026-12-07: YES - stop using them and drop the three columns.** Three hidden "imported return worksheet" fields (Social Security worksheet lines 3, 4, 7) that no screen
   fills still replace the worksheet's own figures when present. **Stop using them and drop the three columns?**
-- **Q83 (line 7a, item 83).** 2026 Form 4797 line 27 (change in use of qualified production property) is not supported. **When the
+- **Q83 (line 7a, item 83).** **ANSWERED 2026-12-07: YES - build once the 2026 Form 4797 instructions are published.** 2026 Form 4797 line 27 (change in use of qualified production property) is not supported. **When the
   2026 Form 4797 instructions are published, add that answer (and the allowance amount) to Business property sales so line 27 and its
   recapture are figured?**
-- **Q84 (line 7a, item 84).** A section 1231 gain cannot be deferred by a qualified opportunity fund investment. **Add a QOF
+- **Q84 (line 7a, item 84).** **ANSWERED 2026-12-07: YES - per-sale QOF amount.** A section 1231 gain cannot be deferred by a qualified opportunity fund investment. **Add a QOF
   investment amount to each Business property sale (Form 4797 line 2 "QOF investment to defer gain", Form 8997)?**
-- **Q85 (line 7a, item 85).** Form 8824 lines 25a-25c stay blank when investment property is traded for a rental building. **Add the
+- **Q85 (line 7a, item 85).** **ANSWERED 2026-12-07: YES - add the yes/no.** Form 8824 lines 25a-25c stay blank when investment property is traded for a rental building. **Add the
   yes/no "Will the property received be depreciated (a rental or business building)?" to the Like-kind exchanges screen?**
-- **Q86 (line 7a, item 86).** The operator of a fraudulent investment scheme (name, TIN, address) is not asked or printed on Form
+- **Q86 (line 7a, item 86).** **ANSWERED 2026-12-07: YES - add operator name / TIN / address and the prior-return list.** The operator of a fraudulent investment scheme (name, TIN, address) is not asked or printed on Form
   4684. **Add those fields (and Section C Part II's prior-return list) to the Theft from an investment questions?**
-- **Q87 (line 7a, item 87).** The personal part of a partly personal business casualty counts as a disaster loss only with a FEMA
+- **Q87 (line 7a, item 87).** **ANSWERED 2026-12-07: YES - add State declared disaster yes/no.** The personal part of a partly personal business casualty counts as a disaster loss only with a FEMA
   number. **Add a "State declared disaster?" yes/no to such a Business casualties and thefts row?**
-- **Q88 (line 7a, item 88).** On separate returns, a jointly owned property sold on one Form 1099-S naming one spouse leaves the other
+- **Q88 (line 7a, item 88).** **ANSWERED 2026-12-07: YES - add Your share of this sale (%).** On separate returns, a jointly owned property sold on one Form 1099-S naming one spouse leaves the other
   spouse's share unreported. **Add a "your share of this sale (%)" field to the Home and land sales (Form 1099-S) rows?**
 
 #### 2A-2. More owner questions from the parallel analyses (2026-12-07)
@@ -620,20 +620,20 @@ with yes / no (or a different choice); nothing is built until then.
 Not blocking: the rebuild continues without these; each item stays unbuilt until answered. Detail, IRS source and proposed fix:
 the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
-- **Q-D26-3b-3 (line 3b).** Add a Dividend income screen field for ESOP (section 404(k)) dividends paid directly to you, so they stay
+- **Q-D26-3b-3 (line 3b).** **ANSWERED 2026-12-07: YES - add the ESOP dividends amount.** Add a Dividend income screen field for ESOP (section 404(k)) dividends paid directly to you, so they stay
   out of investment income (Form 4952 line 4a) and get the Form 8960 line 7 adjustment? [step14-15_3bc.md]
-- **Q-D26-8814-1 (Form 8814, optional).** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
+- **Q-D26-8814-1 (Form 8814, optional).** **ANSWERED 2026-12-07: YES - add the qualified part of nominee dividends field.** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
   line 2b cap and help fix go ahead without it.) [step14-15_3bc.md]
 - **Q-D26-8814-5 (Form 8814).** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
   required to file (threshold $3,400)? [step14-15_3bc.md]
 - **Q-D26-8814-8 (Form 8814).** Add a PTEP question for a child's Schedule K-1 dividends (or a help sentence only)? [step14-15_3bc.md]
-- **Q-D26-1099misc-1 (line 8 / Schedule C).** Add a "box 3 is business income" answer to Form 1099-MISC so box 3 goes to Schedule C
+- **Q-D26-1099misc-1 (line 8 / Schedule C).** **ANSWERED 2026-12-07: B - on the Business income screen, pick which Form 1099-MISC box 3 amounts belong to the business (no statement change).** Add a "box 3 is business income" answer to Form 1099-MISC so box 3 goes to Schedule C
   instead of Schedule 1 line 8z? [step28a_8-sch1-1to3.md]
-- **Q-D26-1099g-1 (line 8).** Add a "grant is for my business or farm" answer to Form 1099-G box 6, so the grant is not dropped
+- **Q-D26-1099g-1 (line 8).** **ANSWERED 2026-12-07: B - automatic, no new field: one business and no farm -> that business's Schedule C line 6; otherwise line 8z plus the advisory.** Add a "grant is for my business or farm" answer to Form 1099-G box 6, so the grant is not dropped
   whenever a business or farm exists? [step28a_8-sch1-1to3.md]
-- **Q-D26-4562-4 (Form 4562).** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
+- **Q-D26-4562-4 (Form 4562).** **ANSWERED 2026-12-07: YES - add Your share of the section 179 limit (%) on separate returns.** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
   always 50%)? [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-2 (Form 8829).** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
+- **Q-D26-8829-2 (Form 8829).** **ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
   1987, ...)? [step28a_8-sch1-1to3.md]
 - **Q-D26-8829-5 (Form 8829).** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
   [step28a_8-sch1-1to3.md]

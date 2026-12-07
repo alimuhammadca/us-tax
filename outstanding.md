@@ -308,7 +308,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     a joint return where both spouses report qualified payments, ask once "How many people under 19 / 19 or older were cared for in
     your home in total?" and apply the limit to the combined qualified amounts.
 
-69. **D26-2441-4 - one combat-pay election serves both the Form 2441 credit and the dependent care benefits exclusion** (owner
+69. **DONE 2259ec42 / 390571d - D26-2441-4 - one combat-pay election serves both the Form 2441 credit and the dependent care benefits exclusion** (owner
     decision: a separate field). i2441 (2026 draft) p.4: "You can elect to include your nontaxable combat pay in earned income when
     figuring your credit, even if you elect not to include it in earned income for the earned income credit (EIC) or the exclusion
     or deduction for child and dependent care benefits"; p.6 the same for the exclusion (lines 18 / 19). The app takes combat pay
@@ -577,7 +577,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q68 (line 1d, item 68).** **DONE 344fb0e0 / a34ca10 - ANSWERED 2026-12-07: YES - one joint-return question on the Medicaid waiver screen.** The Medicaid waiver head-count limit (10 under 19 / 5 aged 19+ per foster home) is tested per
   spouse, not per home. **On a joint return where both spouses report qualified payments, ask once for the total number of
   people cared for in the home?**
-- **Q69 (line 1e, item 69).** **ANSWERED 2026-12-07: YES - add "combat pay to count for the credit only" to the Child and dependent care screen.** The Child and dependent care screen has one field for nontaxable combat pay, used for both the
+- **Q69 (line 1e, item 69).** **DONE 2259ec42 / 390571d - ANSWERED 2026-12-07: YES - add "combat pay to count for the credit only" to the Child and dependent care screen.** The Child and dependent care screen has one field for nontaxable combat pay, used for both the
   credit (Form 2441 lines 4 / 5) and the benefits exclusion (lines 18 / 19); the IRS lets each be elected separately. **Add a
   separate "combat pay for the credit only" amount (or Yes / No per election from W-2 box 12 code Q)?**
 - **Q70 (line 1f, item 70).** **ANSWERED 2026-12-07: YES - enter worksheet line 9 as a negative amount on line 1f.** For a foreign adoption final in 2026, the Form 8839 prior-year benefits worksheet line 9 (employer

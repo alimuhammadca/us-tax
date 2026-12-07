@@ -1,3 +1,12 @@
+## 2026-12-07T22:25:00
+Deferred item 1F 109 (D26-8615-2), checked against the 2026 Instructions for Form 8615 (p. 4 line 4 and p. 12 line 18 "Child files
+Form 2555"; p. 5 line 6 and p. 10 line 10 "Parent files Form 2555"): a child who excludes foreign earned income now has Form 8615 line 4
+= line 3 of the Foreign Earned Income Tax Worksheet (taxable income plus the exclusion), and the figured line 18 goes on the worksheet's
+line 4 (a typed line 18 still wins). When the parent's own tax used the worksheet, the child's Form 8615 line 6 is the parent's
+worksheet line 3 and line 10 its line 4. Example: child wages 20,000 all excluded, interest 30,000, parent joint taxable income 85,000 ->
+Form 8615 line 4 33,900 (was 13,900), line 18 5,086, Form 1040 line 16 2,931 (was 1,668). No screen or form layout change. Backend
+ede0afe0.
+
 ## 2026-12-07T22:05:00
 Deferred item 1F 105 (D26-10-1, the rest), checked against the Form 8958 instructions (Rev. November 2023, still the current edition,
 p. 3: the IRA deduction "is figured separately and without regard to community property laws"): on a separate return in a community

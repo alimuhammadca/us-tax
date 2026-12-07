@@ -1,3 +1,11 @@
+## 2026-12-07T21:35:00
+Deferred item 1F 101 (D26-sch-f-2), checked against Pub. 225 (2025, the latest edition; p. 32 "25% Limit on Deduction": gross income from
+farming includes "Gains from sales of draft, breeding, or dairy livestock", not machinery or land): the 25% limit on soil and water
+conservation expenses (Schedule F line 12, Form 4835 line 10) now adds each person's gains from livestock sold on Business property
+sales (cattle / horses and other livestock, not held for investment). Example: Schedule F income 40,000 plus a 20,000 gain on raised
+breeding cows -> limit 15,000 (was 10,000). The screen's livestock types also include sporting animals, which are counted too. No screen
+or form layout change. Backend e0ef8c3e.
+
 ## 2026-12-07T21:20:00
 Deferred item 1F 100 (D26-k1-1065-3), checked against the 2026 Partner's Instructions for Schedule K-1 (Form 1065) (p. 25 box 19 code
 A, p. 26 code F: cash over the basis immediately before the distribution "is treated as gain from the sale or exchange of your

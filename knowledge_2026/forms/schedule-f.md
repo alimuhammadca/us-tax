@@ -24,7 +24,7 @@ pending"** (no code changed - parallel analysis step):
 
 - **D26-sch-f-1** - the person-level 25% conservation limit is set from the farm rows **before** the statement fill, so 1099-G / **Status 2026-12-07: D26-sch-f-1: Fixed be a0e12634.**
   1099-MISC / 1099-A / 1099-PATR amounts and the "taxable = total" fallbacks are left out of gross income from farming (limit too low).
-- **D26-sch-f-2** - that gross income also leaves out gains from sales of raised draft / breeding / dairy livestock (Pub. 225). **Status 2026-12-07: D26-sch-f-2: Deferred (outstanding 1F 101).**
+- **D26-sch-f-2** - that gross income also leaves out gains from sales of raised draft / breeding / dairy livestock (Pub. 225). **Status 2026-12-07: D26-sch-f-2: Fixed (e0ef8c3e).**
 - **D26-sch-f-3** - the Schedule F preview prints line 34 before the at-risk and passive limits (and with no "PAL"); Schedule 1 line 6 **Status 2026-12-07: D26-sch-f-3: Deferred (outstanding 1F 102).**
   gets the limited amount.
 - **D26-sch-f-4** - advisory texts name fixed years (2024 / 2025 / 2026) instead of the return year. **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94.**
@@ -144,7 +144,7 @@ the printed line 34 of an at-risk-limited or passive farm (D26-sch-f-3).
 | 4 | Information-return table (`i1040sf.pdf p. 5`) | 1099-PATR / G / MISC / A fill one farm | Match (D-sch-f-6 fixed) |
 | 5 | Line 12: 25% of gross income from farming, carryover (`i1040sf.pdf p. 7`) | Limit and carryover per person | Match (D-sch-f-3 fixed) - but see rows 6-7 |
 | 6 | The 25% base is the year's gross income from farming (`i1040sf.pdf p. 7`) | Base read before the statement fill / taxable fallback (`TRCS:4697-4701` before `:4892`) | **Status 2026-12-07: D26-sch-f-1: Fixed be a0e12634** (was: Deviation - fix pending D26-sch-f-1) |
-| 7 | Base includes gains from sales of draft, breeding or dairy livestock (Pub. 225 (2025) p. 32) | Schedule F + Form 4835 gross only | **Status 2026-12-07: D26-sch-f-2: Deferred (outstanding 1F 101)** (was: Deviation - fix pending D26-sch-f-2) |
+| 7 | Base includes gains from sales of draft, breeding or dairy livestock (Pub. 225 (2025) p. 32) | Schedule F + Form 4835 gross only | **Status 2026-12-07: D26-sch-f-2: Fixed (e0ef8c3e)** - `ConservationLimit.livestockGains` adds each person's livestock sale gains (sporting animals can't be told apart and count too) (was: Deviation - fix pending D26-sch-f-2) |
 | 8 | Prepaid supplies 50% (`i1040sf.pdf p. 7`) | `Wave2FieldsW4.prepaidSuppliesExcess` | Match (D-sch-f-8 fixed) |
 | 9 | Hedging loss in parentheses (line 8); 263A on 32f (`i1040sf.pdf p. 6, 10`) | Negative line 8 and line 32 rows allowed | Match (D-sch-f-8 fixed) |
 | 10 | Line 21b vehicle loan, not also on Schedule 1-A (`i1040sf.pdf p. 9`) | `vehicleLoanInterest` key; preview `f1_35` | Match |

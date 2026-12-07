@@ -62,8 +62,8 @@ e2e `schedule3-credits-sum-line20.spec.ts`, `credits-ordering-audit.spec.ts`, `l
 | 1 | Line 8 = 1 + 2 + 3 + 4 + 5a + 7; 5b reserved (`f1040s3.pdf`; `i1040gi.pdf p. 6`) | `TRCS:43517-43525`; 5b null | Match |
 | 2 | 6z blank (`i1040gi.pdf p. 120`) | never set | Match |
 | 3 | Form 2441 / 8863 / 8880 / 8812 / 8396 / 5695 / 3800 / 8801 worksheet lists | as table above | Match |
-| 4 | Form 8936 line 11 "lines 1 through 4, 6d, 6l, and 6m"; line 16 "1 through 4, 6d, and 6l" (`i8936.pdf p. 6`) | subtracts 1-4, 5b, 6d, **6i** (and 6m for 6f); not 6l (`TRCS:43067-43100`) | **Deviation D26-8936-1 - fix pending** |
-| 5 | Schedule 3 line 1 election: smaller of foreign taxes or "line 16, and Schedule 2, line 1a" (`i1040gi.pdf p. 118`) | line 16 + Schedule 2 line 1z, less Form 4972 and section 962 tax (`TRCS:50381-50384`) | **Deviation D26-1116-1 - fix pending** (low) |
+| 4 | Form 8936 line 11 "lines 1 through 4, 6d, 6l, and 6m"; line 16 "1 through 4, 6d, and 6l" (`i8936.pdf p. 6`) | subtracts 1-4, 5b, 6d, **6i** (and 6m for 6f); not 6l (`TRCS:43067-43100`) | **Deviation D26-8936-1 - Fixed 2026-12-07 (be 24b0eec8; "6I" read as 6l)** |
+| 5 | Schedule 3 line 1 election: smaller of foreign taxes or "line 16, and Schedule 2, line 1a" (`i1040gi.pdf p. 118`) | line 16 + Schedule 2 line 1z, less Form 4972 and section 962 tax (`TRCS:50381-50384`) | **Deviation D26-1116-1 - Fixed 2026-12-07 (be 3c4703d4)** (low) |
 | 6 | 6f / 6m only for a binding contract by 9/30/2025 delivered after 12/31/2025 (`i1040gi.pdf p. 119-120`) | `TRCS:31286-31330`, notes `TRCS:42927`, `43016` | Match |
 | 7 | 6j ends after June 30, 2026 (`i1040gi.pdf p. 119`) | `MS/Form8911Stops.java:38` | Match |
 | 8 | Negative Form 8978 worksheet (`i1040gi.pdf p. 120`) | `Form8978NegativeAdjustment` | Match |

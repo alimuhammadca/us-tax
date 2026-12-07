@@ -13,7 +13,7 @@ All three lines are computed in `computeLine20ThroughLine24` (`TRCS:43894-43950`
 line 23); 24b = Form 1062 line 15 from `Form1062Compute.RESULT` (set while line 16 is figured, `TRCS:12115-12157`); 24c = 24a + 24b. Lines
 34 / 37 compare line 33 with 24c (`TRCS:44404-44407`). Form 1062 was implemented 2026-12-03 (V629).
 
-Deviations (fix pending): **D26-24c-1** - with a section 1062 election an overpayment is refunded / applied to next year instead of to the
+Deviations (Fixed 2026-12-07 (be 7845dfa6; ui 337b0fb)): **D26-24c-1** - with a section 1062 election an overpayment is refunded / applied to next year instead of to the
 next installment. Form 1062 items **D26-1062-1** (no preview, owner decision) and **D26-1062-2** (elected gain not capped) are in
 `forms/1062.md`.
 
@@ -68,7 +68,7 @@ e2e `line24-total-tax.spec.ts` (24a = 22 when no other taxes; = 23 when credits 
 | 2 | 24b = Form 1062 line 15, first installment (`i1040gi.pdf` p. 42) | line 14 / 4 | Match as far as the sources go (Form 1062 not published - `forms/1062.md`) |
 | 3 | 24c = 24a + 24b; lines 34 / 37 against 24c (`f1040.pdf`) | yes | Match |
 | 4 | Schedule 3 line 13e = Form 1062 line 14 (`p. 120`) | yes | Match |
-| 5 | Overpayment applied to the next installment, no refund until the section 1062 liability is paid (`p. 66`) | refunded | **D26-24c-1** Deviation - fix pending |
+| 5 | Overpayment applied to the next installment, no refund until the section 1062 liability is paid (`p. 66`) | refunded | **D26-24c-1** Deviation - Fixed 2026-12-07 (be 7845dfa6; ui 337b0fb) |
 
 ## 9. Limits and out of scope
 

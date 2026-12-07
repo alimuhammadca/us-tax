@@ -1,3 +1,23 @@
+## 2026-12-07T23:30
+2026 documentation rebuild, fixes for steps 34-36 (Form 1040 lines 16-24c: tax, AMT, Schedule 2, credits, Schedule 3 Part I, Form 1062)
+from `lines_2026/_findings/step34_16-18.md`, `step35_19-22.md` and `step36_23-24c.md`, each re-checked against the 2026 IRS text first.
+- Form 8615: the age test uses the child's age at the end of 2026 (a January 1, 2009 birthday is 18), not on January 1, 2026.
+- Foreign Earned Income Tax Worksheet: with line 2c = 0 the tax on line 3 still uses the QDCG / Schedule D worksheet; the Form 6251
+  worksheet now subtracts the line 2b deductions too.
+- Schedule 2 lines 1z and 3 are stored and printed; Form 1040 line 16 box 3 prints each code with its amount ("962 1,800; ECR 500").
+- Form 8862 bans (EIC, CTC / ACTC / ODC, AOTC): the 2 / 10 tax years after the year of the final determination, tested against the
+  return year instead of a fixed 2025 (2026 i8862 example); the EIC uses the same rule. This also settles step 37's D26-27abc-1.
+- Schedule 8812: a dependent with no SSN, ITIN or ATIN gives no credit (a child born and died in 2026 keeps the CTC); lines 21-26 are
+  left blank when the form says to skip Part II-B; the no-SSN message names the 2026 rule.
+- Education credits: a student whose card says "Not valid for employment" gets none. Form 8936 limits subtract Schedule 3 line 6l.
+  The foreign tax credit without Form 1116 is limited to line 16 + Schedule 2 line 1a. Saver's credit help shows the 2026 ceilings.
+- Schedule 2: line 4 box 3 reads "EAS" / "ECI"; the negative Form 8978 worksheet counts line 13l; homebuyer credit texts no longer
+  point a 2026 repayment at line 10.
+- Section 1062 election: an overpayment goes to the later installments before any refund; the elected gain is capped at what the
+  return reports (two new advisories, linked to Other tax items).
+- Deferred: outstanding.md 1F 109 (Form 8615 with Form 2555), 110 (Form 6251 statement 4), 111 (box 3 amounts need columns - migration
+  and backend restart). Comments and javadoc updated to the 2026 amounts.
+
 ## 2026-12-07T21:30
 2026 documentation rebuild, fixes for steps 32-33 (Form 1040 line 11b, lines 12a-12f, 13a, 13b, 14, 15 with Schedule A, Form 8283,
 Schedule 1-A, Forms 8995 / 8995-A) from `lines_2026/_findings/step32_11b-12e.md` and `step33_12f-15.md`, each re-checked against the

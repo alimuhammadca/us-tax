@@ -52,7 +52,7 @@ e2e `schedule-h-household-employment.spec.ts`, `tax-return-schedule-h-preview.sp
 | 5 | California only credit reduction state, 0.015 (`p. 10`) | `ReferenceData.java:219-220` | Match |
 | 6 | Line 25 = 0 when line C was Yes | line 8 is 0 then | Match |
 | 7 | Two Schedules H on a joint return | yes | Match |
-| 8 | Class javadoc cites 2025 instructions, $2,800, $176,100 | comment only | **D26-sch-h-1** Deviation (text) - fix pending |
+| 8 | Class javadoc cites 2025 instructions, $2,800, $176,100 | comment only | **D26-sch-h-1** Deviation (text) - Fixed 2026-12-07 (be cc933ae3) |
 
 ## 7. History
 

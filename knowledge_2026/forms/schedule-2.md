@@ -13,7 +13,7 @@ Lines 1a (Form 8962), 1b / 1c (clean vehicle repayments) and 2 (AMT) are figured
 are never filled (Form 4255, Form 8911 recapture, Form 8933 not supported). Lines 1z and 3 are **not stored** on Schedule 2, so the preview
 prints them blank even when 1a or 2 has an amount.
 
-- **D26-sch2-1** - lines 1z and 3 not set (form display) - fix pending.
+- **D26-sch2-1** - lines 1z and 3 not set (form display) - Fixed 2026-12-07 (be a49d6cdb).
 - **D26-sch2-2** - lines 1d, 1e, 1f, 1y not figured - Not supported.
 
 ## 2. Where the user enters it
@@ -60,7 +60,7 @@ lines 1z / 3.
 | 1 | 1a = Form 8962 line 27 (`p. 113`) | `TRCS:34984` | Match |
 | 2 | 1b / 1c (`p. 113`) | `CleanVehicleRules.wireRepayments` | Match |
 | 3 | 1d-1f, 1y (`p. 113`) | not figured | **Not supported D26-sch2-2** |
-| 4 | 1z = 1a-1y; 3 = 1z + 2, printed on Schedule 2 (`f1040s2.pdf p. 1`) | not stored; preview blank | **Deviation D26-sch2-1 - fix pending** (form display) |
+| 4 | 1z = 1a-1y; 3 = 1z + 2, printed on Schedule 2 (`f1040s2.pdf p. 1`) | not stored; preview blank | **Deviation D26-sch2-1 - Fixed 2026-12-07 (be a49d6cdb)** (form display) |
 | 5 | 2 = Form 6251 line 11 (`p. 114`) | `wireLine17ToOutputs` | Match |
 | 6 | Form 1040 line 17 = line 3 | `additionalTaxSchedule2` = 1a + 1b + 1c + 2 | Match |
 

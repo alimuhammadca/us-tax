@@ -509,6 +509,22 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 108. **D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview** (deferred, display; lines 7 / 17 / 19
     right). f1040s1a (2026) pp. 1-2; i1040gi (2026) pp. 107-109. Proposed: per-business / per-W-2 / per-1099 row lists (JSON columns,
     V644 pattern) from `BusinessTipsLimit` and `Schedule1AStatementCodes.withStatementOvertime`; Form 8919 firm overtime on line 16.
+109. **D26-8615-2 - Form 8615 together with Form 2555 (child or parent) is not applied** (deferred, rare). i8615 (2026) p. 4 line 4
+    (child files Form 2555: line 4 = FEITW line 3), line 6 (parent files Form 2555: FEITW line 3 as the parent's taxable income), p. 10
+    line 10 (parent's FEITW line 4), p. 12 line 18 (the child's Form 8615 line 18 goes on FEITW line 4, not line 16). Today the FEITW
+    uses only a typed `childFinalTaxLine18`; `computeForm8615` sets line 4 = line 15; the parent's line 6 / 10 are seeded from the parent's
+    line 15. Proposed: a `Form8615Feitw` helper that figures Form 8615 with line 4 = FEITW line 3 and passes the figured line 18 into
+    `computeForeignEarnedIncomeTaxWorksheet`; seed the parent's FEITW line 3 / line 4 when the parent's return used the FEITW.
+110. **D26-6251-2 - Form 6251 "Who Must File" statement 4 is tested with an approximate line 10** (deferred, display: Form 6251 attached
+    or not, no tax change). i6251 (2026) p. 1 statement 4; f6251 line 10 (less Schedule 3 line 1 and a negative Form 8978, plus all of
+    Schedule 2 line 1z). `computeLine17` tests `line16 + 8962 line 27 - Form 4972` before Form 1116 runs and never re-tests. Proposed:
+    keep the "tentative minimum tax without lines 2c-3" on the stub and re-test in `correctLine17ForFtc` / `AmtLine10Schedule2.apply`
+    with the final line 10, dropping the stub when no other trigger holds.
+111. **D26-16-1 (rest) - Form 1040 line 16 box 3 amounts for 962 / 1291TAX / Form 8978 / 965INC are not persisted** (deferred, display;
+    needs migration + backend restart). i1040gi (2026) p. 39 ("enter the amount and '962'" etc.). The UI now prints "<code> <amount>"
+    (ui 71d5506), but only `ecrBox3Tax` has a column on `out_form_1040`; `section962Box3Tax`, `form8621Box3Tax`, `form8978Box3Tax`,
+    `section965iBox3Tax` are on the compute response only, so a reloaded return shows those codes without the amount. Proposed: four
+    columns on `out_form_1040` (Liquibase V###, `Form1040OutputMapper` write / read).
 
 ---
 

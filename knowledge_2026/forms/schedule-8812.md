@@ -57,7 +57,7 @@ Part I - `knowledge_2026/19.md` section 4. Part II-A / II-B / II-C:
 |---|---|---|---|
 | 1-12 | Part I rules | `knowledge_2026/19.md` section 8 | Match except D26-19-1 (owner), D26-19-2, D26-19-3 |
 | 13 | Worksheet B only when claiming 8396 / 8839 / 5695 / 8859, no Form 2555, line 4 > 0 (`i1040s8.pdf p. 3`) | line 14 substitute set whenever line 4 > 0 and no Form 2555; it only matters when one of the four credits exists (they read it) | Match in effect |
-| 14 | Part II routing: "On line 16b, is the amount $5,100 or more? Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27" (`f1040s8.pdf p. 2`) | tests line 20 against **line 16b**; when line 17 <= line 20 < line 16b it fills lines 21-26 (line 27 is the same) | **Deviation D26-8812-1 - fix pending** (form display) |
+| 14 | Part II routing: "On line 16b, is the amount $5,100 or more? Yes. If line 20 is equal to or more than line 17, skip Part II-B and enter the amount from line 17 on line 27" (`f1040s8.pdf p. 2`) | tests line 20 against **line 16b**; when line 17 <= line 20 < line 16b it fills lines 21-26 (line 27 is the same) | **Deviation D26-8812-1 - Fixed 2026-12-07 (be 7c816415)** (form display) |
 | 15 | Part II amounts (line 22 = Schedule 1 line 15 + Schedule 2 lines 16c + 17c, 2026 numbering) | same amounts (`TRCS:49875-49882`; comments still cite the 2025 line numbers) | Match (line 28 step to re-check) |
 
 ## 9. Limits and out of scope

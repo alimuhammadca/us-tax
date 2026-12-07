@@ -1,3 +1,11 @@
+## 2026-12-08T00:35:00
+Deferred item 1F 91 (D26-4797-3), checked against the Form 4797 instructions (2025, the latest edition, p. 6: cattle and horses used
+for draft, breeding, dairy or sport are section 1231 property only when "held for 24 months or more from acquisition date", other
+livestock 12 months): inherited livestock is no longer always section 1231 - the date acquired the Business property sales screen
+already asks for inherited livestock now decides it (column (b) still says "INHERITED"). Example: dairy cows inherited 2025-10-01 and
+sold 2026-06-01 for a 4,000 gain -> ordinary income on Schedule 1 line 4 (was a section 1231 gain on Schedule D). No screen or form
+layout change. Backend c9f56919.
+
 ## 2026-12-08T00:20:00
 Deferred item 1F 77 (D26-3a-3), checked against the 2026 Form 1040 instructions (draft, p. 40, footnote to the Foreign Earned Income
 Tax Worksheet): when a Form 2555 filer's qualified dividends and capital gains are more than the taxable income, the "capital gain

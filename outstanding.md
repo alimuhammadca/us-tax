@@ -440,7 +440,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     the recipient's share. `Wave2FieldsW5.deathBenefitWorksheet` uses the typed amount for both; the help says to type the share.
     Example: full 5,000, share 50%, box 2a 40,000, box 3 10,000, Parts II + III -> line 6 9,375 (app 8,750), line 9 3,750.
     Proposed: treat the typed amount as the full exclusion, D = full x share, pass the box 9a share in, reword the help.
-91. **D26-4797-3 - inherited livestock is always section 1231 property** (deferred, low). i4797 (2025) p.6: cattle and horses "held
+91. **DONE c9f56919 / no UI change - D26-4797-3 - inherited livestock is always section 1231 property** (deferred, low). i4797 (2025) p.6: cattle and horses "held
     for 24 months or more from acquisition date", other livestock 12 months. `Form4797SalesCompute` stores "INHERITED" and drops the
     date the screen asks; `Wave2FieldsW4.livestockLongTerm` returns long for inherited. Proposed: keep the date for inherited
     `cattle_horses` / `livestock_other` in an internal key and use it for the holding period; column (b) stays "INHERITED".

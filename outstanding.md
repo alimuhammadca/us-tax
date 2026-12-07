@@ -663,7 +663,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   literal reading of the 2026 Schedule 8812 instructions says yes, the app says no.) [step35_19-22.md]
 - **Q-D26-1062-1 (line 24b, Form 1062).** **ANSWERED 2026-12-07: YES - add the Form 1062 (and Schedule A (Form 1062)) preview once the IRS publishes the form.** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
   (Form 1062)) to the Tax Return section? [step36_23-24c.md]
-- **Q-D26-23-3 (line 23, Schedule 2 line 12).** **ANSWERED 2026-12-07: YES - add the Section 965 installment (Form 965-A) amount to Other tax items, printed on Schedule 2 line 12, not added to the total.** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
+- **Q-D26-23-3 (line 23, Schedule 2 line 12).** **DONE 50006d2e / 906ea59 - ANSWERED 2026-12-07: YES - add the Section 965 installment (Form 965-A) amount to Other tax items, printed on Schedule 2 line 12, not added to the total.** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
   items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
 - **Q-D26-23-4 (line 23, Schedule 2 line 13z).** **ANSWERED 2026-12-07: YES - add a repeatable type-and-amount list for Schedule 2 line 13z to Other tax items.** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
   penalties) to Other tax items? [step36_23-24c.md]

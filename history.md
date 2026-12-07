@@ -1,3 +1,6 @@
+## 2026-12-07T23:10:00
+Owner answer Q-D26-23-3 (D26-23-3): Other tax items (Other Schedule 2 taxes) now asks the section 965 net tax liability installment from Form 965-A. It is printed on Schedule 2 line 12 only - the 2026 Schedule 2 adds lines 4 through 11 and line 14 on line 15, so it does not change line 21 or Form 1040 line 23. Example: installment 2,500 and timeshare installment interest 400 - line 12 2,500, line 21 400. New field V682 (be 50006d2e, ui 906ea59). Tests: OwnerAnswersD26Batch4Test, Line16TaxMergeKeysTest.
+
 ## 2026-12-07T23:00:00
 Owner answer Q-D26-sch2-2 (D26-sch2-2): Other tax items (Other Schedule 2 taxes) now asks Schedule 2 lines 1d (net elective payment recapture, Form 4255 line 2a column (l)), 1e (excessive payments), 1f (20% of excessive payments) and 1y (other additions to tax) with its code - ARPCR, EPE8933, NEPE8933, EPGEPE or 6418(g)(2) (2026 Instructions for Form 1040, Schedule 2 lines 1d-1y). Each amount is printed on its line and added into line 1z, line 3 and Form 1040 line 17 (and into Form 6251 line 10, so it can lower the AMT); on a joint return both spouses' amounts are added. Example: 1d 1,000, 1e 200, 1f 40, 1y 300 ARPCR - line 1z 1,540 and Form 1040 line 17 1,540 (was 0). New fields V681 (be dde86085, ui a050b42). Tests: OwnerAnswersD26Batch4Test, Line16TaxMergeKeysTest.
 

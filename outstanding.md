@@ -701,6 +701,15 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   gain row is always long-term with an advisory. (Changes: the K-1 basis entry on Suspended passive losses / the S corporation K-1;
   Form 8949 and Schedule D values only.) [step28b_8-sch1-4to7.md]
 
+- **Q-58-8582 (outstanding item 58, Form 8582).** Offer the 2026 choice to treat the self-employment tax deduction from a passive
+  activity as a passive deduction? **ANSWERED 2026-12-07: YES - one yes/no per passive activity on its input screen; the app works out
+  the amount (i8582 2026); Form 8582 layout unchanged.**
+- **Q-60-layouts (outstanding items 60 / 61).** Form 4868 boxes on the 2025 layout (values one row off); Forms 1040-SR / 1040-SS missing
+  the HOH / QSS checkboxes and 1040-SS drawing Single / MFJ twice. **ANSWERED 2026-12-07: YES - change these previews' layout ONLY to match
+  the official 2026 IRS forms exactly (owner exception to the no-layout-change rule, limited to these three previews).**
+- **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
+  tax" to Refund and amount owed and leave it out of the prior-year tax for the 110% / 100% test.**
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

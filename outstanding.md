@@ -602,6 +602,14 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-19-1 (line 19, Schedule 8812 line 6).** When the filer (on a joint return, both spouses) has no SSN valid for employment,
   should each qualifying child under 17 count for the $500 credit for other dependents? (Interpretation only - no field change; a
   literal reading of the 2026 Schedule 8812 instructions says yes, the app says no.) [step35_19-22.md]
+- **Q-D26-1062-1 (line 24b, Form 1062).** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
+  (Form 1062)) to the Tax Return section? [step36_23-24c.md]
+- **Q-D26-23-3 (line 23, Schedule 2 line 12).** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
+  items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
+- **Q-D26-23-4 (line 23, Schedule 2 line 13z).** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
+  penalties) to Other tax items? [step36_23-24c.md]
+- **Q-D26-5329-1 (line 23, Form 5329 Part X).** Add Trump account inputs (excess contributions, distributions of the excess,
+  year-end value) so the 6% tax is figured instead of only an advisory? [step36_23-24c.md]
 
 ### 2B. Other parked items
 

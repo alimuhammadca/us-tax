@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" agent="new_flowcharts/_tools/mermaid_to_drawio.py">
+  <diagram id="Form-1040-lines-24a--24b--24c---flowchart--as-the-code-does-it-" name="Form 1040 lines 24a, 24b, 24c - flowchart (as the code does it)">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1083" pageHeight="818" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n0" value="Lines 22 and 23 known" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3538CD;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="294" y="48" width="183" height="44" as="geometry"/></mxCell>
+        <mxCell id="n1" value="24a = line 22 + line 23&lt;br&gt;ZERO when not positive" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="65" y="175" width="197" height="60" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Line 16: Form1062Compute&lt;br&gt;line 14, line 15 = line 14 / 4" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ede7f6;strokeColor=#5e35b1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="528" y="40" width="246" height="60" as="geometry"/></mxCell>
+        <mxCell id="n3" value="Section 1062 election applied?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b26a00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="312" y="170" width="332" height="70" as="geometry"/></mxCell>
+        <mxCell id="n4" value="24b = Form 1062 line 15" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="340" y="310" width="197" height="44" as="geometry"/></mxCell>
+        <mxCell id="n5" value="24b blank" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="588" y="310" width="140" height="44" as="geometry"/></mxCell>
+        <mxCell id="n6" value="24c = 24a + 24b" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="464" y="424" width="141" height="44" as="geometry"/></mxCell>
+        <mxCell id="n7" value="Schedule 3 line 13e = Form 1062 line 14&lt;br&gt;-&amp;gt; line 31 -&amp;gt; line 33" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="694" y="175" width="309" height="60" as="geometry"/></mxCell>
+        <mxCell id="n8" value="Line 33 more than 24c?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b26a00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="406" y="538" width="256" height="70" as="geometry"/></mxCell>
+        <mxCell id="n9" value="Line 34 overpaid -&amp;gt; 36, 35a&lt;br&gt;no hold for the next installment D26-24c-1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1"><mxGeometry x="263" y="678" width="330" height="60" as="geometry"/></mxCell>
+        <mxCell id="n10" value="Line 37 = 24c - 33" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="643" y="686" width="162" height="44" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n4" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n2" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n6" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n8" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

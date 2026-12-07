@@ -25,7 +25,7 @@ pending"** (no code changed - parallel analysis step):
 - **D26-sch-f-1** - the person-level 25% conservation limit is set from the farm rows **before** the statement fill, so 1099-G / **Status 2026-12-07: D26-sch-f-1: Fixed be a0e12634.**
   1099-MISC / 1099-A / 1099-PATR amounts and the "taxable = total" fallbacks are left out of gross income from farming (limit too low).
 - **D26-sch-f-2** - that gross income also leaves out gains from sales of raised draft / breeding / dairy livestock (Pub. 225). **Status 2026-12-07: D26-sch-f-2: Fixed (e0ef8c3e).**
-- **D26-sch-f-3** - the Schedule F preview prints line 34 before the at-risk and passive limits (and with no "PAL"); Schedule 1 line 6 **Status 2026-12-07: D26-sch-f-3: Deferred (outstanding 1F 102).**
+- **D26-sch-f-3** - the Schedule F preview prints line 34 before the at-risk and passive limits (and with no "PAL"); Schedule 1 line 6 **Status 2026-12-07: D26-sch-f-3: Fixed (1dbe50ca)** - line 34 after the at-risk cap and the passive limit (the "PAL" write-in has no box on the preview, so it is not printed).
   gets the limited amount.
 - **D26-sch-f-4** - advisory texts name fixed years (2024 / 2025 / 2026) instead of the return year. **Status 2026-12-07: D26-sch-f-4: Fixed be 222dfe94.**
 - **D26-sch-f-5** - line F question and help still say "$600 or more"; 2026 is $2,000. **Status 2026-12-07: D26-sch-f-5: Fixed ui 68b541a.**
@@ -151,7 +151,7 @@ the printed line 34 of an at-risk-limited or passive farm (D26-sch-f-3).
 | 11 | Line 34 -> Schedule SE whatever line E says (`i1040sse.pdf`: "even if you paid another person (an agent)") | `se = true` | Match (D-sch-f-1 fixed) |
 | 12 | Line E "No": Form 8582; PAL on a profit (`i1040sf.pdf p. 4, 11`) | `PassiveBusinessLimit` with per-farm prior loss | Match (D-sch-f-2 fixed) |
 | 13 | At risk, box 36b, carry to 2027 (`i1040sf.pdf p. 11-12`) | Cap and carryover per farm | Match |
-| 14 | Line 34 is the loss after Form 6198 and Form 8582, "PAL" marked (`i1040sf.pdf p. 11`) | Preview prints the unlimited net; Schedule 1 line 6 correct | **Status 2026-12-07: D26-sch-f-3: Deferred (outstanding 1F 102)** (was: Deviation - fix pending D26-sch-f-3 (form display)) |
+| 14 | Line 34 is the loss after Form 6198 and Form 8582, "PAL" marked (`i1040sf.pdf p. 11`) | Line 34 after the at-risk cap (`ScheduleFFormFields.line34`) and the passive limit with the farm's own prior-year loss (`PassiveBusinessLimit.farmLine34`); "PAL" not written (no box) | **Status 2026-12-07: D26-sch-f-3: Fixed (1dbe50ca)** (was: Deferred - outstanding 1F 102) |
 | 15 | Schedule F filed with the return (`f1040sf.pdf p. 1`) | One copy per farm | Match (D-sch-f-7 fixed) |
 | 16 | QJV: each spouse a Schedule F and SE with their share (`i1040sf.pdf p. 3`) | Two copies, split SE / QBI, joint only | Match (D-sch-f-9 fixed) |
 | 17 | CRP for a social security recipient: Schedule SE line 1b, no Schedule F change (`i1040sf.pdf p. 11`) | `crpPayments` to SE only | Match |

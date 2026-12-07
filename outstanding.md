@@ -482,7 +482,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 101. **DONE e0ef8c3e / no UI change - D26-sch-f-2 - the 25% conservation limit leaves out gains from raised draft / breeding / dairy livestock** (deferred, low). Pub. 225
     (2025) p.32. The Form 4797 livestock gains are figured after the limit; proposed: add the farm's Form 4797 livestock gains to the
     `ConservationLimit` base (needs the Form 4797 pass first).
-102. **D26-sch-f-3 - Schedule F line 34 prints the net before the at-risk and passive limits** (deferred, display; Schedule 1 line 6 is
+102. **DONE 1dbe50ca / no UI change - D26-sch-f-3 - Schedule F line 34 prints the net before the at-risk and passive limits** (deferred, display; Schedule 1 line 6 is
     right). i1040sf (2026) p.11 line 34: "don't enter your loss on line 34 until you have applied the at-risk rules and the passive
     activity loss rules"; "PAL" with prior losses. `ScheduleFFormFields.note` is called before the cap (`computeScheduleF`); the passive
     limit is applied in aggregate later. Proposed: a line 34 value per farm after both limits.

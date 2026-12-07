@@ -1,3 +1,11 @@
+## 2026-12-08T04:35:00
+Deferred item 1F 102 (D26-sch-f-3), checked against the 2026 Schedule F instructions (draft, p. 11, line 34: don't enter a loss on
+line 34 until the at-risk and passive activity loss rules are applied; with prior-year passive losses, line 34 includes the part Form
+8582 allows): the Schedule F preview printed line 9 minus line 33. Line 34 now shows the amount after the at-risk limit and after the
+passive loss limit, including the farm's own prior-year passive loss allowed this year. Examples: a 20,000 loss with 5,000 at risk
+-> (5,000) (was (20,000)); a passive farm's 20,000 loss with no passive income -> blank (was (20,000)); a passive 30,000 profit with
+a 12,000 prior-year loss -> 18,000. Schedule 1 line 6 was already right. No screen or form layout change. Backend 1dbe50ca.
+
 ## 2026-12-08T04:20:00
 Deferred item 1F 93 (D26-6781-1), checked against the 2026 Form 6781 (lines 8 and 9: 40% and 60% of line 7, carried to Schedule D
 lines 4 and 11): Schedule D added the 40% / 60% split of each Form 6781 source rounded on its own, so it could be $1 off the printed

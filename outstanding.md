@@ -435,7 +435,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     Simplified Method must be used for a qualified plan annuity starting after November 18, 1996 when under 75 or fewer than 5 years
     are guaranteed; otherwise the General Rule. The user picks either method; the help states the rule. Proposed: an advisory when the
     General Rule is chosen, the starting date is after 1996-11-18, the Form 1099-R code is not D and the age at the start is under 75.
-90. **D26-4972-3 - multiple recipients with a death benefit exclusion: one typed amount used for Death Benefit Worksheet line D and
+90. **DONE 89b195d5 / b4b5092 - D26-4972-3 - multiple recipients with a death benefit exclusion: one typed amount used for Death Benefit Worksheet line D and
     Form 4972 line 9** (deferred, rare). f4972 (2026) p.3 footnote and p.4 line 9 - line 9 is the full exclusion, the worksheet line D
     the recipient's share. `Wave2FieldsW5.deathBenefitWorksheet` uses the typed amount for both; the help says to type the share.
     Example: full 5,000, share 50%, box 2a 40,000, box 3 10,000, Parts II + III -> line 6 9,375 (app 8,750), line 9 3,750.

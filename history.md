@@ -1,3 +1,11 @@
+## 2026-12-08T04:05:00
+Deferred item 1F 90 (D26-4972-3), checked against the 2026 Form 4972 (p. 3, Death Benefit Worksheet line D "your share", and p. 4,
+line 9 for multiple recipients: the full allowable exclusion, less the full exclusion times line C with Part II): one typed amount
+was used both as the recipient's share (worksheet line D) and as the full exclusion (line 9). The amount typed is now the full
+exclusion; line D is the Form 1099-R box 9a share of it. Example: full exclusion 5,000, share 50%, box 2a 40,000, box 3 10,000 ->
+line 6 9,375 (was 8,750), line 9 3,750. The Lump-sum distributions help now says to enter the full amount. No form layout change.
+Backend 89b195d5, UI b4b5092.
+
 ## 2026-12-08T03:50:00
 Deferred item 1F 89 (D26-5b-5), checked against the 2026 Form 1040 instructions (draft, p. 32: the Simplified Method must be used
 for an annuity from a qualified plan that started after November 18, 1996 when the annuitant was under 75 or fewer than 5 years of

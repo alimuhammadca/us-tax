@@ -709,7 +709,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the official 2026 IRS forms exactly (owner exception to the no-layout-change rule, limited to these three previews).**
 - **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
   tax" to Refund and amount owed and leave it out of the prior-year tax for the 110% / 100% test.**
-- **Q-D26-2210-6 (line 38, Form 2210 Schedule AI; found doing deferred item 1F 113).** Who it affects: a filer who made the 2026
+- **Q-D26-2210-6 (line 38, Form 2210 Schedule AI; found doing deferred item 1F 113).** **ANSWERED 2026-12-07: YES - add Date of the farmland sale next to the Form 1062 election on the Line 16 tax screen; the section 1062 cut comes off every Schedule AI column that includes the sale.** Who it affects: a filer who made the 2026
   farmland installment election (Form 1062) AND uses the annualized income method on Form 2210. The Form 2210 instructions (line 14)
   say to take 75% of the Form 1062 tax off the Schedule AI tax only for the periods whose income includes the farmland sale - e.g. a
   sale on April 20 counts in columns (b), (c) and (d) (periods ending May 31, August 31, December 31), not (a). The app does not ask

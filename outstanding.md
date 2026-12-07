@@ -678,7 +678,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   to Refund and amount owed, so the January 15 installment carries no penalty when Yes? [step38_34-38.md]
 - **Q-D26-2210-5 (line 38, Form 2210 Schedule AI).** **DONE cb7f5f13 / a5eb3f7 - ANSWERED 2026-12-07: YES - add per-period itemized deductions and net self-employment earnings (periods ending March 31, May 31, August 31, 2026) so Schedule AI is exact.** Add per-period itemized deductions and per-period net self-employment earnings
   (periods ending March 31, May 31 and August 31, 2026) so the annualized method is figured exactly? [step38_34-38.md]
-- **Q-D26-4797-qof-1 (line 7a, Form 4797 / Form 8949; found building Q84).** **ANSWERED 2026-12-07: YES - add Fund's EIN and Date invested so the two Form 8949 rows are made automatically.** A business-property owner who invests part of a sale's
+- **Q-D26-4797-qof-1 (line 7a, Form 4797 / Form 8949; found building Q84).** **DONE 78a9f734 / db45e46 - ANSWERED 2026-12-07: YES - add Fund's EIN and Date invested so the two Form 8949 rows are made automatically.** A business-property owner who invests part of a sale's
   section 1231 gain in a qualified opportunity fund now gets the Form 4797 line 2 "QOF investment to Form 8949" (loss) row, but the
   election itself is two Form 8949 Part II rows the Instructions for Form 8949 require ("QOF INVESTMENT FROM FORM 4797", code O,
   +amount; and the fund's EIN, the date invested, code Z, -amount) - today an advisory tells the filer to type them on Capital

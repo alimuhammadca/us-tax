@@ -1,3 +1,9 @@
+## 2026-12-08T01:30:00
+Deferred item 1F 95 (D26-8824-2), checked against the 2026 Form 8824 instructions (p. 7: line 35 goes on Form 4797 line 11 and a
+business sale's line 36 on Form 4797 line 2 or line 11, each in column (g) with "From Form 8824, line 35 / 36" in column (a)): a
+business section 1043 sale (Part IV) is now printed on Form 4797 lines 2 / 11 instead of the like-kind exchange lines 5 / 17. Display
+only - the tax was already right. No screen or form layout change (existing row boxes are filled). Backend bc33081d.
+
 ## 2026-12-08T01:15:00
 Deferred item 1F 94 (D26-6781-2), checked against the 2026 Form 6781 (p. 3, box D: the net section 1256 contracts loss that can be
 carried back is the smaller of the losses over gains plus $3,000 and "the total you would figure as your short-term and long-term

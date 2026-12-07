@@ -53,7 +53,7 @@ that uses it).
 | 34 | 16, 17, 18 | forms: 8615, 8621, 8978, 6251, schedule-2 Part I, 8962 (repayment), tax worksheets (QDCG, Sch D, FEITW) | analysis DONE 2026-12-07 (findings step34_16-18.md); fixes pending | | |
 | 35 | 19, 20, 21, 22 | forms: schedule-8812, schedule-3 Part I, 1116, 2441 (credit), 8863, 8880, 5695, 8936, 3800, 8839, 8396, 8801, 8910/8911 | analysis DONE 2026-12-07 (findings step35_19-22.md); fixes pending | | |
 | 36 | 23, 24a, 24b, 24c | forms: schedule-2 Part II, 8959, 8960, 5329, 5405, 4137/8919 tax, 1062 | analysis DONE 2026-12-07 (findings step36_23-24c.md); fixes pending | | |
-| 37 | 25a-25d, 26, 27a-27c, 28-31, 32a-32c, 33 | forms: schedule-eic, schedule-3 Part II, schedule-3-a, 8962 (net PTC), 4136, 2439 credit; mappings: W-2 box 2, 1099 withholding | analysis queued | | |
+| 37 | 25a-25d, 26, 27a-27c, 28-31, 32a-32c, 33 | forms: schedule-eic, schedule-3 Part II, schedule-3-a, 8962 (net PTC), 4136, 2439 credit; mappings: W-2 box 2, 1099 withholding | analysis DONE 2026-12-07 (findings step37_25-33.md); fixes pending | | |
 | 38 | 34, 35a-35d, 36, 37, 38 | forms: 8888, 2210, 2210-F | analysis queued | | |
 
 Line 8 may be split into several sequential steps (8a-8z groups) because of its size.

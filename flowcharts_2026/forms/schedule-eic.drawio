@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" agent="new_flowcharts/_tools/mermaid_to_drawio.py">
+  <diagram id="Schedule-EIC---flowchart--as-the-code-does-it-" name="Schedule EIC - flowchart (as the code does it)">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="821" pageHeight="1229" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n0" value="EIC counts the children - note" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3538CD;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="280" y="40" width="246" height="44" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Line 27a &amp;gt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b26a00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="308" y="154" width="189" height="70" as="geometry"/></mxCell>
+        <mxCell id="n2" value="No Schedule EIC" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="118" y="307" width="141" height="44" as="geometry"/></mxCell>
+        <mxCell id="n3" value="Any counted child with a valid SSN?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b26a00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="309" y="294" width="379" height="70" as="geometry"/></mxCell>
+        <mxCell id="n4" value="Children 1-3: the counted ones" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="65" y="450" width="246" height="44" as="geometry"/></mxCell>
+        <mxCell id="n5" value="Self-only EIC: child 1 of those without a valid SSN&lt;br&gt;(ITIN / ATIN on line 2, else blank)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="361" y="434" width="380" height="77" as="geometry"/></mxCell>
+        <mxCell id="n6" value="Lines 1-3: name, SSN, year of birth" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="262" y="581" width="281" height="44" as="geometry"/></mxCell>
+        <mxCell id="n7" value="Born after 2006 and younger than the filer?&lt;br&gt;(2026 form: after 2007 - D26-sch-eic-1)" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;fillColor=#fff3e0;strokeColor=#e65100;" vertex="1" parent="1"><mxGeometry x="176" y="695" width="454" height="96" as="geometry"/></mxCell>
+        <mxCell id="n8" value="Skip 4a / 4b" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="118" y="861" width="140" height="44" as="geometry"/></mxCell>
+        <mxCell id="n9" value="4a student under 24 and younger; else 4b disabled" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="308" y="861" width="379" height="44" as="geometry"/></mxCell>
+        <mxCell id="n10" value="Line 5 relationship; line 6 months (max 12)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="234" y="975" width="337" height="44" as="geometry"/></mxCell>
+        <mxCell id="n11" value="Schedule EIC preview (attachedForms.scheduleEicList)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="213" y="1089" width="380" height="60" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n4" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n7" target="n9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n9" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n8" target="n10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

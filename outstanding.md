@@ -610,6 +610,11 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   penalties) to Other tax items? [step36_23-24c.md]
 - **Q-D26-5329-1 (line 23, Form 5329 Part X).** Add Trump account inputs (excess contributions, distributions of the excess,
   year-end value) so the 6% tax is figured instead of only an advisory? [step36_23-24c.md]
+- **Q-D26-32abc-2 (line 32b, Schedule 3-A line 8).** When the citizen / national / qualified-alien question is unanswered and part of
+  the EIC / ACTC / AOTC / adoption credit would be refunded, should the return be blocked until it is answered? (Today: figured as
+  "Yes" with a non-blocking note.) [step37_25-33.md]
+- **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
+  [step37_25-33.md]
 
 ### 2B. Other parked items
 

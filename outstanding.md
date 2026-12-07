@@ -271,7 +271,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     field is for payments "not on a Form W-2" and adds to 8t without taking the amount off line 1a, so it double counts). Effect:
     line 1a / 1z too high and 8t too low by the same amount (total income right); EIC and Form 2441 earned income too high.
     Proposed: a W-2 screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11.
-64. **D26-1a-2 - territory income tax withheld is not credited** (not supported; advisory). Pub. 570 (2025): Guam tax counts in
+64. **DONE 7cb3acf6 / b3fee1a - D26-1a-2 - territory income tax withheld is not credited** (not supported; advisory). Pub. 570 (2025): Guam tax counts in
     total payments with Form 5074 (p.25), USVI tax through Form 8689 lines 40 / 45 on Form 1040 line 33 (p.27), American Samoa tax
     as a foreign tax credit (p.17). The app keeps W-2GU / W-2VI / W-2AS box 2 off line 25a (right), deducts it on Schedule A when
     chosen, and otherwise raises TERRITORY_W2_TAX_WITHHELD_NOT_CREDITED; Forms 5074 / 8689 are not produced and the tax is not put
@@ -564,7 +564,7 @@ with yes / no (or a different choice); nothing is built until then.
 - **Q63 (line 1a, item 63).** **DONE 4c4c2485 / a1a64b3 - ANSWERED 2026-12-07: YES - build it (user input screen only).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
   distribution in box 1 with box 11 left blank; the app then cannot move it from line 1a to Schedule 1 line 8t. **Add a W-2
   screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11?**
-- **Q64 (line 1a, item 64).** **ANSWERED 2026-12-07: BUILD IT - new tax-return forms 5074 + 8689, new input questions; Form 1116 values only (American Samoa as a country).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
+- **Q64 (line 1a, item 64).** **DONE 7cb3acf6 / b3fee1a - ANSWERED 2026-12-07: BUILD IT - new tax-return forms 5074 + 8689, new input questions; Form 1116 values only (American Samoa as a country).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
   Form 1116 credit are not produced; an advisory says so). **Build that support, or keep it as an accepted limit?**
 - **Q65 (line 1b, item 65).** **DONE db5906c6 / a27eaab - ANSWERED 2026-12-07: YES - build it (user input screen only).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
   cash-only and family exceptions. **Add per-row Employment-screen fields: the cash part of the pay, and whether the employer is

@@ -180,6 +180,7 @@ with a Schedule C business (D26-sch-c-1 / -2).
 | 18 | Part V items: de minimis, startup, section 481(a) negative (`p. 4, p. 16`) | Elections; others typed | Match |
 | 19 | Amortization beginning in 2026 on Form 4562-B (`p. 2, p. 16`) | Part VI of Form 4562 | **Status 2026-12-07: D26-4562-1: Owner decided 2026-12-05 (outstanding 58, waiting for Form 4562-B)** (was: see D26-4562-1 (owner decision resolved)) |
 | 20 | Line 6 includes the credit for federal tax on fuels claimed on the 2025 Form 1040 (`p. 6`) | Typed in line 6; the help lists state fuel refunds only (`BIZ-HELP:145`) | **Status 2026-12-07: D26-sch-c-3: Fixed ui 54437d7, be 1563c2db (e2e)** (was: Part of D26-sch-c-3 (text)) |
+| 21 | Form 1099-MISC box 3 that is trade or business income goes on Schedule C, not Schedule 1 line 8z (`f1099msc.pdf p. 5`) | Business income picks the forms (`Misc1099BusinessBox3`, V671) | Fixed (e7b07937) |
 
 ## 9. Limits and out of scope
 

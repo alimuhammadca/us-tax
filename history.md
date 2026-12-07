@@ -1,3 +1,26 @@
+## 2026-12-07T21:30
+2026 documentation rebuild, fixes for steps 32-33 (Form 1040 line 11b, lines 12a-12f, 13a, 13b, 14, 15 with Schedule A, Form 8283,
+Schedule 1-A, Forms 8995 / 8995-A) from `lines_2026/_findings/step32_11b-12e.md` and `step33_12f-15.md`, each re-checked against the
+2026 IRS text first.
+- Line 12a / 12d: the spouse boxes printed on Form 1040 follow the filing status - joint, or a separate return whose spouse meets the
+  no-income test; none on head of household, single or surviving spouse (backend 1a1be6fc).
+- Line 12e: the automatic standard-or-itemized choice compares the itemized total after the 2026 Schedule A line 18 limit; when the
+  standard deduction then wins, line 12e switches and the QBI deduction is figured again. Schedule A line 19 uses the limited total too
+  (backend fce60f2c).
+- Schedule A: the line 18 Yes / No box answers the printed question (line 11b less lines 13a and 13b over $384,350) (UI 3881d5c); small
+  claim-of-right and unemployment repayment messages no longer say "suspended through 2025" (backend c2c0e846); Standard or itemized
+  deductions help states the 2026 SALT limit, the 0.5% charitable floor and the 90% gambling-loss limit (UI e32a04e).
+- Line 13b: the $400 minimum QBI deduction counts only active QBI - businesses without material participation, passive or unanswered
+  Schedules K-1 and Form 4835 farm rentals are left out of the $1,000 test (backend df5786e2). Javadocs and the QBI help use the 2026
+  numbering and name the minimum (backend b47c9a1c, UI 344f6fb).
+- No deviation: QBI after the Form 8396 reduction (applied before line 12) - D26-13b-2.
+- Deferred (outstanding 1F 106-108): Form 8995 line 1 rows, Schedule 1-A line 28 VIN rows, Schedule 1-A rows 6 / 16 / 18 - they need new
+  output columns (a migration and a backend restart). Owner questions stay Q-D26-sch-a-2, Q-D26-sch-a-3, Q-D26-sch-1a-3. Medical
+  mileage rate added to the item 48 re-check list.
+- Tests: new `Line11bTo15Rebuild2026Test` (10); TaxReturnComputeServiceTest 1160 and the QBI / Schedule A classes pass; UI specs for the
+  help texts and the Schedule A preview; e2e line12e / line12 eligibility / line13a / line14 / line15 (67 passed) plus the Schedule A and
+  QBI specs (35 passed).
+
 ## 2026-12-07T00:30:00-05:00
 Prod Postgres pg-ustax-9u14g stopped at the owner's request after the deploy (state Stopped; Azure restarts it after 7 days).
 

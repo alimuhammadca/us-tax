@@ -27,7 +27,11 @@ the remaining items keep their numbers.
       refigured; Form 2555 / 8615 / Schedule J returns use the rate schedule difference); no Form 1062 preview yet.
     - Schedule A: the 0.5% charitable floor's order against the percentage limits and its carryforward; the line 18 Itemized
       Deductions Worksheet (2/37, QBI figured before it); line 13 (Charitable Contribution Limitation Worksheet line 6) not filled.
-    - QBI 400 minimum: all QBI taken as active (material participation not asked).
+    - QBI 400 minimum: ~~all QBI taken as active~~ - fixed 2026-12-07 (be df5786e2, D26-13b-1): Schedule C / F line G / E "No",
+      passive or unanswered K-1s and Form 4835 farm rentals are not active QBI.
+    - (2026 rebuild step 32, D26-sch-a-5) Medical mileage rate: 21 cents kept (`ReferenceData.MEDICAL_MILEAGE_RATE`); no 2026 Pub. 502 /
+      Schedule A instructions in the sources. If the 2026 rate changes mid-year like the moving rate (20.5 / 23.5 cents), see
+      Q-D26-3903-1 for a second miles field.
     - Form 2441 line 8 2026 table built from IRC 21(a)(2); check against the 2026 Form 2441.
     - Schedule 1-A line 4: W-2 code TP vs Form 4137 column (c) compared per person, not per employer; per-employer rows (4a-4e,
       6a-6e, 16a-16e, 18a-18e) not filled.
@@ -492,6 +496,19 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 105. **D26-10-1 (rest) - community-property separate return: the line 1g / 1c / 1b part of IRA compensation is still the split amount**
     (deferred, low). Form 8958 instructions (Rev. November 2023) p.3 - the IRA deduction is figured without community property laws. The
     W-2 part was fixed (be 8dd3a8f0); `nonW2Compensation` still reads the split per-person Form 8919 / tips / household amounts.
+106. **D26-8995-1 - Form 8995 preview line 1 (each business: name, TIN, QBI) is blank** (deferred, display). f8995 (2026) line 1 rows
+    1i-1v, line 2 = their sum; i8995 (2026) p.4 (more than five: attach a statement). The rows exist in compute (`mergedActivities` in
+    `computeLine13a`, label "name|TIN"). Proposed: a `line1Rows` list on `Form8995` persisted as JSON on `out_form_8995` (Liquibase,
+    V644 pattern; needs a backend restart, so not done in the fix step), a remainder row for typed QBI, an advisory over five rows,
+    and the preview filling `line1_row1..5`.
+107. **D26-sch-1a-1 - Schedule 1-A line 28 (VIN, columns (ii) / (iii), original-use and final-assembly boxes) is blank on the preview**
+    (deferred, display; the VIN is required on the return). i1040gi (2026) pp. 109, 111; f1040s1a (2026) p.3 lines 28a / 28b. The
+    vehicles are entered (`carLoanVehicles`). Proposed: a `line28Vehicles` list built in `Schedule1AComputations` (VIN; (ii) interest
+    deducted on Schedule C / E / F; (iii) the rest after the refinance share; the two answers), JSON column on `out_schedule_1a`, preview
+    rows 28a / 28b, advisory over two vehicles; line 29 = sum of (iii).
+108. **D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview** (deferred, display; lines 7 / 17 / 19
+    right). f1040s1a (2026) pp. 1-2; i1040gi (2026) pp. 107-109. Proposed: per-business / per-W-2 / per-1099 row lists (JSON columns,
+    V644 pattern) from `BusinessTipsLimit` and `Schedule1AStatementCodes.withStatementOvertime`; Form 8919 firm overtime on line 16.
 
 ---
 

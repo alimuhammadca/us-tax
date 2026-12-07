@@ -20,12 +20,12 @@ Three findings (details in section 8 and `lines_2026/_findings/step32_11b-12e.md
 
 - **D26-12abcde-1** - the Form 1040 preview prints the line 12a / 12d **spouse** boxes from the raw answers, also on head of household,
   single and surviving-spouse returns and on a separate return whose spouse fails the no-income test - boxes the count (correctly)
-  ignores. Wrong form display. Deviation - fix pending.
+  ignores. Wrong form display. Fixed 2026-12-07 (be 1a1be6fc).
 - **D26-12abcde-2** - the automatic standard-or-itemized choice is made **before** the 2026 limit on itemized deductions (Schedule A
   line 18). A high-income return whose itemized deductions fall below the standard deduction after the limit stays itemized (and loses
-  line 12f). Wrong tax amount (rare). Deviation - fix pending.
+  line 12f). Wrong tax amount (rare). Fixed 2026-12-07 (be fce60f2c).
 - **D26-12abcde-3** - help texts on Standard or itemized deductions still give the 2025 SALT amounts ($40,000 / $500,000) and do not
-  mention the 2026 0.5% charitable floor or the 90% gambling-loss rule. Text only. Deviation - fix pending.
+  mention the 2026 0.5% charitable floor or the 90% gambling-loss rule. Text only. Fixed 2026-12-07 (ui e32a04e).
 
 Schedule A findings are in `knowledge_2026/forms/schedule-a.md` (D26-sch-a-1 ... -5); Form 8283 has none.
 
@@ -139,14 +139,14 @@ Not tested: printed spouse boxes on head of household / single (D26-12abcde-1); 
 | 5 | 12b: separate return, spouse itemizes -> SD 0 even with 12d (p. 36-37) | `TRCS:14552`, `:15131` | Match |
 | 6 | 12c: dual-status -> SD 0; not on a joint return with the election (p. 36-37) | `TRCS:14584-14585`, `:15131` | Match |
 | 7 | 12d spouse boxes: joint; separate only with the no-income test; never head of household (p. 36); surviving spouse chart 1-2 boxes (p. 38) | count: `TRCS:14612-14621`, `:47172-47178` | Match (count) |
-| 8 | The printed line 12a / 12d boxes are the boxes checked under rule 7 | Preview prints the raw `standardDeductionIndicators` spouse answers on any status (`form-tax-return-1040.component.ts:912, 917-918`); `spouseIsBlind` / `someoneCanClaimSpouse` are not filtered by status (`TRCS:14182, 14197`) | **Deviation D26-12abcde-1 - fix pending** (wrong form display) |
+| 8 | The printed line 12a / 12d boxes are the boxes checked under rule 7 | Preview prints the raw `standardDeductionIndicators` spouse answers on any status (`form-tax-return-1040.component.ts:912, 917-918`); `spouseIsBlind` / `someoneCanClaimSpouse` are not filtered by status (`TRCS:14182, 14197`) | **Fixed D26-12abcde-1** (be 1a1be6fc: `Line12SpouseBoxes.forStatus` clears the spouse boxes that don't apply) |
 | 9 | Dependent worksheet: earned income (1z + Sch 1 3, 6, 8r, 8t, 8u - 15); $900 / $450 / $1,350; line 3 base; 4b $1,650 / $2,050 (p. 38) | `TRCS:15134-15143`, `:15351-15371` | Match |
 | 10 | Chart amounts (p. 38) | base + boxes x amount `TRCS:47243-47260` | Match (all 14 cells) |
 | 11 | Exception 5: SD + net qualified disaster loss on Schedule A 17b / 17c / 17z -> 12e (p. 7, p. 37) | `TRCS:14717-14778`, `ScheduleALine17.java:96-113` | Match |
 | 12 | Section 962 / 250: not on 12e (p. 37) | not deducted; flag with the line 16 tax | Match |
-| 13 | "In most cases ... less if you take the larger of your standard deduction or itemized deductions" (p. 37); the itemized deductions are Schedule A line 18, after the Itemized Deductions Worksheet (`f1040sa.pdf` p. 2) | Automatic compares standard + 12f with the Schedule A total **before** the line 18 reduction (`TRCS:15866-15890`); the reduction is applied later and never re-compared (`MS/ItemizedDeductionLimit.java:51-70`, `TRCS:7470`). Fictional: joint, AGI $1,000,000, SALT $10,000 + mortgage interest $23,000 = $33,000 > $32,200 -> itemized; reduction $1,784 -> line 12e $31,216, $984 less than the standard deduction | **Deviation D26-12abcde-2 - fix pending** (wrong tax amount, rare) |
-| 14 | Line 19: itemizing although less than the SD | `TRCS:14848-14852`, compares before the line 18 reduction | Match for the common case (same root as row 13) |
-| 15 | Help texts state the 2026 rules (`f1040sa.pdf` 5e; `i1040gi.pdf` p. 6-7) | `standard-deductions-help.ts:119-120` "$40,000 ($20,000 ...) ... over $500,000 ($250,000)"; `:203-205` no 0.5% floor; `:263-264` no 90% rule; `:2-3`, `:10-11` cite the 2025 Form 1040 instructions | **Deviation D26-12abcde-3 - fix pending** (text only) |
+| 13 | "In most cases ... less if you take the larger of your standard deduction or itemized deductions" (p. 37); the itemized deductions are Schedule A line 18, after the Itemized Deductions Worksheet (`f1040sa.pdf` p. 2) | Automatic compares standard + 12f with the Schedule A total **before** the line 18 reduction (`TRCS:15866-15890`); the reduction is applied later and never re-compared (`MS/ItemizedDeductionLimit.java:51-70`, `TRCS:7470`). Fictional: joint, AGI $1,000,000, SALT $10,000 + mortgage interest $23,000 = $33,000 > $32,200 -> itemized; reduction $1,784 -> line 12e $31,216, $984 less than the standard deduction | **Fixed D26-12abcde-2** (be fce60f2c: `ItemizedDeductionLimit.standardWinsAfterLimit` after the first QBI pass; standard wins -> line 12e / 12f switch and QBI is figured again) |
+| 14 | Line 19: itemizing although less than the SD | `ItemizedDeductionLimit.line19` compares the limited total (be fce60f2c) | Match (fixed with D26-12abcde-2) |
+| 15 | Help texts state the 2026 rules (`f1040sa.pdf` 5e; `i1040gi.pdf` p. 6-7) | `standard-deductions-help.ts:119-120` "$40,000 ($20,000 ...) ... over $500,000 ($250,000)"; `:203-205` no 0.5% floor; `:263-264` no 90% rule; `:2-3`, `:10-11` cite the 2025 Form 1040 instructions | **Fixed D26-12abcde-3** (ui e32a04e: 2026 SALT amounts, 0.5% floor, 90% gambling, 2026 i1040gi cited) |
 
 ## 9. Limits and out of scope
 
@@ -159,6 +159,7 @@ Not tested: printed spouse boxes on head of household / single (D26-12abcde-1); 
 
 | Date | Entry |
 |---|---|
+| 2026-12-07 | Fixes: D26-12abcde-1 (be 1a1be6fc), -2 (be fce60f2c), -3 (ui e32a04e); unit tests `Line11bTo15Rebuild2026Test` |
 | 2026-12-07 | This rebuild (analysis only): D26-12abcde-1 ... -3 recorded |
 | 2026-12-03 | TY2026 logic round: 2026 amounts and age date; line 12f (V622) and the 12e choice with 12f; Schedule A 8d, 17a-17k / 17z, 18 (V641), 0.5% floor, 90% gambling |
 | 2026-11-10 | Screen review (V455): age from the date of birth; dependent earned income always figured; dual-status hidden on joint returns; 12b / 12c drop the disaster-loss increase |

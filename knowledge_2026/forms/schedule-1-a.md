@@ -22,7 +22,7 @@ amount only); Part IV per vehicle with the loan / vehicle tests, refinance propo
 rounding; Part V age from the date of birth (born before January 2, 1962), death before 65, valid SSN. Line 44 -> printed Form 1040 line
 13a.
 
-Deviations (fix pending): **D26-sch-1a-1** (line 28 rows blank on the preview), **D26-sch-1a-2** (rows 6 / 16 / 18 blank),
+Deviations: **D26-sch-1a-1** (line 28 rows blank on the preview; deferred, outstanding 107), **D26-sch-1a-2** (rows 6 / 16 / 18 blank; deferred, outstanding 108),
 **D26-sch-1a-3** (overtime typed / derived amount wins over code TT; 2025 help - **owner decision**).
 
 ## 2. Where the user enters it
@@ -118,8 +118,8 @@ E2E: `line13b-additional-deductions.spec.ts`, `additional-deductions-screen.spec
 | 12 | Column (ii) interest deducted elsewhere off (p. 111) | Schedule C / E / F share off (B68, V640) | Match |
 | 13 | $10,000; $200 per $1,000 or part over $100k / $200k (lines 30-36) | CEILING buckets | Match |
 | 14 | Born before January 2, 1962; death before 65 out; $6,000 - 6% (lines 37-43; pp. 111-112) | `isBornBeforeAge65Cutoff` (TAX_YEAR - 64), `age65AtDeath` | Match |
-| 15 | VIN, columns (ii) / (iii) and the Yes / No boxes on the return (pp. 109, 111) | Preview leaves line 28 blank | **Deviation D26-sch-1a-1 - fix pending** |
-| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Blank on the preview | **Deviation D26-sch-1a-2 - fix pending** |
+| 15 | VIN, columns (ii) / (iii) and the Yes / No boxes on the return (pp. 109, 111) | Preview leaves line 28 blank | **Deviation D26-sch-1a-1 - deferred (outstanding 107)** |
+| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Blank on the preview | **Deviation D26-sch-1a-2 - deferred (outstanding 108)** |
 | 17 | Line 44 -> Form 1040 line 13a | `additionalDeductions` -> printed 13a box | Match |
 
 ## 9. Limits and out of scope
@@ -132,6 +132,7 @@ E2E: `line13b-additional-deductions.spec.ts`, `additional-deductions-screen.spec
 
 | Date | Entry |
 |---|---|
+| 2026-12-07 | D26-sch-1a-1 / -2 deferred (outstanding 107 / 108; need output JSON columns); D26-sch-1a-3 owner question Q-D26-sch-1a-3 |
 | 2026-12-05 | Line 4 per employer (V644); box 14b / 1099 TTOC (V647, V648); code TP only (V642); code TT / 1099 1d / 14 overtime |
 | 2026-11-23 | Territory tips / overtime (V563) |
 | 2026-11-19 | SSTB tips (V523); obligor after death (V524) |

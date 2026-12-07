@@ -22,14 +22,14 @@ They are not repeated as deviations here.
 New findings (details `lines_2026/_findings/step32_11b-12e.md`):
 
 - **D26-sch-a-1** - preview line 18 "Yes / No" follows whether a reduction was made, not the form's question (line 11b - 13a - 13b over
-  $384,350). Wrong form display (low). Deviation - fix pending.
+  $384,350). Wrong form display (low). Fixed 2026-12-07 (ui 3881d5c).
 - **D26-sch-a-2** - line 8 box ("If you didn't use all of your home mortgage loan(s) to buy, build, or improve your home ... check this
   box") is always blank and no question asks it; all Form 1098 interest is treated as home acquisition debt interest. Not supported -
   owner decision (a new question).
 - **D26-sch-a-3** - line 17a box (gambling winnings reported on Schedule C or Schedule E) is never filled, and the 17a winnings limit
   counts only Schedule 1 line 8b. Not supported - owner decision (a new question).
 - **D26-sch-a-4** - two user messages call the 2%-of-AGI miscellaneous deduction "suspended through 2025" and one names "2025
-  unemployment" on a 2026 return. Text only. Deviation - fix pending.
+  unemployment" on a 2026 return. Text only. Fixed 2026-12-07 (be c2c0e846).
 - **D26-sch-a-5** - the medical mileage rate is still 21 cents (`MS/ReferenceData.java:320`); no 2026 IRS text for it is in the
   sources (the 2026 Form 3903 instructions give 20.5 / 23.5 cents for moving). Not settled - IRS text pending.
 
@@ -137,11 +137,11 @@ E2E: `schedule-a-itemized.spec.ts`, `schedule-a-line16-other-itemized.spec.ts`, 
 | 8 | Line 17a box: winnings reported on Schedule C or E (`f1040sa.pdf` p. 2) | Not asked, not printed; Schedule C / E winnings not in the cap | **Not supported D26-sch-a-3 - owner decision** |
 | 9 | Lines 17b-17k each item; 17z total (`f1040sa.pdf` p. 2) | `ScheduleALine17` | Match |
 | 10 | Line 17k educator expenses not on Schedule 1 (`i1040gi.pdf` p. 7) | `EDUCATOR_EXCESS` `SAC:1105` | Match |
-| 11 | Line 18 question: line 11b - 13a - 13b more than $384,350 -> "Yes" (`f1040sa.pdf` p. 2) | Preview "Yes" only when a reduction is made (`schedulea.component.ts:320-322`) | **Deviation D26-sch-a-1 - fix pending** (wrong form display, low) |
+| 11 | Line 18 question: line 11b - 13a - 13b more than $384,350 -> "Yes" (`f1040sa.pdf` p. 2) | Preview "Yes" only when a reduction is made (`schedulea.component.ts:320-322`) | **Fixed D26-sch-a-1** (ui 3881d5c: Yes / No from line 11b - 13a - 13b over $384,350) |
 | 12 | Line 18 amount: Itemized Deductions Worksheet (unpublished) | 2/37 statute formula (`ItemizedDeductionLimit.java`) | Re-check: outstanding item 48 |
-| 13 | Line 19 box | `TRCS:14848-14852` | Match |
-| 14 | No line for 2%-of-AGI miscellaneous deductions on the 2026 form (`f1040sa.pdf` p. 2) | Excluded, but messages say "suspended through 2025" (`SAC:1031`; `TRCS:15290-15293`, also "2025 unemployment") | **Deviation D26-sch-a-4 - fix pending** (text only) |
-| 15 | Medical mileage rate 2026 | 21 cents (`ReferenceData.java:320`) | **Not settled D26-sch-a-5** (no 2026 IRS text in the sources) |
+| 13 | Line 19 box | `ItemizedDeductionLimit.line19` - compares the line 18 (limited) total (be fce60f2c) | Match |
+| 14 | No line for 2%-of-AGI miscellaneous deductions on the 2026 form (`f1040sa.pdf` p. 2) | Excluded, but messages say "suspended through 2025" (`SAC:1031`; `TRCS:15290-15293`, also "2025 unemployment") | **Fixed D26-sch-a-4** (be c2c0e846: messages name the return year's Schedule A) |
+| 15 | Medical mileage rate 2026 | 21 cents (`ReferenceData.java:320`) | **Not settled D26-sch-a-5** (no 2026 IRS text in the sources; on the outstanding item 48 re-check list) |
 | 16 | Disaster loss with the standard deduction: 17b + 17c = 17z, nothing else (`i1040gi.pdf` p. 37) | `TRCS:14732-14778` | Match |
 
 ## 9. Limits and out of scope
@@ -155,6 +155,7 @@ E2E: `schedule-a-itemized.spec.ts`, `schedule-a-line16-other-itemized.spec.ts`, 
 
 | Date | Entry |
 |---|---|
+| 2026-12-07 | Fixes: D26-sch-a-1 (ui 3881d5c), D26-sch-a-4 (be c2c0e846); line 19 with the limit (be fce60f2c); -2 / -3 owner questions; -5 on item 48 |
 | 2026-12-07 | This rebuild (analysis only): D26-sch-a-1 ... -5 recorded |
 | 2026-12-04 | Floor carryover (IRC 170(d)(1)(C), `CharitableFloorCarryover`); preview lines 11-15 (V648) |
 | 2026-12-03 | TY2026 logic round: 8d, 13 floor, 16 state-declared, 17a 90%, 17a-17k / 17z (V641), 18 limit, 17k educator |

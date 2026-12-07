@@ -109,16 +109,6 @@ sections:
         type: amount
         required: false
         label: "Of this overtime, the part excluded as Puerto Rico or American Samoa income (2026-11-23, V563, 1A-17)"
-      - name: spouseOvertimeTotalPay
-        type: number
-        required: false
-        label: "Total pay for the overtime hours (optional)"
-        help: "With the rate, qualified overtime = total overtime pay x 0.5 / rate (Schedule 1-A instructions, Example 3)."
-      - name: spouseOvertimeRateMultiple
-        type: number
-        required: false
-        label: "Overtime rate (times the regular rate, e.g. 1.5 or 2)"
-        showIf: "spouseOvertimeTotalPay"
 
   - name: spouseEnhancedSeniorDeduction
     title: Senior deduction (spouse)

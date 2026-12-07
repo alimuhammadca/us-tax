@@ -112,7 +112,7 @@ E2E: `line13b-additional-deductions.spec.ts`, `additional-deductions-screen.spec
 | 6 | Form 8919 worker's 1099 tips on line 4 (p. 107) | `Form8919Tips.split` | Match |
 | 7 | SSTB tips not qualified (p. 106) | SSTB answer, `S1AC:1063` | Match |
 | 8 | $25,000 combined; $100 per full $1,000 over $150k / $300k (lines 9-15) | `S1AC:385-402`, FLOOR | Match |
-| 9 | Line 16 only W-2 code TT; line 18 only 1099-NEC 1d / MISC 14 (p. 109) | Typed amount wins; total pay x 0.5 / rate method | **Deviation D26-sch-1a-3 - Owner decision** |
+| 9 | Line 16 only W-2 code TT; line 18 only 1099-NEC 1d / MISC 14 (p. 109) | Statement amounts (code TT / 1099-NEC 1d / 1099-MISC 14) replace a typed one; typed counts only with none; total pay x rate removed (V687) | Fixed (1414561f) |
 | 10 | $12,500 / $25,000 MFJ combined, same phase-out (lines 21-27) | `S1AC:486-500` | Match |
 | 11 | Part IV loan / vehicle tests incl. obligor after death and the two Yes / No questions (pp. 110-111) | `S1AC:600-740` | Match |
 | 12 | Column (ii) interest deducted elsewhere off (p. 111) | Schedule C / E / F share off (B68, V640) | Match |

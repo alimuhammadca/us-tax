@@ -101,16 +101,6 @@ sections:
         placeholder: 0.00
         label: Overtime portion of your W-2 wages
         help: Enter only the qualified overtime portion (the "half") of your W-2 box 1 wages. Blank = Form W-2 box 12 code TT. Shown only when taxpayerReceivedQualifiedOvertime is true.
-      - name: taxpayerOvertimeTotalPay
-        type: number
-        required: false
-        label: "Or: total pay for the overtime hours"
-        help: "With the rate, qualified overtime = total overtime pay x 0.5 / rate (Schedule 1-A instructions); then the amount above isn't used."
-      - name: taxpayerOvertimeRateMultiple
-        type: number
-        required: false
-        label: "And its rate (1.5 for time-and-a-half, 2 for double time)"
-        showIf: "taxpayerOvertimeTotalPay"
       - name: taxpayerOvertimeFromNonW2SourcesAmount
         type: amount
         required: false

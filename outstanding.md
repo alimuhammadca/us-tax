@@ -688,7 +688,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 - **Q-D26-982-biz (Form 982, found building Q-D26-1099c-1).** A Form 1099-C debt ticked to a business or farm leaves Schedule 1
   line 8c, so the Form 982 exclusion questions (insolvency, qualified real property business debt, qualified farm debt) no longer reach it.
-  **Let the existing Form 982 questions apply to ticked business / farm debts too (no new fields)?** **ANSWERED 2026-12-07: YES - apply the
+  **Let the existing Form 982 questions apply to ticked business / farm debts too (no new fields)?** **DONE 535ab48b / (no UI change) - ANSWERED 2026-12-07: YES - apply the
   Form 982 exclusions to the ticked business / farm debt (Schedule C line 6 / Schedule F line 8 reduced by the excluded part).**
 
 ### 2B. Other parked items

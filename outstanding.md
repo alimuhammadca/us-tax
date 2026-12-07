@@ -469,7 +469,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     `form8990InterestIncomeAdjustment`) is added after Schedule SE, QBI and the attached Schedule C. Proposed: share it to the
     businesses / farms by their line 16 interest, reduce lines 16a-16c / 31 (and Schedule F line 21), and re-run Schedule SE and QBI
     (Form 8990 pass before Schedule SE, `Form8990TwoPass`), in a helper. Needs a careful re-ordering - too large for this step.
-98. **D26-4562-3 - separate return: Form 4562 line 2 leaves out the other spouse's section 179 property** (deferred, rare: over $4,090,000
+98. **DONE 1c71dbd4 / no UI change - D26-4562-3 - separate return: Form 4562 line 2 leaves out the other spouse's section 179 property** (deferred, rare: over $4,090,000
     of property). i4562 (2025 edition) p.4 line 2: include the spouse's section 179 property "even if you are filing a separate return".
     On MFS the spouse's depreciation form is not passed (`computeScheduleC`), and with community property its slot holds the share copies
     (`CommunityProperty.shareRentals`). Proposed: read the other spouse's own asset list for line 2 only.

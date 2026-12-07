@@ -1,3 +1,9 @@
+## 2026-12-07T21:06:00
+Deferred item 1F 98 (D26-4562-3), checked against the Form 4562 instructions in the 2026 folder (the 2025 edition, p. 4, line 2: "Any
+property placed in service by your spouse, even if you are filing a separate return"): on a married-filing-separately return, Form 4562
+line 2 now also counts the other spouse's own section 179 property (from their Depreciable assets screen), so the $4,090,000 phaseout on
+lines 3-5 sees both. Nothing else changes; no screen or form layout change. Backend 1c71dbd4.
+
 ## 2026-12-07T22:30:00
 Deployed latest code to production (Azure) - owner-answered decision batches 7-9. Full backend unit suite before it: 5,001 passed, 0 failed.
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47915273559 on 445af25e - revision ca-ustax-be--0000721 serving

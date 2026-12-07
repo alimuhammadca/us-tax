@@ -633,7 +633,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   whenever a business or farm exists? [step28a_8-sch1-1to3.md]
 - **Q-D26-4562-4 (Form 4562).** **DONE 8ecaebe6 / 41085a7 - ANSWERED 2026-12-07: YES - add Your share of the section 179 limit (%) on separate returns.** Add an "allocation of the section 179 limit to you (%)" field for married filing separately (today
   always 50%)? [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-2 (Form 8829).** **ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
+- **Q-D26-8829-2 (Form 8829).** **DONE 0dbbb888 / 090d59d - ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
   1987, ...)? [step28a_8-sch1-1to3.md]
 - **Q-D26-8829-5 (Form 8829).** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
   [step28a_8-sch1-1to3.md]

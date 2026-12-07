@@ -1,3 +1,12 @@
+## 2026-12-07T00:00:00-05:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows) - includes the 2026 rebuild fixes for lines 1a-11a.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47720359796 on e0a85608 - revision ca-ustax-be--0000717 serving
+  100% traffic, image ustax-be:e0a8560; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47721536744 on 4e111df - live at https://www.taxbeans.com
+  (bundle main-PTJ5EXB3.js).
+- Pre-check: full backend unit suite 4,830 tests; the one failure (9 new advisory codes with no checklist screen) fixed in ui 4e111df.
+- Prod Postgres pg-ustax-9u14g NOT stopped: the stop command was blocked by the permission check; it is still running.
+
 ## 2026-12-07T18:00
 2026 documentation rebuild, fixes for steps 28-31 (Form 1040 line 8 / Schedule 1 Part I with Schedules C, SE, E, F and their forms, line 9,
 line 10 / Schedule 1 Part II, line 11a) from `lines_2026/_findings/step28a_8-sch1-1to3.md`, `step28b_8-sch1-4to7.md`,

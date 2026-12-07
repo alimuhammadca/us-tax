@@ -615,6 +615,10 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   "Yes" with a non-blocking note.) [step37_25-33.md]
 - **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
   [step37_25-33.md]
+- **Q-D26-2210-4 (line 38, Form 2210).** Add a Yes/No question "Will you file this return and pay all the tax by January 31, 2027?"
+  to Refund and amount owed, so the January 15 installment carries no penalty when Yes? [step38_34-38.md]
+- **Q-D26-2210-5 (line 38, Form 2210 Schedule AI).** Add per-period itemized deductions and per-period net self-employment earnings
+  (periods ending March 31, May 31 and August 31, 2026) so the annualized method is figured exactly? [step38_34-38.md]
 
 ### 2B. Other parked items
 

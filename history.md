@@ -1,3 +1,11 @@
+## 2026-12-08T01:15:00
+Deferred item 1F 94 (D26-6781-2), checked against the 2026 Form 6781 (p. 3, box D: the net section 1256 contracts loss that can be
+carried back is the smaller of the losses over gains plus $3,000 and "the total you would figure as your short-term and long-term
+capital loss carryovers to 2027 if line 6 of Form 6781 were zero"): the second limit is now applied - the return is figured once with
+line 6 at zero to find that carryover, and line 6 is cut to it when smaller (with the advisory). Example: section 1256 loss 20,000, a
+12,000 long-term stock gain, 15,000 asked -> line 6 5,000 and Schedule D line 16 (3,000) (was a 7,000 gain). No screen or form layout
+change. Backend a2a379e4.
+
 ## 2026-12-08T00:55:00
 Deferred item 1F 92 (D26-4797-4), checked against the 2026 Form 4797 (draft, lines 20a / 20b) and its instructions (2025, the latest
 edition, p. 9): when a business casualty / theft netting includes a loss on income-producing (investment) property and the year's

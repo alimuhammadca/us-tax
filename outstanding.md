@@ -452,7 +452,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     display). f6781 (2026) p.1 lines 8 / 9. Each source (1099-B per payer, K-1 code C, contracts without a 1099-B, line 4, carryback)
     is split and rounded on its own (`Form6781Compute`, `Wave2FieldsW3b`, `Form6781Extras`), so Schedule D lines 4 / 11 can differ
     by $1 from Form 6781 lines 8 / 9. Proposed: split the person's unrounded line 7 once (`Form6781Compute.scheduleDSplit`).
-94. **D26-6781-2 - the Form 6781 box D carryback is not limited by the capital loss carryover** (deferred, rare). f6781 (2026) p.3,
+94. **DONE a2a379e4 / no UI change - D26-6781-2 - the Form 6781 box D carryback is not limited by the capital loss carryover** (deferred, rare). f6781 (2026) p.3,
     box D: the net section 1256 loss carried back is the smaller of the excess over gains plus $3,000 ($1,500 MFS) and the capital loss
     carryovers to 2027 figured as if line 6 were zero. Only the first test is applied (`Wave2FieldsW3b.java:89-112`; the advisory
     FORM_6781_LINE6_LIMITED asks the filer to check). Proposed: cap line 6 at the pass-1 carryover via a ThreadLocal and rerun.

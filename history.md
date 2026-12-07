@@ -1,3 +1,6 @@
+## 2026-12-07T00:30:00-05:00
+Prod Postgres pg-ustax-9u14g stopped at the owner's request after the deploy (state Stopped; Azure restarts it after 7 days).
+
 ## 2026-12-07T00:00:00-05:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows) - includes the 2026 rebuild fixes for lines 1a-11a.
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47720359796 on e0a85608 - revision ca-ustax-be--0000717 serving

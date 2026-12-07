@@ -276,7 +276,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     as a foreign tax credit (p.17). The app keeps W-2GU / W-2VI / W-2AS box 2 off line 25a (right), deducts it on Schedule A when
     chosen, and otherwise raises TERRITORY_W2_TAX_WITHHELD_NOT_CREDITED; Forms 5074 / 8689 are not produced and the tax is not put
     on Form 1116. Refund understated unless the user acts.
-65. **D26-1b-1 - a household row paid on a Form 1099 is sent to Form 8919 by its total pay, without the $3,000 test's cash-only and
+65. **DONE db5906c6 / a27eaab - D26-1b-1 - a household row paid on a Form 1099 is sent to Form 8919 by its total pay, without the $3,000 test's cash-only and
     family rules** (owner decision: new Employment-screen fields). 2026 i1040sh p.4 (line A: cash wages only; not wages from the
     employer who is the worker's spouse, the parent of a worker under 21, the worker's child (with exceptions), or for a worker
     under 18 who is a student) and p.5 ($3,000 test); f8919 (2026) p.1 - Form 8919 only when the firm "didn't withhold your share of
@@ -566,7 +566,7 @@ with yes / no (or a different choice); nothing is built until then.
   screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11?**
 - **Q64 (line 1a, item 64).** **ANSWERED 2026-12-07: BUILD IT - new tax-return forms 5074 + 8689, new input questions; Form 1116 values only (American Samoa as a country).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the
   Form 1116 credit are not produced; an advisory says so). **Build that support, or keep it as an accepted limit?**
-- **Q65 (line 1b, item 65).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
+- **Q65 (line 1b, item 65).** **DONE db5906c6 / a27eaab - ANSWERED 2026-12-07: YES - build it (user input screen only).** A household worker paid on a Form 1099 is sent to Form 8919 by total pay, without the $3,000 test's
   cash-only and family exceptions. **Add per-row Employment-screen fields: the cash part of the pay, and whether the employer is
   the worker's spouse / parent (worker under 21) / child, or the worker was a student under 18?**
 - **Q66 (line 1c, item 66).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** Tips from railroad (RRTA) work are taxed on Form 4137, which the IRS says not to use for them. **Add

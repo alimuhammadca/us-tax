@@ -1,3 +1,6 @@
+## 2026-12-07T09:04:33
+Owner answer Q65 (D26-1b-1): on the Employment screen, a household employer row paid on a Form 1099 now asks for the cash part of the wages and whether the employer is the worker's spouse, parent (worker under 21) or child, or the worker was under 18 and a student. The $3,000 test that sends the row to Form 8919 counts cash wages only and never applies to that family / student pay (2026 Instructions for Schedule H, pages 4-5), so such pay stays on Form 1040 line 1b with no 7.65% charged. New fields V655 (be db5906c6, ui a27eaab). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts and line1b-household.spec.ts (15 passed).
+
 ## 2026-12-07T09:03:04
 Owner answer Q63 (D26-1a-1): the Employment screen asks for the amount of a nonqualified deferred compensation or nongovernmental section 457 plan distribution that an employer put in Form W-2 box 1 but left out of box 11 (2026 Instructions for Form 1040, line 8t). It is treated like box 11: it comes off Form 1040 line 1a and goes on Schedule 1 line 8t (and out of earned income), spread over the person's own Forms W-2 with box 11 blank; any part above their box 1 gets a notice. New field V654 (be 4c4c2485, ui a1a64b3). Tests: OwnerAnswersQ63To69Test, e2e owner-answers-q63-q69.spec.ts.
 

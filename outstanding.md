@@ -691,7 +691,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   **Let the existing Form 982 questions apply to ticked business / farm debts too (no new fields)?** **DONE 535ab48b / (no UI change) - ANSWERED 2026-12-07: YES - apply the
   Form 982 exclusions to the ticked business / farm debt (Schedule C line 6 / Schedule F line 8 reduced by the excluded part).**
 
-- **Q-D26-k1-3 (line 7a, Schedule K-1 (Form 1120-S) / (Form 1065); found doing deferred item 1F 100).** S corporation
+- **Q-D26-k1-3 (line 7a, Schedule K-1 (Form 1120-S) / (Form 1065); found doing deferred item 1F 100).** **ANSWERED 2026-12-07: YES (both parts) - add Stock basis before this year's payouts to the S corporation basis input, and Did you own this share for one year or less? to the partnership and S corporation basis inputs (on the personal input screen where the basis is entered, NOT on the K-1 statement form); the gain goes on Form 8949 Part I or Part II.** S corporation
   shareholders whose distributions (K-1 box 16 code D) are more than their stock basis: the excess is a capital gain (Shareholder's
   Instructions for Schedule K-1 (Form 1120-S) (2026) p. 15; Form 7203 line 8). The one basis the app asks for an S corporation is the
   stock and debt basis AFTER distributions (Form 7203 lines 10 + 21), so it can't see the excess. Example: stock basis 10,000 before

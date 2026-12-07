@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" agent="new_flowcharts/_tools/mermaid_to_drawio.py">
+  <diagram id="Form-3800---flowchart--as-the-code-does-it-" name="Form 3800 - flowchart (as the code does it)">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="884" pageHeight="636" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n0" value="Current credits + carryforwards" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3538CD;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="308" y="40" width="253" height="44" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Line 11 = 7 + 8 - 10c (10b = line 19 + Sch 3 2-5a, 7 less 6a, 6b, 6k)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="65" y="154" width="380" height="60" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Line 13 = 25% over 25,000; line 15 = max(13, TMT)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="245" y="284" width="379" height="44" as="geometry"/></mxCell>
+        <mxCell id="n3" value="Line 17 = min(credits, 11 - 15)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="308" y="398" width="253" height="44" as="geometry"/></mxCell>
+        <mxCell id="n4" value="Schedule 3 line 6a" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="216" y="512" width="162" height="44" as="geometry"/></mxCell>
+        <mxCell id="n5" value="Unused -&amp;gt; carryforward rows" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="428" y="512" width="225" height="44" as="geometry"/></mxCell>
+        <mxCell id="n6" value="Elective payment -&amp;gt; Schedule 3 line 13c" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="495" y="162" width="309" height="44" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

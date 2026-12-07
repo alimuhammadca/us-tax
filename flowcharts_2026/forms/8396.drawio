@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" agent="new_flowcharts/_tools/mermaid_to_drawio.py">
+  <diagram id="Form-8396---flowchart--as-the-code-does-it-" name="Form 8396 - flowchart (as the code does it)">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="841" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n0" value="MCC" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3538CD;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="343" y="40" width="140" height="44" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Line 3 = interest x rate (2,000 cap over 20%)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="238" y="154" width="351" height="44" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Schedule A interest reduced by line 3" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="65" y="268" width="295" height="44" as="geometry"/></mxCell>
+        <mxCell id="n3" value="Line 7 = 3 + 2023 / 2024 / 2025 carryforwards" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="410" y="268" width="351" height="44" as="geometry"/></mxCell>
+        <mxCell id="n4" value="Line 8 = line 18 - (line 19 or Worksheet B 14) - Sch 3 1-4, 6d, 6f, 6l, 6m" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="223" y="382" width="380" height="60" as="geometry"/></mxCell>
+        <mxCell id="n5" value="Line 9 = min(7, 8) -&amp;gt; Schedule 3 line 6g" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="255" y="512" width="316" height="44" as="geometry"/></mxCell>
+        <mxCell id="n6" value="Part II lines 10-17 -&amp;gt; 2027" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="300" y="626" width="225" height="44" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

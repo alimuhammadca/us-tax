@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" agent="new_flowcharts/_tools/mermaid_to_drawio.py">
+  <diagram id="Form-8911---Schedule-A--Form-8911----flowchart--as-the-code-does-it-" name="Form 8911 / Schedule A (Form 8911) - flowchart (as the code does it)">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="947" pageHeight="678" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n0" value="Refueling property" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3538CD;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="385" y="40" width="162" height="44" as="geometry"/></mxCell>
+        <mxCell id="n1" value="Placed in service after 6/30/2026?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#b26a00;fontSize=12;" vertex="1" parent="1"><mxGeometry x="282" y="154" width="369" height="70" as="geometry"/></mxCell>
+        <mxCell id="n2" value="Form8911Stops advisory, no credit" style="shape=step;perimeter=stepPerimeter;fixedSize=1;size=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffebee;strokeColor=#c62828;" vertex="1" parent="1"><mxGeometry x="118" y="302" width="267" height="44" as="geometry"/></mxCell>
+        <mxCell id="n3" value="Schedule A: 30% personal (1,000 cap); business 6% / 30%" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="434" y="294" width="380" height="60" as="geometry"/></mxCell>
+        <mxCell id="n4" value="Business part + K-1 code AO -&amp;gt; Form 3800 line 1s" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="65" y="432" width="372" height="44" as="geometry"/></mxCell>
+        <mxCell id="n5" value="Line 5 = line 16 + Sch 2 1z; 7 = 5 - 6c; 9 = 7 - Form 6251 line 9" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#495057;fontSize=12;" vertex="1" parent="1"><mxGeometry x="487" y="424" width="380" height="60" as="geometry"/></mxCell>
+        <mxCell id="n6" value="Line 10 = min(4, 9) -&amp;gt; Schedule 3 line 6j" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fillColor=#e8f5e9;strokeColor=#2e7d32;" vertex="1" parent="1"><mxGeometry x="304" y="554" width="323" height="44" as="geometry"/></mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e1" value="yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="no" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n3" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="n5" target="n6"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

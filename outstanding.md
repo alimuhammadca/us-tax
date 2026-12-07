@@ -599,6 +599,9 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-8621-1 (line 16, Form 8621).** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
   the top rate? [step34_16-18.md]
 - **Q-D26-8621-2 (line 16, Form 8621).** Add Form 8621 sale gain (line 15f) and foreign taxes (line 16d) fields? [step34_16-18.md]
+- **Q-D26-19-1 (line 19, Schedule 8812 line 6).** When the filer (on a joint return, both spouses) has no SSN valid for employment,
+  should each qualifying child under 17 count for the $500 credit for other dependents? (Interpretation only - no field change; a
+  literal reading of the 2026 Schedule 8812 instructions says yes, the app says no.) [step35_19-22.md]
 
 ### 2B. Other parked items
 

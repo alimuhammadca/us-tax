@@ -389,7 +389,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     and preview overlays). f4972 (2026) p.3-4: with the NUA included, write "NUA" and the amount next to lines 6 / 8; for a multiple
     recipient distribution write "MRD" on the dotted line next to line 29. The 2026 semantic field map has no such fields. Proposed: output
     fields for the line E / line F amounts and an MRD flag, drawn as text overlays on the preview and PDF.
-81. **D26-6a-1 - excess Social Security repayment (method 2): the earlier year is refigured without its tax-exempt interest and with a
+81. **DONE 92e52551 / e219167 - D26-6a-1 - excess Social Security repayment (method 2): the earlier year is refigured without its tax-exempt interest and with a
     $0 base for every earlier separate return** (owner decision: two new Social Security screen fields). Pub. 17 (2025) p.68 - refigure
     the earlier year's taxable benefits "as if your total benefits for the year were reduced"; that year's worksheet line 4 is its tax-
     exempt interest (i1040gi 2026 p.35), and the base is "$25,000 if you are married filing separately and lived apart from your spouse
@@ -595,7 +595,7 @@ with yes / no (or a different choice); nothing is built until then.
   rate of tax, box 11 country) are dropped on save. **Add four columns to save them (or remove the four inputs from the screen)?**
 - **Q80 (line 5b, item 80).** **DONE 30d295da / 8ca4034 - ANSWERED 2026-12-07: YES - print NUA / MRD on the Form 4972 preview and PDF.** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
   fields and preview text overlays)?**
-- **Q81 (line 6a, item 81).** **ANSWERED 2026-12-07: YES - add both questions.** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
+- **Q81 (line 6a, item 81).** **DONE 92e52551 / e219167 - ANSWERED 2026-12-07: YES - add both questions.** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
   that year's tax-exempt interest and with a $0 base for any separate return. **Add two questions to "Benefits repaid for an earlier
   year" - the 2025 tax-exempt interest (Form 1040 line 2a, prefilled from last year's return) and, when 2025 was filed separately,
   "Did you live apart from your spouse all of 2025?"**

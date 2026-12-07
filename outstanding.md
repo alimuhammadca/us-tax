@@ -587,6 +587,13 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-3903-1 (line 10, Form 3903).** Add "Miles driven after June 30, 2026" to the moving section of Income adjustments so both
   2026 rates apply (20.5 / 23.5 cents)? If No, all miles use 20.5 cents with a note. [step30_10.md]
 - (Existing item 58: the 2026 election to treat the SE-tax deduction as a passive deduction on Form 8582 - still open.)
+- **Q-D26-sch-a-2 (line 12e, Schedule A line 8).** Add a question "Was all of the home loan used to buy, build or improve the home?"
+  (with the part not so used) so the line 8 box is checked and that part's interest is figured as the IRS says? [step32_11b-12e.md]
+- **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** Add a field for gambling winnings reported on Schedule C or E, used in the line
+  17a limit and its checkbox? (Best decided once the 2026 Schedule A instructions are out.) [step32_11b-12e.md]
+- **Q-D26-sch-1a-3 (line 13a, Schedule 1-A overtime).** Remove the "total pay for the overtime hours" and "rate" fields from the
+  Additional deductions screen, and let a typed overtime amount count only when no W-2 (code TT) / 1099 for that person is entered -
+  the 2026 instructions allow only W-2 code TT (line 16) and 1099-NEC box 1d / 1099-MISC box 14 (line 18)? [step33_12f-15.md]
 
 ### 2B. Other parked items
 

@@ -48,8 +48,8 @@ that uses it).
 | 29 | 9 | | DONE (analysis + fixes) 2026-12-07 | be 09b1ce17 (D26-9-1 territory fraction on gross income), 672673fa (D26-9-2 Chart B income for Form 8962 line 2b) | None |
 | 30 | 10 | mappings: 1098-e, 1098-t, 1098, 1098-c, 1098-q, 1095-a, 1095-b, 1095-c, 1097-btc | DONE (analysis + fixes) 2026-12-07 | be 8dd3a8f0 (D26-10-1 IRA compensation W-2 part), c84c9b77 (D26-3903-1 20.5 cents + advisory), 8f4829c3 (D26-3903-2 certification box), e0a85608 (D26-7206-1 box 5 and month rules); ui dc5bf73 (D26-10-2 help) | Deferred 1F 103 (D26-7206-2), 104 (D26-7206-3), 105 (D26-10-1 rest); owner Q-D26-3903-1 (second miles field) |
 | 31 | 11a | | DONE (analysis + fixes) 2026-12-07 | be b866c976 (D26-11a-1 Form 8615 line 1 = AGI without earned income) | None |
-| 32 | 11b, 12a-12e | forms: schedule-a (+ any itemized-deduction forms first used: 4952 already done, 8283, 4684 personal part) | analysis queued (parallel) | | |
-| 33 | 12f, 13a, 13b, 14, 15 | forms: schedule-1-a, 8995, 8995-a | analysis queued (parallel) | | |
+| 32 | 11b, 12a-12e | forms: schedule-a, 8283 | analysis DONE 2026-12-07 (findings step32_11b-12e.md); fixes pending | | |
+| 33 | 12f, 13a, 13b, 14, 15 | forms: schedule-1-a, 8995, 8995-a | analysis DONE 2026-12-07 (findings step33_12f-15.md); fixes pending | | |
 | 34 | 16, 17, 18 | forms: 8615, 8621, 8978, 6251, schedule-2 Part I, 8962 (repayment), tax worksheets (QDCG, Sch D, FEITW) | analysis queued (parallel) | | |
 | 35 | 19, 20, 21, 22 | forms: schedule-8812, schedule-3 Part I, 1116, 2441 (credit), 8863, 8880, 5695, 8936, 3800, 8839, 8396, 8801, 8910/8911 | analysis queued (parallel) | | |
 | 36 | 23, 24a, 24b, 24c | forms: schedule-2 Part II, 8959, 8960, 5329, 5405, 4137/8919 tax, 1062 | analysis queued | | |

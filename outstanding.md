@@ -624,7 +624,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   out of investment income (Form 4952 line 4a) and get the Form 8960 line 7 adjustment? [step14-15_3bc.md]
 - **Q-D26-8814-1 (Form 8814, optional).** **DONE c5c3b882 / 3d1fe00 - ANSWERED 2026-12-07: YES - add the qualified part of nominee dividends field.** Add a "qualified part of the nominee dividends" field for a child's Form 8814 line 2b? (The
   line 2b cap and help fix go ahead without it.) [step14-15_3bc.md]
-- **Q-D26-8814-5 (Form 8814).** **ANSWERED 2026-12-07: YES - add Is this child blind? to the Dependent screen; $3,400 filing test for Form 8814.** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
+- **Q-D26-8814-5 (Form 8814).** **DONE 0d85f09a / 9999de1 - ANSWERED 2026-12-07: YES - add Is this child blind? to the Dependent screen; $3,400 filing test for Form 8814.** Add a "blind" question to the Dependent screen, so Form 8814 is not used for a blind child who is not
   required to file (threshold $3,400)? [step14-15_3bc.md]
 - **Q-D26-8814-8 (Form 8814).** **ANSWERED 2026-12-07: A - add a PTEP part amount to the Child's interest & dividends screen.** Add a PTEP question for a child's Schedule K-1 dividends (or a help sentence only)? [step14-15_3bc.md]
 - **Q-D26-1099misc-1 (line 8 / Schedule C).** **DONE e7b07937 / 20674d7 - ANSWERED 2026-12-07: B - on the Business income screen, pick which Form 1099-MISC box 3 amounts belong to the business (no statement change).** Add a "box 3 is business income" answer to Form 1099-MISC so box 3 goes to Schedule C

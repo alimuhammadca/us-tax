@@ -397,7 +397,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     single, benefits 20,000, other income 30,000, tax-exempt interest 5,000, repayment 4,000 -> part included 1,700, app 4,000. Rare
     (repayments over $3,000). Proposed: "2025 tax-exempt interest (Form 1040 line 2a)" (prefilled from last year's return) and, when 2025
     was married filing separately, "Did you live apart from your spouse all of 2025?" in "Benefits repaid for an earlier year".
-82. **D26-6b-1 - three hidden "imported return worksheet" fields still replace Social Security Benefits Worksheet lines 3, 4 and 7**
+82. **DONE bd7aef30 / d425c80 - D26-6b-1 - three hidden "imported return worksheet" fields still replace Social Security Benefits Worksheet lines 3, 4 and 7**
     (owner decision: drop fields). i1040gi (2026 draft) p.35: worksheet lines 3, 4 and 6 are the return's own Form 1040 / Schedule 1
     figures. `importedReturnWorksheetLine3IncomeTotal`, `...Line4TaxExemptInterest`, `...Line6AdjustmentsTotal` (columns on
     `pf_social_security_benefits`) replace them when present; no screen or import sets them (latent; only a direct API save). Proposed:
@@ -599,7 +599,7 @@ with yes / no (or a different choice); nothing is built until then.
   that year's tax-exempt interest and with a $0 base for any separate return. **Add two questions to "Benefits repaid for an earlier
   year" - the 2025 tax-exempt interest (Form 1040 line 2a, prefilled from last year's return) and, when 2025 was filed separately,
   "Did you live apart from your spouse all of 2025?"**
-- **Q82 (line 6b, item 82).** **ANSWERED 2026-12-07: YES - stop using them and drop the three columns.** Three hidden "imported return worksheet" fields (Social Security worksheet lines 3, 4, 7) that no screen
+- **Q82 (line 6b, item 82).** **DONE bd7aef30 / d425c80 - ANSWERED 2026-12-07: YES - stop using them and drop the three columns.** Three hidden "imported return worksheet" fields (Social Security worksheet lines 3, 4, 7) that no screen
   fills still replace the worksheet's own figures when present. **Stop using them and drop the three columns?**
 - **Q83 (line 7a, item 83).** **ANSWERED 2026-12-07: YES - build once the 2026 Form 4797 instructions are published.** 2026 Form 4797 line 27 (change in use of qualified production property) is not supported. **When the
   2026 Form 4797 instructions are published, add that answer (and the allowance amount) to Business property sales so line 27 and its

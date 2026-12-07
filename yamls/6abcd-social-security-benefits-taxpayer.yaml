@@ -348,21 +348,6 @@ sections:
         required: false
         readOnly: true
         label: RRB-1099 box 10 federal withholding total (imported)
-      - name: importedReturnWorksheetLine3IncomeTotal
-        type: amount
-        required: false
-        readOnly: true
-        label: Worksheet line 3 income total (imported)
-      - name: importedReturnWorksheetLine4TaxExemptInterest
-        type: amount
-        required: false
-        readOnly: true
-        label: Worksheet line 4 tax-exempt interest (imported)
-      - name: importedReturnWorksheetLine6AdjustmentsTotal
-        type: amount
-        required: false
-        readOnly: true
-        label: Worksheet line 6 adjustments total (imported)
 
   # Backend-only computed values. Not rendered in form component.
   - name: computedOutputs

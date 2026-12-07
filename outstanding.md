@@ -648,43 +648,48 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - (Existing item 58: the 2026 election to treat the SE-tax deduction as a passive deduction on Form 8582 - still open.)
 - **Q-D26-sch-a-2 (line 12e, Schedule A line 8).** **DONE 39910aad / b0479fd - ANSWERED 2026-12-07: YES - ask whether all of the home loan was used to buy, build or improve the home, and the part not so used; check the Schedule A line 8 box.** Add a question "Was all of the home loan used to buy, build or improve the home?"
   (with the part not so used) so the line 8 box is checked and that part's interest is figured as the IRS says? [step32_11b-12e.md]
-- **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** Add a field for gambling winnings reported on Schedule C or E, used in the line
+- **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** **ANSWERED 2026-12-07: YES - build once the 2026 Schedule A instructions are published (winnings on Schedule C / E question + amount, line 17a box).** Add a field for gambling winnings reported on Schedule C or E, used in the line
   17a limit and its checkbox? (Best decided once the 2026 Schedule A instructions are out.) [step32_11b-12e.md]
-- **Q-D26-sch-1a-3 (line 13a, Schedule 1-A overtime).** Remove the "total pay for the overtime hours" and "rate" fields from the
+- **Q-D26-sch-1a-3 (line 13a, Schedule 1-A overtime).** **ANSWERED 2026-12-07: YES - remove the total-overtime-pay and rate fields; a typed overtime amount counts only when no W-2 code TT / 1099 overtime exists for that person.** Remove the "total pay for the overtime hours" and "rate" fields from the
   Additional deductions screen, and let a typed overtime amount count only when no W-2 (code TT) / 1099 for that person is entered -
   the 2026 instructions allow only W-2 code TT (line 16) and 1099-NEC box 1d / 1099-MISC box 14 (line 18)? [step33_12f-15.md]
-- **Q-D26-sch2-2 (line 17, Schedule 2 lines 1d-1f, 1y).** Add typed Schedule 2 lines 1d-1f and 1y (with their codes) to the Other
+- **Q-D26-sch2-2 (line 17, Schedule 2 lines 1d-1f, 1y).** **ANSWERED 2026-12-07: YES - add Schedule 2 lines 1d-1f and 1y amounts (with code) to Other tax items.** Add typed Schedule 2 lines 1d-1f and 1y (with their codes) to the Other
   tax items screen? [step34_16-18.md]
-- **Q-D26-8621-1 (line 16, Form 8621).** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
+- **Q-D26-8621-1 (line 16, Form 8621).** **ANSWERED 2026-12-07: YES - add optional First year the company was a PFIC.** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
   the top rate? [step34_16-18.md]
-- **Q-D26-8621-2 (line 16, Form 8621).** Add Form 8621 sale gain (line 15f) and foreign taxes (line 16d) fields? [step34_16-18.md]
-- **Q-D26-19-1 (line 19, Schedule 8812 line 6).** When the filer (on a joint return, both spouses) has no SSN valid for employment,
+- **Q-D26-8621-2 (line 16, Form 8621).** **ANSWERED 2026-12-07: YES - add PFIC sale gain (line 15f) and excess-distribution foreign taxes (line 16d) to the PFIC section.** Add Form 8621 sale gain (line 15f) and foreign taxes (line 16d) fields? [step34_16-18.md]
+- **Q-D26-19-1 (line 19, Schedule 8812 line 6).** **ANSWERED 2026-12-07: YES - follow the literal 2026 Schedule 8812 instructions: a filer without an SSN valid for employment gets the $500 ODC for each qualifying child under 17 (who has the required ID).** When the filer (on a joint return, both spouses) has no SSN valid for employment,
   should each qualifying child under 17 count for the $500 credit for other dependents? (Interpretation only - no field change; a
   literal reading of the 2026 Schedule 8812 instructions says yes, the app says no.) [step35_19-22.md]
-- **Q-D26-1062-1 (line 24b, Form 1062).** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
+- **Q-D26-1062-1 (line 24b, Form 1062).** **ANSWERED 2026-12-07: YES - add the Form 1062 (and Schedule A (Form 1062)) preview once the IRS publishes the form.** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
   (Form 1062)) to the Tax Return section? [step36_23-24c.md]
-- **Q-D26-23-3 (line 23, Schedule 2 line 12).** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
+- **Q-D26-23-3 (line 23, Schedule 2 line 12).** **ANSWERED 2026-12-07: YES - add the Section 965 installment (Form 965-A) amount to Other tax items, printed on Schedule 2 line 12, not added to the total.** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
   items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
-- **Q-D26-23-4 (line 23, Schedule 2 line 13z).** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
+- **Q-D26-23-4 (line 23, Schedule 2 line 13z).** **ANSWERED 2026-12-07: YES - add a repeatable type-and-amount list for Schedule 2 line 13z to Other tax items.** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
   penalties) to Other tax items? [step36_23-24c.md]
-- **Q-D26-5329-1 (line 23, Form 5329 Part X).** Add Trump account inputs (excess contributions, distributions of the excess,
+- **Q-D26-5329-1 (line 23, Form 5329 Part X).** **ANSWERED 2026-12-07: YES - add Form 5329 Part X inputs (excess contributions, distributions of the excess, year-end value) so the 6% tax is figured.** Add Trump account inputs (excess contributions, distributions of the excess,
   year-end value) so the 6% tax is figured instead of only an advisory? [step36_23-24c.md]
-- **Q-D26-32abc-2 (line 32b, Schedule 3-A line 8).** When the citizen / national / qualified-alien question is unanswered and part of
+- **Q-D26-32abc-2 (line 32b, Schedule 3-A line 8).** **ANSWERED 2026-12-07: YES - block the return (non-overrideable) when the question is unanswered and part of those credits would be refunded.** When the citizen / national / qualified-alien question is unanswered and part of
   the EIC / ACTC / AOTC / adoption credit would be refunded, should the return be blocked until it is answered? (Today: figured as
   "Yes" with a non-blocking note.) [step37_25-33.md]
-- **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
+- **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** **ANSWERED 2026-12-07: YES - add a Schedule 3-A preview once the IRS publishes it.** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
   [step37_25-33.md]
-- **Q-D26-2210-4 (line 38, Form 2210).** Add a Yes/No question "Will you file this return and pay all the tax by January 31, 2027?"
+- **Q-D26-2210-4 (line 38, Form 2210).** **ANSWERED 2026-12-07: YES - add Will you file this return and pay all the tax by January 31, 2027? to Refund and amount owed.** Add a Yes/No question "Will you file this return and pay all the tax by January 31, 2027?"
   to Refund and amount owed, so the January 15 installment carries no penalty when Yes? [step38_34-38.md]
-- **Q-D26-2210-5 (line 38, Form 2210 Schedule AI).** Add per-period itemized deductions and per-period net self-employment earnings
+- **Q-D26-2210-5 (line 38, Form 2210 Schedule AI).** **ANSWERED 2026-12-07: YES - add per-period itemized deductions and net self-employment earnings (periods ending March 31, May 31, August 31, 2026) so Schedule AI is exact.** Add per-period itemized deductions and per-period net self-employment earnings
   (periods ending March 31, May 31 and August 31, 2026) so the annualized method is figured exactly? [step38_34-38.md]
-- **Q-D26-4797-qof-1 (line 7a, Form 4797 / Form 8949; found building Q84).** A business-property owner who invests part of a sale's
+- **Q-D26-4797-qof-1 (line 7a, Form 4797 / Form 8949; found building Q84).** **ANSWERED 2026-12-07: YES - add Fund's EIN and Date invested so the two Form 8949 rows are made automatically.** A business-property owner who invests part of a sale's
   section 1231 gain in a qualified opportunity fund now gets the Form 4797 line 2 "QOF investment to Form 8949" (loss) row, but the
   election itself is two Form 8949 Part II rows the Instructions for Form 8949 require ("QOF INVESTMENT FROM FORM 4797", code O,
   +amount; and the fund's EIN, the date invested, code Z, -amount) - today an advisory tells the filer to type them on Capital
   gain/loss. Example: land gain 100,000, 30,000 invested -> line 2 (30,000) is printed; the two 30,000 Form 8949 rows are not. **Add
   "Fund's EIN" and "Date invested" to that Business property sales part so the two Form 8949 rows are made for you?** (Changes:
   Business property sales screen, Form 8949 preview; no tax amount changes - the two rows net to zero.)
+
+- **Q-D26-982-biz (Form 982, found building Q-D26-1099c-1).** A Form 1099-C debt ticked to a business or farm leaves Schedule 1
+  line 8c, so the Form 982 exclusion questions (insolvency, qualified real property business debt, qualified farm debt) no longer reach it.
+  **Let the existing Form 982 questions apply to ticked business / farm debts too (no new fields)?** **ANSWERED 2026-12-07: YES - apply the
+  Form 982 exclusions to the ticked business / farm debt (Schedule C line 6 / Schedule F line 8 reduced by the excluded part).**
 
 ### 2B. Other parked items
 

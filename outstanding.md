@@ -525,6 +525,32 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     (ui 71d5506), but only `ecrBox3Tax` has a column on `out_form_1040`; `section962Box3Tax`, `form8621Box3Tax`, `form8978Box3Tax`,
     `section965iBox3Tax` are on the compute response only, so a reloaded return shows those codes without the amount. Proposed: four
     columns on `out_form_1040` (Liquibase V###, `Form1040OutputMapper` write / read).
+112. **D26-27abc-2 - Form 1040 line 27c is checked on every return without an EIC** (deferred, display; needs migration + backend restart).
+    i1040gi (2026) p. 47, Line 27c: "Check the box ... if you do not want to claim the earned income credit or if you have been
+    instructed to check the box in the instructions for line 27a" - the instruction is given only at Step 1 Q2 (no valid SSN, p. 44),
+    Nonresident aliens (p. 48), Step 3 Q6 / Step 4 Q5 (could be a qualifying child of another person, pp. 45-46), Step 4 Q3 (main home
+    not in the U.S., p. 46), Worksheet A line 2 = 0 (p. 50), Worksheet B line 4b zero or less / Part 4 line 5 No / line 7 = 0 (pp. 51-52).
+    The other stops (AGI over the limit, Form 2555, investment income, MFS, age, dependent, ban) say only "You can't take the credit".
+    Today `form-tax-return-1040.component.ts` sets `line27c_no_schedule_eic_claim = earnedIncomeCredit == null`; this reverses the
+    2026-09-02 reading in `Line27cEicElectionTest` and the memory note on paired checkboxes. Proposed: an output Boolean
+    `Payments.eicLine27cChecked` set in `computeLine27aEIC` at the instructed stops only (column on `out_form_1040`, Liquibase V###,
+    `Form1040OutputMapper`), the preview reading it (old saved returns fall back to today's rule); correct the UI comment and rewrite
+    `Line27cEicElectionTest` / `form-tax-return-1040.line27c.spec.ts` per stop.
+113. **D26-2210-5 (part) - Form 2210 Schedule AI: line 18 credits, line 14 preferential rates and the section 1062 reduction** (deferred,
+    penalty may be overstated with the annualized method; the per-period inputs are owner question Q-D26-2210-5). f2210 (2026) p. 3
+    Schedule AI lines 14 / 18; i2210 (2025 edition, no 2026 yet) pp. 8-10: line 14 "Figure your tax on the amount on line 13" (QDCG /
+    Schedule D worksheets), line 14 section 1062: reduce the tax of each period that includes the farmland sale by 75% of the
+    applicable net tax liability, line 18 the credits "because of events that occurred during the months shown". Today
+    `computeScheduleAiRequiredInstallments` uses ordinary brackets, no credits and no section 1062 reduction. Proposed (a helper outside
+    TaxReturnComputeService): subtract the Form 1040 line 21 credits and the Part I line 3 refundable credits per column, capped at the
+    column's tax (credits tied to a later event left out when the event date is known); QDCG worksheet on the annualized taxable income
+    with the qualified dividends / net capital gain annualized by the same factor; the 75% section 1062 reduction from the column whose
+    period includes the Form 1062 sale date.
+114. **D26-32abc-3 - Schedule 3-A line 5 ("income tax liability") is taken as Form 1040 line 24a** (re-check when the IRS publishes the
+    Schedule 3-A form - not in `docs/IRS-Forms/2026` yet). i1040gi (2026) p. 122: line 6 = the four credits less "your income tax
+    liability (the amount shown on Schedule 3-A, line 5)"; lines 1-5 are not described. `Schedule3AFederalPublicBenefit.apply` uses
+    line 24a (includes SE tax, Additional Medicare Tax, NIIT). Matters only when line 7 or line 8 is No. When the form is out, read line 5
+    and change `line5` if needed.
 
 ---
 

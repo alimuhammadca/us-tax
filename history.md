@@ -1,3 +1,21 @@
+## 2026-12-07T23:59
+2026 documentation rebuild, fixes for steps 37-38 (Form 1040 lines 25a-38: payments, refundable credits, refund, amount owed, estimated
+tax penalty) from `lines_2026/_findings/step37_25-33.md` and `step38_34-38.md`, each re-checked against the 2026 IRS text first.
+- Two e2e failures left by the previous fixer: farmland-1062-help expected the 2025 wording (the help correctly says the section 1062
+  election is available on a 2026 return - test updated); foreign-tax-credit-screen's save helper caught a late Enter save sent before the
+  tax amounts were typed (networkidle returned at once) - it now takes the PUT sent after the Save click. No app defect.
+- Schedule 8812 line 21 adds a railroad employee's tier 1 tax and Medicare tax from W-2 box 14 and Form 8959 line 11 (RRTA worksheet lines
+  8-11). Schedule EIC line 3 skips lines 4a / 4b only for a child born after 2007. Line 32c = line 32a when there is no Schedule 3-A.
+- The printed Form 1040 line 37 includes the estimated tax penalty (and is line 38 - line 34 when the penalty is more than the overpayment).
+- Form 2210 / 2210-F: line 2 follows the 2026 list (Schedule 2 lines 13b, 13k, 13m-13o, 18, 19a / 19b no longer counted); household
+  employment taxes left out without withholding when no estimated tax would be due without them; 75% of the section 1062 liability counts
+  as a credit. Form 2210-F: waiver box A, partial waiver off line 16 (lines 14-15 figured without it), box B, line 10 uses the share of a
+  2025 joint tax, and the "2025 tax not answered" blocker as on Form 2210; waiver questions name Form 2210-F box A for farmers.
+- Form 8888 names the spouse only on a joint return. EIC / Schedule 8812 / Form 2210 comments cite the 2026 forms.
+- Deferred: outstanding.md 1F 112 (line 27c box at the instructed stops only - needs an output column, migration and backend restart),
+  113 (Form 2210 Schedule AI credits / preferential rates / section 1062 part), 114 (Schedule 3-A line 5 re-check when the form is out).
+  Owner questions Q-D26-32abc-2, Q-D26-sch-3a-1, Q-D26-2210-4, Q-D26-2210-5 were already in 2A-2.
+
 ## 2026-12-07T23:30
 2026 documentation rebuild, fixes for steps 34-36 (Form 1040 lines 16-24c: tax, AMT, Schedule 2, credits, Schedule 3 Part I, Form 1062)
 from `lines_2026/_findings/step34_16-18.md`, `step35_19-22.md` and `step36_23-24c.md`, each re-checked against the 2026 IRS text first.

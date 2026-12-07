@@ -75,7 +75,7 @@ The deposit and split sections show only when there is an overpayment (`RAO:112`
 | 6 | Account up to 17 characters, letters / numbers / hyphens (`i1040gi.pdf p. 67`) | flags (`TRCS:44456-44500`) | Match |
 | 7 | No split with Form 8379 (`i1040gi.pdf p. 67`) | screen hides the split (`RAO:144`) | Match |
 | 8 | Balance due: 35b-35d may be filled with no 35a (`i1040gi.pdf p. 68`) | deposit section only with an overpayment | Not supported (optional; no deviation id) |
-| 9 | Section 1062: refund only after the whole liability is paid (`i1040gi.pdf p. 66`) | no note | D26-35-1 - Deviation - fix pending (text only) |
+| 9 | Section 1062: refund only after the whole liability is paid (`i1040gi.pdf p. 66`) | no note | D26-35-1 - Fixed by step 36 (be 7845dfa6, D26-24c-1): the advisory `FORM_1062_OVERPAYMENT_APPLIED_TO_INSTALLMENT` says a refund is paid only once the whole section 1062 liability is paid, and the held part is kept off 35a / 36 |
 
 ## 9. Limits and out of scope
 

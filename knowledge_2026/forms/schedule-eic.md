@@ -47,10 +47,10 @@ Unit `ScheduleEicTest` (lines 1-6, self-only with ITIN, none without the credit)
 | Attach with a qualifying child, also without a valid SSN (p. 1-2) | Yes, when 27a > 0 | Match |
 | Up to three children | First three | Match |
 | Self-only: child 1, ITIN / ATIN / invalid SSN on line 2, else blank | Same | Match |
-| Line 3: "If born after 2007 and the child is younger ... skip lines 4a and 4b" | `year > 2006` - a child born in 2007 (19 at the end of 2026, so a student or disabled to qualify) gets 4a / 4b left blank | **Deviation D26-sch-eic-1 - fix pending** (form display) |
+| Line 3: "If born after 2007 and the child is younger ... skip lines 4a and 4b" | `year > 2006` - a child born in 2007 (19 at the end of 2026, so a student or disabled to qualify) gets 4a / 4b left blank | **Deviation D26-sch-eic-1 - Fixed 2026-12-07 (be 481511f3)**: `year > computeYear() - 19` |
 | Line 2 "Died" for a child born and died in 2026 without an SSN | Not printed | Not supported (no input for it) |
 | Line 6 "7" when more than half the year but less than 7 months; "12" when born or died in 2026 and home more than half the time alive | Prints the months entered (the EIC itself requires > 6) | Not supported (whole months entered; born / died rule left to the user's entry) |
-| Form year | 2026 layout file; Java / TS comments say "(2025)" | D26-sch-eic-2 (text) |
+| Form year | 2026 layout file; Java / TS comments say "(2025)" | D26-sch-eic-2 (text) - Fixed 2026-12-07 (be 481511f3, ui 353c32a) |
 
 ## 9-10. Limits; history
 

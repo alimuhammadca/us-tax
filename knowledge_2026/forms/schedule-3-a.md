@@ -44,7 +44,7 @@ and spouse's Identification (`pf_identification`); help text on both screens.
 | IRS rule (`i1040gi.pdf p. 122-124`) | What the app does | Status |
 |---|---|---|
 | Only when 27a / 28 / 29 / 30 has an amount | Credits > 0 | Match |
-| Line 6 = credits - income tax liability (line 5) | Line 5 = Form 1040 line 24a | **Open D26-32abc-3** |
+| Line 6 = credits - income tax liability (line 5) | Line 5 = Form 1040 line 24a | **Open D26-32abc-3** (re-check, outstanding 1F 114) |
 | Line 7 No -> 32b = line 6, no Part II | Same | Match |
 | Line 8 single / MFS: own status; joint: either spouse, the other treated as qualified | Same; MFS spouse answer not read | Match |
 | Line 8 answered Yes / No | Blank figured Yes, non-blocking | **Owner decision D26-32abc-2** |

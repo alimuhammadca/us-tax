@@ -7,6 +7,10 @@ discrepancy is found.
 
 The 2026 Form 1040 income section has the same lines as 2025 (1a-1i, 1z, 2a-11a), so the set of files is the same.
 
+Owner 2026-12-07: continue past line 11a through the whole 2026 Form 1040 (lines 11b-38, rows 32-38). The 2026 form
+renumbers the deduction lines (new 12f non-itemizer charitable; 13a = Schedule 1-A, 13b = QBI) and adds 24b/24c (Form 1062)
+and 32b/32c (Schedule 3-A) - check each against the code.
+
 Each step writes, for its line: `lines_2026/<line>.md`, `knowledge_2026/<line>.md`, `flowcharts_2026/<line>.md` (+ `.drawio`),
 plus the `forms/` files and `mappings_2026/` files listed against it below (a form or statement is written with the first line
 that uses it).
@@ -44,5 +48,12 @@ that uses it).
 | 29 | 9 | | DONE (analysis + fixes) 2026-12-07 | be 09b1ce17 (D26-9-1 territory fraction on gross income), 672673fa (D26-9-2 Chart B income for Form 8962 line 2b) | None |
 | 30 | 10 | mappings: 1098-e, 1098-t, 1098, 1098-c, 1098-q, 1095-a, 1095-b, 1095-c, 1097-btc | DONE (analysis + fixes) 2026-12-07 | be 8dd3a8f0 (D26-10-1 IRA compensation W-2 part), c84c9b77 (D26-3903-1 20.5 cents + advisory), 8f4829c3 (D26-3903-2 certification box), e0a85608 (D26-7206-1 box 5 and month rules); ui dc5bf73 (D26-10-2 help) | Deferred 1F 103 (D26-7206-2), 104 (D26-7206-3), 105 (D26-10-1 rest); owner Q-D26-3903-1 (second miles field) |
 | 31 | 11a | | DONE (analysis + fixes) 2026-12-07 | be b866c976 (D26-11a-1 Form 8615 line 1 = AGI without earned income) | None |
+| 32 | 11b, 12a-12e | forms: schedule-a (+ any itemized-deduction forms first used: 4952 already done, 8283, 4684 personal part) | analysis queued (parallel) | | |
+| 33 | 12f, 13a, 13b, 14, 15 | forms: schedule-1-a, 8995, 8995-a | analysis queued (parallel) | | |
+| 34 | 16, 17, 18 | forms: 8615, 8621, 8978, 6251, schedule-2 Part I, 8962 (repayment), tax worksheets (QDCG, Sch D, FEITW) | analysis queued (parallel) | | |
+| 35 | 19, 20, 21, 22 | forms: schedule-8812, schedule-3 Part I, 1116, 2441 (credit), 8863, 8880, 5695, 8936, 3800, 8839, 8396, 8801, 8910/8911 | analysis queued (parallel) | | |
+| 36 | 23, 24a, 24b, 24c | forms: schedule-2 Part II, 8959, 8960, 5329, 5405, 4137/8919 tax, 1062 | analysis queued | | |
+| 37 | 25a-25d, 26, 27a-27c, 28-31, 32a-32c, 33 | forms: schedule-eic, schedule-3 Part II, schedule-3-a, 8962 (net PTC), 4136, 2439 credit; mappings: W-2 box 2, 1099 withholding | analysis queued | | |
+| 38 | 34, 35a-35d, 36, 37, 38 | forms: 8888, 2210, 2210-F | analysis queued | | |
 
 Line 8 may be split into several sequential steps (8a-8z groups) because of its size.

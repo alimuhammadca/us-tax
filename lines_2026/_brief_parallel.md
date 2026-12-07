@@ -33,3 +33,14 @@ applies - EXCEPT the parts about fixing, tests and commits, which this brief rep
 ## Report back (short)
 
 Files written; findings (id + one line each, flag owner decisions); anything you could not settle from the IRS texts.
+
+## Lines 11b-38 (rows 32-38, added 2026-12-07)
+
+The 2025 template files for lines 11b-38 were removed from disk in the owner's reorganisation but are still in git. Read them
+read-only with `git -C C:/us-tax show HEAD:lines/<name>.md` (also `HEAD:knowledge/...`, `HEAD:flowcharts/...`; list with
+`git -C C:/us-tax ls-tree --name-only HEAD lines/`). This read-only `git show` / `git ls-tree` is the only git you may run.
+Names there: 11ab, 12abcde, 13ab, 14-38, 25abcd, 27abc, s8812, 8615, 8962, 2210, 1116, knowledge/line-28-actc-schedule-8812.
+Note the 2026 Form 1040 renumbers: new line 12f (non-itemizer charitable deduction), 13a = Schedule 1-A line 44, 13b = QBI
+(Form 8995 / 8995-A), 14 = 12e + 12f + 13a + 13b, new 24b (Form 1062 line 15) / 24c, new 32b (Schedule 3-A) / 32c.
+Name the files for a multi-line step by line (e.g. `12a.md` ... `12e.md`, or one combined `12abcde.md` if the 2025 template
+combined them - say which in the findings file).

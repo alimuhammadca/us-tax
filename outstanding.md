@@ -78,13 +78,26 @@ the remaining items keep their numbers.
     AutoUnrecoveredBasis.firstYearCap / LuxuryAutoCaps), the standard mileage rates (0.70 business, 0.21 medical), the Form 2555
     high-cost locality table (Notice 2025-16 figures). (2026-12-04 feeder round: business mileage 72.5 / 76 cents split at July 1
     (StandardMileage, V634) and the Notice 2026-25 locality table are DONE; the medical / moving rate is still to check.)
-55. **Line 12f and a partnership's cash gifts** - 12f reads only the filer's own cash gifts; a K-1 box 13 code A cash contribution
-    doesn't count toward it. Confirm against the 2026 instructions.
+55. **CLOSED 2026-12-07 (no change) - Line 12f and a partnership's cash gifts** - 12f reads only the filer's own cash gifts; a K-1 box 13 code A cash contribution
+    doesn't count toward it. Confirm against the 2026 instructions. Settled from the 2026 texts: i1040gi (2026 draft) p. 37, Line 12f -
+    "you (or you and your spouse if filing jointly) may be able to take a charitable contribution deduction for cash contributions made
+    in 2026. Enter the total amount of your contributions on line 12f" - gives no route for a pass-through share, and the 2026 Partner's
+    Instructions for Schedule K-1 (Form 1065) p. 18 and Instructions for Schedule K-1 (Form 1120-S) p. 10 say for code A only "Report
+    this amount, subject to the 60% AGI limitation, on Schedule A (Form 1040), line 11" - not line 12f. The app follows the IRS texts
+    (K-1 code A -> Schedule A line 11 when itemizing; line 12f = the filer's own cash gifts). Revisit if the IRS adds a 12f route.
 56. **e2e specs still pin 2025 amounts** - **DONE 2026-12-04** (full regression in batches, ~520 pins re-pinned by hand, the 314 changed specs verified green; history 2026-12-04T15:30). A focused run on 2026-12-03 (57 passed, 43 failed) failed only on 2025 values and texts
     (e.g. tax 1,475 -> 1,423, EIC 649 -> 664, "$31,500 standard deduction"); re-pin them by hand like the unit tests.
 57. **Left from the 2026-12-04 e2e round (decide / re-check)**:
-    - Section 1341 method 2 refigures last year's tax from its taxable income and ignores the typed prior-year total tax (Pub. 915:
-      "the tax shown on your return for the earlier year") - decide which wins.
+    - CLOSED 2026-12-07 (no change). Section 1341 method 2 refigures last year's tax from its taxable income and ignores the typed prior-year total tax (Pub. 915:
+      "the tax shown on your return for the earlier year") - decide which wins. Pub. 915 (2026, the latest edition), Repayments over
+      $3,000, method 2: "b. ... refigure your taxable benefits as if your total benefits for the year were reduced by that part of the
+      negative figure. Then, refigure the tax for that year. c. Subtract the total of the refigured tax amounts in (b) from the total of
+      your actual tax amounts" (the quoted "tax shown on your return" wording is not in the 2026 edition). The credit is the DECREASE in
+      that year's tax; refigured tax = actual tax less the change the smaller taxable benefits make, so actual - refigured is the same
+      whichever actual figure is used. The typed prior-year total tax (Form 1040 line 24 - it also holds SE tax and other taxes the
+      refigure doesn't change) cannot replace the regular tax in the subtraction without overstating the credit (e2e
+      ss-repayment-1341-refigure-ui: 6,147 typed - 5,303 = 844 vs the right 6,008 - 5,303 = 705). Kept: credit = tax(TI) - tax(TI -
+      included). Known approximation unchanged: last year's preferential (QDCG) income is not in the refigure.
     - DONE (feeder round: CA 1.5% only, final 2026 Schedule H instructions). FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
       needed - household-employees-screen pins CA 1.2% meanwhile.
     - Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01

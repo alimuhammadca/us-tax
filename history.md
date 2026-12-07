@@ -1,3 +1,12 @@
+## 2026-12-08T05:15:00
+Outstanding 1A items 55 and 57 (first bullet) checked against the 2026 texts, no code change. Item 55 (line 12f and a K-1 box 13 code
+A cash contribution): the 2026 Form 1040 instructions (p. 37, line 12f, "your contributions") give no route for a partnership's or S
+corporation's cash gifts, and the 2026 K-1 instructions send code A to Schedule A line 11 only - so line 12f stays the filer's own cash
+gifts. Item 57 (section 1341 method 2 and the typed prior-year total tax): Pub. 915 (2026) figures the credit as the actual tax less
+the refigured tax for the earlier year, i.e. the decrease the repaid benefits make; the typed total tax (Form 1040 line 24, which
+also holds other taxes) would overstate it (e.g. 844 instead of 705), so the app keeps figuring the decrease from that year's taxable
+income.
+
 ## 2026-12-08T05:05:00
 Deferred item 1F 99 (D26-sch-e-2), checked against the 2026 Schedule E instructions (draft, p. 12, line 27: prior-year losses now
 allowed after the basis or at-risk rules go on a separate line marked "PYA", not netted with the current year; p. 10, columns (e) and

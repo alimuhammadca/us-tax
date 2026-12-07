@@ -385,7 +385,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     them (`form-rrb-1099-r.component.ts` payer_id, recipient_address, box10_rate, box11_country) but `se_rrb_1099_r` has no columns and
     `FormRrb1099RMapper` drops them, so they are lost on save and `PersonNameMatch` never matches the recipient name. Proposed: add the
     four columns (Liquibase, entity, mapper), or remove the four inputs from the screen.
-80. **D26-4972-7 - the Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins** (owner decision: new output fields
+80. **DONE 30d295da / 8ca4034 - D26-4972-7 - the Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins** (owner decision: new output fields
     and preview overlays). f4972 (2026) p.3-4: with the NUA included, write "NUA" and the amount next to lines 6 / 8; for a multiple
     recipient distribution write "MRD" on the dotted line next to line 29. The 2026 semantic field map has no such fields. Proposed: output
     fields for the line E / line F amounts and an MRD flag, drawn as text overlays on the preview and PDF.
@@ -593,7 +593,7 @@ with yes / no (or a different choice); nothing is built until then.
   distribution's taxable amount?**
 - **Q79 (line 5a, item 79).** **ANSWERED 2026-12-07: A - add the four columns so they save.** Four Form RRB-1099-R inputs on the screen (payer's identifying number, recipient name and address, box 10
   rate of tax, box 11 country) are dropped on save. **Add four columns to save them (or remove the four inputs from the screen)?**
-- **Q80 (line 5b, item 80).** **ANSWERED 2026-12-07: YES - print NUA / MRD on the Form 4972 preview and PDF.** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
+- **Q80 (line 5b, item 80).** **DONE 30d295da / 8ca4034 - ANSWERED 2026-12-07: YES - print NUA / MRD on the Form 4972 preview and PDF.** The Form 4972 preview has no "NUA" (lines 6, 8) or "MRD" (line 29) write-ins. **Add them (new output
   fields and preview text overlays)?**
 - **Q81 (line 6a, item 81).** **ANSWERED 2026-12-07: YES - add both questions.** For Social Security repaid for an earlier year (over $3,000) the 2025 figures are refigured without
   that year's tax-exempt interest and with a $0 base for any separate return. **Add two questions to "Benefits repaid for an earlier

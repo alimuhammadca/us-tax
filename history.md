@@ -1,3 +1,10 @@
+## 2026-12-07T23:59:00
+Deployed the backend to production (Azure) - deferred 1F batch 1 (items 97, 98, 100, 101, 103, 105, 109). Full backend unit suite
+before it: 5,014 passed, 0 failed (run by the fixer after the last item).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47926164362 on 8c649192 - revision ca-ustax-be--0000722 serving
+  100% traffic, image ustax-be:8c64919; /q/health/ready UP. Frontend unchanged (db45e46, no new UI commits) - not redeployed.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped), as the owner asked.
+
 ## 2026-12-07T22:45:00
 Deferred item 1F 97 (D26-sch-c-1), checked against the 2026 Schedule C instructions (p. 8: "figure the limit on your business interest
 expenses on Form 8990 before completing lines 16a, 16b, and 16c ... report the reduced interest"; p. 14: line 31 goes to Schedule SE line

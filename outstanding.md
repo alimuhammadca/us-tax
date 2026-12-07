@@ -343,7 +343,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     as return totals (`Form2106Excess.EXCESS`, `Wave2FieldsW0.CHAPTER11`), so they are not applied per person, and a W-2 with a blank
     box a counts only when no W-2 has an SSN. Proposed: keep both amounts per person and apply them in the rebuild. Rare (Form 2441
     with a chapter 11 case or a reservist / performing-artist reimbursement excess).
-74. **D26-1z-5 - community property: the copy of the other spouse's statutory-employee W-2 is treated as ordinary wages**
+74. **DONE d7639f40 / no UI change - D26-1z-5 - community property: the copy of the other spouse's statutory-employee W-2 is treated as ordinary wages**
     (deferred; needs Pub. 555). i1040gi (2026 draft) p.28: a statutory employee's W-2 box 1 goes on Schedule C, not line 1a;
     p.26: community income is split on separate returns (Form 8958, Pub. 555). `CommunityProperty.withCommunityPropertySplit`
     copies only payer and amount keys onto the share of the other spouse's W-2 - not `statutoryEmployee` - so half of the other

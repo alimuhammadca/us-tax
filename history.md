@@ -1,3 +1,11 @@
+## 2026-12-08T03:20:00
+Deferred item 1F 74 (D26-1z-5), checked against the 2026 Form 1040 instructions (draft, p. 28: a statutory employee's W-2 pay goes on
+Schedule C, not line 1a) and Pub. 555 (December 2024, the latest edition: on a separate return each spouse lists their share "on the
+appropriate lines"): on a community-property separate return, the half of the other spouse's statutory-employee Form W-2 that this
+return reports was treated as ordinary wages on line 1a. It now stays statutory pay, so it goes where the filer's own statutory pay
+goes (Schedule C, no self-employment tax). Example: other spouse's statutory W-2 20,000 -> 10,000 statutory pay on this return (was
+10,000 on line 1a). No screen or form layout change. Backend d7639f40.
+
 ## 2026-12-08T03:05:00
 Deferred item 1F 73 (D26-1z-4), checked against the 2026 Form 2441 instructions (draft, p. 4, lines 4 and 5: each spouse's earned
 income starts from their own Form 1040 line 1z): the per-person earned income now includes a Form 2106 line 8 excess reimbursement

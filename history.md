@@ -1,3 +1,6 @@
+## 2026-12-07T23:20:00
+Owner answer Q-D26-23-4 (D26-23-4): Other tax items (Other Schedule 2 taxes) now has a list for Schedule 2 line 13z, any other taxes - one card per tax with its type and amount (2026 Instructions for Form 1040, Schedule 2 line 13z, for example the Form 4255 prevailing wage and apprenticeship penalties PWA7210, PWA8933, NPWA). Each is printed on line 13z with its type and added on line 14 and into the total tax; the negative Form 8978 adjustment item still works as before. On a joint return both spouses' lists are kept. Example: PWA7210 1,200 and NPWA 300 - line 13z 1,500, Form 1040 line 23 1,500 (was 0). New field V683 (be 999859c3, ui efcf8cb). Tests: OwnerAnswersD26Batch4Test, Line16TaxMergeKeysTest, Line16TaxMergeTest, Form8978NegativeAdjustmentTest.
+
 ## 2026-12-07T23:10:00
 Owner answer Q-D26-23-3 (D26-23-3): Other tax items (Other Schedule 2 taxes) now asks the section 965 net tax liability installment from Form 965-A. It is printed on Schedule 2 line 12 only - the 2026 Schedule 2 adds lines 4 through 11 and line 14 on line 15, so it does not change line 21 or Form 1040 line 23. Example: installment 2,500 and timeshare installment interest 400 - line 12 2,500, line 21 400. New field V682 (be 50006d2e, ui 906ea59). Tests: OwnerAnswersD26Batch4Test, Line16TaxMergeKeysTest.
 

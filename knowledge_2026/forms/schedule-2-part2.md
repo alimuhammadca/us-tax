@@ -52,7 +52,7 @@ semantic names follow the 2025 layout, values are the 2026 lines - e.g. box `lin
 | 2 | Line 4 box 3 "EAS" / "ECI" (`i1040gi.pdf` p. 114) | longer texts | **D26-23-1** Deviation - Fixed 2026-12-07 (be fadedbd6) |
 | 3 | Form 8978 worksheet: chapter 1 taxes in Section A (`p. 116`) | 13l missing; line 10 in, line 12 out (both right) | **D26-23-2** Deviation - Fixed 2026-12-07 (be deb8f315) |
 | 4 | Line 12 entry | none | Fixed (50006d2e) |
-| 5 | Line 13z other taxes | none | **D26-23-4** Not supported - owner decision |
+| 5 | Line 13z other taxes | none | Fixed (999859c3) |
 | 6 | Line 5 / 18 split of Form 5329 | `Form5329Spouses` | Match (Part X: D26-5329-1) |
 | 7 | Line 11 / 17b split of Form 8959 | yes | Match |
 | 8 | 13k 20% of 1099-NEC box 3 EPP; W-2 code K as is | yes | Match |

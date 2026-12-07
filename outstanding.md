@@ -665,7 +665,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (Form 1062)) to the Tax Return section? [step36_23-24c.md]
 - **Q-D26-23-3 (line 23, Schedule 2 line 12).** **DONE 50006d2e / 906ea59 - ANSWERED 2026-12-07: YES - add the Section 965 installment (Form 965-A) amount to Other tax items, printed on Schedule 2 line 12, not added to the total.** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
   items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
-- **Q-D26-23-4 (line 23, Schedule 2 line 13z).** **ANSWERED 2026-12-07: YES - add a repeatable type-and-amount list for Schedule 2 line 13z to Other tax items.** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
+- **Q-D26-23-4 (line 23, Schedule 2 line 13z).** **DONE 999859c3 / efcf8cb - ANSWERED 2026-12-07: YES - add a repeatable type-and-amount list for Schedule 2 line 13z to Other tax items.** Add a repeatable type-and-amount list for "Any other taxes" (e.g. Form 4255 PWA
   penalties) to Other tax items? [step36_23-24c.md]
 - **Q-D26-5329-1 (line 23, Form 5329 Part X).** **ANSWERED 2026-12-07: YES - add Form 5329 Part X inputs (excess contributions, distributions of the excess, year-end value) so the 6% tax is figured.** Add Trump account inputs (excess contributions, distributions of the excess,
   year-end value) so the 6% tax is figured instead of only an advisory? [step36_23-24c.md]

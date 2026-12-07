@@ -1,3 +1,11 @@
+## 2026-12-07T23:30:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows). Full backend unit suite before it: 4,896 passed, 0 failed.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 47811332910 on 249ddb33 - revision ca-ustax-be--0000718 serving 100%
+  traffic, image ustax-be:249ddb3; /q/health/ready UP (migrations V649-V653 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 47813021750 on 898c2f1 - live at https://www.taxbeans.com
+  (bundle main-OE34NUAY.js).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped), as the owner asked.
+
 ## 2026-12-08T00:30
 2026 documentation rebuild, the deferred items that needed new output columns (outstanding.md 1F 106-112), each re-checked against the
 2026 IRS text; Liquibase V649-V653, applied with a full dev-backend restart.

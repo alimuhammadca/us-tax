@@ -264,7 +264,7 @@ the remaining items keep their numbers.
 Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/`, `mappings_2026/` line by line (owner request
 2026-12-06; progress in `lines_2026/_progress.md`). Ids `D26-<line>-<n>` also appear in `knowledge_2026/<line>.md` section 8.
 
-63. **D26-1a-1 - a Form W-2 box 1 NQDC distribution with a blank box 11 cannot reach Schedule 1 line 8t** (owner decision: new W-2
+63. **DONE 4c4c2485 / a1a64b3 - D26-1a-1 - a Form W-2 box 1 NQDC distribution with a blank box 11 cannot reach Schedule 1 line 8t** (owner decision: new W-2
     field). 2026 i1040gi p.96, line 8t: "If you received such an amount but box 11 is blank, contact your employer or the payer for
     the amount received"; iw2w3 (2026) p.33 Examples 5, 7, 8 - box 11 is left blank when distributions and reportable deferrals fall
     in one year. The app takes box 11 off line 1a and onto 8t; with box 11 blank there is no input that does it (the Other incomes 8t
@@ -561,7 +561,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 Raised while rebuilding the 2026 docs line by line; the detail and IRS sources are in 1F under the same number. Answer each
 with yes / no (or a different choice); nothing is built until then.
 
-- **Q63 (line 1a, item 63).** **ANSWERED 2026-12-07: YES - build it (user input screen only).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
+- **Q63 (line 1a, item 63).** **DONE 4c4c2485 / a1a64b3 - ANSWERED 2026-12-07: YES - build it (user input screen only).** A Form W-2 can include a nonqualified deferred compensation (NQDC) or nongovernmental section 457
   distribution in box 1 with box 11 left blank; the app then cannot move it from line 1a to Schedule 1 line 8t. **Add a W-2
   screen amount "NQDC / nongovernmental 457 distribution included in box 1 (box 11 blank)", treated like box 11?**
 - **Q64 (line 1a, item 64).** **ANSWERED 2026-12-07: BUILD IT - new tax-return forms 5074 + 8689, new input questions; Form 1116 values only (American Samoa as a country).** Income tax withheld on Forms W-2GU / W-2VI / W-2AS is not credited (Forms 5074 / 8689 and the

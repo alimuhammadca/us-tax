@@ -536,7 +536,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     `Payments.eicLine27cChecked` set in `computeLine27aEIC` at the instructed stops only (column on `out_form_1040`, Liquibase V###,
     `Form1040OutputMapper`), the preview reading it (old saved returns fall back to today's rule); correct the UI comment and rewrite
     `Line27cEicElectionTest` / `form-tax-return-1040.line27c.spec.ts` per stop.
-113. **D26-2210-5 (part) - Form 2210 Schedule AI: line 18 credits, line 14 preferential rates and the section 1062 reduction** (deferred,
+113. **DONE 53f6c205 / no UI change (the section 1062 sale date for columns (a)-(c) is new owner question Q-D26-2210-6 in 2A-2) - D26-2210-5 (part) - Form 2210 Schedule AI: line 18 credits, line 14 preferential rates and the section 1062 reduction** (deferred,
     penalty may be overstated with the annualized method; the per-period inputs are owner question Q-D26-2210-5). f2210 (2026) p. 3
     Schedule AI lines 14 / 18; i2210 (2025 edition, no 2026 yet) pp. 8-10: line 14 "Figure your tax on the amount on line 13" (QDCG /
     Schedule D worksheets), line 14 section 1062: reduce the tax of each period that includes the farmland sale by 75% of the
@@ -709,6 +709,15 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the official 2026 IRS forms exactly (owner exception to the no-layout-change rule, limited to these three previews).**
 - **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
   tax" to Refund and amount owed and leave it out of the prior-year tax for the 110% / 100% test.**
+- **Q-D26-2210-6 (line 38, Form 2210 Schedule AI; found doing deferred item 1F 113).** Who it affects: a filer who made the 2026
+  farmland installment election (Form 1062) AND uses the annualized income method on Form 2210. The Form 2210 instructions (line 14)
+  say to take 75% of the Form 1062 tax off the Schedule AI tax only for the periods whose income includes the farmland sale - e.g. a
+  sale on April 20 counts in columns (b), (c) and (d) (periods ending May 31, August 31, December 31), not (a). The app does not ask
+  the sale date, so it now takes the 75% off column (d) only (the full year always includes the sale) - for an early-year sale the
+  columns (a)-(c) installments, and so the penalty, can be too high. Example: Form 1062 tax 8,000 -> 6,000 off each column that
+  includes the sale; a sale in March lowers all four columns, today only column (d). **Add "Date of the farmland sale" next to the
+  section 1062 election on the Line 16 tax screen ("Farmland sold to a farmer (Form 1062)"), so the 75% comes off every Schedule AI
+  column that includes it?** (Changes: one date on the Line 16 tax input screen; Form 2210 Schedule AI values only, no layout change.)
 
 ### 2B. Other parked items
 

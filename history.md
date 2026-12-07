@@ -1,3 +1,12 @@
+## 2026-12-08T02:35:00
+Deferred item 1F 113 (D26-2210-5, the rest), checked against the 2026 Form 2210 (draft, Schedule AI lines 14 and 18) and its
+instructions (2025, the latest edition, p. 10): with the annualized income method, each period's tax (line 14) now uses the Qualified
+Dividends and Capital Gain / Schedule D Tax Worksheet when the return's own tax did (the period's share of the gains in proportion to
+its income), line 18 now subtracts the credits (Form 1040 line 21 and the refundable credits of Part I line 3), and the 75% section
+1062 (Form 1062 farmland) part comes off the full-year column (d). Before, every period used the ordinary rates with no credits, so the
+annualized installments and the penalty could be too high. The farmland sale date isn't asked, so columns (a)-(c) don't get the 1062
+cut yet - new owner question Q-D26-2210-6 (outstanding 2A-2). No screen or form layout change. Backend 53f6c205.
+
 ## 2026-12-08T02:10:00
 Deferred item 1F 110 (D26-6251-2), checked against the 2026 Form 6251 instructions (draft, p. 1, "Who Must File" statement 4) and the
 2026 Form 6251 line 10 (line 16 less any Form 4972 tax, plus Schedule 2 line 1z, less Schedule 3 line 1 and a negative Form 8978): when

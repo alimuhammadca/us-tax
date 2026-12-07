@@ -1,3 +1,11 @@
+## 2026-12-07T21:50:00
+Deferred item 1F 103 (D26-7206-2), checked against the 2026 Form 7206 (line 12 "Enter any amount from Form 2555, line 45,
+attributable to the amount entered on line 4 or 11"; line 13 = line 10 - line 12) and its 2026 instructions (p. 2: Form 2555 filers
+must use Form 7206): a self-employed person who excludes foreign earned income now has the excluded part of the business income taken
+off the self-employed health insurance limit - line 12 = Form 2555 line 45 x the self-employment share of line 27 (lines 20a + 20b),
+at most line 10. Example: net profit 100,000, 50,000 of it excluded, premiums 45,000 -> Schedule 1 line 17 42,935 (was 45,000). The
+Form 7206 preview fills its line 12 box. No layout change. Backend ad04a4b5.
+
 ## 2026-12-07T21:35:00
 Deferred item 1F 101 (D26-sch-f-2), checked against Pub. 225 (2025, the latest edition; p. 32 "25% Limit on Deduction": gross income from
 farming includes "Gains from sales of draft, breeding, or dairy livestock", not machinery or land): the 25% limit on soil and water

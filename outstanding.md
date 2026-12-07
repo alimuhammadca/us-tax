@@ -486,7 +486,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     right). i1040sf (2026) p.11 line 34: "don't enter your loss on line 34 until you have applied the at-risk rules and the passive
     activity loss rules"; "PAL" with prior losses. `ScheduleFFormFields.note` is called before the cap (`computeScheduleF`); the passive
     limit is applied in aggregate later. Proposed: a line 34 value per farm after both limits.
-103. **D26-7206-2 - Form 7206 line 12 (Form 2555 line 45 attributable to the business) is never subtracted** (deferred, rare: a
+103. **DONE ad04a4b5 / no UI change - D26-7206-2 - Form 7206 line 12 (Form 2555 line 45 attributable to the business) is never subtracted** (deferred, rare: a
     self-employed Form 2555 filer with health insurance). f7206 (2026) line 12 / 13; i1040gi (2026) p.99. Proposed: Form 2555 line 45 x
     (this business's foreign earned income / total), capped at line 10 / 11, off the line 17 ceiling; `computeSeDeductions` must run after
     Form 2555.

@@ -641,7 +641,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   [step28a_8-sch1-1to3.md]
 - **Q-D26-k1-gambling (K-1 1065 / 1120-S).** **CLOSED - no change (owner said No) - ANSWERED 2026-12-07: NO - keep treating K-1 gambling as personal gambling (no change).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
   of gambling?" so its code K goes to Schedule E line 28 instead of Schedule 1 line 8b / Schedule A? [step28b_8-sch1-4to7.md]
-- **Q-D26-1099c-1 (line 8c).** **ANSWERED 2026-12-07: B - on the Business income and Farm income screens, tick which Forms 1099-C belong to that business / farm (no statement change).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
+- **Q-D26-1099c-1 (line 8c).** **DONE 3203987c / 983cde8 - ANSWERED 2026-12-07: B - on the Business income and Farm income screens, tick which Forms 1099-C belong to that business / farm (no statement change).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
   goes to Schedule F line 8 / Schedule C line 6 instead of Schedule 1 line 8c? [step28c_8-sch1-8a-8z.md]
 - **Q-D26-3903-1 (line 10, Form 3903).** **ANSWERED 2026-12-07: B - add Miles driven after June 30, 2026 to the moving section of Income adjustments (20.5 / 23.5 cents).** Add "Miles driven after June 30, 2026" to the moving section of Income adjustments so both
   2026 rates apply (20.5 / 23.5 cents)? If No, all miles use 20.5 cents with a note. [step30_10.md]

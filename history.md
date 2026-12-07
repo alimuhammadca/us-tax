@@ -1,3 +1,12 @@
+## 2026-12-08T05:05:00
+Deferred item 1F 99 (D26-sch-e-2), checked against the 2026 Schedule E instructions (draft, p. 12, line 27: prior-year losses now
+allowed after the basis or at-risk rules go on a separate line marked "PYA", not netted with the current year; p. 10, columns (e) and
+(f)): the Schedule E preview now answers line 27 (Yes with a "PYA" or "UPE" line, otherwise No), shows the prior-year partnership loss
+allowed this year on its own "PYA" line, checks column (e) for an S corporation loss or distribution and column (f) for an activity
+under the at-risk rules. Example: K-1 loss 4,000 and last year's at-risk loss 3,000 -> line A (4,000), line B "PYA" (3,000), line 27
+Yes; line 32 stays (7,000). Also the partnership basis-limit message said "2025"; it now says the return's year. No screen or form
+layout change. Backend a2eeb61a.
+
 ## 2026-12-08T04:50:00
 Deferred item 1F 104 (D26-7206-3), checked against the 2026 Form 7206 (line 4: "If the business is an S corporation, skip to line
 11"; lines 11, 13 and 14) and its instructions (p. 2: Form 7206 is required with long-term care premiums or more than one source):

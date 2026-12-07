@@ -25,7 +25,7 @@ found **four** new ones, all "Deviation - fix pending" (findings `C:/us-tax/line
 
 - **D26-sch-e-1** (form display) - line 28 column (b) "P" / "S" is written to the column (c) foreign-partnership **checkbox** key (the **Status 2026-12-07: D26-sch-e-1: Fixed be 21738578.**
   field-map names of the two boxes are swapped), so column (b) prints blank.
-- **D26-sch-e-2** (form display) - line 27 is never answered, prior-year at-risk / basis losses now allowed are netted into the K-1's **Status 2026-12-07: D26-sch-e-2: Deferred (outstanding 1F 99).**
+- **D26-sch-e-2** (form display) - line 27 is never answered, prior-year at-risk / basis losses now allowed are netted into the K-1's **Status 2026-12-07: D26-sch-e-2: Fixed (a2eeb61a).**
   own row instead of a separate "PYA" row, and columns (e) (basis computation) and (f) (amount not at risk) are never checked.
 - **D26-sch-e-3** (form display) - line 21 prints the loss **before** Form 6198; for an at-risk-limited royalty line 25 then uses that **Status 2026-12-07: D26-sch-e-3: Fixed be 0f64bd85.**
   larger loss, so lines 24 + 25 do not equal line 26.
@@ -93,7 +93,7 @@ Order in `prepare`: K-1 basis limits (`TRCS:4587` partnerships, `:4602` S corpor
 11. **Part II / III** (`SEP:311-456`) - one row per K-1: passive (box 1 when passive, boxes 2 / 3 as reclassified by
     `K1PassiveClasses`) and nonpassive (box 1, guaranteed payments), section 179, UPE as its own row; 1041 box 6 / boxes 7-8 / box 5;
     loss columns scaled (`fit`) so the rows add to what Schedule 1 line 5 uses; more than four (two) rows -> "See attached statement".
-    Column (b) letter goes to the wrong key (**D26-sch-e-1**); no PYA rows, line 27, columns (e) / (f) (**D26-sch-e-2**).
+    Column (b) letter goes to the wrong key (**D26-sch-e-1**); PYA rows, line 27, columns (e) / (f) filled since a2eeb61a (**D26-sch-e-2**).
 12. **Part IV** - `Wave2FieldsW4.remicScheduleE` (`:672-698`): line 38 row(s), line 39, line 41 raised by line 39; column (c) floors
     Form 1040 line 15 and Form 6251 line 4.
 13. **Part V** - line 40 `farmRentalNetForLine40`; line 41; line 42 Form 4835 line 7 + 1065 box 14 B + 1120-S box 17 AN + 1041 box 14 F;
@@ -134,7 +134,7 @@ Unit (`us-tax-be/src/test/java/com/ustax/microservices/`): `ScheduleEQuestionsTe
 E2E (`us-tax-be/e2e/tests/`): `schedule-e-output`, `schedule-e-rental-income`, `schedule-e-granular-expenses`, `schedule-e-questions`,
 `rental-annual-totals-split`, `form1098-rental-link-and-5329-lines-12-20`, `rental-at-risk-*`, `rental-material-participation-no-ui`,
 `rental-re-professional-niit-safe-harbor`, `royalty-*`, `mfs-spouse-rental-income`, `rental-income-screen`.
-Not pinned: the line 28 column (b) letter (D26-sch-e-1), PYA rows (D26-sch-e-2), line 21 of an at-risk-limited property (D26-sch-e-3).
+Not pinned: the line 28 column (b) letter (D26-sch-e-1); PYA rows (D26-sch-e-2) pinned in Deferred1FBatch9Test; line 21 of an at-risk-limited property (D26-sch-e-3).
 
 ## 8. Compared with the IRS rules
 
@@ -148,7 +148,7 @@ Not pinned: the line 28 column (b) letter (D26-sch-e-1), PYA rows (D26-sch-e-2),
 | 6 | Line 22 after Form 8582; blank for royalties (`i1040se.pdf p. 9`) | Per property share; blank for royalties | Match |
 | 7 | Lines 23a-26 (`f1040se.pdf p. 1-2`) | `SEP:276-285` | Match (except row 5) |
 | 8 | Line 28 column (b) P / S (`f1040se.pdf p. 2`) | Letter written to the column (c) checkbox key | **Status 2026-12-07: D26-sch-e-1: Fixed be 21738578** (was: Deviation - fix pending D26-sch-e-1 (display)) |
-| 9 | Line 27; PYA rows not netted; columns (e) / (f) checked (`i1040se.pdf p. 10, 12, 13`) | Not filled; carried losses netted into the K-1 row | **Status 2026-12-07: D26-sch-e-2: Deferred (outstanding 1F 99)** (was: Deviation - fix pending D26-sch-e-2 (display)) |
+| 9 | Line 27; PYA rows not netted; columns (e) / (f) checked (`i1040se.pdf p. 10, 12, 13`) | A "PYA - <name>" line for the prior-year basis / at-risk loss joined to box 1; line 27 Yes with a PYA / UPE line, else No; column (e) for an S corporation loss or box 16 code D; column (f) for an at-risk carryover or a loss over the amount at risk (`ScheduleEParts`) | **Status 2026-12-07: D26-sch-e-2: Fixed (a2eeb61a)** (was: Deferred - outstanding 1F 99) |
 | 10 | UPE separate row (`i1040se.pdf p. 12`) | UPE row | Match |
 | 11 | Basis, then at risk, then passive (`i1040se.pdf p. 3, 10`) | Order in `prepare` | Match |
 | 12 | Real estate professional, joint either spouse (`i1040se.pdf p. 4`) | `RentalProfessionalStatus` | Match |

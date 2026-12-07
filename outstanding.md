@@ -473,7 +473,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     of property). i4562 (2025 edition) p.4 line 2: include the spouse's section 179 property "even if you are filing a separate return".
     On MFS the spouse's depreciation form is not passed (`computeScheduleC`), and with community property its slot holds the share copies
     (`CommunityProperty.shareRentals`). Proposed: read the other spouse's own asset list for line 2 only.
-99. **D26-sch-e-2 - Schedule E line 27 Yes / No, the "PYA" rows and columns (e) / (f) are never filled** (deferred, display). i1040se
+99. **DONE a2eeb61a / no UI change - D26-sch-e-2 - Schedule E line 27 Yes / No, the "PYA" rows and columns (e) / (f) are never filled** (deferred, display). i1040se
     (2026 draft) p.12 line 27; p.10 columns (e) / (f). Proposed in `step28b_8-sch1-4to7.md`: a separate PYA row for the released prior
     at-risk / basis loss, line 27 Yes / No, column (e) for an S corporation loss, (f) for an at-risk-limited K-1.
 100. **PART DONE e4a3a1c6 / no UI change - partnership part: with a rolled basis (starting basis on Suspended passive losses), money distributed over the basis (box 19 A + F + a liabilities decrease) is a long-term Form 8949 Part II (box F) gain row, with an advisory (short-term / section 751 caveat). STILL OPEN: the S corporation part (box 16 code D) and a holding-period answer - owner question Q-D26-k1-3 in 2A-2.** D26-k1-1065-3 / D26-k1-1120s-3 - distributions over basis are not treated as gain (deferred, rare). i1065sk1 (2026) p.25 box 19

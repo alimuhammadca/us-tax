@@ -63,7 +63,7 @@ Unit `Schedule3AFederalPublicBenefitTest` (citizen, line 7 No, not qualified, jo
 | Line 6 = credits - income tax liability (line 5), if more (`i1040gi.pdf p. 122`) | line 5 = Form 1040 line 24a (`totalTax`) | **Open D26-32abc-3** (form not published; re-check - outstanding 1F 114) |
 | Line 7 No -> line 6 on 32b, skip Part II (`p. 124`) | Same | Match |
 | Line 8 Yes -> 0; No -> line 6; joint: either spouse (`p. 124`) | Same | Match |
-| Line 8 must be answered (Yes or No) - a declaration | Unanswered figured Yes, non-blocking note | **Owner decision D26-32abc-2** |
+| Line 8 must be answered (Yes or No) - a declaration | Unanswered: figured Yes, blocking non-overrideable `SCHEDULE_3A_STATUS_NOT_ANSWERED` when line 6 > 0 | Fixed (3e83c36b) |
 | 32c = 32a - 32b; line 33 adds 32c (`f1040.pdf p. 2`) | Line 33 uses 32a - 32b; but 32c is set only when a Schedule 3-A credit exists - with only line 31 the preview prints 32a and leaves 32c blank (`UI1040:1047`) | **Deviation D26-32abc-1 - Fixed 2026-12-07 (be 176e827f)**: with no Schedule 3-A, `totalAfterSchedule3A` = 32a |
 | Attach Schedule 3-A when 27a-30 has an amount | No Schedule 3-A preview / form produced | **Not supported** until the IRS publishes the form (D26-sch-3a-1, `forms/schedule-3-a.md`) |
 | Status tested on the date the return first claiming the credit is filed (`p. 123`) | One answer per person, no date / amended-return history | Not supported (original returns only - the app has no amended-return flow) |

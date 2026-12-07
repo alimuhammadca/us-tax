@@ -47,7 +47,7 @@ and spouse's Identification (`pf_identification`); help text on both screens.
 | Line 6 = credits - income tax liability (line 5) | Line 5 = Form 1040 line 24a | **Open D26-32abc-3** (re-check, outstanding 1F 114) |
 | Line 7 No -> 32b = line 6, no Part II | Same | Match |
 | Line 8 single / MFS: own status; joint: either spouse, the other treated as qualified | Same; MFS spouse answer not read | Match |
-| Line 8 answered Yes / No | Blank figured Yes, non-blocking | **Owner decision D26-32abc-2** |
+| Line 8 answered Yes / No | Blank figured Yes, blocking non-overrideable when line 6 > 0 | Fixed (3e83c36b) |
 | Schedule 3-A attached | No form / preview | **Not supported D26-sch-3a-1** (form not published) |
 | IRS-figured EIC: no Schedule 3-A | The app always figures the EIC | n/a |
 | Status on the date the first return claiming the credit is filed | One answer, no amended-return history | Not supported (original returns only) |

@@ -635,11 +635,11 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   always 50%)? [step28a_8-sch1-1to3.md]
 - **Q-D26-8829-2 (Form 8829).** **DONE 0dbbb888 / 090d59d - ANSWERED 2026-12-07: YES - add the line 41 special-case questions to Home office.** Add the line 41 special-case questions (stopped using in 2026, placed in service before May 13, 1993 /
   1987, ...)? [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-5 (Form 8829).** **ANSWERED 2026-12-07: YES - add the simplified-method worksheet lines 1B / 1D amounts to Business income.** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
+- **Q-D26-8829-5 (Form 8829).** **DONE cd244456 / 0124f4e - ANSWERED 2026-12-07: YES - add the simplified-method worksheet lines 1B / 1D amounts to Business income.** Add simplified-method gain / loss inputs (worksheet lines 1B and 1D) to Business income?
   [step28a_8-sch1-1to3.md]
-- **Q-D26-8829-6 (Form 8829).** **ANSWERED 2026-12-07: NO - leave one method per business (no change).** Allow a second home-office method per business (simplified for one home, Form 8829 for the other)?
+- **Q-D26-8829-6 (Form 8829).** **CLOSED - no change (owner said No) - ANSWERED 2026-12-07: NO - leave one method per business (no change).** Allow a second home-office method per business (simplified for one home, Form 8829 for the other)?
   [step28a_8-sch1-1to3.md]
-- **Q-D26-k1-gambling (K-1 1065 / 1120-S).** **ANSWERED 2026-12-07: NO - keep treating K-1 gambling as personal gambling (no change).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
+- **Q-D26-k1-gambling (K-1 1065 / 1120-S).** **CLOSED - no change (owner said No) - ANSWERED 2026-12-07: NO - keep treating K-1 gambling as personal gambling (no change).** Add a K-1 question "Was the partnership (S corporation) engaged in the trade or business
   of gambling?" so its code K goes to Schedule E line 28 instead of Schedule 1 line 8b / Schedule A? [step28b_8-sch1-4to7.md]
 - **Q-D26-1099c-1 (line 8c).** **ANSWERED 2026-12-07: B - on the Business income and Farm income screens, tick which Forms 1099-C belong to that business / farm (no statement change).** Add a personal / farm / business question to the Form 1099-C screen so farm and business canceled debt
   goes to Schedule F line 8 / Schedule C line 6 instead of Schedule 1 line 8c? [step28c_8-sch1-8a-8z.md]

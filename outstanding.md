@@ -655,7 +655,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the 2026 instructions allow only W-2 code TT (line 16) and 1099-NEC box 1d / 1099-MISC box 14 (line 18)? [step33_12f-15.md]
 - **Q-D26-sch2-2 (line 17, Schedule 2 lines 1d-1f, 1y).** **DONE dde86085 / a050b42 - ANSWERED 2026-12-07: YES - add Schedule 2 lines 1d-1f and 1y amounts (with code) to Other tax items.** Add typed Schedule 2 lines 1d-1f and 1y (with their codes) to the Other
   tax items screen? [step34_16-18.md]
-- **Q-D26-8621-1 (line 16, Form 8621).** **ANSWERED 2026-12-07: YES - add optional First year the company was a PFIC.** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
+- **Q-D26-8621-1 (line 16, Form 8621).** **DONE a16ef7fa / 7835638 - ANSWERED 2026-12-07: YES - add optional First year the company was a PFIC.** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
   the top rate? [step34_16-18.md]
 - **Q-D26-8621-2 (line 16, Form 8621).** **ANSWERED 2026-12-07: YES - add PFIC sale gain (line 15f) and excess-distribution foreign taxes (line 16d) to the PFIC section.** Add Form 8621 sale gain (line 15f) and foreign taxes (line 16d) fields? [step34_16-18.md]
 - **Q-D26-19-1 (line 19, Schedule 8812 line 6).** **ANSWERED 2026-12-07: YES - follow the literal 2026 Schedule 8812 instructions: a filer without an SSN valid for employment gets the $500 ODC for each qualifying child under 17 (who has the required ID).** When the filer (on a joint return, both spouses) has no SSN valid for employment,

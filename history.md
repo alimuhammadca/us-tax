@@ -1,3 +1,11 @@
+## 2026-12-08T03:05:00
+Deferred item 1F 73 (D26-1z-4), checked against the 2026 Form 2441 instructions (draft, p. 4, lines 4 and 5: each spouse's earned
+income starts from their own Form 1040 line 1z): the per-person earned income now includes a Form 2106 line 8 excess reimbursement
+(which is on line 1a) and leaves out wages allocated to a chapter 11 bankruptcy estate (which are off line 1a), each for the right
+person; and on a return that isn't joint a Form W-2 with the employee SSN left blank now counts for the filer. Example (joint): your
+W-2 30,000 plus a 1,000 excess -> line 4 31,000 (was 30,000); spouse's W-2 20,000 less 5,000 for the estate -> line 5 15,000 (was
+20,000). No screen or form layout change. Backend 86b93b38.
+
 ## 2026-12-08T02:50:00
 Deferred item 1F 72 (D26-2106-3), checked against the 2026 Form 2106 instructions (draft, p. 3, Armed Forces reservist: the per diem
 and standard mileage limits apply to "the amount of expenses you can deduct on Schedule 1 (Form 1040), line 12"): the Form 2106 preview

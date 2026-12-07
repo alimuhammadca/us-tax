@@ -1,3 +1,6 @@
+## 2026-12-07T21:40:00
+Owner answer Q-D26-8814-8 (D26-8814-8): the Child's interest and dividends screen asks the PTEP (previously taxed earnings and profits) part of the child's Schedule K-1 ordinary and qualified dividends. That part isn't dividend income (Instructions for Schedule K-1), so it comes off Form 8814 lines 2a / 2b when they are filled from the statements (a typed line 2a / 2b wins). Example: child's K-1 (Form 1065) box 6a / 6b 4,000 with 1,000 PTEP - line 2a 3,000 and line 2b 3,000 (was 4,000). New fields V676 (be c1590708, ui eb5d696). Tests: OwnerAnswersD26Batch3Test, TaxReturnComputeServiceTest (1,160 passed).
+
 ## 2026-12-07T21:20:00
 Owner answer Q-D26-8814-5 (D26-8814-5): the Dependent screen now asks "Is <child> blind?". A blind child must file a return only with more than $3,400 of interest and dividends ($3,000 if married; 2026 Form 1040 instructions, Chart B) instead of $1,350, and Form 8814 is only for a child who must file. Example: blind child, interest 2,500 - no Form 8814 and the "not required to file" note (was a Form 8814 with 115 of tax). New field V675 (be 0d85f09a, ui 9999de1). Tests: OwnerAnswersD26Batch3Test, TaxReturnComputeServiceTest (1,160 passed).
 

@@ -1,3 +1,12 @@
+## 2026-12-08T01:50:00
+Deferred item 1F 96 (D26-3921-3), checked against the 2026 Form 6251 instructions (draft, p. 4, line 2i: "If you acquired stock by
+exercising an ISO and you disposed of that stock in the same year ... no adjustment is required" - only for the stock sold): when the
+capital gain or loss form picks a Form 3921 exercised this year as the incentive stock option shares sold, Form 6251 line 2i now counts
+only the shares still held (box 5 less the shares sold; all sold when the number is blank), with an advisory naming the pick and the
+Form 3921 "sold in the same year" box. Before, that box dropped the whole Form 3921 and without it all shares counted. Example: 2,500
+shares exercised at 20 (value 100), 1,000 sold -> line 2i 120,000 (was 0 with the box checked). Help text on the capital gain or loss
+form updated; no layout change. Backend cde3e6ec, UI b57377c.
+
 ## 2026-12-08T01:30:00
 Deferred item 1F 95 (D26-8824-2), checked against the 2026 Form 8824 instructions (p. 7: line 35 goes on Form 4797 line 11 and a
 business sale's line 36 on Form 4797 line 2 or line 11, each in column (g) with "From Form 8824, line 35 / 36" in column (a)): a

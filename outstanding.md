@@ -459,7 +459,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
 95. **DONE bc33081d / no UI change - D26-8824-2 - a business section 1043 sale (Form 8824 Part IV) is printed on Form 4797 lines 5 / 17 instead of lines 2 / 11**
     (deferred, display; tax right). i8824 (2026) p.7: line 35 "on Form 4797, line 11 ... 'From Form 8824, line 35'"; line 36 for
     business property on Form 4797 line 2 or 11. Proposed: mark the 1043 entry and print line 2 / line 11 rows instead of lines 5 / 17.
-96. **D26-3921-3 - a same-year sale of part of the ISO shares; line 2i advisory** (deferred, AMT, rare). i6251 (2026 draft) p.4 - no
+96. **DONE cde3e6ec / b57377c - D26-3921-3 - a same-year sale of part of the ISO shares; line 2i advisory** (deferred, AMT, rare). i6251 (2026 draft) p.4 - no
     adjustment for the stock disposed of in the same year; the rest still counts. The "disqualifying disposition same year" box drops
     the whole Form 3921 from line 2i; without it all of box 5 counts. Proposed: when a Capital gain/loss form picks the Form 3921 and
     the exercise was this year, line 2i uses box 5 less the shares sold (`isoSharesSoldCount`), and the advisory names the box and pick.

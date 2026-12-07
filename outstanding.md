@@ -594,6 +594,11 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-sch-1a-3 (line 13a, Schedule 1-A overtime).** Remove the "total pay for the overtime hours" and "rate" fields from the
   Additional deductions screen, and let a typed overtime amount count only when no W-2 (code TT) / 1099 for that person is entered -
   the 2026 instructions allow only W-2 code TT (line 16) and 1099-NEC box 1d / 1099-MISC box 14 (line 18)? [step33_12f-15.md]
+- **Q-D26-sch2-2 (line 17, Schedule 2 lines 1d-1f, 1y).** Add typed Schedule 2 lines 1d-1f and 1y (with their codes) to the Other
+  tax items screen? [step34_16-18.md]
+- **Q-D26-8621-1 (line 16, Form 8621).** Add an optional "first year the company was a PFIC" field so pre-PFIC years aren't taxed at
+  the top rate? [step34_16-18.md]
+- **Q-D26-8621-2 (line 16, Form 8621).** Add Form 8621 sale gain (line 15f) and foreign taxes (line 16d) fields? [step34_16-18.md]
 
 ### 2B. Other parked items
 

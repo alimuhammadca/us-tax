@@ -1,3 +1,9 @@
+## 2026-12-08T04:20:00
+Deferred item 1F 93 (D26-6781-1), checked against the 2026 Form 6781 (lines 8 and 9: 40% and 60% of line 7, carried to Schedule D
+lines 4 and 11): Schedule D added the 40% / 60% split of each Form 6781 source rounded on its own, so it could be $1 off the printed
+Form 6781. Each person's line 7 is now split once, as on the form. Example: two section 1256 results of 1,001 -> Schedule D lines 4
+/ 11 801 / 1,201 (was 800 / 1,202). No screen or form layout change. Backend a0e228ee.
+
 ## 2026-12-08T04:05:00
 Deferred item 1F 90 (D26-4972-3), checked against the 2026 Form 4972 (p. 3, Death Benefit Worksheet line D "your share", and p. 4,
 line 9 for multiple recipients: the full allowable exclusion, less the full exclusion times line C with Part II): one typed amount

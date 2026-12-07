@@ -448,7 +448,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     i4797 (2025) p.9 (2026 line 20a): with a casualty gain on line 3, a loss on line 12 and a Form 4684 line 35 column (b)(ii) loss,
     the smaller goes to Schedule A. The app's line 20b = line 19 and the whole loss goes to Schedule 1 line 4. Proposed: line 20a =
     min(|line 8|, Form 4684 (b)(ii) loss) moved to Schedule A line 17d; line 20b = line 19 - line 20a.
-93. **D26-6781-1 - Schedule D adds per-entry rounded 40% / 60% Form 6781 amounts; the printed form rounds once** (deferred, $1
+93. **DONE a0e228ee / no UI change - D26-6781-1 - Schedule D adds per-entry rounded 40% / 60% Form 6781 amounts; the printed form rounds once** (deferred, $1
     display). f6781 (2026) p.1 lines 8 / 9. Each source (1099-B per payer, K-1 code C, contracts without a 1099-B, line 4, carryback)
     is split and rounded on its own (`Form6781Compute`, `Wave2FieldsW3b`, `Form6781Extras`), so Schedule D lines 4 / 11 can differ
     by $1 from Form 6781 lines 8 / 9. Proposed: split the person's unrounded line 7 once (`Form6781Compute.scheduleDSplit`).

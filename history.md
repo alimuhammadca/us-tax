@@ -1,3 +1,9 @@
+## 2026-12-08T09:32:16
+Form 1116 line 3b (be d5bd47f3 / ui 208455b, batch M): the foreign tax credit form (Form 1116) preview now prints line 3b in its
+own box - other deductions not tied to any income, such as Schedule 1 adjustments and gifts to charity - and line 3c as 3a + 3b.
+Before, the total of both sat on line 3a and 3c with 3b empty. Example: standard deduction 16,100 and a 1,000 gift -> 3a 16,100,
+3b 1,000, 3c 17,100. The credit does not change; only the printed boxes. New output column (V709).
+
 ## 2026-12-08T09:28:21
 Owner answer Q-R26c-ret-2 (be 036513a1 / ui 550062f): money taken from an IRA or an employer plan after a federally declared
 disaster (a "qualified disaster distribution", up to $22,000 per disaster) no longer gets the 10% early-withdrawal additional tax

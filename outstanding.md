@@ -834,7 +834,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   answer is used, and when the two differ a note names both screens; the credit screen's answer still wins.) **Remove the question
   from the Earned income credit screen and use only the Address answer?** Recommended: yes. (Input screen: Earned income credit
   loses one question; no statement or tax-return form change.)
-- **Q-R26b-hh-4 (Trump account for a newborn, Form 4547).** **ANSWERED 2026-12-08: (a) now - a Form 4547 Trump account reminder on the Dependent screen for a U.S.-citizen child born 2025-2028; (b) the Form 4547 tax-return form later, once the IRS form and instructions are in docs.** Parents of a child born in 2025-2028 who is a U.S. citizen can open a
+- **Q-R26b-hh-4 (Trump account for a newborn, Form 4547).** **DONE - / 74e8d4a (part a; part b waits for the IRS Form 4547) - ANSWERED 2026-12-08: (a) now - a Form 4547 Trump account reminder on the Dependent screen for a U.S.-citizen child born 2025-2028; (b) the Form 4547 tax-return form later, once the IRS form and instructions are in docs.** Parents of a child born in 2025-2028 who is a U.S. citizen can open a
   government-seeded "Trump account" (a $1,000 deposit from the Treasury) by filing Form 4547 with their 2026 return or online. The
   app says nothing about it. Example: a couple whose baby was born in May 2026 would miss the $1,000. **Add (a) a reminder on the
   Dependent screen for such a child, or (b) a Form 4547 tax-return form filled from the dependent's name, SSN and date of birth?**

@@ -1,3 +1,10 @@
+## 2026-12-08T08:22:27
+Owner answer Q-R26b-hh-4 part (a) (ui 74e8d4a): the Dependent screen now shows a reminder for a child born in 2025-2028 who is
+marked a U.S. citizen (or national / resident): parents can open a Trump account for the child on Form 4547 and ask for the
+government's $1,000 pilot contribution, filing it at the same time as their return (2026 Instructions for Schedule 8812, What's
+New). The app does not prepare Form 4547; part (b), a Form 4547 tax-return form, waits until the IRS form and instructions are in
+our docs folder.
+
 ## 2026-12-08T08:20:57
 Owner answer Q-R26e-ui-5 (ui 73d2d63): on the Form 8611 screen (Recapture of Low-Income Housing Credit), pressing Save again while
 a save is still going now saves the second change right after the first, as on every other input screen. Example: type 1,200 on

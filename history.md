@@ -1,3 +1,10 @@
+## 2026-12-08T06:30:00
+Owner answer Q-60-layouts (outstanding 60 / 61): checked the Form 4868, Form 1040-SR and Form 1040-SS previews against the official 2026
+IRS forms. The fix was already made on 2026-12-05 (UI 701f7db): every box in the three previews now sits within 2 points of the box on
+the 2026 IRS PDF (Form 4868 page 1: 17 of 17; Form 1040-SR: 208 of 208; Form 1040-SS: 135 of 135), the head of household and
+qualifying surviving spouse boxes are there with their own names, and Form 1040-SS draws Single / Married filing jointly once.
+Side-by-side screenshots of the previews and the IRS pages match. No code change.
+
 ## 2026-12-08T06:20:00
 Owner answer Q-58-8582 (outstanding 58): the 2026 Form 8582 choice is now asked. Business income and Farm income ask, for a business or
 farm you did not materially participate in, "Treat the deduction for half of the self-employment tax from this business as a passive

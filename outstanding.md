@@ -187,8 +187,8 @@ the remaining items keep their numbers.
     captions / aria-labels fixed on 12 screens (W-2 family box 14a/14b and box 12, 1099-OID, 1099-S, 1099-DA, 1095-A/B/C, SSA / RRB
     year placeholder, K-1 1065); 2026 hover tooltips on ~30 previews; draft stamps removed from 2210-F / 461 / 4835; value swaps fixed
     on Form 8863 (lines 2/3, 13/14 - in the component) and Schedule C (27a/27b - ScheduleCFormFields). OWNER TO DECIDE (structure):
-    - Form 4868: all 17 boxes on the 2025 layout, 15.7pt low (values one row off) - regenerate the boxes from the 2026 draft.
-    - Form 1040-SR / 1040-SS: HOH and QSS checkboxes missing; 1040-SS draws Single / MFJ boxes twice.
+    - DONE (ui 701f7db; verified 2026-12-08 for owner Q-60-layouts: all 17 page-1 boxes within 2pt of the 2026 f4868 widgets, screenshot matches) Form 4868: all 17 boxes on the 2025 layout, 15.7pt low (values one row off) - regenerate the boxes from the 2026 draft.
+    - DONE (ui 701f7db; verified 2026-12-08 for owner Q-60-layouts: every box of f1040s 102/60/45/1 and f1040ss 73/27/35 within 2pt of the 2026 IRS widgets, HOH / QSS boxes named and drawn once, screenshots match) Form 1040-SR / 1040-SS: HOH and QSS checkboxes missing; 1040-SS draws Single / MFJ boxes twice.
     - Schedule R: extra box part2_line2_spouse_first_names. Form 1040 line 37 box taller than printed.
     - Form 5695 attached statement built on the 2025 full form (2026 has 4 carryforward lines).
     - "DRAFT - DO NOT FILE" letters still on the 8379 / 8828 / 8938 / 8960 / 8990 previews; 8379 tooltips are raw IRS field ids.
@@ -728,7 +728,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   this partnership as a passive deduction?" per passive partnership on Suspended passive losses?** (Changes: Suspended passive losses
   screen; Schedule 1 line 3 / Form 8582 amounts only, no form layout change.)
 - **Q-60-layouts (outstanding items 60 / 61).** Form 4868 boxes on the 2025 layout (values one row off); Forms 1040-SR / 1040-SS missing
-  the HOH / QSS checkboxes and 1040-SS drawing Single / MFJ twice. **ANSWERED 2026-12-07: YES - change these previews' layout ONLY to match
+  the HOH / QSS checkboxes and 1040-SS drawing Single / MFJ twice. **DONE (already in ui 701f7db, 2026-12-05; verified 2026-12-08, no change needed) / no backend change - ANSWERED 2026-12-07: YES - change these previews' layout ONLY to match
   the official 2026 IRS forms exactly (owner exception to the no-layout-change rule, limited to these three previews).**
 - **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
   tax" to Refund and amount owed and leave it out of the prior-year tax for the 110% / 100% test.**

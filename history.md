@@ -1,4 +1,14 @@
 ## 2026-12-09T00:30:00
+Review 26h business_inputs R26h-bi-1 and R26h-bi-2 fixed (be e6e5f470, d5612d57; ui 371beed, b671287). No owner decision needed.
+- Form 8824 (Like-kind exchanges), line 8: the 2026 form has separate boxes for the related party's street, apartment, city, state
+  and ZIP (and country / province / postal code for a foreign address). The one Address field on the screen is now split into them:
+  "210 Market St, Dayton, OH 45402" -> street 210 Market St, city Dayton, state OH, ZIP 45402; "5 Elm Rd Apt 3, Austin TX 78701"
+  also puts 3 in Apt. no.; "10 Downing St, London, SW1A 2AA, United Kingdom" fills the foreign boxes. Text that doesn't fit the
+  pattern stays whole in the street box, as before. The splitter is shared with Schedule C line E. Help text gives an example.
+- Gambling as a business (Schedule C): the help and the "wagering losses limited" message now say 2026 counts 90% of the losses
+  and costs, capped at the winnings (the tax was already figured this way). Example: winnings 10,000, losses 10,000 -> 1,000 profit.
+
+## 2026-12-09T00:30:00
 Review 26h (totals) fixes - be 592e2263, c2d6659b, 3e70f511; no UI change.
 - tt-1: an estimated tax penalty (Form 1040 line 38) on a return whose overpayment is held for the next section 1062 (farmland
   sale) installment. The 2026 Form 1040 instructions say the penalty comes out of the line 34 overpayment ("Lines 35a, 36, and 38

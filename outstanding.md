@@ -98,7 +98,7 @@ the remaining items keep their numbers.
       whichever actual figure is used. The typed prior-year total tax (Form 1040 line 24 - it also holds SE tax and other taxes the
       refigure doesn't change) cannot replace the regular tax in the subtraction without overstating the credit (e2e
       ss-repayment-1341-refigure-ui: 6,147 typed - 5,303 = 844 vs the right 6,008 - 5,303 = 705). Kept: credit = tax(TI) - tax(TI -
-      included). Known approximation unchanged: last year's preferential (QDCG) income is not in the refigure.
+      included). DONE 34f602c4 (owner 2026-12-08): with last year's return computed here, both taxes use last year's Qualified Dividends and Capital Gain Tax Worksheet (2025 breakpoints; line 3a + the smaller of Schedule D lines 15 / 16, else line 7a); without it (or from an upload - no Schedule D) the ordinary-rate refigure is kept.
     - DONE (feeder round: CA 1.5% only, final 2026 Schedule H instructions). FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
       needed - household-employees-screen pins CA 1.2% meanwhile.
     - DONE 2026-12-08 (be 7e85443d / ui 343bc33). Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01

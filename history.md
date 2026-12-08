@@ -1,3 +1,12 @@
+## 2026-12-08T11:15:00
+Social Security repaid for last year (outstanding 57, be 34f602c4): when more than $3,000 of Social Security or railroad retirement
+benefits are paid back and the credit way (method 2) is used, the app works out how much lower last year's tax would have been. It
+now does that the way last year's return actually figured its tax: if last year's return was done here and had qualified dividends
+or capital gains, those are taxed at their lower rates (0% / 15% / 20%) in both the actual and the lowered tax. Example: single,
+2025 taxable income $50,400 with $10,000 of qualified dividends, $4,200 of benefits taken back out - the credit is $812
+($4,921 - $4,109); at ordinary rates only it was $699. Without last year's return here (or with only an uploaded Form 1040, which
+has no Schedule D), nothing changes (e2e example still $6,008 - $5,303 = $705). Shows on Schedule 3 line 13b; no screen changes.
+
 ## 2026-12-08T10:30:00-05:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48084322034 on d5bd47f3 - revision ca-ustax-be--0000723 serving 100%

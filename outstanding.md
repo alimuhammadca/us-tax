@@ -933,6 +933,29 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Recommended: (a). (Input screen: Extension of time gets one Yes / No question; the Form 4868 tax-return form ticks its existing
   box 10; no tax amount and no layout change.)
 
+- **Q-R26f-sc-5 (tips deduction on a dependent's own return).** [review26f_status_combos.md] Who: a child or other dependent who
+  files their own Form 1040 and earned tips at a job (Form W-2 (Wage and Tax Statement) box 12 code TP). The 2026 no-tax-on-tips
+  deduction (Schedule 1-A, Additional Deductions, Part II) has no bar for someone who can be claimed as a dependent, but the
+  dependent's tab has no Additional deductions screen, so the app never takes it there (overtime and the senior deduction already
+  work). Example: a 17-year-old server, wages 20,000, box 12 code TP 6,000, box 14b a listed tipped-occupation code (102, wait
+  staff) - today the child's taxable income is 3,900 and tax about $390; with the deduction it is 0 and tax 0. **How should the app
+  take a dependent's tips?** (a) take them straight from the W-2: code TP amount, when box 14b shows a code on the IRS list (no
+  new screen); (b) add the tips questions (and the $1,000 cash-gift line 12f) to the dependent's tab. Recommended: (a) - the 2026
+  Instructions for Schedule 1-A say an employee's qualified tips "should be included in the amount of cash tips reported to you
+  on Form W-2, box 12, with code TP", that only tips in a listed occupation (the box 14b Treasury Tipped Occupation Code) count, and
+  that until final rules a listed occupation is treated as not a specified service business (Notice 2025-69) - so the W-2 alone
+  carries what Part II line 4 needs. (a) does not add line 12f for a dependent (that would still need (b)). (Changes: the
+  dependent's own Form 1040 line 13a and Schedule 1-A Part II; for (b) a new input section on the dependent's tab; no layout change.)
+- **Q-R26f-sc-6 (cash gifts line 12f when your spouse itemizes on a separate return).** [review26f_status_combos.md] Who: a
+  married person filing separately whose spouse itemizes (Form 1040 line 12b checked), with no separate-returns pair in the app.
+  Their standard deduction is $0, and the IRS says such a filer "should itemize"; the 2026 line 12f (up to $1,000 of cash gifts to
+  charity) is for people who "elect not to itemize". The IRS text does not say whether a line 12b filer may take line 12f instead of
+  itemizing. Example: AGI 100,000, the only deduction is 900 of cash gifts - today the app takes line 12e 0 and line 12f 900; the
+  strict reading itemizes 400 (900 less the 0.5%-of-AGI floor of 500). **Should the app bar line 12f when line 12b is checked?**
+  (a) yes - such a filer itemizes; (b) keep allowing line 12f. Recommended: (a) - line 12b makes the standard deduction zero
+  because the spouse itemizes, and line 12f is a non-itemizer deduction; re-check when the 2026 Schedule A instructions / Pub. 526
+  are published. (Changes Form 1040 lines 12e / 12f on that married-filing-separately return; no input screen or layout change.)
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

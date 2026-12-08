@@ -1,3 +1,19 @@
+## 2026-12-08T16:00:00
+Separate returns and Schedule 3 fixes (review26f R26f-sc-1..4, R26f-cf-1; be 1b3725b7, 30d9ba7c, 98704c69).
+- Married couples with separate returns (MFS or head-of-household split): 16 Schedule A parts that go with a split amount (the
+  donor-advised-fund part of cash gifts, value received, property / private-foundation / conservation gifts, the five charity
+  carryover parts, old-loan points, the impairment reimbursement) were copied whole onto both returns. They now follow the parent
+  amount's "paid by" share. Example: cash gifts 3,000 with 1,000 to a donor-advised fund -> line 12f 1,000 on each return (was 500).
+- The mortgage balances now split like the interest, so each return applies its $375,000 limit to its own share: a joint loan of
+  600,000 with 30,000 interest -> 15,000 on each return (was 9,375).
+- The "both use the same method" choice now counts the 2026 line 12f on the standard side: standard 16,100 + 1,000 on each
+  return (34,200) beats itemized 32,600 -> both standard.
+- A spouse filing head of household is no longer forced onto the other spouse's method (line 12b binds only married filing
+  separately): standard 24,150 + itemized 50,000 = 74,150 (was 60,000).
+- Schedule 3 line 5b (reserved in 2026) is dropped from the credit-limit worksheets and the line 8 total (no amount changes).
+- Owner questions Q-R26f-sc-5 (tips on a dependent's own return) and Q-R26f-sc-6 (line 12f when the spouse itemizes) in
+  outstanding.md 2A-3. Unit MfsScheduleAChildFieldsSplitTest, Section63c6ChoiceTest, Schedule3Line5bReservedTest; full suite 5183 pass.
+
 ## 2026-12-08T15:00:00
 Form 4868 preview filled (review26f R26f-pv-1; ui f7c813b). The Form 4868 (extension of time to file) tax-return form was always
 blank although the extension is computed. It now shows the computed values: the fiscal-year dates (if any), names, address, city /

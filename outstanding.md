@@ -793,7 +793,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   reopens the last year the person used - for anyone who used the app before December 2, that is 2025, and their 2025 data is then
   figured with 2026 rules. (Fixed tonight without asking: the app now only reopens 2026.) **Should the year box show only 2026?**
   (Changes the top bar only; old years' data stays in the database.)
-- **Q-R26-1098vli (car loan interest statement).** **ANSWERED 2026-12-08: yes - add a Form 1098-VLI statement screen that fills the Schedule 1-A car-loan row automatically, AND update the Select statements screen accordingly (offer Form 1098-VLI there). Download the IRS PDF first; screen must match the official form.** 2026 has a new IRS statement, Form 1098-VLI, that lenders send for car loan
+- **Q-R26-1098vli (car loan interest statement).** **DONE 6f9de71a / 80d73a6 - ANSWERED 2026-12-08: yes - add a Form 1098-VLI statement screen that fills the Schedule 1-A car-loan row automatically, AND update the Select statements screen accordingly (offer Form 1098-VLI there). Download the IRS PDF first; screen must match the official form.** 2026 has a new IRS statement, Form 1098-VLI, that lenders send for car loan
   interest (the new car-loan deduction). The app has no screen for it; people type the interest on Additional deductions. **Add a
   Form 1098-VLI statement screen that fills the car-loan row automatically?** (Adds a new statement form; the IRS PDF must be
   downloaded first.)

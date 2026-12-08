@@ -1,3 +1,14 @@
+## 2026-12-08T09:00:44
+Owner answer Q-R26-1098vli (be 6f9de71a / ui 80d73a6): a new statement, Form 1098-VLI (Vehicle Loan Interest Statement), which
+lenders send from 2026 for the new car loan interest deduction. Its screen looks like the official December 2026 form and it is
+offered on Select statements (Other). Box 1 (interest) fills the car loan row on Schedule 1-A for the vehicle with the same VIN
+(box 2d) on Additional deductions when no interest is typed there; a typed amount always wins, so nothing is counted twice. Boxes
+3a, 6 and 7 fill a blank loan date, "new to you" and "assembled in the U.S." answer. A statement whose VIN is not on Additional
+deductions becomes its own vehicle, and the app asks you to add it there to answer "bought for personal use" and "you took out
+the loan". Example: box 1 3,000, same VIN typed with no amount -> Schedule 1-A car loan interest 3,000. Box 5 (refund of
+overpaid interest) is not deducted; a note points to Other income. Upload reading (Azure) is not set up for this form yet.
+New database table (V703).
+
 ## 2026-12-08T08:36:06
 Owner answer Q-R26d-st-1 (be 300a6284 / ui a6a7d28): Standard or itemized deductions has a new box next to the mortgage insurance
 box, "Part of box 5 paid ahead for later years". Lenders often put a one-time insurance payment made at closing (for example the

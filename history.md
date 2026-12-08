@@ -1,3 +1,21 @@
+## 2026-12-08T20:30:00
+Owner answers Q-R26f-sc-5, Q-R26f-sc-6, Q-R26f-pv-2 and dependent-return fixes R26g-dr-1 / dr-2 (be b5d30950, a7bcbea9, 6169e781,
+804c93e9, 078c6c9f; ui 1d4e801, 5078e1f; V711).
+- Tips on a dependent's own return: the tips deduction (Schedule 1-A Part II) is now taken straight from the dependent's Form W-2 -
+  box 12 code TP when box 14b shows an occupation code other than 000. No new screen. Example: a 17-year-old server with 20,000 wages
+  and 6,000 of code TP tips (box 14b 102) -> tips deduction 6,000, taxable income 0, tax 0 (was 3,900 / 393).
+- Married filing separately with a spouse who itemizes (line 12b): no line 12f cash-gift deduction any more - that filer itemizes, and a
+  note explains why. Example: AGI 100,000, 900 of cash gifts -> itemized 400 (900 less the 0.5% floor of 500), line 12f none (was 900).
+- Extension of time: new Yes / No question "Was your filing deadline postponed because of a state or federally declared disaster?";
+  a Yes ticks box 10 on the Form 4868 preview and Save-as-PDF (V711 adds the answer and the computed line 10).
+- A dependent's own return no longer takes the saver's credit (Form 8880 bars someone claimed as a dependent): 19-year-old, 20,000
+  wages, 1,000 to a 401(k) -> tax 393 (was 0).
+- The Dependent screen's "Is this dependent blind?" now reaches the dependent's own return: +2,050 standard deduction. Example: blind
+  17-year-old, 16,000 wages + 1,000 interest -> standard deduction 18,150, tax 0 (was 91).
+- Tests: unit DependentOwnReturnW2TipsTest, Line12fSpouseItemizesTest, Form4868Line10DisasterTest, Review26gDependentReturnTest,
+  OwnerAnswersBatch1208PersistenceTest; full backend suite 5,201 pass; UI specs (extension of time, Form 4868 preview) and build;
+  e2e 24 pass (line4868-extension-of-time, new dependent-own-w2-tips-savers-blind, line12e-standard-deductions 12b/sc-6 and others).
+
 ## 2026-12-08T18:30:00
 Line and box numbers in help texts and notes corrected (review26f R26f-lr-1..6; be 4191ab98, ui 6c6fdcc). Text only - no amounts change.
 - Form 4797 (2026 form moved Part III / IV down by 2): unrecaptured section 1250 gain is now "the smaller of line 24 or 26, less line

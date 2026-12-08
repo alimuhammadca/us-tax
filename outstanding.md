@@ -922,7 +922,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   election, as Schedule A says)?** (a) yes; (b) leave them blank for the filer to complete on paper. Recommended: (a). (Input
   screen: Other tax items gets about ten more boxes; the Schedule A (Form 1062) tax-return form fills them; no layout change.)
 
-- **Q-R26f-pv-2 (Form 4868 box 10, deadline put off by a disaster).** **ANSWERED 2026-12-08: (a) yes - add the Yes / No disaster question to the Extension of time screen and tick Form 4868 box 10 when Yes.** [review26f_previews2.md] Who: people who ask for more time
+- **Q-R26f-pv-2 (Form 4868 box 10, deadline put off by a disaster).** **DONE 6169e781 / 5078e1f (V711) - ANSWERED 2026-12-08: (a) yes - add the Yes / No disaster question to the Extension of time screen and tick Form 4868 box 10 when Yes.** [review26f_previews2.md] Who: people who ask for more time
   to file (Form 4868, Application for Automatic Extension of Time To File U.S. Individual Income Tax Return) and live or do
   business in an area hit by a state or federally declared disaster. The 2026 Form 4868 has a new box 10: "Check here if you
   were affected by a state or federally declared disaster". Example: a hurricane county where the IRS moved the April 15, 2027
@@ -933,7 +933,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Recommended: (a). (Input screen: Extension of time gets one Yes / No question; the Form 4868 tax-return form ticks its existing
   box 10; no tax amount and no layout change.)
 
-- **Q-R26f-sc-5 (tips deduction on a dependent's own return).** **ANSWERED 2026-12-08: (a) - take a dependent's qualified tips straight from the W-2 (box 12 code TP when box 14b shows a listed tipped-occupation code); no new screen.** [review26f_status_combos.md] Who: a child or other dependent who
+- **Q-R26f-sc-5 (tips deduction on a dependent's own return).** **DONE b5d30950 / - - ANSWERED 2026-12-08: (a) - take a dependent's qualified tips straight from the W-2 (box 12 code TP when box 14b shows a listed tipped-occupation code); no new screen.** [review26f_status_combos.md] Who: a child or other dependent who
   files their own Form 1040 and earned tips at a job (Form W-2 (Wage and Tax Statement) box 12 code TP). The 2026 no-tax-on-tips
   deduction (Schedule 1-A, Additional Deductions, Part II) has no bar for someone who can be claimed as a dependent, but the
   dependent's tab has no Additional deductions screen, so the app never takes it there (overtime and the senior deduction already
@@ -946,7 +946,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   that until final rules a listed occupation is treated as not a specified service business (Notice 2025-69) - so the W-2 alone
   carries what Part II line 4 needs. (a) does not add line 12f for a dependent (that would still need (b)). (Changes: the
   dependent's own Form 1040 line 13a and Schedule 1-A Part II; for (b) a new input section on the dependent's tab; no layout change.)
-- **Q-R26f-sc-6 (cash gifts line 12f when your spouse itemizes on a separate return).** **ANSWERED 2026-12-08: (a) yes - bar line 12f when line 12b is checked (that filer itemizes); re-check when the 2026 Schedule A instructions / Pub. 526 are published.** [review26f_status_combos.md] Who: a
+- **Q-R26f-sc-6 (cash gifts line 12f when your spouse itemizes on a separate return).** **DONE a7bcbea9 / 1d4e801 - ANSWERED 2026-12-08: (a) yes - bar line 12f when line 12b is checked (that filer itemizes); re-check when the 2026 Schedule A instructions / Pub. 526 are published.** [review26f_status_combos.md] Who: a
   married person filing separately whose spouse itemizes (Form 1040 line 12b checked), with no separate-returns pair in the app.
   Their standard deduction is $0, and the IRS says such a filer "should itemize"; the 2026 line 12f (up to $1,000 of cash gifts to
   charity) is for people who "elect not to itemize". The IRS text does not say whether a line 12b filer may take line 12f instead of

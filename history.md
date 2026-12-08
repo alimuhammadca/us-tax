@@ -1,3 +1,18 @@
+## 2026-12-09T00:30:00
+Review 26h (totals) fixes - be 592e2263, c2d6659b, 3e70f511; no UI change.
+- tt-1: an estimated tax penalty (Form 1040 line 38) on a return whose overpayment is held for the next section 1062 (farmland
+  sale) installment. The 2026 Form 1040 instructions say the penalty comes out of the line 34 overpayment ("Lines 35a, 36, and 38
+  must equal line 34"; line 37 only when the penalty is more than line 34), so it is now taken from the refund, then the amount
+  applied to next year, then the held amount. Example: $1,000 overpayment all held for the installment, $300 penalty -> $700
+  goes to the installment, nothing owed (before: the $300 just disappeared). Penalty $1,500 -> $500 owed on line 37, nothing held.
+- tt-3: Schedule A for someone who excludes Puerto Rico / American Samoa / foreign earned income: mortgage insurance premiums
+  (line 8d) and educator expenses over the Schedule 1 limit (line 17k) now show their allowed share like the other lines.
+  Example: 60% allowed, mortgage interest $10,000 + premiums $2,000 -> 8a $6,000, 8d $1,200, line 10 $7,200 (before 8d showed
+  $2,000 and the lines did not add up); 17k $500 -> $300. The deduction itself did not change.
+- tt-4: removed an old mortgage interest credit (Form 8396) fallback that could rewrite Schedule A and line 12e after the tax was
+  figured; a test shows it could never run (the reduction is always taken earlier, inside Schedule A).
+- tt-2 is an owner question (Q-R26h-tt-2 in outstanding.md 2A-3): Schedule 1-A tips / overtime rows after a territory exclusion.
+
 ## 2026-12-08T23:55:00
 Owner answer Q-R26g-dr-7b - the dependent's own return can now pay out the refunded part of the earned income credit (be 0571a672,
 ui be7a5a3; V713).

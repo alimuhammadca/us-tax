@@ -754,6 +754,15 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   section 1062 election on the Line 16 tax screen ("Farmland sold to a farmer (Form 1062)"), so the 75% comes off every Schedule AI
   column that includes it?** (Changes: one date on the Line 16 tax input screen; Form 2210 Schedule AI values only, no layout change.)
 
+- **Q-61-5695 (item 61).** Form 5695 attached statement on the 2025 layout. **ANSWERED 2026-12-07: YES - rebuild it to match the 2026
+  Form 5695 (4 carryforward lines); layout change only to copy the official form.**
+- **Q-61-schr-l37 (item 61).** Schedule R extra box part2_line2_spouse_first_names; Form 1040 line 37 box taller than printed.
+  **ANSWERED 2026-12-07: YES - remove the extra box and resize line 37 to match the 2026 IRS forms exactly (no value changes).**
+- **Q-48-pmi (item 48).** **ANSWERED 2026-12-07: YES - add "Mortgage insurance premiums not on a Form 1098" to the mortgage input
+  screen; deductible with mortgage interest per the 2026 rules; Schedule A layout unchanged.**
+- **Q-60-address (item 60).** **ANSWERED 2026-12-07: YES - retire the old combined statement address fields: read the 2026 split
+  fields first, stop writing the combined ones; old data still shows; no statement layout change.**
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

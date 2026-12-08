@@ -1,3 +1,11 @@
+## 2026-12-08T07:30:00
+Fix: Other tax items (Line 16 tax screen) - an entry typed while an earlier save was still on its way was not saved. Pressing Enter in
+an amount box saves the screen; a second Enter during that save was silently dropped, so e.g. the Schedule 2 line 13a
+description and amount typed right after the Form 8978 line 14 amount never reached the server although the screen said "Saved".
+Now a save asked for during a save runs again right after it with everything on the screen. Not a mapper / database regression: the
+line 13a description saves and loads unchanged (new unit Line16TaxMapperRoundTripTest). The e2e other-tax-items-screen.spec.ts also
+waited for the wrong save (networkidle returns at once) - it now waits for the Save button to read "Save" again. No form layout change. UI 1effe4c, backend 530ab680.
+
 ## 2026-12-08T07:00:00
 Two bugs found by the last batch, fixed by the 2026 IRS texts (new outstanding 1F items 115 / 116). (a) Form 4952: when line 4a is
 filled from the statements (Forms 1099-INT box 1 + box 3), the Series EE / I bond interest excluded on Form 8815 now comes off it - it

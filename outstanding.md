@@ -730,7 +730,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   activity as a passive deduction? **DONE 82760c04 / ff116e7 - ANSWERED 2026-12-07: YES - one yes/no per passive activity on its input screen; the app works out
   the amount (i8582 2026); Form 8582 layout unchanged.** (Business income and Farm income rows; the passive partnership K-1 case is
   new question Q-58-8582-k1 below.)
-- **Q-58-8582-k1 (Form 8582, found doing Q-58-8582).** The new choice "treat the deduction for half of the self-employment tax as a
+- **Q-58-8582-k1 (Form 8582, found doing Q-58-8582).** **ANSWERED 2026-12-07: YES - add the same yes/no for each passive partnership with K-1 (Form 1065) box 14 code A earnings, on the Suspended passive losses screen (not the K-1 statement).** The new choice "treat the deduction for half of the self-employment tax as a
   passive deduction" is now asked for a business (Schedule C) or farm (Schedule F) you did not materially participate in. It can also
   apply to a partnership you are a general partner in but don't materially participate in: its Schedule K-1 (Form 1065) box 14 code A
   self-employment earnings are passive. Who it affects: a non-active general partner with passive losses from other activities.

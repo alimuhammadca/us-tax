@@ -1,3 +1,25 @@
+## 2026-12-08T22:30:00
+Separate returns of a married couple (review26g R26g-ms-1 .. ms-5) and owner answers Q-R26g-ms-1 / Q-R26g-ms-3b (be 1b7645ec, 41ead480,
+e2ca6a84, 7b6e8987, c78a031f; ui eb89268, 3d24840, 994e656; no migration).
+- Last year's joint carryovers are no longer brought in whole when this year is married filing separately, Single or head of
+  household (divorce included): charity, section 179, investment interest, foreign tax credit, business interest, at-risk, passive
+  loss, home office, general business credit, QBI loss, adoption / energy / mortgage interest / minimum tax credits and more. One note
+  lists each amount and asks for the person's own share. Example: a 2025 joint return carried 8,000 of charity, 20,000 of section 179
+  and 3,000 of investment interest (all the spouse's) -> the head's separate return deducts none of them (was up to 31,000). The
+  capital loss and DC homebuyer credit holds now cover Single / head of household too. A joint 2026 return imports as before.
+- Child's interest and dividends (Form 8814): when each spouse files as head of household, a child is on the return of the parent who
+  claims the child only; an entry with no child SSN stays on the Family Head's separate return. Example: child A (the head's) with
+  5,000 of interest -> Form 8814 on his return only (was on both: another 2,300 of income and 135 of tax on hers).
+- Education credits, couple living apart and each filing as head of household: his return keeps only himself and his own
+  dependents as students (a student claimed on her return gets a message); her Education credits screen now asks the full set of
+  questions and her return figures the credit. Example: her dependent's 4,000 of tuition -> American opportunity credit 2,500 on her
+  return (was 0 on hers, 2,500 on his).
+- Tips / overtime deduction (Schedule 1-A) on the spouse's own head of household return: her screen asks the questions and her return
+  reads them. Example: 8,000 of code TP tips -> 8,000 deduction (was 0).
+- A Form 1098 with no borrower SSN and a Form 1099-LTC with no policyholder SSN count on one separate return only (the Family
+  Head's), and the "no recipient SSN" message names them. Example: 1098 interest 12,000 + insurance 900 -> on his return only (was on
+  both).
+
 ## 2026-12-08T20:30:00
 Owner answers Q-R26f-sc-5, Q-R26f-sc-6, Q-R26f-pv-2 and dependent-return fixes R26g-dr-1 / dr-2 (be b5d30950, a7bcbea9, 6169e781,
 804c93e9, 078c6c9f; ui 1d4e801, 5078e1f; V711).

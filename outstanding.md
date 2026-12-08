@@ -776,6 +776,39 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-60-address (item 60).** **ANSWERED 2026-12-07: YES - retire the old combined statement address fields: read the 2026 split
   fields first, stop writing the combined ones; old data still shows; no statement layout change.**
 
+#### 2A-3. Questions from the overnight 2026 review (2026-12-07 night) - details in `lines_2026/_findings/review26_*.md`
+
+- **Q-R26-year (year box at the top).** The year box at the top of the app still offers 2023, 2024, 2025 and 2027, and on sign-in it
+  reopens the last year the person used - for anyone who used the app before December 2, that is 2025, and their 2025 data is then
+  figured with 2026 rules. (Fixed tonight without asking: the app now only reopens 2026.) **Should the year box show only 2026?**
+  (Changes the top bar only; old years' data stays in the database.)
+- **Q-R26-1098vli (car loan interest statement).** 2026 has a new IRS statement, Form 1098-VLI, that lenders send for car loan
+  interest (the new car-loan deduction). The app has no screen for it; people type the interest on Additional deductions. **Add a
+  Form 1098-VLI statement screen that fills the car-loan row automatically?** (Adds a new statement form; the IRS PDF must be
+  downloaded first.)
+- **Q-R26-guam-2210 (late-payment penalty, Guam tax).** For the late-payment penalty, Virgin Islands tax is counted as tax
+  withheld (fixed tonight, the IRS says so). For Guam / Northern Mariana Islands tax (Form 5074) the IRS doesn't say. Counting it
+  as withheld spreads it evenly over the year and usually lowers the penalty. **Treat Guam tax like Virgin Islands tax for the
+  penalty?** (No screen or form change.)
+- **Q-R26-educator-17k (teachers' extra costs on Schedule A).** Teachers can take $350 of classroom costs off income; for 2026 an
+  itemizer can also deduct more "educator" costs on Schedule A, and the IRS says the Schedule A list is slightly different (for
+  example a coach's equipment). The app only moves the part over $350. **Once the 2026 Schedule A instructions are out, add an
+  amount "educator costs that only qualify for Schedule A" to Income adjustments?** Example: a coach who itemizes and spent $600 on
+  team equipment gets nothing today. (Input screen only.)
+- **Q-R26-8844 (empowerment zone credit).** Businesses in certain poor areas get a credit for local employees' wages. The IRS
+  instructions say this program ran only through December 31, 2025, and nothing in the 2026 IRS papers extends it. The app still
+  gives the credit on 2026 wages (example: $20,000 of wages gives a $3,000 credit). **Stop the credit for 2026 wages (keep
+  carryforwards and partnership amounts), or keep it until the IRS publishes a 2026 Form 8844?** (No layout change.)
+- **Q-R26-qof-old (opportunity fund gains from 2018-2025).** People who put a capital gain into an opportunity fund in 2018-2025
+  delayed the tax; that delay ends December 31, 2026, so the gain is taxed on the 2026 return. The app never asks, so it is taxed only
+  if the person types the row themselves. **Add a small list to the Capital gain/loss screen (fund's ID number, date invested, the
+  gain still delayed, short or long term) so the app adds the 2026 income itself, less the 10% reduction after 5 years?** Example:
+  $30,000 put in a fund in June 2021 means about $27,000 taxed in 2026. (Input screen; Form 8949 gets rows, layout unchanged.)
+- **Q-R26-medical-miles (medical driving rate).** Driving to the doctor is deductible at a rate per mile. The app uses 21 cents
+  (2025). The 2026 IRS papers point to 20.5 cents before July 1 and 23.5 cents after June 30 (the same as moving). **Split the
+  medical-miles box into January-June and July-December miles** (Standard or itemized deductions screen and the Form 5329 medical
+  exception), as was done for moving miles? Until then the app keeps 21 cents. (Input screens only.)
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

@@ -864,7 +864,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   to any specific type of income"), and IRS Publication 514 for 2026 is not in our docs folder yet. **Count gifts to charity (Schedule
   A and the new line 12f) as line 3b deductions on Form 1116?** Recommended: yes - a gift to charity relates to no income, which is
   exactly what line 3b describes. (Only the Form 1116 tax-return form's numbers change; no input screen or statement changes.)
-- **Q-R26c-ret-1 (first minimum IRA withdrawal put off to April 1).** **ANSWERED 2026-12-08: yes - add the deferred-first-RMD yes/no + amount to IRA income and Pension / annuity income, shown only to a person who turned 73 last year.** [review26c_retirement.md] Who: people who turned 73 in 2025
+- **Q-R26c-ret-1 (first minimum IRA withdrawal put off to April 1).** **DONE 82824c5a / 61ce584 - ANSWERED 2026-12-08: yes - add the deferred-first-RMD yes/no + amount to IRA income and Pension / annuity income, shown only to a person who turned 73 last year.** [review26c_retirement.md] Who: people who turned 73 in 2025
   (born in 1952) and took their first required minimum withdrawal for 2025 in January-March 2026, as the law allows. They must still
   take the 2026 withdrawal by December 31, 2026 - two withdrawals in one year. Today the app knows only the 2026 one and counts the
   early-2026 payment toward it, so a missed withdrawal goes unnoticed and its 25% penalty (Form 5329 Part IX) is never shown.

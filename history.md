@@ -1,3 +1,11 @@
+## 2026-12-08T09:21:01
+Owner answer Q-R26c-ret-1 (be 82824c5a / ui 61ce584): IRA income and Pension / annuity income (both people's copies) ask a person
+who turned 73 last year "Did you put off last year's first minimum withdrawal into this year?" and how much it was. The first
+minimum may wait until April 1, but this year's is still due by December 31 - two in one year. The app now puts both on Form 5329
+line 52 and counts every 2026 withdrawal against them. Example: IRA worth $200,000 at the end of 2025, $7,170 put off and taken in
+March 2026, nothing else -> line 52 $15,013, line 53 $7,170, $7,843 short, 25% = $1,961 on Schedule 2 (before, nothing was short).
+The Form 5329 layout is unchanged. New database columns (V707).
+
 ## 2026-12-08T09:12:26
 Owner answer Q-R26b-pk-1 (be 34c58cdd / ui 18d726c): each rental property on Rental & royalty income now has Apt. no., City or
 town, State and ZIP code boxes; the old Address box is the number and street. The 2026 Schedule E line 1a has those five boxes, and

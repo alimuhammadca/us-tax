@@ -1,3 +1,19 @@
+## 2026-12-08T23:30:00
+Owner answers Q-R26g-dr-3, dr-4-5, dr-6 and dr-7 - more of a dependent's own return (be 16b12210, 1a8b16b1, b29272bc, 483b4468;
+ui 31ee2c8, 7ac9921, c11ca4b; V712).
+- Taxable scholarship: a student's scholarship over the tuition on the Form 1098-T entered on the parents' side now goes on the
+  student's own Schedule 1 line 8r (the part the parents' education credit treats as tax-free is not counted again). Example: a
+  22-year-old with 27,000 of scholarships, 12,000 of tuition and 4,000 of wages -> 15,000 taxable, tax 291 (was 0).
+- Estimated tax payments and the IRA deduction: the dependent's tab has its own Estimated tax payments screen and the IRA part of
+  Income adjustments. Examples: 12,000 of gig income with 1,500 paid -> owes 195 (was 1,695); wages 18,000 with a 3,000 IRA
+  deduction -> tax 0 (was 191).
+- Car loan interest: the dependent's tab has the car loan part of Additional deductions (a Form 1098-VLI with the dependent's SSN
+  fills the vehicle). Example: wages 30,000, 2,000 of new-car loan interest -> tax 1,193 (was 1,423).
+- Earned income credit with the dependent's own child: a new "Own children" screen on the dependent's tab; the credit is figured
+  when the dependent is not someone's qualifying child. Example: a 26-year-old daughter, 5,000 earned, her son -> 1,709 (was 0). A
+  new owner question (Q-R26g-dr-7b): the dependent's tab can't yet answer the Schedule 3-A citizenship question that releases the
+  refunded credit.
+
 ## 2026-12-08T22:30:00
 Separate returns of a married couple (review26g R26g-ms-1 .. ms-5) and owner answers Q-R26g-ms-1 / Q-R26g-ms-3b (be 1b7645ec, 41ead480,
 e2ca6a84, 7b6e8987, c78a031f; ui eb89268, 3d24840, 994e656; no migration).

@@ -705,7 +705,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-19-1 (line 19, Schedule 8812 line 6).** **DONE a8c8d224 / (no UI change) - ANSWERED 2026-12-07: YES - follow the literal 2026 Schedule 8812 instructions: a filer without an SSN valid for employment gets the $500 ODC for each qualifying child under 17 (who has the required ID).** When the filer (on a joint return, both spouses) has no SSN valid for employment,
   should each qualifying child under 17 count for the $500 credit for other dependents? (Interpretation only - no field change; a
   literal reading of the 2026 Schedule 8812 instructions says yes, the app says no.) [step35_19-22.md]
-- **Q-D26-1062-1 (line 24b, Form 1062).** **ANSWERED 2026-12-07: YES - add the Form 1062 (and Schedule A (Form 1062)) preview once the IRS publishes the form.** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
+- **Q-D26-1062-1 (line 24b, Form 1062).** **DONE 8e3246f7 / 267edc8 - ANSWERED 2026-12-07: YES - add the Form 1062 (and Schedule A (Form 1062)) preview once the IRS publishes the form.** When the IRS publishes Form 1062, may we add a Form 1062 tax-return preview (and Schedule A
   (Form 1062)) to the Tax Return section? [step36_23-24c.md]
 - **Q-D26-23-3 (line 23, Schedule 2 line 12).** **DONE 50006d2e / 906ea59 - ANSWERED 2026-12-07: YES - add the Section 965 installment (Form 965-A) amount to Other tax items, printed on Schedule 2 line 12, not added to the total.** Add a "Section 965 net tax liability installment (Form 965-A)" amount to Other tax
   items, printed on Schedule 2 line 12 and not added to the total? [step36_23-24c.md]
@@ -903,6 +903,24 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   screen says "Saved" but the return keeps 1,200 until you save once more. **May we add the same three-line "save again right after"
   code to the Form 8611 screen?** (a) yes - nothing on the screen looks different, the second click is simply saved; (b) leave it as
   it is. Recommended: (a). (Input screen: Form 8611 code only, no layout change; no tax-return form or statement changes.)
+- **Q-1062-add-1 (Form 1062 lines 2 and 10, found building Q-D26-1062-1).** Who: farmers who make the section 1062 election (pay the
+  tax on a farmland sale to a farmer in 4 yearly parts). Form 1062 line 2 asks for "additions to regular tax ... the taxes from
+  Schedule 2", and line 10 asks for the same taxes figured again without the farmland gain. The instructions don't say which
+  Schedule 2 taxes; the closest are Schedule 2 lines 1a-1y (for example paying back extra advance premium tax credit, which can grow
+  with the gain). Today lines 2 and 10 are left blank, so only the line 16 tax counts. Example: 2,000 of premium tax credit paid back
+  with the sale, 500 without it - counting them would defer 1,500 more (375 less due this year). **Should Schedule 2 lines 1a-1y go
+  on line 2, refigured without the gain on line 10?** (a) yes; (b) leave lines 2 and 10 blank until the IRS explains them.
+  Recommended: (b). (Changes the numbers on the Form 1062 tax-return form, Schedule 3 line 13e and Form 1040 line 24b; no input
+  screen or layout change.)
+- **Q-1062-sa-1 (Schedule A (Form 1062) inputs, found building Q-D26-1062-1).** Who: the same farmers. Schedule A (Form 1062) asks
+  for things the app has no box for: line A / B (the gain came on a partnership or S corporation Schedule K-1 - which form, the
+  entity's EIN and name), line 1 (description of the land), line 2 (exchange / installment sale / sale), line 5 (is it US real
+  property), line 8 (is a copy of the covenant attached), lines 9-12 (gross and net sales price, unadjusted and adjusted basis).
+  Today those lines print blank; the date, the Yes answers on lines 4, 6, 7 and the line 13 gain are filled. Example: 400 acres
+  sold for 1,200,000 (1,150,000 after fees), basis 300,000 -> lines 9-12 would show 1,200,000 / 1,150,000 / 300,000 / 300,000.
+  **Add these questions to the "Farmland sold to a farmer (Form 1062)" part of Other tax items (and a No on line 5 or 8 stops the
+  election, as Schedule A says)?** (a) yes; (b) leave them blank for the filer to complete on paper. Recommended: (a). (Input
+  screen: Other tax items gets about ten more boxes; the Schedule A (Form 1062) tax-return form fills them; no layout change.)
 
 ### 2B. Other parked items
 

@@ -1,3 +1,18 @@
+## 2026-12-08T12:30:00
+Form 1062 and Schedule A (Form 1062) in the Tax Return section (owner answer Q-D26-1062-1; be 8e3246f7, ui 267edc8). A farmer who
+sells farmland to another farmer and elects to pay the tax in 4 yearly parts (Other tax items, "Farmland sold to a farmer") now sees
+the two IRS forms filled in, laid out exactly like the December 2025 IRS forms, with Save as PDF. Example: wages 200,000 including a
+50,000 farmland gain -> Form 1062 line 1 tax 36,734, line 9 tax without the gain 24,734, line 14 12,000 put off, line 15 3,000 due
+now (Form 1040 line 24b); Schedule A shows the sale date, Yes on lines 4, 6 and 7 and the 50,000 gain on line 13.
+- Tax change from the published form: credits now count the way Form 1062 lines 4 and 12 say. When the credits are bigger than the
+  tax without the gain, the part put off can no longer be more than the extra tax the gain really adds. Example: tax 50,000 with the
+  gain, 10,000 without, credits 13,500 -> 36,500 put off (was 40,000), 9,125 due now (was 10,000).
+- Left blank, with owner questions in outstanding.md 2A-3: Form 1062 lines 2 and 10 (which Schedule 2 taxes count, Q-1062-add-1)
+  and the Schedule A lines the app has no box for (K-1 entity, description, sale type, lines 5 and 8, prices and basis, Q-1062-sa-1).
+- Schedule 3-A (Q-D26-sch-3a-1) was handed to a second agent.
+- Tests: unit Form1062PreviewTest (3), full backend suite 5160 pass; UI spec form-tax-return-1062.component.spec.ts (3); e2e
+  form-1062-preview.spec.ts.
+
 ## 2026-12-08T11:45:00-05:00
 Deployed latest backend to production (Azure, manual GitHub Actions workflow). Frontend unchanged (still 208455b).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48101744881 on 15260ed3 - revision ca-ustax-be--0000724 serving 100%

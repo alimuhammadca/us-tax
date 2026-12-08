@@ -1,3 +1,34 @@
+## 2026-12-08T07:30:00
+Review-26 round 2, batch H - the findings that needed no owner decision. One tax change (childless earned income credit); the rest
+fills empty boxes on tax-return previews, fixes help texts and comments.
+- Earned income credit without a child (be 12f37666 / ui 8c9a2f2, R26b-hh-1): the IRS allows it only if your main home (and your
+  spouse's on a joint return) was in the U.S. for more than half of 2026. When the Earned income credit screen leaves that blank,
+  the Address screen's answer now counts. Example: single, wages $9,000, Address "main home in the U.S.? No" - no credit and line
+  27c checked (before: the full credit). When the two screens disagree a note names both; the credit screen's answer still wins
+  (owner question Q-R26b-hh-3).
+- Form 1040 page 1 (be e4d30a3c, V698 / ui 0bde803, R26b-hh-2): the new "2026 Residency" box is ticked from the Address answers, and
+  the new "U.S. citizen, national or allowed to work" Yes / No boxes are filled from the SSN (an SSN valid for work = Yes; an ITIN or a
+  card marked "Not valid for employment" = No; no number = blank; spouse only on a joint return). Comments and hover texts say 2026
+  (R26b-hh-5, R26b-pv-4: line 36 "applied to your 2027 estimated tax"); the old box names stay - the PDF template uses them.
+- Form 2441 line 8 (ui e933bd1, R26b-pv-1): the box after the printed "X ." gets the two digits - 50% prints "50" (Save as PDF wrote
+  ".05"). Form 8829 lines 3 / 7 / 41 without a second "%", line 6 the digits after the point (be 6d939a8e); Form 8815 lines 7 / 12
+  without a second "." (ui e933bd1) (R26b-pv-3).
+- Form 2210 (be 144e3162 / ui 22bd3a7, R26b-pv-2): with the annualized income method (box C) the Schedule AI page (page 3) now shows
+  the app's figures per column (income, annualized income, deductions, tax, the 22.5% / 45% / 67.5% / 90% amounts, line 27 and the
+  self-employment Part II); Part III lines 13-16 and 18 are filled by the printed formulas.
+- Unused 2025 Schedule D / E print templates deleted from the UI (ui 37c50e7, R26b-pv-5).
+- Schedule C line E (be 8ff9f4b1, R26b-se-2): "Dayton OH 45402" now prints in the 2026 form's separate City / State / ZIP boxes
+  (other text stays whole in the City box). Help (ui 39416dd): household employee parking / transit $340 a month for 2026 (was
+  $325); de minimis items are on Schedule C line 27b; the 179D deduction only for buildings begun before July 1, 2026 (R26b-se-3,
+  -4). Output YAML schedule-2.yaml on the 2026 Part II lines; two notes name the year being figured; stale 2025 Schedule 2 comments
+  removed (be 8ff9f4b1, R26b-se-5 / -6 / -7).
+- Owner questions added to outstanding.md 2A-3: Q-R26b-hh-3 (main home asked twice), Q-R26b-hh-4 (Trump account / Form 4547),
+  Q-R26b-pk-1 (Schedule E address boxes), Q-R26b-se-1 (Form 8990 line 2 input).
+- Full backend unit suite: 5,101 tests, 0 failures, 0 errors (655 fresh reports). UI specs: form-tax-return-1040 (32),
+  -2441 + -8815 (4), -2210 (4), review26-help-texts (6) pass; build OK. E2E: line1i-combat-pay + mfs-spouse-address 17 passed;
+  owner-answers-d26-batch5 + form2210-underpayment-penalty + line1e-dependent-care 41 passed; combat-zone-preview-render passed;
+  attached-forms-previews pinned the old "10%" on Form 8829 line 3 - pin updated to "10" (be d821e576), 2 passed.
+
 ## 2026-12-08T03:30:00
 Review-26 batch G - the findings that needed no owner decision (text and one small age-65 fix). No amount changes on a 2026 return.
 - Backend messages now name the return year instead of 2025 (be e00d08a9): the farming-loss carryback note ("your 2026 net operating

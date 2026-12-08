@@ -826,6 +826,34 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (2025). The 2026 IRS papers point to 20.5 cents before July 1 and 23.5 cents after June 30 (the same as moving). **Split the
   medical-miles box into January-June and July-December miles** (Standard or itemized deductions screen and the Form 5329 medical
   exception), as was done for moving miles? Until then the app keeps 21 cents. (Input screens only.)
+- **Q-R26b-hh-3 (main home in the U.S. asked twice).** Low-paid workers without a child can get the earned income credit only if
+  their home (and, on a joint return, the spouse's) was in the U.S. for more than half of 2026. The Address screen already asks this
+  for each person, and since tonight it also ticks the new "2026 Residency" box on page 1 of Form 1040. The Earned income credit
+  screen asks the same question a second time. Example: someone answers Yes on Address and No on the credit screen - Form 1040 says
+  "lived in the U.S." while the credit is refused. (Tonight's fix R26b-hh-1: when the credit screen's answer is blank the Address
+  answer is used, and when the two differ a note names both screens; the credit screen's answer still wins.) **Remove the question
+  from the Earned income credit screen and use only the Address answer?** Recommended: yes. (Input screen: Earned income credit
+  loses one question; no statement or tax-return form change.)
+- **Q-R26b-hh-4 (Trump account for a newborn, Form 4547).** Parents of a child born in 2025-2028 who is a U.S. citizen can open a
+  government-seeded "Trump account" (a $1,000 deposit from the Treasury) by filing Form 4547 with their 2026 return or online. The
+  app says nothing about it. Example: a couple whose baby was born in May 2026 would miss the $1,000. **Add (a) a reminder on the
+  Dependent screen for such a child, or (b) a Form 4547 tax-return form filled from the dependent's name, SSN and date of birth?**
+  Recommended: (a) now; (b) once the IRS Form 4547 and its instructions are in our docs folder (they are not yet). (Input screen:
+  Dependent, a note only; option (b) adds a new tax-return form.)
+- **Q-R26b-pk-1 (rental property address on Schedule E).** The 2026 Schedule E asks for each rental property's address in five
+  separate boxes (number and street, apartment, city, state, ZIP), not one line. The Rental & royalty income screen has one "Address"
+  box, and the app prints all of it in the street box, leaving city / state / ZIP empty. Example: "12 Oak St, Austin, TX 78701"
+  lands under "Number and street". **Should we (A) add Apt., City, State and ZIP boxes to each rental property on the Rental &
+  royalty income screen, or (B) keep the one box and let the app split it into the five boxes when it has the usual shape?**
+  Recommended: (A) - typed boxes are always right; (B) can guess wrong on unusual addresses. Either way only the Schedule E
+  display changes, not the tax. ((A) changes the Rental & royalty income input screen; (B) changes nothing on screen.)
+- **Q-R26b-se-1 (capitalized business interest, Form 8990 line 2).** The 2026 business-interest form (Form 8990) has a new line 2
+  for interest a business adds to the cost of something it builds or produces instead of deducting it. From 2026 that interest also
+  uses up the yearly business-interest limit. It only matters for a very large business (average sales over $32 million a year, or a
+  tax shelter) that capitalizes interest. Example: $100,000 of ordinary interest + $50,000 capitalized, limit $90,000 -> only $40,000
+  is deductible, not $90,000 as the app figures today. **Add one amount box "Capitalizable business interest (Form 8990 line 2)" to
+  the Business interest input screen?** Recommended: yes (the app already figures lines 32-35 from it; only the input is missing).
+  (Input screen: Business interest gets one box; the Form 8990 tax-return form already has the line.)
 
 ### 2B. Other parked items
 

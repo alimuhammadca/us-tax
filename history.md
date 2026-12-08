@@ -1,3 +1,9 @@
+## 2026-12-08T08:25:56
+Owner answer Q-R26c-io-1 (be 51d4d49c): the foreign tax credit form (Form 1116) now counts gifts to charity as "other deductions" spread
+between foreign and U.S. income (line 3b) - the new 2026 charity deduction for people who don't itemize (Form 1040 line 12f) or
+the gifts on Schedule A. Example: single, wages 80,000 and foreign dividends 20,000, a 1,000 gift -> 200 of the gift comes off the
+foreign income and the credit is 2,591 instead of 2,635 (44 lower). Only Form 1116's numbers change.
+
 ## 2026-12-08T08:23:28
 Owner answer Q-R26b-hh-3 (be d436e9a3 / ui 3e5b8ca): the Earned income credit screen no longer asks whether your main home (and
 your spouse's on a joint return) was in the United States for more than half of 2026 - it was asked twice. The Address screen's

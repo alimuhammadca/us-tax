@@ -854,7 +854,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   is deductible, not $90,000 as the app figures today. **Add one amount box "Capitalizable business interest (Form 8990 line 2)" to
   the Business interest input screen?** Recommended: yes (the app already figures lines 32-35 from it; only the input is missing).
   (Input screen: Business interest gets one box; the Form 8990 tax-return form already has the line.)
-- **Q-R26c-io-1 (gifts to charity on the foreign tax credit form, Form 1116 line 3b).** **ANSWERED 2026-12-08: yes - count gifts to charity (Schedule A and line 12f) as Form 1116 line 3b deductions.** [review26c_international_other.md] Who:
+- **Q-R26c-io-1 (gifts to charity on the foreign tax credit form, Form 1116 line 3b).** **DONE 51d4d49c / - - ANSWERED 2026-12-08: yes - count gifts to charity (Schedule A and line 12f) as Form 1116 line 3b deductions.** [review26c_international_other.md] Who:
   people who claim the foreign tax credit on Form 1116 and also give to charity - either the new 2026 charity deduction for people
   who don't itemize ($1,000, or $2,000 on a joint return, Form 1040 line 12f) or gifts listed on Schedule A. Form 1116 asks to spread
   "other deductions that don't relate to any income" between foreign and U.S. income (line 3b); today the app leaves charity out, so

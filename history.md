@@ -1,3 +1,10 @@
+## 2026-12-08T11:45:00-05:00
+Deployed latest backend to production (Azure, manual GitHub Actions workflow). Frontend unchanged (still 208455b).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48101744881 on 15260ed3 - revision ca-ustax-be--0000724 serving 100%
+  traffic, image ustax-be:15260ed; /q/health/ready UP. Includes the section 1341 prior-year QDCG refigure (outstanding 57, 34f602c4)
+  and the Form 8919 tips column test.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped).
+
 ## 2026-12-08T11:15:00
 Social Security repaid for last year (outstanding 57, be 34f602c4): when more than $3,000 of Social Security or railroad retirement
 benefits are paid back and the credit way (method 2) is used, the app works out how much lower last year's tax would have been. It

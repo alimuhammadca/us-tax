@@ -1,3 +1,10 @@
+## 2026-12-08T06:40:00
+Owner answer Q-2B-1-2210-965 (outstanding 2B item 1): Refund and amount owed now asks "Section 965 tax included in last year's tax". That
+amount is left out of last year's tax when the app figures the safe-harbor payment (100% or 110% of last year's tax) for the
+underpayment penalty, as the 2026 Form 2210 instructions allow (line 8: "You may exclude the amount of your net tax liability under
+section 965"); the same for Form 2210-F line 10. Example: last year's tax 20,000 including 5,000 of section 965 tax -> Form 2210 line 8
+is 15,000. On a joint return after two separate returns last year, both spouses' amounts come off. Backend d4d70e1a (V693), UI d917854.
+
 ## 2026-12-08T06:30:00
 Owner answer Q-60-layouts (outstanding 60 / 61): checked the Form 4868, Form 1040-SR and Form 1040-SS previews against the official 2026
 IRS forms. The fix was already made on 2026-12-05 (UI 701f7db): every box in the three previews now sits within 2 points of the box on

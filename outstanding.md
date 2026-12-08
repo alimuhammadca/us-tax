@@ -730,7 +730,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-60-layouts (outstanding items 60 / 61).** Form 4868 boxes on the 2025 layout (values one row off); Forms 1040-SR / 1040-SS missing
   the HOH / QSS checkboxes and 1040-SS drawing Single / MFJ twice. **DONE (already in ui 701f7db, 2026-12-05; verified 2026-12-08, no change needed) / no backend change - ANSWERED 2026-12-07: YES - change these previews' layout ONLY to match
   the official 2026 IRS forms exactly (owner exception to the no-layout-change rule, limited to these three previews).**
-- **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
+- **Q-2B-1-2210-965 (section 2B item 1, Form 2210 line 8).** **DONE d4d70e1a / d917854 - ANSWERED 2026-12-07: YES - add "Section 965 tax included in last year's
   tax" to Refund and amount owed and leave it out of the prior-year tax for the 110% / 100% test.**
 - **Q-D26-2210-6 (line 38, Form 2210 Schedule AI; found doing deferred item 1F 113).** **ANSWERED 2026-12-07: YES - add Date of the farmland sale next to the Form 1062 election on the Line 16 tax screen; the section 1062 cut comes off every Schedule AI column that includes the sale.** Who it affects: a filer who made the 2026
   farmland installment election (Form 1062) AND uses the annualized income method on Form 2210. The Form 2210 instructions (line 14)
@@ -744,7 +744,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 ### 2B. Other parked items
 
-1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)
+1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)
 2. **No Form 8615 preview or PDF** - **DONE 2026-11-27** (owner-approved, staged), see Part 4.
 3. **Section 1062 farmland installment election (Form 1062)** - **DONE 2026-12-03** (V629; intake on the line 16 tax screen, 1040 24b / 24c, Schedule 3 13e); re-check against the published form (1A #48).
 4. **Class-wide elections, GAA, aircraft, 5% owner, Section C** (Depreciable assets (4562)) - **DONE 2026-11-26** (owner-approved option a, V583), see Part 4.

@@ -1,3 +1,10 @@
+## 2026-12-08T06:50:00
+Owner answer Q-D26-2210-6 (outstanding 1F 113): the Line 16 tax screen asks "Date of the farmland sale" next to the Form 1062 (section
+1062) election. With the annualized income method on Form 2210, 75% of the Form 1062 tax now comes off the tax of every Schedule AI
+period that includes the sale, as the 2026 Form 2210 instructions say (line 14: "if the qualified sale or exchange occurs after May 31
+of the year, do not make this reduction for column (a) or (b)"). Example: a sale on April 20 with 8,000 of Form 1062 tax -> 6,000 off
+columns (b), (c) and (d), not (a). Without a date it comes off column (d) only, as before. Backend e477953b (V694), UI 84610ca.
+
 ## 2026-12-08T06:40:00
 Owner answer Q-2B-1-2210-965 (outstanding 2B item 1): Refund and amount owed now asks "Section 965 tax included in last year's tax". That
 amount is left out of last year's tax when the app figures the safe-harbor payment (100% or 110% of last year's tax) for the

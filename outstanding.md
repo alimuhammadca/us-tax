@@ -34,9 +34,10 @@ the remaining items keep their numbers.
       Q-D26-3903-1 for a second miles field.
     - Form 2441 line 8 2026 table built from IRC 21(a)(2); check against the 2026 Form 2441.
     - Schedule 1-A line 4: W-2 code TP vs Form 4137 column (c) compared per person, not per employer; per-employer rows (4a-4e,
-      6a-6e, 16a-16e, 18a-18e) not filled.
-    - Lines 6a/6b: SSDI for terrorist attack / military action kept out of line 6a too (the 2026 text says "out of 6b").
-    - Mortgage insurance premiums: only Form 1098 box 5 (no typed amount for premiums without a 1098).
+      6a-6e, 16a-16e, 18a-18e) - DONE (V644, V653, V697 cdc66f03).
+    - CLOSED 2026-12-07 (be 600eb6a5, comment only) Lines 6a/6b: SSDI for terrorist attack / military action kept out of line 6a too -
+      right: i1040gi 2026 p. 34 example "You must report the remaining $12,000 on line 6a" (the excluded $6,000 is not on 6a).
+    - DONE 833f452c / 8782d6b (Q-48-pmi, V696) Mortgage insurance premiums: a typed amount for premiums without a Form 1098.
     - Constants from stage A marked to re-check: Roth IRA phase-outs, HSA limits, AMT 28% breakpoint and MFS addition rate,
       Form 2555 housing limit / locality table, section 117 SIMPLE enhanced catch-up, MIP phase-out, Form 2210 rate.
     - Form 8962 (2026, V631, built from the Oct 20 2026 draft i8962): (Q1) Part V - a spouse whose half of household income is
@@ -165,8 +166,8 @@ the remaining items keep their numbers.
       line 4c ABLE rollover, Form 5329 Part IX RMD, Form 8880 inherited) keep today's IRA treatment; Form 8919 firm tips stay in
       Schedule 1-A line 4 column (iii) (amount-neutral: column (v) is the larger of (iii) / (iv), (iv) is 0 without Form 4137).
       YAML specs DONE (below); Forms 4070 total removed (below); stale review note fixed.
-    - OPEN (owner's call, not an IRS question): retire the old combined statement address fields (recommendation: backend reads
-      the 2026 split fields first, the UI stops writing the combined ones).
+    - DONE b09063a5 / b976aa1 (owner Q-60-address): retire the old combined statement address fields (backend reads the 2026
+      split fields first on 1099-NEC / MISC / G / K / B / R, the UI saves the combined ones empty; old data still shows).
     - 2026-12-05 (#58 / #60 round): DONE (013a55e4, V644; ui c9c98aa) Schedule 1-A line 4 per employer - rows 4a-4e columns (i)-(v),
       line 5 = sum of the larger of code TP / Form 4137 col (c) per employer (TipsByEmployer), SCHEDULE_1A_LINE4_MORE_THAN_FIVE_EMPLOYERS;
       the Forms 4070 tip total input and columns removed (tips reported to the employer are in code TP, unreported tips go on Form
@@ -195,8 +196,8 @@ the remaining items keep their numbers.
     on Form 8863 (lines 2/3, 13/14 - in the component) and Schedule C (27a/27b - ScheduleCFormFields). OWNER TO DECIDE (structure):
     - DONE (ui 701f7db; verified 2026-12-08 for owner Q-60-layouts: all 17 page-1 boxes within 2pt of the 2026 f4868 widgets, screenshot matches) Form 4868: all 17 boxes on the 2025 layout, 15.7pt low (values one row off) - regenerate the boxes from the 2026 draft.
     - DONE (ui 701f7db; verified 2026-12-08 for owner Q-60-layouts: every box of f1040s 102/60/45/1 and f1040ss 73/27/35 within 2pt of the 2026 IRS widgets, HOH / QSS boxes named and drawn once, screenshots match) Form 1040-SR / 1040-SS: HOH and QSS checkboxes missing; 1040-SS draws Single / MFJ boxes twice.
-    - Schedule R: extra box part2_line2_spouse_first_names. Form 1040 line 37 box taller than printed.
-    - Form 5695 attached statement built on the 2025 full form (2026 has 4 carryforward lines).
+    - DONE ui e395bf2 (Q-61-schr-l37) Schedule R: extra box part2_line2_spouse_first_names. Form 1040 line 37 box (already 223ed93).
+    - DONE (Q-61-5695, no change needed) Form 5695 attached statement built on the 2025 full form (2026 has 4 carryforward lines).
     - DONE 2026-12-08 (ui 5394c78): "DRAFT - DO NOT FILE" letters KEPT on the 8379 / 8828 / 8938 / 8960 / 8990 previews - all five are
       still IRS drafts (docs/IRS-Forms/2026/_status-2026-12-01.csv; remove when the final 2026 forms are published); 8379 hover text is
       now the printed 2026 line and caption for all 71 boxes (was raw IRS field ids).
@@ -532,7 +533,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     vehicles are entered (`carLoanVehicles`). Proposed: a `line28Vehicles` list built in `Schedule1AComputations` (VIN; (ii) interest
     deducted on Schedule C / E / F; (iii) the rest after the refinance share; the two answers), JSON column on `out_schedule_1a`, preview
     rows 28a / 28b, advisory over two vehicles; line 29 = sum of (iii).
-108. **PART DONE 2026-12-07 (be a1461e83, ui 898c2f1; V653): rows 16a-16e / 18a-18e filled (line 18 columns (i) / (ii) blank - a Form 1099 isn't tied to a business). STILL OPEN: rows 6a-6e (business tips, 13 columns: the BusinessTipsLimit / Schedule1ATradeTipsLimit paths - typed limit, tips with no business named, sole-business fallback - don't break the amount down per business, and the business name / EIN aren't carried there; needs a per-business record in BusinessTipsLimit.trade plus a JSON column) and a Form 8919 firm's 1099 overtime moved from line 18 to line 16 (i1040gi 2026 p. 109 TIP; display only, lines 17 + 19 unchanged).** D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview (deferred, display; lines 7 / 17 / 19
+108. **DONE cdc66f03 / 429ed10 (V697) rows 6a-6e - PART DONE 2026-12-07 (be a1461e83, ui 898c2f1; V653): rows 16a-16e / 18a-18e filled (line 18 columns (i) / (ii) blank - a Form 1099 isn't tied to a business). STILL OPEN: (rows 6a-6e DONE cdc66f03: one row per business from BusinessTipsLimit.trade, names / EINs from the screens, JSON V697) rows 6a-6e (business tips, 13 columns: the BusinessTipsLimit / Schedule1ATradeTipsLimit paths - typed limit, tips with no business named, sole-business fallback - don't break the amount down per business, and the business name / EIN aren't carried there; needs a per-business record in BusinessTipsLimit.trade plus a JSON column) and a Form 8919 firm's 1099 overtime moved from line 18 to line 16 (i1040gi 2026 p. 109 TIP; display only, lines 17 + 19 unchanged).** D26-sch-1a-2 - Schedule 1-A rows 6a-6e, 16a-16e and 18a-18e are blank on the preview (deferred, display; lines 7 / 17 / 19
     right). f1040s1a (2026) pp. 1-2; i1040gi (2026) pp. 107-109. Proposed: per-business / per-W-2 / per-1099 row lists (JSON columns,
     V644 pattern) from `BusinessTipsLimit` and `Schedule1AStatementCodes.withStatementOvertime`; Form 8919 firm overtime on line 16.
 109. **DONE ede0afe0 / no UI change - D26-8615-2 - Form 8615 together with Form 2555 (child or parent) is not applied** (deferred, rare). i8615 (2026) p. 4 line 4
@@ -767,13 +768,18 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   section 1062 election on the Line 16 tax screen ("Farmland sold to a farmer (Form 1062)"), so the 75% comes off every Schedule AI
   column that includes it?** (Changes: one date on the Line 16 tax input screen; Form 2210 Schedule AI values only, no layout change.)
 
-- **Q-61-5695 (item 61).** Form 5695 attached statement on the 2025 layout. **ANSWERED 2026-12-07: YES - rebuild it to match the 2026
-  Form 5695 (4 carryforward lines); layout change only to copy the official form.**
+- **Q-61-5695 (item 61).** Form 5695 attached statement on the 2025 layout. **DONE no be / no ui change - ANSWERED 2026-12-07: YES - rebuild it to match the 2026
+  Form 5695 (4 carryforward lines); layout change only to copy the official form.** Checked 2026-12-07: the Form 5695 preview already
+  is the 2026 form (four lines; every box within 0.01pt of the docs/IRS-Forms/2026/f5695.pdf widgets, ui 4f029f0 / 701f7db) and the old
+  attached statement was retired on 2026-12-05 - the 2026 i5695 is one page and asks for no statement (the 2026 credit is only the
+  carryforward), so there is nothing left to rebuild.
 - **Q-61-schr-l37 (item 61).** Schedule R extra box part2_line2_spouse_first_names; Form 1040 line 37 box taller than printed.
-  **ANSWERED 2026-12-07: YES - remove the extra box and resize line 37 to match the 2026 IRS forms exactly (no value changes).**
-- **Q-48-pmi (item 48).** **ANSWERED 2026-12-07: YES - add "Mortgage insurance premiums not on a Form 1098" to the mortgage input
+  **DONE no be / e395bf2 - ANSWERED 2026-12-07: YES - remove the extra box and resize line 37 to match the 2026 IRS forms exactly (no value changes).**
+  Schedule R: no box drawn; the spouse first names (i1040sr 2026: "in the space above the box on line 2") print as plain text there.
+  Form 1040 line 37: already the 2026 box (ui 223ed93) - screenshot-compared with the IRS PDF, nothing to change.
+- **Q-48-pmi (item 48).** **DONE 833f452c / 8782d6b - ANSWERED 2026-12-07: YES - add "Mortgage insurance premiums not on a Form 1098" to the mortgage input
   screen; deductible with mortgage interest per the 2026 rules; Schedule A layout unchanged.**
-- **Q-60-address (item 60).** **ANSWERED 2026-12-07: YES - retire the old combined statement address fields: read the 2026 split
+- **Q-60-address (item 60).** **DONE b09063a5 / b976aa1 - ANSWERED 2026-12-07: YES - retire the old combined statement address fields: read the 2026 split
   fields first, stop writing the combined ones; old data still shows; no statement layout change.**
 
 #### 2A-3. Questions from the overnight 2026 review (2026-12-07 night) - details in `lines_2026/_findings/review26_*.md`

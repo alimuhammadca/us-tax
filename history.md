@@ -1,3 +1,25 @@
+## 2026-12-07T22:30:00
+Owner answers batch (2A-2) and an e2e regression.
+- e2e regression fixed (be 6bdc1289): line1e "Form 2441 shows deemed income and Part II/III credit lines" never computed. Cause: since
+  Q-D26-32abc-2 (3e83c36b) an unanswered "U.S. citizen, U.S. national or qualified alien?" blocks a return whose refundable credits are
+  partly refunded (Schedule 3-A line 8 has no default, i1040gi 2026 p. 124); this joint return had a $117 refunded earned income credit
+  and the spec typed identity on the screen, so the Compute button stopped on the non-overrideable item. The rule is right; the spec now
+  answers Yes. line1e 25 passed; childcare specs 19 passed.
+- Q-61-5695: nothing to rebuild - the Form 5695 preview already copies the 2026 four-line form, and the 2026 instructions ask for no
+  attached statement (retired 2026-12-05).
+- Q-61-schr-l37 (ui e395bf2): Schedule R has no box over line 2 any more; the spouse first names print as plain text in that space
+  (i1040sr 2026). Form 1040 line 37 already matched the 2026 form (223ed93) - screenshot-compared.
+- Q-48-pmi (be 833f452c, ui 8782d6b, V696): "Mortgage insurance premiums not on a Form 1098" on the mortgage interest screen; added to
+  Form 1098 box 5 on Schedule A line 8d with the AGI phase-out (i1040gi 2026 What's New: the deduction is permanent from 2026).
+- Q-60-address (be b09063a5, ui b976aa1): the 1099-NEC / MISC / G / K / B / R screens no longer write the old combined address fields;
+  the backend rebuilds them from the 2026 split boxes (1099-B / R added); old entries still show their address.
+- Outstanding #108 rest (be cdc66f03, ui 429ed10, V697): Schedule 1-A line 6 rows 6a-6e filled (business, EIN, net profit, allocable
+  deductions, limit, first three Forms 1099, total, column (xiii)); flag SCHEDULE_1A_LINE6_MORE_ROWS. Still open: a Form 8919 firm's
+  1099 overtime on line 16.
+- Lines 6a / 6b (be 600eb6a5): CLOSED, no rule change - the 2026 instructions' own example reports only the taxable SSDI on line 6a.
+- Tests: unit OwnerAnswersBatch1207Test, OwnerAnswersBatch1207PersistenceTest, SplitAddressFieldsTest; UI specs 163 passed; e2e
+  owner-answers-batch1207 + related 37 passed; full unit suite 5,067 tests, 0 failures (646 classes). Not deployed.
+
 ## 2026-12-08T11:00:00
 Save-during-save sweep (ui 26a7eb6): the bug fixed on Other tax items yesterday (an entry typed while an Enter-save was still on
 its way was never saved, while the screen said "Saved") was on 99 more personal screens. One shared fix (utils/queued-save.ts):

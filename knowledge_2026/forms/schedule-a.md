@@ -129,7 +129,7 @@ E2E: `schedule-a-itemized.spec.ts`, `schedule-a-line16-other-itemized.spec.ts`, 
 |---|---|---|---|
 | 1 | Line 2 = line 11b; line 3 = 7.5% (`f1040sa.pdf` p. 1) | `SAC:211` | Match |
 | 2 | Line 5e: $40,400 / $20,200; over $505,000 / $252,500 phase-down; floor $10,000 / $5,000; MAGI add-backs (`f1040sa.pdf`; `i1040gi.pdf` p. 7; 2025 worksheet p. 7) | `TRCS:47293-47312`, `ReferenceData.java:355-374` | Match |
-| 3 | Line 8d: qualified mortgage insurance premiums, permanent (`i1040gi.pdf` p. 7) | `SAC:455`, `:1191-1203` (phase-out from the statute) | Match (premiums without a Form 1098: item 48) |
+| 3 | Line 8d: qualified mortgage insurance premiums, permanent (`i1040gi.pdf` p. 7) | `SAC:455`, `:1191-1203` (phase-out from the statute) | Match (premiums without a Form 1098: Fixed 833f452c / ui 8782d6b, V696 - owner answer Q-48-pmi) |
 | 4 | Line 8 box: loan proceeds not all used to buy, build or improve -> check, interest limited (`f1040sa.pdf` p. 1; 2025 i1040sca p. 8) | No input; box always blank (`schedulea.component.ts:269`) | Fixed (39910aad) |
 | 5 | Line 13: 0.5% floor (`i1040gi.pdf` p. 6) | `SAC:747-766` on the total allowed incl. carryover | Match in amount for the common case; order / carryover: outstanding item 48 |
 | 6 | Line 16: federally or state-declared disaster, Form 4684 line 18 (`f1040sa.pdf` p. 2; `i1040gi.pdf` p. 7) | `StateDeclaredDisaster`; Section A line 18 | Match |

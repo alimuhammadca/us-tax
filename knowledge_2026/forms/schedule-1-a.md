@@ -22,7 +22,7 @@ amount only); Part IV per vehicle with the loan / vehicle tests, refinance propo
 rounding; Part V age from the date of birth (born before January 2, 1962), death before 65, valid SSN. Line 44 -> printed Form 1040 line
 13a.
 
-Deviations: **D26-sch-1a-1** (line 28 rows blank on the preview; deferred, outstanding 107), **D26-sch-1a-2** (rows 6 / 16 / 18 blank; deferred, outstanding 108),
+Deviations: **D26-sch-1a-1** (line 28 rows blank on the preview; deferred, outstanding 107), **D26-sch-1a-2** (rows 6 / 16 / 18 blank; Fixed - be a1461e83 + cdc66f03; Form 8919 firm overtime on line 16 still open, outstanding 108),
 **D26-sch-1a-3** (overtime typed / derived amount wins over code TT; 2025 help - **owner decision**).
 
 ## 2. Where the user enters it
@@ -119,7 +119,7 @@ E2E: `line13b-additional-deductions.spec.ts`, `additional-deductions-screen.spec
 | 13 | $10,000; $200 per $1,000 or part over $100k / $200k (lines 30-36) | CEILING buckets | Match |
 | 14 | Born before January 2, 1962; death before 65 out; $6,000 - 6% (lines 37-43; pp. 111-112) | `isBornBeforeAge65Cutoff` (TAX_YEAR - 64), `age65AtDeath` | Match |
 | 15 | VIN, columns (ii) / (iii) and the Yes / No boxes on the return (pp. 109, 111) | `line28Vehicles` (VIN, (ii), (iii), Yes / Yes per counted vehicle; note over two) | **Deviation D26-sch-1a-1 - Fixed 2026-12-07 (be ed9b99da, ui de81595; V652)** |
-| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Rows 16a-16e / 18a-18e filled (`Schedule1AOvertimeRows`, reconciled to lines 17 / 19; line 18 (i) / (ii) blank); rows 6a-6e still blank | **Deviation D26-sch-1a-2 - partly fixed 2026-12-07 (be a1461e83, ui 898c2f1; V653); line 6 rows and Form 8919 firm overtime on line 16 deferred (outstanding 1F 108)** |
+| 16 | Rows 6a-6e, 16a-16e, 18a-18e (`f1040s1a.pdf` pp. 1-2) | Rows 16a-16e / 18a-18e filled (`Schedule1AOvertimeRows`, reconciled to lines 17 / 19; line 18 (i) / (ii) blank); rows 6a-6e filled (`Schedule1ABusinessTipRows` from `BusinessTipsLimit.trade`, column (xiii) adds to line 7) | **Deviation D26-sch-1a-2 - Fixed (be a1461e83 + cdc66f03, ui 898c2f1 + 429ed10; V653, V697); still open: a Form 8919 firm's 1099 overtime shown on line 16 instead of 18 (outstanding 108)** |
 | 17 | Line 44 -> Form 1040 line 13a | `additionalDeductions` -> printed 13a box | Match |
 
 ## 9. Limits and out of scope

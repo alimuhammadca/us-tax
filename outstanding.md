@@ -172,8 +172,8 @@ the remaining items keep their numbers.
     - 2026-12-05 (#58 / #60 round): DONE (013a55e4, V644; ui c9c98aa) Schedule 1-A line 4 per employer - rows 4a-4e columns (i)-(v),
       line 5 = sum of the larger of code TP / Form 4137 col (c) per employer (TipsByEmployer), SCHEDULE_1A_LINE4_MORE_THAN_FIVE_EMPLOYERS;
       the Forms 4070 tip total input and columns removed (tips reported to the employer are in code TP, unreported tips go on Form
-      4137). Form 8919 firm tips are an employer row in column (iii) - OWNER TO CONFIRM the column (the 2026 text says only "report
-      those tips on line 4"). OPEN: a W-2 with box 14b showing a non-tipped code beside a tipped one - the whole code TP counts (no
+      4137). Form 8919 firm tips are an employer row in column (iii) - CLOSED 2026-12-08, owner: "A, keep column (iii)" (the 2026 text says
+      only "report those tips on line 4"; column (v) is the same either way). OPEN: a W-2 with box 14b showing a non-tipped code beside a tipped one - the whole code TP counts (no
       input for the qualified part; W2_BOX14B_TIPS_PARTLY_QUALIFIED asks for a corrected W-2). Stale review note annotated.
       DONE: YAML intake specs (C:/us-tax/yamls, 93 files) moved to 2026 years, amounts, lines and fields.
       DONE 2026-12-05 (ui b84826d, be 59b6a1ee): UI texts checked against the 2026 forms - Form 8396 carryforward years, Schedule 2

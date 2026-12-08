@@ -1,3 +1,10 @@
+## 2026-12-08T08:23:28
+Owner answer Q-R26b-hh-3 (be d436e9a3 / ui 3e5b8ca): the Earned income credit screen no longer asks whether your main home (and
+your spouse's on a joint return) was in the United States for more than half of 2026 - it was asked twice. The Address screen's
+answer is now the only one: it fills the 2026 Residency box on Form 1040 and decides the credit. The credit screen shows a line
+pointing to Address instead. Example: Address says No -> no earned income credit and the line 27c box is checked (before, a Yes on
+the credit screen could win). The saved answer column was removed from the database (V700); the "answers differ" message is gone.
+
 ## 2026-12-08T08:22:27
 Owner answer Q-R26b-hh-4 part (a) (ui 74e8d4a): the Dependent screen now shows a reminder for a child born in 2025-2028 who is
 marked a U.S. citizen (or national / resident): parents can open a Trump account for the child on Form 4547 and ask for the

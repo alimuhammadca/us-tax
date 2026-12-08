@@ -826,7 +826,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (2025). The 2026 IRS papers point to 20.5 cents before July 1 and 23.5 cents after June 30 (the same as moving). **Split the
   medical-miles box into January-June and July-December miles** (Standard or itemized deductions screen and the Form 5329 medical
   exception), as was done for moving miles? Until then the app keeps 21 cents. (Input screens only.)
-- **Q-R26b-hh-3 (main home in the U.S. asked twice).** **ANSWERED 2026-12-08: yes - remove the question from the Earned income credit screen; use only the Address answer.** Low-paid workers without a child can get the earned income credit only if
+- **Q-R26b-hh-3 (main home in the U.S. asked twice).** **DONE d436e9a3 / 3e5b8ca - ANSWERED 2026-12-08: yes - remove the question from the Earned income credit screen; use only the Address answer.** Low-paid workers without a child can get the earned income credit only if
   their home (and, on a joint return, the spouse's) was in the U.S. for more than half of 2026. The Address screen already asks this
   for each person, and since tonight it also ticks the new "2026 Residency" box on page 1 of Form 1040. The Earned income credit
   screen asks the same question a second time. Example: someone answers Yes on Address and No on the credit screen - Form 1040 says

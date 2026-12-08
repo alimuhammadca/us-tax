@@ -1,3 +1,15 @@
+## 2026-12-08T18:30:00
+Line and box numbers in help texts and notes corrected (review26f R26f-lr-1..6; be 4191ab98, ui 6c6fdcc). Text only - no amounts change.
+- Form 4797 (2026 form moved Part III / IV down by 2): unrecaptured section 1250 gain is now "the smaller of line 24 or 26, less line
+  28g"; section 1250 extra depreciation cites line 28; section 1254 recapture note says line 30; the earlier Part IV recapture amount
+  says "line 35 (line 37 on a 2026 or later Form 4797)".
+- Form 982: the "treat real property held for sale as depreciable" election is line 3 (was "line 1d").
+- Form 8990: last year's partnership carryforward is the 2025 form's Schedule A line 43, column (i) (line 47 on the 2026 form).
+- Last year's lines: Form 8801 note says 2025 Form 6251 lines 1b + 2e; prior-year capital gains say 2025 Form 1040 line 7a.
+- Citations now name the schedule: Instructions for Schedule 1 line 11 (educator) and line 8t, the IRA Deduction Worksheet -
+  Schedule 1 line 20, Instructions for Schedule 2 line 13h (section 409A).
+- "Tips in a business" help names the 2026 cash-tip boxes: Form 1099-NEC box 1b, Form 1099-MISC box 13a, Form 1099-K box 1c.
+
 ## 2026-12-08T16:00:00
 Separate returns and Schedule 3 fixes (review26f R26f-sc-1..4, R26f-cf-1; be 1b3725b7, 30d9ba7c, 98704c69).
 - Married couples with separate returns (MFS or head-of-household split): 16 Schedule A parts that go with a split amount (the

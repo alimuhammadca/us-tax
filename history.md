@@ -1,3 +1,19 @@
+## 2026-12-09T02:30:00
+Review 26h validations (R26h-va-1..4) fixed, plus owner answers Q-R26h-va-1 and Q-R26h-tt-2 (be 3a1e3fe2, 7718a610, 03ac616d,
+881e9282, ec3662a1; ui a282199, 2b5e5a2, bc8418e). No migration.
+- Qualifying surviving spouse: a foster child no longer counts; the child must have lived in the home all of 2026 (12 months on
+  Dependents); the Filing status screen now asks "Did you pay more than half the cost of keeping up your home?" for this status
+  too, and a No blocks it. Example: Ann lives with her son in her parents' house and they pay the costs -> she can't use QSS.
+- Tiebreaker for a child two people can claim: a stepparent or foster parent is not the child's "parent". Example: a head of
+  household whose stepdaughter's mother claims her loses the child (no child tax credit for her); on a joint return with the
+  child's parent the child is kept.
+- A child born and died in 2026 without an SSN: the return is no longer blocked, the earned income credit keeps the child, and
+  Form 1040 (dependents column 3), Schedule EIC line 2 and Form 2441 line 2(b) show "Died". Example: head of household, wages
+  25,000 -> EIC 4,246 (was 0).
+- Child care screen: a qualifying person with an adoption number (ATIN, 9xx-93-xxxx) can be saved (it was refused).
+- Schedule 1-A with tips / overtime excluded as Puerto Rico or American Samoa income: the employer rows and lines 5 / 17 show the
+  amounts after the exclusion, so the lines add up. Example: tips 10,000, 4,000 excluded -> row 4a, line 5 and line 8 all 6,000.
+
 ## 2026-12-09T01:30:00
 Review 26h upload_2026 (R26h-up-1..5) fixed, plus owner answer Q-R26h-up-1 and a log-privacy fix (be a50c1933, 483002f6, 06e2dd50,
 e12cb518, dc2a2bf9, 7b027a32; no UI change). No Azure call was made.

@@ -922,6 +922,17 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   election, as Schedule A says)?** (a) yes; (b) leave them blank for the filer to complete on paper. Recommended: (a). (Input
   screen: Other tax items gets about ten more boxes; the Schedule A (Form 1062) tax-return form fills them; no layout change.)
 
+- **Q-R26f-pv-2 (Form 4868 box 10, deadline put off by a disaster).** [review26f_previews2.md] Who: people who ask for more time
+  to file (Form 4868, Application for Automatic Extension of Time To File U.S. Individual Income Tax Return) and live or do
+  business in an area hit by a state or federally declared disaster. The 2026 Form 4868 has a new box 10: "Check here if you
+  were affected by a state or federally declared disaster". Example: a hurricane county where the IRS moved the April 15, 2027
+  deadline to a later date - the filer ticks box 10 so the IRS applies the later date. Today the app never asks this, so box 10 on
+  the Form 4868 preview is always empty (lines 1-8 are now filled from the computed extension). **Add one Yes / No question to the
+  Extension of time screen ('Was your filing deadline postponed because of a state or federally declared disaster?') and tick
+  box 10 on the Form 4868 preview when the answer is Yes?** (a) yes; (b) leave box 10 for the filer to tick on paper.
+  Recommended: (a). (Input screen: Extension of time gets one Yes / No question; the Form 4868 tax-return form ticks its existing
+  box 10; no tax amount and no layout change.)
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

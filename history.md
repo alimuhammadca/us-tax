@@ -1,3 +1,11 @@
+## 2026-12-08T15:00:00
+Form 4868 preview filled (review26f R26f-pv-1; ui f7c813b). The Form 4868 (extension of time to file) tax-return form was always
+blank although the extension is computed. It now shows the computed values: the fiscal-year dates (if any), names, address, city /
+state / ZIP, both SSNs, line 4 estimated tax, line 5 payments, line 6 balance due (line 4 - line 5, 0 if less), line 7 amount
+paid with the extension and the line 8 out-of-the-country box; Save as PDF prints the same values. Example: line 4 12,000, line 5
+9,000 -> line 6 3,000. Line 9 (Form 1040-NR only) and the new 2026 box 10 (disaster) stay blank - owner question Q-R26f-pv-2.
+Spec form-tax-return-4868.component.spec.ts (3 pass).
+
 ## 2026-12-08T14:30:00-05:00
 Deployed latest code to production (Azure, manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48122284136 on cb3f7fe8 - revision ca-ustax-be--0000725 serving 100%

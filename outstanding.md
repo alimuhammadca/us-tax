@@ -874,7 +874,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   minimum withdrawal into this year? How much was it?"** Recommended: yes. (Input screens: IRA income and Pension / annuity income
   each get one yes/no and one amount; the Form 5329 tax-return form's Part IX numbers change, its layout does not; no statement
   changes.)
-- **Q-R26c-ret-2 (disaster withdrawals and the 10% early-withdrawal penalty).** **ANSWERED 2026-12-08: yes - show the qualified disaster distribution box to everyone with an early IRA withdrawal and add it to Pension / annuity income; leave the 10% penalty off that part.** [review26c_retirement.md] Who: people under 59 1/2
+- **Q-R26c-ret-2 (disaster withdrawals and the 10% early-withdrawal penalty).** **DONE 036513a1 / 550062f - ANSWERED 2026-12-08: yes - show the qualified disaster distribution box to everyone with an early IRA withdrawal and add it to Pension / annuity income; leave the 10% penalty off that part.** [review26c_retirement.md] Who: people under 59 1/2
   who took money from an IRA or a 401(k)-type plan after a federally declared disaster (a "qualified disaster recovery distribution",
   up to $22,000 per disaster). The law says no 10% penalty on it, but the payer still prints code 1 ("early, no known exception") on
   Form 1099-R, so the app charges the penalty. Today the only "disaster" box is on the IRA income screen and is shown only to people

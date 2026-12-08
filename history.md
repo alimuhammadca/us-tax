@@ -1,3 +1,12 @@
+## 2026-12-08T09:28:21
+Owner answer Q-R26c-ret-2 (be 036513a1 / ui 550062f): money taken from an IRA or an employer plan after a federally declared
+disaster (a "qualified disaster distribution", up to $22,000 per disaster) no longer gets the 10% early-withdrawal additional tax
+(25% for a SIMPLE IRA in its first 2 years). On IRA income the box "Part of your traditional IRA withdrawals that is a qualified
+disaster distribution" moved out of the after-tax part and now shows to everyone who owes the early-withdrawal tax; Pension /
+annuity income has the same new box. Example: $20,000 taken from an IRA after a declared hurricane -> no $2,000 on Schedule 2
+(before, $2,000). The income itself is still taxed in full this year (spreading it over 3 years on Form 8915-F stays something
+you do yourself). Form 5329's layout is unchanged. New database column for the pension box (V708).
+
 ## 2026-12-08T09:21:01
 Owner answer Q-R26c-ret-1 (be 82824c5a / ui 61ce584): IRA income and Pension / annuity income (both people's copies) ask a person
 who turned 73 last year "Did you put off last year's first minimum withdrawal into this year?" and how much it was. The first

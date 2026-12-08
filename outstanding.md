@@ -912,7 +912,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   on line 2, refigured without the gain on line 10?** (a) yes; (b) leave lines 2 and 10 blank until the IRS explains them.
   Recommended: (b). (Changes the numbers on the Form 1062 tax-return form, Schedule 3 line 13e and Form 1040 line 24b; no input
   screen or layout change.)
-- **Q-1062-sa-1 (Schedule A (Form 1062) inputs, found building Q-D26-1062-1).** **ANSWERED 2026-12-08: yes - add the Schedule A (Form 1062) inputs (K-1 entity name and EIN, description, sale type, lines 5 and 8, lines 9-12 sale price and basis) to Other tax items next to the farmland election; Schedule A (Form 1062) layout unchanged.** Who: the same farmers. Schedule A (Form 1062) asks
+- **Q-1062-sa-1 (Schedule A (Form 1062) inputs, found building Q-D26-1062-1).** **DONE cb3f7fe8 / d9154c8 - ANSWERED 2026-12-08: yes - add the Schedule A (Form 1062) inputs (K-1 entity name and EIN, description, sale type, lines 5 and 8, lines 9-12 sale price and basis) to Other tax items next to the farmland election; Schedule A (Form 1062) layout unchanged.** Who: the same farmers. Schedule A (Form 1062) asks
   for things the app has no box for: line A / B (the gain came on a partnership or S corporation Schedule K-1 - which form, the
   entity's EIN and name), line 1 (description of the land), line 2 (exchange / installment sale / sale), line 5 (is it US real
   property), line 8 (is a copy of the covenant attached), lines 9-12 (gross and net sales price, unadjusted and adjusted basis).

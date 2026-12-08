@@ -1,3 +1,17 @@
+## 2026-12-08T14:00:00
+Schedule A (Form 1062) questions on Other tax items (owner answer Q-1062-sa-1; be cb3f7fe8, ui d9154c8, V710). Farmers who use the
+section 1062 election (tax on a farmland sale to a farmer paid in 4 yearly installments) are now asked, in the "Farmland sold to a
+farmer (Form 1062)" part of Other tax items, the facts Schedule A (Form 1062) prints and that used to be blank:
+- Line A / B: did the gain come on a Schedule K-1 (Form 1120-S, 1065 or 8865), and if so the entity's EIN and name.
+- Line 1 description of the land, line 2 exchange / installment sale / sale, line 5 (real property in the United States?) and line 8
+  (copy of the covenant included?) yes / no, lines 9-12 gross and net sales price, unadjusted and adjusted basis (not asked for a K-1
+  gain - the IRS says a partner leaves lines 9-12 blank).
+- A No on line 5 or 8 stops the election, as Schedule A says ("If not, stop here").
+- If the net sales price less the adjusted basis (line 13) differs from the gain entered, a note asks to check them; the gain the
+  return uses does not change. Example: sold for 60,000, 55,000 after fees, basis 8,000 / 5,000 -> lines 9-12 show 60,000 / 55,000 /
+  8,000 / 5,000 and line 13 50,000, matching the gain - no note.
+- Schedule A (Form 1062) layout unchanged; the new answers fill its existing boxes.
+
 ## 2026-12-08T13:00:00
 Schedule 3-A (Federal Public Benefit) in the Tax Return section (owner answer Q-D26-sch-3a-1; be 43e0e490, ui e8a7d07). Anyone who
 claims the earned income credit, the additional child tax credit, the refundable American opportunity credit or the refundable

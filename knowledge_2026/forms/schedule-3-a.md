@@ -6,9 +6,9 @@ Tax year 2026. IRS rules: `C:/us-tax/lines_2026/forms/schedule-3-a.md`. Picture:
 ## 1. Status
 
 Supported in the compute (V623): `MS/Schedule3AFederalPublicBenefit.java` figures lines 5-8 and Form 1040 lines 32b / 32c; two answers
-are asked (line 7 on Refund and amount owed, line 8 per person on Identification). **Not produced as a form**: there is no Schedule 3-A
-preview or PDF map because the IRS has not published the form (D26-sch-3a-1, Not supported until published). Deviations recorded with the
-lines: D26-32abc-1 (32c display), D26-32abc-2 (owner decision: unanswered line 8), D26-32abc-3 (open: line 5 definition).
+are asked (line 7 on Refund and amount owed, line 8 per person on Identification). **Produced as a form** (2026-12-08, D26-sch-3a-1):
+the Schedule 3-A preview and PDF map are built from the IRS DRAFT (f1040s3a--dft.pdf, 6/24/26) - re-check when the final is posted. Deviations recorded with the
+lines: D26-32abc-1 (32c display), D26-32abc-2 (owner decision: unanswered line 8), D26-32abc-3 (fixed: line 5 = line 24a - Schedule 2 line 20, from the draft).
 
 ## 2. Where the user enters it
 
@@ -44,11 +44,11 @@ and spouse's Identification (`pf_identification`); help text on both screens.
 | IRS rule (`i1040gi.pdf p. 122-124`) | What the app does | Status |
 |---|---|---|
 | Only when 27a / 28 / 29 / 30 has an amount | Credits > 0 | Match |
-| Line 6 = credits - income tax liability (line 5) | Line 5 = Form 1040 line 24a | **Open D26-32abc-3** (re-check, outstanding 1F 114) |
+| Line 6 = credits - income tax liability (line 5) | Line 5 = line 3 (Form 1040 line 24a) - line 4 (Schedule 2 line 20), as the IRS draft prints it | **Fixed (43e0e490)** D26-32abc-3 (re-check at the final) |
 | Line 7 No -> 32b = line 6, no Part II | Same | Match |
 | Line 8 single / MFS: own status; joint: either spouse, the other treated as qualified | Same; MFS spouse answer not read | Match |
 | Line 8 answered Yes / No | Blank figured Yes, blocking non-overrideable when line 6 > 0 | Fixed (3e83c36b) |
-| Schedule 3-A attached | No form / preview | **Not supported D26-sch-3a-1** (form not published) |
+| Schedule 3-A attached | Preview from the IRS draft (attachedForms.schedule3aList, form-tax-return-schedule-3a) | **Fixed (43e0e490 / e8a7d07) D26-sch-3a-1** (re-check at the final) |
 | IRS-figured EIC: no Schedule 3-A | The app always figures the EIC | n/a |
 | Status on the date the first return claiming the credit is filed | One answer, no amended-return history | Not supported (original returns only) |
 

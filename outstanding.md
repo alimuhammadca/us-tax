@@ -578,7 +578,7 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     column's tax (credits tied to a later event left out when the event date is known); QDCG worksheet on the annualized taxable income
     with the qualified dividends / net capital gain annualized by the same factor; the 75% section 1062 reduction from the column whose
     period includes the Form 1062 sale date.
-114. **D26-32abc-3 - Schedule 3-A line 5 ("income tax liability") is taken as Form 1040 line 24a** (re-check when the IRS publishes the
+114. **DONE 43e0e490 / e8a7d07 - built from the IRS draft Schedule 3-A (2026, created 6/24/26): line 5 = line 3 (Form 1040 line 24a) less line 4 (Schedule 2 line 20); re-check when the final is posted.** **D26-32abc-3 - Schedule 3-A line 5 ("income tax liability") is taken as Form 1040 line 24a** (re-check when the IRS publishes the
     Schedule 3-A form - not in `docs/IRS-Forms/2026` yet). i1040gi (2026) p. 122: line 6 = the four credits less "your income tax
     liability (the amount shown on Schedule 3-A, line 5)"; lines 1-5 are not described. `Schedule3AFederalPublicBenefit.apply` uses
     line 24a (includes SE tax, Additional Medicare Tax, NIIT). Matters only when line 7 or line 8 is No. When the form is out, read line 5
@@ -716,7 +716,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-D26-32abc-2 (line 32b, Schedule 3-A line 8).** **DONE 3e83c36b / (no UI change) - ANSWERED 2026-12-07: YES - block the return (non-overrideable) when the question is unanswered and part of those credits would be refunded.** When the citizen / national / qualified-alien question is unanswered and part of
   the EIC / ACTC / AOTC / adoption credit would be refunded, should the return be blocked until it is answered? (Today: figured as
   "Yes" with a non-blocking note.) [step37_25-33.md]
-- **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** **ANSWERED 2026-12-07: YES - add a Schedule 3-A preview once the IRS publishes it.** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
+- **Q-D26-sch-3a-1 (line 32b, Schedule 3-A).** **DONE 43e0e490 / e8a7d07 - built from the IRS draft; re-check when the final is posted. ANSWERED 2026-12-07: YES - add a Schedule 3-A preview once the IRS publishes it.** Once the IRS publishes Schedule 3-A, add a Schedule 3-A tax-return preview?
   [step37_25-33.md]
 - **Q-D26-2210-4 (line 38, Form 2210).** **DONE 0e9fe363 / 2801fa8 - ANSWERED 2026-12-07: YES - add Will you file this return and pay all the tax by January 31, 2027? to Refund and amount owed.** Add a Yes/No question "Will you file this return and pay all the tax by January 31, 2027?"
   to Refund and amount owed, so the January 15 installment carries no penalty when Yes? [step38_34-38.md]

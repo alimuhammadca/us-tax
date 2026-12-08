@@ -1,3 +1,16 @@
+## 2026-12-08T13:00:00
+Schedule 3-A (Federal Public Benefit) in the Tax Return section (owner answer Q-D26-sch-3a-1; be 43e0e490, ui e8a7d07). Anyone who
+claims the earned income credit, the additional child tax credit, the refundable American opportunity credit or the refundable
+adoption credit now sees Schedule 3-A filled in, laid out exactly like the IRS DRAFT of the form (posted 6/24/26), with Save as PDF.
+It is listed right after Schedule 3. Re-check it when the IRS posts the final form.
+- Every line is filled: 1a (Form 1040 line 32a), 1b (line 31), 2, 3 (line 24a), 4 (Schedule 2 line 20), 5, line 6 Yes / No and the
+  benefit, line 7 Yes / No, line 8 Yes / No and its amount. Line 8 stays blank until the citizenship question is answered.
+- Tax change from the draft: line 5 (the income tax the credits are measured against) now leaves out the Schedule 2 line 20 taxes
+  (self-employment tax, household employment tax and the like), as the draft prints it - before, it was the whole total tax. This only
+  changes the return when line 7 or line 8 is No. Example: earned income credit 3,000 + additional child tax credit 1,700, total tax
+  2,000 of which 1,000 household employment tax, not a citizen / national / qualified alien -> line 5 1,000, benefit 3,700 on Form
+  1040 line 32b (was 2,700).
+
 ## 2026-12-08T12:30:00
 Form 1062 and Schedule A (Form 1062) in the Tax Return section (owner answer Q-D26-1062-1; be 8e3246f7, ui 267edc8). A farmer who
 sells farmland to another farmer and elects to pay the tax in 4 yearly parts (Other tax items, "Farmland sold to a farmer") now sees

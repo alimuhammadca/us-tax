@@ -10,7 +10,7 @@ of be `1a1be6fc` (2026-12-07).
 Supported since V623: 32a, Schedule 3-A lines 6-8, 32b and 32c are computed and persisted; the preview prints 32a-32c. The Schedule 3-A
 form itself has no preview (the IRS hasn't published it). **Deviations: D26-32abc-1** (line 32c blank when 32a has only a Schedule 3 line
 15 amount), **D26-32abc-2** (owner decision: an unanswered citizenship / qualified-alien question is figured as Yes with a non-blocking
-note), **D26-32abc-3** (open: Schedule 3-A line 5 taken as Form 1040 line 24a - the IRS has not defined it in the sources).
+note), **D26-32abc-3** (fixed 43e0e490: Schedule 3-A line 5 = Form 1040 line 24a less Schedule 2 line 20, from the IRS draft).
 
 ## 2. Where the user enters it
 
@@ -60,12 +60,12 @@ Unit `Schedule3AFederalPublicBenefitTest` (citizen, line 7 No, not qualified, jo
 | IRS rule (source) | What the app does | Status |
 |---|---|---|
 | 32a = 27a + 28 + 29 + 30 + 31 (`f1040.pdf p. 2`) | Same | Match |
-| Line 6 = credits - income tax liability (line 5), if more (`i1040gi.pdf p. 122`) | line 5 = Form 1040 line 24a (`totalTax`) | **Open D26-32abc-3** (form not published; re-check - outstanding 1F 114) |
+| Line 6 = credits - income tax liability (line 5), if more (`i1040gi.pdf p. 122`) | line 5 = Form 1040 line 24a (`totalTax`) | **Fixed (43e0e490)** D26-32abc-3: the IRS draft prints line 5 = line 3 (line 24a) - line 4 (Schedule 2 line 20); re-check at the final |
 | Line 7 No -> line 6 on 32b, skip Part II (`p. 124`) | Same | Match |
 | Line 8 Yes -> 0; No -> line 6; joint: either spouse (`p. 124`) | Same | Match |
 | Line 8 must be answered (Yes or No) - a declaration | Unanswered: figured Yes, blocking non-overrideable `SCHEDULE_3A_STATUS_NOT_ANSWERED` when line 6 > 0 | Fixed (3e83c36b) |
 | 32c = 32a - 32b; line 33 adds 32c (`f1040.pdf p. 2`) | Line 33 uses 32a - 32b; but 32c is set only when a Schedule 3-A credit exists - with only line 31 the preview prints 32a and leaves 32c blank (`UI1040:1047`) | **Deviation D26-32abc-1 - Fixed 2026-12-07 (be 176e827f)**: with no Schedule 3-A, `totalAfterSchedule3A` = 32a |
-| Attach Schedule 3-A when 27a-30 has an amount | No Schedule 3-A preview / form produced | **Not supported** until the IRS publishes the form (D26-sch-3a-1, `forms/schedule-3-a.md`) |
+| Attach Schedule 3-A when 27a-30 has an amount | No Schedule 3-A preview / form produced | **Fixed (43e0e490 / e8a7d07)** D26-sch-3a-1: Schedule 3-A preview from the IRS draft (`forms/schedule-3-a.md`) |
 | Status tested on the date the return first claiming the credit is filed (`p. 123`) | One answer per person, no date / amended-return history | Not supported (original returns only - the app has no amended-return flow) |
 
 ## 9. Limits and out of scope

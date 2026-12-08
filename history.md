@@ -1,3 +1,30 @@
+## 2026-12-08T11:00:00
+Save-during-save sweep (ui 26a7eb6): the bug fixed on Other tax items yesterday (an entry typed while an Enter-save was still on
+its way was never saved, while the screen said "Saved") was on 99 more personal screens. One shared fix (utils/queued-save.ts):
+a submit during a save now runs one more save with everything on the screen as soon as that save ends; and the Prev / Save / Next
+bar keeps Save enabled while saving (it reads "Saving..."), because a disabled Save also blocked Enter. Screens: additional
+deductions, addresses (you / spouse), adoption, advanced manufacturing / alternative fuel / bond / carbon oxide / clean car / clean
+hydrogen / elderly or disabled / electric vehicle / energy / foreign tax / fuel tax / general business / mortgage interest / own
+business / prior-year minimum tax / savings / small employer plan credits, business casualties, business income, business property
+sales, capital gain or loss (you / spouse), carryforward homebuyer credit, child interest and dividends, childcare, combat pay,
+child tax credit screening, depreciable assets, digital assets (2), dividends, earned income credit, education credits, employment,
+estimated payments, extension, farm income averaging, farm income, farm rental, filing status, foreign earned income, Forms 5405 /
+8283 / 8379 / 8828 / 8938 / 8990 / 4852 / 8862, home office, household employees, HSA, identification, income adjustments,
+installment sales, interest expense, interest income, IRA income, kiddie income, like-kind exchanges, lump-sum distribution,
+Medicaid waiver, MSA / long-term care, other earned income, other incomes, other payments, passive activity carryforward,
+pensions, possession residence, premium tax credit, presidential campaign (2), QBI, refund and amount owed, rental income, SE
+deductions, SE tax options, social security, standard deductions, third party designee, tip income, uncollected SS / Medicare
+(spouse copies included). Form 8611 left alone (owner).
+
+Previews (ui 5394c78, no layout change): Form 8379 hover text now gives the printed 2026 line and caption (was IRS field ids).
+The "DRAFT - DO NOT FILE" marks stay on Forms 8379 / 8828 / 8938 / 8960 / 8990 - the IRS has published only drafts of all five.
+Forms 8933 / 8959 / 8995 / 8995-A / 8863: every value checked against the 2026 PDFs lands in the box of its printed line; a dead
+Form 8959 text tweak (2025 wording) was removed.
+
+Childcare age (be 7e85443d / ui 343bc33): a child born January 1, 2013 is 14 at the end of 2026 (the IRS counts an age as reached
+the day before the birthday). The screen showed 13 (it still used 2025) and the return's Form 2441 check used 13 too ("turned 13
+during the year"); both now use 14, so that child needs the "incapable of self-care" answer to count.
+
 ## 2026-12-08T09:00:00
 Owner answer Q-58-8582-k1 (Form 8582): the 2026 choice to treat the deduction for half of the self-employment tax as a passive
 deduction now also covers a partnership you don't materially participate in. Suspended passive losses asks, for each passive

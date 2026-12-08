@@ -100,8 +100,14 @@ the remaining items keep their numbers.
       included). Known approximation unchanged: last year's preferential (QDCG) income is not in the refigure.
     - DONE (feeder round: CA 1.5% only, final 2026 Schedule H instructions). FUTA credit reduction states in ReferenceData are the 2025 list (CA 1.2%, VI 4.5%); the 2026 list (DOL, November 2026) is
       needed - household-employees-screen pins CA 1.2% meanwhile.
-    - Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01
-      child 14 at the end of 2026 - check the age used for the Form 2441 under-13 test.
+    - DONE 2026-12-08 (be 7e85443d / ui 343bc33). Childcare screen age: a child born January 1 shows the plain age; Pub. 501's day-before-birthday rule makes a 2013-01-01
+      child 14 at the end of 2026 - check the age used for the Form 2441 under-13 test. Found: the screen passed 2025 to the
+      (already day-before) helper, and the return's Form 2441 check used the plain December 31 age (13 -> "turned 13" advisory
+      instead of the 14+ block). Both now give 14 (Form2441Age; the screen uses TAX_YEAR).
+    - DONE 2026-12-08 (ui 26a7eb6). Save-during-save sweep after Other tax items (ui 1effe4c): 100 more personal screens returned
+      silently from onSubmit while a save was in flight (entries typed after an Enter were never saved); shared fix utils/queued-save.ts
+      (one more save with the screen as it is when the save ends) and the Prev / Save / Next bar keeps Save enabled while saving
+      (a disabled default button blocked Enter). Form 8611 left alone (owner); Line 16 tax / Dependent already queued.
     - DONE (d8e38392: key rothConversionsLastFiveYears). The Roth conversion input key rothConversions2021To2025 keeps its name (window now computeYear-4..computeYear) - rename with the UI.
     - DONE (feeder round). Form 2555 high-cost locality limits and the standard mileage rates: 2026 notices not in the app (#54).
     - Prior-year 1040 upload: the e2e fixture is a fictional 2025 Form 1040 (scripts/ty2026/make-sample-1040-2025.py); the Azure
@@ -191,7 +197,14 @@ the remaining items keep their numbers.
     - DONE (ui 701f7db; verified 2026-12-08 for owner Q-60-layouts: every box of f1040s 102/60/45/1 and f1040ss 73/27/35 within 2pt of the 2026 IRS widgets, HOH / QSS boxes named and drawn once, screenshots match) Form 1040-SR / 1040-SS: HOH and QSS checkboxes missing; 1040-SS draws Single / MFJ boxes twice.
     - Schedule R: extra box part2_line2_spouse_first_names. Form 1040 line 37 box taller than printed.
     - Form 5695 attached statement built on the 2025 full form (2026 has 4 carryforward lines).
-    - "DRAFT - DO NOT FILE" letters still on the 8379 / 8828 / 8938 / 8960 / 8990 previews; 8379 tooltips are raw IRS field ids.
+    - DONE 2026-12-08 (ui 5394c78): "DRAFT - DO NOT FILE" letters KEPT on the 8379 / 8828 / 8938 / 8960 / 8990 previews - all five are
+      still IRS drafts (docs/IRS-Forms/2026/_status-2026-12-01.csv; remove when the final 2026 forms are published); 8379 hover text is
+      now the printed 2026 line and caption for all 71 boxes (was raw IRS field ids).
+    - DONE 2026-12-08 (ui 5394c78, checked - no value fix needed): every value on 8933 / 8959 / 8995 / 8995-A / 8863 lands in the box of
+      its printed 2026 line (boxes matched by position against the 2026 PDFs; the fillers already map by printed line: 8959 LINES,
+      8933 Form8933Compute, 8995 lines 17-19, 8995-A Form8995AColumns, 8863 lines 2/3 and 13/14); the dead 8959 textOverrides key
+      (2025 "Add lines 7, 13, and 17") removed. Seen, not changed: the 8379 line 10 full name goes in the "first name and middle
+      initial" box and the separate last-name boxes stay blank.
     - Semantic names out of step with printed lines on 8933 / 8959 / 8995 / 8995-A / 8863 (hover fixed only); if the assets are
       regenerated, revert the 8863 component swap. The 8959 textOverrides key is dead. form-w2.component.ts is an unused old copy.
     - Non-IRS statements (left unchanged by the owner 2026-12-02): the RRB-1099 reference PDF is a 2016 RRB-1099-R sample; the

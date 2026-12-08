@@ -806,7 +806,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   example a coach's equipment). The app only moves the part over $350. **Once the 2026 Schedule A instructions are out, add an
   amount "educator costs that only qualify for Schedule A" to Income adjustments?** Example: a coach who itemizes and spent $600 on
   team equipment gets nothing today. (Input screen only.)
-- **Q-R26-8844 (empowerment zone credit).** **ANSWERED 2026-12-08: stop the credit for 2026 wages; keep carryforwards and partnership / K-1 amounts.** Businesses in certain poor areas get a credit for local employees' wages. The IRS
+- **Q-R26-8844 (empowerment zone credit).** **DONE e637deb1 / 8c8c6fb - ANSWERED 2026-12-08: stop the credit for 2026 wages; keep carryforwards and partnership / K-1 amounts.** Businesses in certain poor areas get a credit for local employees' wages. The IRS
   instructions say this program ran only through December 31, 2025, and nothing in the 2026 IRS papers extends it. The app still
   gives the credit on 2026 wages (example: $20,000 of wages gives a $3,000 credit). **Stop the credit for 2026 wages (keep
   carryforwards and partnership amounts), or keep it until the IRS publishes a 2026 Form 8844?** (No layout change.)

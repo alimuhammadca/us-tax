@@ -1,3 +1,11 @@
+## 2026-12-08T08:04:21
+Owner answer Q-R26-8844 (be e637deb1 / ui 8c8c6fb): the empowerment zone employment credit (Form 8844) is no longer given on wages
+paid in 2026. The IRS instructions say the zones ran only through December 31, 2025, and nothing in the 2026 IRS papers extends
+them. Example: $20,000 paid to a zone employee in 2026 used to give a $3,000 credit and cut the Schedule C wage deduction by
+$3,000; now the credit is 0, the wage deduction stays whole, and a message explains why. A credit carried forward from an earlier
+year and an amount from a partnership or S corporation Schedule K-1 (code L) still count. The Empowerment zone credit screen says
+the same in its introduction.
+
 ## 2026-12-08T08:00:46
 Owner answer Q-R26-guam-2210 (be 1d9fb9d3): for the late-payment penalty (Forms 2210 and 2210-F), U.S. tax paid to Guam or the
 Northern Mariana Islands (Form 5074, Schedule 3 line 13z) now counts as tax withheld, the same as Virgin Islands tax (Form 8689).

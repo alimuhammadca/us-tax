@@ -1,3 +1,11 @@
+## 2026-12-08T08:36:06
+Owner answer Q-R26d-st-1 (be 300a6284 / ui a6a7d28): Standard or itemized deductions has a new box next to the mortgage insurance
+box, "Part of box 5 paid ahead for later years". Lenders often put a one-time insurance payment made at closing (for example the
+FHA upfront premium) into box 5 of Form 1098; the part that covers later years is deducted over those years, so it now comes off
+box 5 before Schedule A line 8d (and before the income phase-out). Example: box 5 shows 6,750, of which 4,625 covers later years
+-> line 8d 2,125 (was 6,750). A VA funding fee or Rural Housing Service guarantee fee is not spread (the help says so). Saved in a
+new database column (V702).
+
 ## 2026-12-08T08:30:24
 Owner answer Q-R26b-se-1 (be 5d955713 / ui 934a19e): the Business interest screen has a new box, "Capitalizable business interest
 (Form 8990 line 2)", for interest a business adds to the cost of property it builds or produces. From 2026 that interest also uses

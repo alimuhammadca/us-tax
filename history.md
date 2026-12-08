@@ -1,3 +1,12 @@
+## 2026-12-08T10:30:00-05:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48084322034 on d5bd47f3 - revision ca-ustax-be--0000723 serving 100%
+  traffic, image ustax-be:d5bd47f; /q/health/ready UP (Liquibase V691-V709 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48084329168 on 208455b - live at https://www.taxbeans.com
+  (bundle main-LGFU7A4O.js).
+- Includes the overnight 2026-migration review fixes (review26 rounds 1-5, batches F-K) and the owner's 2026-12-08 answers (batches L-M).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped).
+
 ## 2026-12-08T09:32:16
 Form 1116 line 3b (be d5bd47f3 / ui 208455b, batch M): the foreign tax credit form (Form 1116) preview now prints line 3b in its
 own box - other deductions not tied to any income, such as Schedule 1 adjustments and gifts to charity - and line 3c as 3a + 3b.

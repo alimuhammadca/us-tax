@@ -1,3 +1,13 @@
+## 2026-12-08T06:20:00
+Owner answer Q-58-8582 (outstanding 58): the 2026 Form 8582 choice is now asked. Business income and Farm income ask, for a business or
+farm you did not materially participate in, "Treat the deduction for half of the self-employment tax from this business as a passive
+deduction?" (Instructions for Form 8582 (2026), What's New). With Yes the app works out the part of Schedule 1 line 15 that comes from
+that business (by its share of the self-employment earnings) and counts it against that business's passive income. The deduction stays
+on line 15 (the business has net income), but less passive income is left for other passive losses. Example: passive profit 50,000 and
+a 48,000 loss carried from last year - without the choice all 48,000 is used; with it about 3,533 of the deduction is passive, so 1,533
+of the old loss carries to next year (Schedule 1 line 3 2,000 -> 3,533). Self-employment tax is not refigured; Form 8582 looks the same.
+New question Q-58-8582-k1 asks whether to offer it for a passive partnership K-1 too. Backend 82760c04 (V692), UI ff116e7.
+
 ## 2026-12-08T06:10:00
 Owner answer Q-D26-k1-3 (deferred item 1F 100): money an S corporation pays out over the shareholder's stock basis is now a capital
 gain, as the 2026 Shareholder's Instructions for Schedule K-1 (Form 1120-S) say (p. 15, box 16 code D: the excess "is treated as

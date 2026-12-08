@@ -797,7 +797,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   interest (the new car-loan deduction). The app has no screen for it; people type the interest on Additional deductions. **Add a
   Form 1098-VLI statement screen that fills the car-loan row automatically?** (Adds a new statement form; the IRS PDF must be
   downloaded first.)
-- **Q-R26-guam-2210 (late-payment penalty, Guam tax).** **ANSWERED 2026-12-08: yes - treat Guam / CNMI tax (Form 5074, line 13z) like Virgin Islands tax: withholding on Forms 2210 / 2210-F.** For the late-payment penalty, Virgin Islands tax is counted as tax
+- **Q-R26-guam-2210 (late-payment penalty, Guam tax).** **DONE 1d9fb9d3 / - - ANSWERED 2026-12-08: yes - treat Guam / CNMI tax (Form 5074, line 13z) like Virgin Islands tax: withholding on Forms 2210 / 2210-F.** For the late-payment penalty, Virgin Islands tax is counted as tax
   withheld (fixed tonight, the IRS says so). For Guam / Northern Mariana Islands tax (Form 5074) the IRS doesn't say. Counting it
   as withheld spreads it evenly over the year and usually lowers the penalty. **Treat Guam tax like Virgin Islands tax for the
   penalty?** (No screen or form change.)

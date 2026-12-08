@@ -1,3 +1,10 @@
+## 2026-12-08T08:00:46
+Owner answer Q-R26-guam-2210 (be 1d9fb9d3): for the late-payment penalty (Forms 2210 and 2210-F), U.S. tax paid to Guam or the
+Northern Mariana Islands (Form 5074, Schedule 3 line 13z) now counts as tax withheld, the same as Virgin Islands tax (Form 8689).
+Withholding is spread evenly over the four periods, which usually lowers the penalty. Example (farmer, Form 2210-F): required
+payment 9,000 and a 1,000 Form 5074 credit -> line 8 shows 1,000, underpayment 8,000, penalty 138 (was 155). No screen or form
+layout change.
+
 ## 2026-12-08T07:58:39
 Owner answer Q-R26-year (ui 2e68142): the year box at the top of the app now offers only 2026. The app figures returns with 2026
 rules only, so picking 2023-2025 or 2027 would have figured an old year with the wrong rules. Data saved for other years stays in

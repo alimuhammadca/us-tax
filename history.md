@@ -1,3 +1,15 @@
+## 2026-12-08T00:10:00
+Review-26 findings, items 3 and 4.
+- R26-payments-2 (be d41913d0): on the underpayment penalty forms (Form 2210 and Form 2210-F) the credit for U.S. tax paid to the
+  U.S. Virgin Islands (Form 8689, Schedule 3 line 13z) now counts as tax withheld, as the Instructions for Form 2210-F (2026), line 8,
+  say - not as a refundable credit. As withholding it counts in full and is spread over the four due dates. Example (Form 2210-F):
+  9,000 required, a 1,000 Form 8689 credit -> line 8 1,000, underpayment 8,000, penalty 138 (was 155). Guam / CNMI payments (Form
+  5074) are unchanged - that is owner question Q-R26-guam-2210. Test: Form2210UsviCreditTest.
+- R26-credits-2 (be e1417b28, ui a081aee): a 2026 Schedule K-1 code I (biofuel producer credit) is no longer allowed as a credit - the
+  2026 Form 3800 has line 4c "Reserved" because the credit expired at the end of 2024. A note says so and points an unused earlier
+  credit to the Form 3800 Part IV line 4c carryforward on the General business credit screen. Example: K-1 code I 1,000 -> general
+  business credit 0 (was 1,000). Test: K1PartIIICreditsTest.
+
 ## 2026-12-07T23:40:00
 Review-26 findings (adversarial review), first two items.
 - R26-income-1 (be 2f87abfc, ui 93f0c88): money put into a Qualified Opportunity Fund during 2026 no longer takes the gain off the

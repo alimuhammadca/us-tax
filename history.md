@@ -1,3 +1,12 @@
+## 2026-12-08T00:40:00
+Review-26 findings, items 5 and 6.
+- R26-deductions-2 (be 9ed0d7da): a self-employed person's SIMPLE IRA (Schedule 1 line 16) now gets the larger $5,250 catch-up at
+  ages 60-63 (Instructions for Form 1040 (2026) p. 28), as wages already did on line 1h. Example: age 61, 200,000 of self-employment
+  earnings, 30,000 put in -> 29,350 deducted (was 27,950); ages 55 and 64 stay 27,950. Test: SeSimpleCatchupTest.
+- R26-statements_ui-1, fix part (ui 2107f0b): signing in now always opens the 2026 return. Before, anyone who had used the app
+  before December 2 was put back on 2025 (the year remembered with the last page) and saw old 2025 data figured with 2026 rules. The
+  year box still lists other years - whether to remove them is owner question Q-R26-year. Test: year-scope.service.spec.ts.
+
 ## 2026-12-08T00:10:00
 Review-26 findings, items 3 and 4.
 - R26-payments-2 (be d41913d0): on the underpayment penalty forms (Form 2210 and Form 2210-F) the credit for U.S. tax paid to the

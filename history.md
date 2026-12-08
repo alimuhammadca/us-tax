@@ -1,3 +1,13 @@
+## 2026-12-08T23:55:00
+Owner answer Q-R26g-dr-7b - the dependent's own return can now pay out the refunded part of the earned income credit (be 0571a672,
+ui be7a5a3; V713).
+- The Dependent screen asks for every dependent: "Is <name> a U.S. citizen, U.S. national or qualified alien?" (help explains who
+  is a qualified alien - a resident alien is not always one). The dependent's own return uses it as Schedule 3-A line 8.
+- Example: a 26-year-old daughter with 5,000 of wages and her 2-year-old son -> earned income credit 1,709; answered Yes, the
+  return computes normally and the whole 1,709 is refunded (before: the return stopped on a question her tab couldn't answer).
+  Answered No -> 1,709 on Form 1040 line 32b (not refunded). Unanswered -> the return waits, and the message points to the
+  Dependent screen.
+
 ## 2026-12-08T23:30:00
 Owner answers Q-R26g-dr-3, dr-4-5, dr-6 and dr-7 - more of a dependent's own return (be 16b12210, 1a8b16b1, b29272bc, 483b4468;
 ui 31ee2c8, 7ac9921, c11ca4b; V712).

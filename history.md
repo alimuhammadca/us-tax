@@ -1,3 +1,16 @@
+## 2026-12-09T01:30:00
+Review 26h upload_2026 (R26h-up-1..5) fixed, plus owner answer Q-R26h-up-1 and a log-privacy fix (be a50c1933, 483002f6, 06e2dd50,
+e12cb518, dc2a2bf9, 7b027a32; no UI change). No Azure call was made.
+- Form 1098-VLI (car loan interest statement): the Upload button now works. It reads boxes 1-7 (interest, year / make / model /
+  VIN, loan dates, principal, refund, the two checkboxes) and the lender and payer-of-record boxes. Example: a lender's statement
+  with 1,234.56 interest fills box 1 with 1,234.56 and ticks box 7 when it is ticked. Tested on a sample built from the official
+  2026 form; re-check with a real lender's statement. Form 499R-2/W-2PR upload is still not supported (no 2026 edition yet).
+- A 2025-or-older Form 1099-S, 1099-K or 1099-MISC no longer lands in the wrong 2026 boxes (the IRS renumbered them): e.g. an old
+  1099-S's buyer's real estate tax (old box 6) is no longer read as the 2026 box 6 checkbox; those boxes are left blank to type.
+- A tipped occupation code read as a number ("000" -> 0) is kept as "000", so the "not qualified tips" rule still applies.
+- New tests pin the 2026 boxes of Forms 1099-NEC, -MISC, -K, -G and W-2 box 12 codes TA / TP / TT; comments fixed.
+- The upload log no longer writes SSNs / TINs in clear text: detail lines are debug-only and keep the last 4 digits.
+
 ## 2026-12-09T00:30:00
 Review 26h business_inputs R26h-bi-1 and R26h-bi-2 fixed (be e6e5f470, d5612d57; ui 371beed, b671287). No owner decision needed.
 - Form 8824 (Like-kind exchanges), line 8: the 2026 form has separate boxes for the related party's street, apartment, city, state

@@ -564,6 +564,18 @@ Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/
     liability (the amount shown on Schedule 3-A, line 5)"; lines 1-5 are not described. `Schedule3AFederalPublicBenefit.apply` uses
     line 24a (includes SE tax, Additional Medicare Tax, NIIT). Matters only when line 7 or line 8 is No. When the form is out, read line 5
     and change `line5` if needed.
+115. **DONE d003afc7 / no UI change - Form 4952 line 4a filled from the statements kept the Series EE / I bond interest excluded on Form
+    8815** (found by the 2026-12-07 batch). A blank line 4a is Forms 1099-INT box 1 + box 3 (Form4952StatementIncome), so the interest
+    excluded on Form 8815 stayed in the investment income. Form 4952 (2026) line 4a is "Gross income from property held for investment"
+    (excluded interest is not gross income, IRC 135(a)); Instructions for Form 8815 (2026 draft) p. 2, line 9 worksheet note 6: only a
+    "dummy" Form 4952 includes the total EE / I bond interest - "After you figure this interest exclusion, use a separate Form 4952 to
+    figure your actual deduction for investment interest expenses". Fixed: the Form 8815 line 14 exclusion comes off a statement-filled
+    line 4a (`Form4952StatementIncome.withoutExcludedBondInterest`); a typed 4a is kept.
+116. **DONE 053b99e9 / no UI change - Form 7206 line 12 missing on the more-than-2% S corporation path** (found by the 2026-12-07
+    batch; 27b78517 filled the S corporation copy without it). Form 7206 (2026) line 12 "Enter any amount from Form 2555, line 45,
+    attributable to the amount entered on line 4 or 11 above"; line 13 "Subtract line 12 from line 10 or 11, whichever applies". Fixed:
+    line 12 = Form 2555 line 45 x (the S corporation wages, at most the line 19 foreign wages) / line 27, at most line 11
+    (`Form7206Line12.sCorpLine13`); Schedule 1 line 17 is limited by line 13 and the preview fills lines 12 / 13.
 
 ---
 

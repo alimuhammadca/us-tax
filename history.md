@@ -1,3 +1,12 @@
+## 2026-12-08T07:00:00
+Two bugs found by the last batch, fixed by the 2026 IRS texts (new outstanding 1F items 115 / 116). (a) Form 4952: when line 4a is
+filled from the statements (Forms 1099-INT box 1 + box 3), the Series EE / I bond interest excluded on Form 8815 now comes off it - it
+is not income, and the 2026 Form 8815 instructions (p. 2) keep it only on a "dummy" Form 4952. Example: 3,000 of interest with 1,500
+excluded -> line 4a 1,500. Backend d003afc7. (b) Form 7206 for a more-than-2% S corporation shareholder who also has a Form 2555
+exclusion: line 12 (the part of Form 2555 line 45 for the S corporation wages) is now subtracted, so line 13 and the Schedule 1 line 17
+limit are lower. Example: wages 20,000, Form 2555 line 45 40,000 of 80,000 foreign earned income -> line 12 10,000, deduction at most
+10,000. Backend 053b99e9. No screen or form layout change.
+
 ## 2026-12-08T06:50:00
 Owner answer Q-D26-2210-6 (outstanding 1F 113): the Line 16 tax screen asks "Date of the farmland sale" next to the Form 1062 (section
 1062) election. With the annualized income method on Form 2210, 75% of the Form 1062 tax now comes off the tax of every Schedule AI

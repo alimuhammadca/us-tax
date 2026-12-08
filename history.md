@@ -1,3 +1,13 @@
+## 2026-12-08T01:10:00
+Review-26 findings, items 7 and 8.
+- R26-statements_ui-2 (ui 480bb17): the Small employer health insurance premiums credit screen (Form 8941 line C) now asks "Did a
+  return for 2014 through 2024 claim this credit?", as the 2026 form does ("after 2013 and before 2025"). It asked about 2014-2023, so
+  someone whose two credit years were 2024-2025 answered No and got a third year. The backend already used the 2026 wording. Test:
+  own-business-credit-config.spec.ts.
+- R26-statements_ui-3 (be 1ecc8185, ui 86af053): a statement whose "For calendar year" is not 2026 now gets a note on the return,
+  naming the form and the payer and linking to it (for example a 2025 Form 1099-INT kept from last year). Its amounts still count -
+  the note asks to delete last year's statement or fix a mistyped year. No field or layout change. Test: StatementYearCheckTest.
+
 ## 2026-12-08T00:40:00
 Review-26 findings, items 5 and 6.
 - R26-deductions-2 (be 9ed0d7da): a self-employed person's SIMPLE IRA (Schedule 1 line 16) now gets the larger $5,250 catch-up at

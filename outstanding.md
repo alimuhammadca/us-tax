@@ -789,7 +789,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 #### 2A-3. Questions from the overnight 2026 review (2026-12-07 night) - details in `lines_2026/_findings/review26_*.md`
 
-- **Q-R26-year (year box at the top).** **ANSWERED 2026-12-08: yes - the year box shows only 2026 (top bar only; old data stays saved).** The year box at the top of the app still offers 2023, 2024, 2025 and 2027, and on sign-in it
+- **Q-R26-year (year box at the top).** **DONE - / 2e68142 - ANSWERED 2026-12-08: yes - the year box shows only 2026 (top bar only; old data stays saved).** The year box at the top of the app still offers 2023, 2024, 2025 and 2027, and on sign-in it
   reopens the last year the person used - for anyone who used the app before December 2, that is 2025, and their 2025 data is then
   figured with 2026 rules. (Fixed tonight without asking: the app now only reopens 2026.) **Should the year box show only 2026?**
   (Changes the top bar only; old years' data stays in the database.)

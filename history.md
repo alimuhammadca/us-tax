@@ -1,3 +1,8 @@
+## 2026-12-08T07:58:39
+Owner answer Q-R26-year (ui 2e68142): the year box at the top of the app now offers only 2026. The app figures returns with 2026
+rules only, so picking 2023-2025 or 2027 would have figured an old year with the wrong rules. Data saved for other years stays in
+the database untouched.
+
 ## 2026-12-08T02:55:00
 Review-26 round 5, batch K - fixes from the bug review of the changes not yet deployed (review26e).
 - Qualified Opportunity Fund (be 7f790588, R26e-be-1): a 2026 gain put into a fund in 2026 is still added back on Form 8949 (code Y

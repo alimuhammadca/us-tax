@@ -1,3 +1,10 @@
+## 2026-12-08T08:30:24
+Owner answer Q-R26b-se-1 (be 5d955713 / ui 934a19e): the Business interest screen has a new box, "Capitalizable business interest
+(Form 8990 line 2)", for interest a business adds to the cost of property it builds or produces. From 2026 that interest also uses
+up the yearly business-interest limit. Example: 100,000 of ordinary interest + 50,000 capitalized, limit 90,000 -> only 40,000 is
+deductible (Form 8990 line 34), not 90,000; 60,000 carries to next year. On a joint return both people's boxes are added. Saved in
+a new database column (V701).
+
 ## 2026-12-08T08:25:56
 Owner answer Q-R26c-io-1 (be 51d4d49c): the foreign tax credit form (Form 1116) now counts gifts to charity as "other deductions" spread
 between foreign and U.S. income (line 3b) - the new 2026 charity deduction for people who don't itemize (Form 1040 line 12f) or

@@ -847,7 +847,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   royalty income screen, or (B) keep the one box and let the app split it into the five boxes when it has the usual shape?**
   Recommended: (A) - typed boxes are always right; (B) can guess wrong on unusual addresses. Either way only the Schedule E
   display changes, not the tax. ((A) changes the Rental & royalty income input screen; (B) changes nothing on screen.)
-- **Q-R26b-se-1 (capitalized business interest, Form 8990 line 2).** **ANSWERED 2026-12-08: yes - add 'Capitalizable business interest (Form 8990 line 2)' to the Business interest screen.** The 2026 business-interest form (Form 8990) has a new line 2
+- **Q-R26b-se-1 (capitalized business interest, Form 8990 line 2).** **DONE 5d955713 / 934a19e - ANSWERED 2026-12-08: yes - add 'Capitalizable business interest (Form 8990 line 2)' to the Business interest screen.** The 2026 business-interest form (Form 8990) has a new line 2
   for interest a business adds to the cost of something it builds or produces instead of deducting it. From 2026 that interest also
   uses up the yearly business-interest limit. It only matters for a very large business (average sales over $32 million a year, or a
   tax shelter) that capitalizes interest. Example: $100,000 of ordinary interest + $50,000 capitalized, limit $90,000 -> only $40,000

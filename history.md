@@ -1,3 +1,18 @@
+## 2026-12-07T23:40:00
+Review-26 findings (adversarial review), first two items.
+- R26-income-1 (be 2f87abfc, ui 93f0c88): money put into a Qualified Opportunity Fund during 2026 no longer takes the gain off the
+  2026 return. The Instructions for Form 8824 (2026) say the deferral for fund investments made before 2027 ends December 31, 2026,
+  so every Form 8949 code Z row now gets a matching code Y row (the fund's EIN, the date invested, 12/31/2026, the same amount) and
+  the gain is taxed this year. Example: land sold for a 100,000 gain, 30,000 put into a fund - Form 8949 shows O +30,000, Z (30,000),
+  Y +30,000 and line 7a is 100,000 (was 70,000). A Business property sale with a fund amount makes the rows even before the fund's EIN
+  is entered (a note asks for it); the like-kind exchange note no longer suggests a code Z row. If the fund interest was worth less
+  than the amount deferred at year end, the filer types the smaller code Y row. Tests: QofEndOfDeferralTest (new) and the Form 4797 /
+  8824 QOF tests.
+- R26-payments-1 / R26-credits-1 (be 443648f5, ui dfda76c): "1062NL" is no longer offered on Other payments, Schedule 3 line 13z - for
+  2026 the Form 1062 farmland liability has its own line 13e, which the app already figures. A saved "1062NL" item is left off with a
+  note (example: "1062NL" 6,000 + "960(c)" 500 -> line 13z 500, was 6,500). yamls/31-other-payments-taxpayer.yaml options updated.
+  Test: OtherPaymentsInputsTest.
+
 ## 2026-12-07T22:30:00
 Owner answers batch (2A-2) and an e2e regression.
 - e2e regression fixed (be 6bdc1289): line1e "Form 2441 shows deemed income and Part II/III credit lines" never computed. Cause: since

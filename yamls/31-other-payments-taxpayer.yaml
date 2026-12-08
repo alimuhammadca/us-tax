@@ -72,7 +72,7 @@ sections:
     fields:
       - name: description
         type: select
-        options: ["960(c)", "Form 8689", "1062NL"]
+        options: ["960(c)", "Form 8689"]
         label: Write-in (an older typed description is kept)
       - name: amount
         type: decimal

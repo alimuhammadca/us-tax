@@ -1,3 +1,17 @@
+## 2026-12-08T02:30:00
+Review-26 batch wrap-up.
+- e2e sweep for the Schedule 3-A citizen question (since be 3e83c36b an unanswered "U.S. citizen, U.S. national or qualified
+  alien?" blocks a return whose refundable credits are partly refunded): 37 candidate specs run (they save the Identification /
+  "you" form without the answer, or have low earned income or refundable credits). One was blocked: low-medium-g2 "D-8839-4 bridge"
+  (a 5,120 refunded adoption credit) - now answers Yes (be 794a9b30). Note: saving the "you" form writes the same identification row,
+  so it clears the answer if left out. batch-135 "#135 prepaid farm supplies" also fails, but on FORM_2210_PRIOR_YEAR_TAX_UNANSWERED
+  (a 2024 Form 2210-F penalty), not Schedule 3-A - left for a separate look.
+- e2e specs updated to the new rules: the QOF specs expect the code Y row (be 8482f731); start-page now expects sign-in to open 2026
+  (be 8559478b).
+- New owner question Q-R26-qof-value (outstanding 2A-3): an optional "value of the fund share on December 31, 2026" box so a fund
+  worth less than the gain put in is taxed on the smaller amount.
+- Full backend unit suite: 5,079 tests, 0 failures, 0 errors (650 fresh reports).
+
 ## 2026-12-08T01:10:00
 Review-26 findings, items 7 and 8.
 - R26-statements_ui-2 (ui 480bb17): the Small employer health insurance premiums credit screen (Form 8941 line C) now asks "Did a

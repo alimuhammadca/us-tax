@@ -810,6 +810,13 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   if the person types the row themselves. **Add a small list to the Capital gain/loss screen (fund's ID number, date invested, the
   gain still delayed, short or long term) so the app adds the 2026 income itself, less the 10% reduction after 5 years?** Example:
   $30,000 put in a fund in June 2021 means about $27,000 taxed in 2026. (Input screen; Form 8949 gets rows, layout unchanged.)
+- **Q-R26-qof-value (opportunity fund worth less at the end of 2026).** Since tonight's fix (R26-income-1, be 2f87abfc), a gain put
+  into an opportunity fund during 2026 is taxed on the 2026 return anyway (the delay ends December 31, 2026), and the app adds that
+  income for each deferral itself. The law taxes less when the fund share is worth less than the gain put in on December 31, 2026
+  (only the value, not the whole gain). Example: $40,000 of gain put in, the share worth $30,000 at year end - $30,000 is taxed, not
+  $40,000. Today the person has to type that smaller row on Capital gain/loss. **Add an optional box "value of the fund share on
+  December 31, 2026" next to the fund investment (Capital gain/loss and Business property sales) so the app uses the smaller
+  amount?** (Input screens only; Form 8949 layout unchanged.)
 - **Q-R26-medical-miles (medical driving rate).** Driving to the doctor is deductible at a rate per mile. The app uses 21 cents
   (2025). The 2026 IRS papers point to 20.5 cents before July 1 and 23.5 cents after June 30 (the same as moving). **Split the
   medical-miles box into January-June and July-December miles** (Standard or itemized deductions screen and the Form 5329 medical

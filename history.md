@@ -1,3 +1,29 @@
+## 2026-12-08T10:30:00
+Review-26 round 3, batch I - the findings that needed no owner decision. One small tax change (Form 8606 line 6); the rest moves a
+Form 1116 amount to its right line, shows a hidden screen step, corrects screen thresholds and fixes texts.
+- Form 8606 line 6 (be b945668d / ui 1aa2de1, R26c-ret-3): repayments made in 2026 of 2026 birth or adoption, emergency, domestic
+  abuse or terminal illness IRA withdrawals (the repayment table on IRA income) now come off the December 31 IRA value, as the 2026
+  Form 8606 instructions say. Example: after-tax basis $10,000, year-end value $95,000, $20,000 withdrawn incl. a $5,000 birth
+  withdrawal paid back in 2026 -> line 6 $90,000 (was $95,000), tax-free part $1,818 (was $1,739). The separate repayment box is now
+  for qualified disaster repayments only (its help named "reservist", which isn't in the 2026 list).
+- Pension / annuity screens (ui b49021a, R26c-cy-1): the required-minimum-distribution step now shows for anyone born in 1953 or
+  earlier (turning 73 in 2026); it used the 2025 cut (1952).
+- Qualified business income screen (ui 30044de, R26c-cy-3): states the Form 8995 threshold the tax math uses - $201,775 married
+  filing separately, $201,750 for a qualifying surviving spouse (it showed $403,500), $403,500 joint.
+- Form 1116 (be 701cb3d4, R26c-io-2): student loan interest moves from line 3a to line 4b next to the car loan interest, as the 2026
+  Form 1116 instructions say. Same share is taken off foreign income, so the credit doesn't change (example: $2,500 of interest,
+  credit $861 before and after).
+- Texts (ui dfbaa3b, be 8343f5aa): NCTI and "Form 8992 line 3" instead of GILTI / "Part II, line 5" (R26c-io-3); "90% of gambling
+  losses, up to winnings" (R26c-io-4); the earned income credit no-child age test names the 2026 birth dates (R26c-cy-2); minimum tax
+  credit screen asks for 2025 Form 6251 lines 1b and 2e (R26c-cy-4); farm income averaging points at the 2025 Form 1040 line 7a
+  (R26c-cy-5); the dependent's prior-year AGI note says line 11a (R26c-cy-6); lump-sum screen says Form 1099-R box 8a / 8b
+  (R26c-ret-4); QCD and HSA messages take the year and dollar caps from the reference data (R26c-ret-5); HSA help says direct primary
+  care fees count from 2026 (R26c-ret-6).
+- Prior-year helpers (be 4a9470c6, R26c-cy-7): five places that named "last year" use the year being figured minus one instead of
+  a fixed 2025 - no change on a 2026 return. The 2025-only prior-year amount tables wait for the owner's answer to Q-R26-year.
+- Owner questions added to outstanding.md 2A-3: Q-R26c-io-1 (charity on Form 1116 line 3b), Q-R26c-ret-1 (first minimum IRA
+  withdrawal put off to April 1), Q-R26c-ret-2 (disaster withdrawals and the 10% penalty).
+
 ## 2026-12-08T07:30:00
 Review-26 round 2, batch H - the findings that needed no owner decision. One tax change (childless earned income credit); the rest
 fills empty boxes on tax-return previews, fixes help texts and comments.

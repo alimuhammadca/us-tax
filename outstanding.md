@@ -854,6 +854,36 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   is deductible, not $90,000 as the app figures today. **Add one amount box "Capitalizable business interest (Form 8990 line 2)" to
   the Business interest input screen?** Recommended: yes (the app already figures lines 32-35 from it; only the input is missing).
   (Input screen: Business interest gets one box; the Form 8990 tax-return form already has the line.)
+- **Q-R26c-io-1 (gifts to charity on the foreign tax credit form, Form 1116 line 3b).** [review26c_international_other.md] Who:
+  people who claim the foreign tax credit on Form 1116 and also give to charity - either the new 2026 charity deduction for people
+  who don't itemize ($1,000, or $2,000 on a joint return, Form 1040 line 12f) or gifts listed on Schedule A. Form 1116 asks to spread
+  "other deductions that don't relate to any income" between foreign and U.S. income (line 3b); today the app leaves charity out, so
+  the foreign income looks a little bigger and the credit can be a little too high. Example: $20,000 of foreign dividends out of
+  $100,000 total income and a $1,000 gift -> $200 of the gift should come off the foreign income, which lowers the credit by about
+  $44. The 2026 Form 1116 instructions don't name either charity amount (they say "any other deductions that don't definitely relate
+  to any specific type of income"), and IRS Publication 514 for 2026 is not in our docs folder yet. **Count gifts to charity (Schedule
+  A and the new line 12f) as line 3b deductions on Form 1116?** Recommended: yes - a gift to charity relates to no income, which is
+  exactly what line 3b describes. (Only the Form 1116 tax-return form's numbers change; no input screen or statement changes.)
+- **Q-R26c-ret-1 (first minimum IRA withdrawal put off to April 1).** [review26c_retirement.md] Who: people who turned 73 in 2025
+  (born in 1952) and took their first required minimum withdrawal for 2025 in January-March 2026, as the law allows. They must still
+  take the 2026 withdrawal by December 31, 2026 - two withdrawals in one year. Today the app knows only the 2026 one and counts the
+  early-2026 payment toward it, so a missed withdrawal goes unnoticed and its 25% penalty (Form 5329 Part IX) is never shown.
+  Example: IRA worth $200,000 at the end of 2025; $7,170 taken in March 2026 for 2025 and nothing else; the 2026 minimum is $7,843.
+  The app says "nothing short"; the IRS says about $7,000 is short and about $1,750 is owed. **Add to the IRA income screen (and the
+  Pension withdrawals screen for employer plans), shown only to a person who turned 73 last year: "Did you put off last year's first
+  minimum withdrawal into this year? How much was it?"** Recommended: yes. (Input screens: IRA income and Pension / annuity income
+  each get one yes/no and one amount; the Form 5329 tax-return form's Part IX numbers change, its layout does not; no statement
+  changes.)
+- **Q-R26c-ret-2 (disaster withdrawals and the 10% early-withdrawal penalty).** [review26c_retirement.md] Who: people under 59 1/2
+  who took money from an IRA or a 401(k)-type plan after a federally declared disaster (a "qualified disaster recovery distribution",
+  up to $22,000 per disaster). The law says no 10% penalty on it, but the payer still prints code 1 ("early, no known exception") on
+  Form 1099-R, so the app charges the penalty. Today the only "disaster" box is on the IRA income screen and is shown only to people
+  who have after-tax money in an IRA; the Pension screen has none. Example: $20,000 taken from an IRA after a declared hurricane ->
+  the app adds a $2,000 penalty (Schedule 2 line 5) that is not owed. **Show "Part of your IRA withdrawals that is a qualified
+  disaster distribution" to everyone with an early IRA withdrawal, and add the same box to the Pension withdrawals screen, so the
+  penalty is left off that part?** The income itself stays taxed in full this year, as today (spreading it over 3 years on Form
+  8915-F stays something the filer does on their own). Recommended: yes. (Input screens: IRA income - an existing box moves out of
+  the after-tax block; Pension / annuity income - one new amount box. The Form 5329 tax-return form's numbers change, not its layout.)
 
 ### 2B. Other parked items
 

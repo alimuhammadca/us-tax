@@ -1,3 +1,9 @@
+## 2026-12-08T08:20:57
+Owner answer Q-R26e-ui-5 (ui 73d2d63): on the Form 8611 screen (Recapture of Low-Income Housing Credit), pressing Save again while
+a save is still going now saves the second change right after the first, as on every other input screen. Example: type 1,200 on
+line 13, press Save, change it to 1,500 and press Save again within a second - the return now keeps 1,500 (it kept 1,200). The
+screen looks the same.
+
 ## 2026-12-08T08:04:21
 Owner answer Q-R26-8844 (be e637deb1 / ui 8c8c6fb): the empowerment zone employment credit (Form 8844) is no longer given on wages
 paid in 2026. The IRS instructions say the zones ran only through December 31, 2025, and nothing in the 2026 IRS papers extends

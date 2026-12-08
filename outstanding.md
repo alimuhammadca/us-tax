@@ -895,7 +895,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Form 1098" box (one amount, help: VA / RHS fees are not spread), and take it off box 5 before Schedule A line 8d?** Recommended:
   yes. (Input screen: Standard or itemized deductions gets one amount box; the Form 1098 statement screen does not change; the
   Schedule A tax-return form's line 8d number changes, not its layout.)
-- **Q-R26e-ui-5 (second Save click on the Form 8611 screen).** **ANSWERED 2026-12-08: (a) yes - add the queued-save code to the Form 8611 screen (code only, no layout change). Owner permits this one Form 8611 edit.** [review26e_ui_diffs.md] Who: people who recapture a low-income
+- **Q-R26e-ui-5 (second Save click on the Form 8611 screen).** **DONE - / 73d2d63 - ANSWERED 2026-12-08: (a) yes - add the queued-save code to the Form 8611 screen (code only, no layout change). Owner permits this one Form 8611 edit.** [review26e_ui_diffs.md] Who: people who recapture a low-income
   housing credit (Form 8611, Recapture of Low-Income Housing Credit). The Save button at the bottom of every input screen now stays
   clickable while a save is still going, and a second click is saved right after the first. You asked us not to change the Form 8611
   screen, so it was left out - on that one screen a second click during a save is now silently ignored (before, the button was

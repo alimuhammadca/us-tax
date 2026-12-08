@@ -810,12 +810,12 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   instructions say this program ran only through December 31, 2025, and nothing in the 2026 IRS papers extends it. The app still
   gives the credit on 2026 wages (example: $20,000 of wages gives a $3,000 credit). **Stop the credit for 2026 wages (keep
   carryforwards and partnership amounts), or keep it until the IRS publishes a 2026 Form 8844?** (No layout change.)
-- **Q-R26-qof-old (opportunity fund gains from 2018-2025).** **ANSWERED 2026-12-08: yes - add the list to Capital gain/loss (fund EIN, date invested, gain still deferred, short/long term); app adds the 2026 code Y inclusion less the 10% basis step-up after 5 years.** People who put a capital gain into an opportunity fund in 2018-2025
+- **Q-R26-qof-old (opportunity fund gains from 2018-2025).** **DONE 3e522557 / 9800e8e - ANSWERED 2026-12-08: yes - add the list to Capital gain/loss (fund EIN, date invested, gain still deferred, short/long term); app adds the 2026 code Y inclusion less the 10% basis step-up after 5 years.** People who put a capital gain into an opportunity fund in 2018-2025
   delayed the tax; that delay ends December 31, 2026, so the gain is taxed on the 2026 return. The app never asks, so it is taxed only
   if the person types the row themselves. **Add a small list to the Capital gain/loss screen (fund's ID number, date invested, the
   gain still delayed, short or long term) so the app adds the 2026 income itself, less the 10% reduction after 5 years?** Example:
   $30,000 put in a fund in June 2021 means about $27,000 taxed in 2026. (Input screen; Form 8949 gets rows, layout unchanged.)
-- **Q-R26-qof-value (opportunity fund worth less at the end of 2026).** **ANSWERED 2026-12-08: yes - add the optional 'value of the fund share on December 31, 2026' box (Capital gain/loss and Business property sales); app uses the smaller amount.** Since tonight's fix (R26-income-1, be 2f87abfc), a gain put
+- **Q-R26-qof-value (opportunity fund worth less at the end of 2026).** **DONE 3e522557 / 9800e8e - ANSWERED 2026-12-08: yes - add the optional 'value of the fund share on December 31, 2026' box (Capital gain/loss and Business property sales); app uses the smaller amount.** Since tonight's fix (R26-income-1, be 2f87abfc), a gain put
   into an opportunity fund during 2026 is taxed on the 2026 return anyway (the delay ends December 31, 2026), and the app adds that
   income for each deferral itself. The law taxes less when the fund share is worth less than the gain put in on December 31, 2026
   (only the value, not the whole gain). Example: $40,000 of gain put in, the share worth $30,000 at year end - $30,000 is taxed, not

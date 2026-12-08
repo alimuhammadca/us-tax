@@ -1,3 +1,14 @@
+## 2026-12-08T09:08:22
+Owner answers Q-R26-qof-old and Q-R26-qof-value (be 3e522557 / ui 9800e8e): opportunity fund gains. (1) Capital gain/loss has a
+new list under the Qualified Opportunity Fund question, "Gain put into an opportunity fund in 2018-2025, still deferred" (fund's
+EIN, date invested, gain still deferred, short or long term). The law ends that deferral on December 31, 2026, so the app adds the
+2026 income itself as a Form 8949 row with code Y, less 10% of the gain after 5 years in the fund (15% after 7 years, invested by
+2019). Example: $30,000 put in in June 2021 -> $27,000 taxed. A fund sold this year and already typed as a code Y sale is not
+counted twice. (2) An optional "value of the fund share on December 31, 2026" box sits next to each fund investment (on that
+list, on a Capital gain/loss sale row with code Z, and on Business property sales); only the smaller amount is taxed. Example:
+$40,000 of gain put in during 2026, share worth $30,000 -> $30,000 taxed. Form 8949's layout is unchanged. New database columns
+(V704, V705).
+
 ## 2026-12-08T09:00:44
 Owner answer Q-R26-1098vli (be 6f9de71a / ui 80d73a6): a new statement, Form 1098-VLI (Vehicle Loan Interest Statement), which
 lenders send from 2026 for the new car loan interest deduction. Its screen looks like the official December 2026 form and it is

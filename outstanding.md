@@ -840,7 +840,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Dependent screen for such a child, or (b) a Form 4547 tax-return form filled from the dependent's name, SSN and date of birth?**
   Recommended: (a) now; (b) once the IRS Form 4547 and its instructions are in our docs folder (they are not yet). (Input screen:
   Dependent, a note only; option (b) adds a new tax-return form.)
-- **Q-R26b-pk-1 (rental property address on Schedule E).** **ANSWERED 2026-12-08: (A) - add Apt., City, State and ZIP boxes to each rental property on Rental & royalty income; fill Schedule E line 1a's five boxes.** The 2026 Schedule E asks for each rental property's address in five
+- **Q-R26b-pk-1 (rental property address on Schedule E).** **DONE 34c58cdd / 18d726c - ANSWERED 2026-12-08: (A) - add Apt., City, State and ZIP boxes to each rental property on Rental & royalty income; fill Schedule E line 1a's five boxes.** The 2026 Schedule E asks for each rental property's address in five
   separate boxes (number and street, apartment, city, state, ZIP), not one line. The Rental & royalty income screen has one "Address"
   box, and the app prints all of it in the street box, leaving city / state / ZIP empty. Example: "12 Oak St, Austin, TX 78701"
   lands under "Number and street". **Should we (A) add Apt., City, State and ZIP boxes to each rental property on the Rental &

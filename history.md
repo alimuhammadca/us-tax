@@ -1,3 +1,9 @@
+## 2026-12-08T09:12:26
+Owner answer Q-R26b-pk-1 (be 34c58cdd / ui 18d726c): each rental property on Rental & royalty income now has Apt. no., City or
+town, State and ZIP code boxes; the old Address box is the number and street. The 2026 Schedule E line 1a has those five boxes, and
+the Schedule E form now fills them (before, the whole address landed under "Number and street"). Example: 12 Oak St / 2B / Austin
+/ TX / 78701 each in its own box. A royalty has no address, so those boxes stay blank. No tax change. New database columns (V706).
+
 ## 2026-12-08T09:08:22
 Owner answers Q-R26-qof-old and Q-R26-qof-value (be 3e522557 / ui 9800e8e): opportunity fund gains. (1) Capital gain/loss has a
 new list under the Qualified Opportunity Fund question, "Gain put into an opportunity fund in 2018-2025, still deferred" (fund's

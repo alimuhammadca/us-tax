@@ -125,7 +125,7 @@ the remaining items keep their numbers.
       code (Foreign tax credit screen, Form1116Ptep, FORM_1116_PTEP_GROUP_CODE_MISSING).
     - WAITING (2026 i4797 not published - the repo's i4797 is the 2025 edition): Form 4797 line 27 change-in-use of qualified
       production property checkbox and its recapture.
-    - DONE 82760c04 / ff116e7 (owner Q-58-8582, V692; K-1 partnerships: new question Q-58-8582-k1): Form 8582 - the 2026 choice to treat the deductible part of SE tax attributable to a passive activity as a
+    - DONE 82760c04 / ff116e7 (owner Q-58-8582, V692; K-1 partnerships: Q-58-8582-k1 DONE fea27ea7 / 5d112b9, V695): Form 8582 - the 2026 choice to treat the deductible part of SE tax attributable to a passive activity as a
       passive deduction (i8582 2026; an election: yes/no + the amount per activity; moves part of Schedule 1 line 15 into the passive
       pool). The MAGI rule (line 6, no SE add-back) is already in place.
     - WAITING: Form 4562-B (not in docs/IRS-Forms/2026). Section 448(c) $32 million (RE-CHECK).
@@ -730,7 +730,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   activity as a passive deduction? **DONE 82760c04 / ff116e7 - ANSWERED 2026-12-07: YES - one yes/no per passive activity on its input screen; the app works out
   the amount (i8582 2026); Form 8582 layout unchanged.** (Business income and Farm income rows; the passive partnership K-1 case is
   new question Q-58-8582-k1 below.)
-- **Q-58-8582-k1 (Form 8582, found doing Q-58-8582).** **ANSWERED 2026-12-07: YES - add the same yes/no for each passive partnership with K-1 (Form 1065) box 14 code A earnings, on the Suspended passive losses screen (not the K-1 statement).** The new choice "treat the deduction for half of the self-employment tax as a
+- **Q-58-8582-k1 (Form 8582, found doing Q-58-8582).** **DONE fea27ea7 / 5d112b9 - ANSWERED 2026-12-07: YES - add the same yes/no for each passive partnership with K-1 (Form 1065) box 14 code A earnings, on the Suspended passive losses screen (not the K-1 statement).** The new choice "treat the deduction for half of the self-employment tax as a
   passive deduction" is now asked for a business (Schedule C) or farm (Schedule F) you did not materially participate in. It can also
   apply to a partnership you are a general partner in but don't materially participate in: its Schedule K-1 (Form 1065) box 14 code A
   self-employment earnings are passive. Who it affects: a non-active general partner with passive losses from other activities.

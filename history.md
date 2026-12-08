@@ -1,3 +1,13 @@
+## 2026-12-08T09:00:00
+Owner answer Q-58-8582-k1 (Form 8582): the 2026 choice to treat the deduction for half of the self-employment tax as a passive
+deduction now also covers a partnership you don't materially participate in. Suspended passive losses asks, for each passive
+partnership whose Schedule K-1 (Form 1065) shows box 14 code A earnings, "treat the deduction for half of the self-employment tax from
+this partnership as a passive deduction?" (Instructions for Form 8582 (2026) p. 1 and p. 8). The partnership's share of Schedule 1
+line 15 is figured for you (its self-employment earnings less guaranteed payments, as a share of all your earnings, at most its passive
+income). With Yes, line 15 is unchanged but that partnership's passive income on Form 8582 is lower by it, so less is left for your
+other passive losses. Example: box 1 and box 14 code A 40,000 (line 15 2,826) and another partnership's loss of 50,000: 37,174 of
+the loss is allowed instead of 40,000; 12,826 carries forward instead of 10,000. No form layout change. Backend fea27ea7 (V695), UI 5d112b9.
+
 ## 2026-12-08T07:30:00
 Fix: Other tax items (Line 16 tax screen) - an entry typed while an earlier save was still on its way was not saved. Pressing Enter in
 an amount box saves the screen; a second Enter during that save was silently dropped, so e.g. the Schedule 2 line 13a

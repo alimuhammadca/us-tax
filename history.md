@@ -1,3 +1,12 @@
+## 2026-12-08T06:10:00
+Owner answer Q-D26-k1-3 (deferred item 1F 100): money an S corporation pays out over the shareholder's stock basis is now a capital
+gain, as the 2026 Shareholder's Instructions for Schedule K-1 (Form 1120-S) say (p. 15, box 16 code D: the excess "is treated as
+capital gain ... reported on Form 8949 and Schedule D"). The Suspended passive losses screen has a new "Your stock basis in an S
+corporation" part: pick the S corporation from your Schedules K-1 (Form 1120-S), enter the stock basis before this year's payouts
+(Form 7203 line 6) and answer "Did you own this share for one year or less?". The same question is on each partnership basis row. Example:
+basis 10,000, 25,000 paid out -> a 15,000 gain on Form 8949, Part II (long-term), or Part I if owned one year or less. The partnership
+message no longer says the gain is always long-term. Backend b57e2a2d (V691), UI 507a4ad.
+
 ## 2026-12-08T05:15:00
 Outstanding 1A items 55 and 57 (first bullet) checked against the 2026 texts, no code change. Item 55 (line 12f and a K-1 box 13 code
 A cash contribution): the 2026 Form 1040 instructions (p. 37, line 12f, "your contributions") give no route for a partnership's or S

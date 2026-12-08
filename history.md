@@ -1,3 +1,12 @@
+## 2026-12-08T14:30:00-05:00
+Deployed latest code to production (Azure, manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48122284136 on cb3f7fe8 - revision ca-ustax-be--0000725 serving 100%
+  traffic, image ustax-be:cb3f7fe; /q/health/ready UP (V710 applied).
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48122288781 on d9154c8 - live at https://www.taxbeans.com
+  (bundle main-CZPNDN4I.js).
+- Includes the Form 1062 / Schedule A (Form 1062) previews and inputs, and the Schedule 3-A preview (IRS draft) with the line 5 fix.
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped).
+
 ## 2026-12-08T14:00:00
 Schedule A (Form 1062) questions on Other tax items (owner answer Q-1062-sa-1; be cb3f7fe8, ui d9154c8, V710). Farmers who use the
 section 1062 election (tax on a farmland sale to a farmer paid in 4 yearly installments) are now asked, in the "Farmland sold to a

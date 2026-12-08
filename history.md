@@ -1,3 +1,22 @@
+## 2026-12-08T12:30:00
+Review-26 round 4, batch J - Form W-2 family, Form W-2G and Form 1099 findings that needed no owner decision.
+- Railroad Form W-2 box 14a (be 57ea62ad, V699, R26d-w2-1): since 2026 box 14a is one box, a railroad employer's items (RRTA
+  compensation, Tier 1, Tier 2, Medicare, Additional Medicare) arrive in one text, which was cut off at 64 characters and the W-2
+  failed to save. The box now holds any length (W-2 and Guam / Virgin Islands / American Samoa W-2s), and each item is read from the
+  one text. Example: "RRTA COMP 52,000.00 TIER 1 3,224.00 TIER 2 2,548.00 MEDICARE 754.00 ADDL MEDICARE 120.00" now saves and
+  gives tier 1 tax $3,224 (excess RRTA credit), Medicare $754 (Schedule 8812) and Additional Medicare $120 (Form 8959 line 23).
+- Form W-2 with box a (employee SSN) left blank (be 61889a46 / ui 80f54da, R26d-w2-2): on a return that is not joint the W-2 is the
+  filer's, so its box 12 code TT overtime, code TP tips and code TA Trump account amount count (they were dropped). Example: single,
+  code TT $4,000, TP $3,000, TA $3,100 -> Schedule 1-A overtime $4,000, tips $3,000, Form 1040 line 1h $600. On a joint return the app
+  can't tell whose W-2 it is: none counted and a note (W2_BOX12_CODE_WITHOUT_SSN) asks to fill in box a.
+- Form W-2G year (be fc76a8ab / ui cd9d04f, R26d-w2-3): the "For calendar year 20__" box now saves "20" + the two digits typed (as
+  Form 1042-S), and the wrong-year note also reads a 2-digit year, so a 2025 Form W-2G on the 2026 return is noticed.
+- Form W-2 box 14b (be 61889a46 / ui 057e622, R26d-w2-4): two codes typed into one box ("000 102") are read as two codes, so the
+  "000 beside a listed code" rule applies (only the part from the listed job counts).
+- Additional deductions (ui 057e622, R26d-st-2): a Form 1099-NEC marked as tips now says "box 1a" (2026 Form 1099-NEC).
+- Checked, left as is: the 529-plan K-12 limit in the help (R26d-st-3) - no 2026 IRS text in docs yet.
+- Owner question added to outstanding.md 2A-3: Q-R26d-st-1 (mortgage insurance paid ahead at closing in Form 1098 box 5).
+
 ## 2026-12-08T10:30:00
 Review-26 round 3, batch I - the findings that needed no owner decision. One small tax change (Form 8606 line 6); the rest moves a
 Form 1116 amount to its right line, shows a hidden screen step, corrects screen thresholds and fixes texts.

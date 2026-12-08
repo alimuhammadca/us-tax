@@ -884,6 +884,17 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   penalty is left off that part?** The income itself stays taxed in full this year, as today (spreading it over 3 years on Form
   8915-F stays something the filer does on their own). Recommended: yes. (Input screens: IRA income - an existing box moves out of
   the after-tax block; Pension / annuity income - one new amount box. The Form 5329 tax-return form's numbers change, not its layout.)
+- **Q-R26d-st-1 (mortgage insurance paid ahead at closing, Form 1098 box 5).** [review26d_stmt_1099.md] Who: people who itemize and
+  whose lender put a one-time mortgage insurance payment made at closing (common on FHA loans - the upfront premium) into box 5 of
+  Form 1098 together with the monthly premiums. The IRS says box 5 includes prepaid premiums (Instructions for Form 1098 (Rev.
+  December 2026), box 5), and a prepaid premium is deducted over the years it covers, not all at once (same instructions, "Prepaid
+  Mortgage Insurance"; a VA funding fee or Rural Housing Service guarantee fee is the exception - deducted in the year paid). Today
+  the app deducts the whole box 5. Example: box 5 shows $6,750, of which $4,625 is the closing payment covering later years - only
+  $2,125 belongs on the 2026 Schedule A line 8d, but the app puts $6,750 there. **May we add one question, "Part of box 5 paid ahead
+  for later years", on the Standard or itemized deductions input screen next to the existing "Mortgage insurance premiums not on a
+  Form 1098" box (one amount, help: VA / RHS fees are not spread), and take it off box 5 before Schedule A line 8d?** Recommended:
+  yes. (Input screen: Standard or itemized deductions gets one amount box; the Form 1098 statement screen does not change; the
+  Schedule A tax-return form's line 8d number changes, not its layout.)
 
 ### 2B. Other parked items
 

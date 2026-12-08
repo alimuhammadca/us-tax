@@ -903,7 +903,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   screen says "Saved" but the return keeps 1,200 until you save once more. **May we add the same three-line "save again right after"
   code to the Form 8611 screen?** (a) yes - nothing on the screen looks different, the second click is simply saved; (b) leave it as
   it is. Recommended: (a). (Input screen: Form 8611 code only, no layout change; no tax-return form or statement changes.)
-- **Q-1062-add-1 (Form 1062 lines 2 and 10, found building Q-D26-1062-1).** Who: farmers who make the section 1062 election (pay the
+- **Q-1062-add-1 (Form 1062 lines 2 and 10, found building Q-D26-1062-1).** **ANSWERED 2026-12-08: leave lines 2 and 10 blank for now - wait until the IRS says which Schedule 2 taxes count.** Who: farmers who make the section 1062 election (pay the
   tax on a farmland sale to a farmer in 4 yearly parts). Form 1062 line 2 asks for "additions to regular tax ... the taxes from
   Schedule 2", and line 10 asks for the same taxes figured again without the farmland gain. The instructions don't say which
   Schedule 2 taxes; the closest are Schedule 2 lines 1a-1y (for example paying back extra advance premium tax credit, which can grow
@@ -912,7 +912,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   on line 2, refigured without the gain on line 10?** (a) yes; (b) leave lines 2 and 10 blank until the IRS explains them.
   Recommended: (b). (Changes the numbers on the Form 1062 tax-return form, Schedule 3 line 13e and Form 1040 line 24b; no input
   screen or layout change.)
-- **Q-1062-sa-1 (Schedule A (Form 1062) inputs, found building Q-D26-1062-1).** Who: the same farmers. Schedule A (Form 1062) asks
+- **Q-1062-sa-1 (Schedule A (Form 1062) inputs, found building Q-D26-1062-1).** **ANSWERED 2026-12-08: yes - add the Schedule A (Form 1062) inputs (K-1 entity name and EIN, description, sale type, lines 5 and 8, lines 9-12 sale price and basis) to Other tax items next to the farmland election; Schedule A (Form 1062) layout unchanged.** Who: the same farmers. Schedule A (Form 1062) asks
   for things the app has no box for: line A / B (the gain came on a partnership or S corporation Schedule K-1 - which form, the
   entity's EIN and name), line 1 (description of the land), line 2 (exchange / installment sale / sale), line 5 (is it US real
   property), line 8 (is a copy of the covenant attached), lines 9-12 (gross and net sales price, unadjusted and adjusted basis).

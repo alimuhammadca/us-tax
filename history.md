@@ -1,3 +1,28 @@
+## 2026-12-08T02:55:00
+Review-26 round 5, batch K - fixes from the bug review of the changes not yet deployed (review26e).
+- Qualified Opportunity Fund (be 7f790588, R26e-be-1): a 2026 gain put into a fund in 2026 is still added back on Form 8949 (code Y
+  row) when there is already a code Y row for an older investment in the same fund. Example: a 2019 deferral of $30,000 included in
+  2026 plus a 2026 deferral of $50,000 into the same fund -> $80,000 included (was $30,000). Rows now match on fund and investment
+  date (on the amount when there is no date).
+- Schedule 1-A line 16 (be 491ce364, R26e-be-2): overtime from a Form W-2 with box a (employee SSN) blank, on a return that is not
+  joint, now shows the employer's name and EIN, not "Overtime entered on Additional deductions". The amount was already right.
+- Housekeeping (be 55291b01, R26e-be-3): five pieces of logic recently added to the main compute class moved into their helper
+  classes (Form 4797 line 20a, the passive self-employment-tax deduction pass, same-year ISO sales, the Form 2210 worksheet note,
+  the Foreign Earned Income Tax Worksheet line 4). No result changes; the class has a little more room (constant pool 32,023 ->
+  32,015 of 32,767).
+- Employment income (ui 79abb50, R26e-ui-1): a value typed while a save is on its way stays on the screen and is saved right after
+  (it was wiped and the old copy saved again).
+- 12 income screens (ui 01ec053, R26e-ui-2: dividends, interest, IRA, pensions, Social Security, capital gain/loss, other income -
+  taxpayer and spouse copies): a second Enter / Save during the statement check is now held and saved after the first, not sent at
+  the same time (where the older copy could land last).
+- Form 2210 preview (ui 21201df, R26e-ui-3): the grey boxes of Part III stay blank - column (a) lines 12 and 16, column (d) lines 16
+  and 18 (2026 form page 2). Line 13 column (a) is not grey on the 2026 form and keeps its amount.
+- Sign-in year (ui dc77ae0, R26e-ui-4): signing in always opens the 2026 return, even after someone picked 2025 in the year box and
+  signed out in the same browser tab.
+- Like-kind exchanges (ui 9290de1, R26e-ui-6): an Enter / Save made while "Add to Depreciable assets" is saving is saved when that
+  ends (it was dropped).
+- New owner question Q-R26e-ui-5 (outstanding.md 2A-3): may the Form 8611 screen get the same "save again right after" fix.
+
 ## 2026-12-08T12:30:00
 Review-26 round 4, batch J - Form W-2 family, Form W-2G and Form 1099 findings that needed no owner decision.
 - Railroad Form W-2 box 14a (be 57ea62ad, V699, R26d-w2-1): since 2026 box 14a is one box, a railroad employer's items (RRTA

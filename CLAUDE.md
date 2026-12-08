@@ -149,7 +149,7 @@ DELETE /api/user-data/reset             Clear all user data (test use)
 
 **Backend YAML** (`us-tax-be/yaml/`): Output schema YAML files (`1040.yaml`, `schedule-1.yaml`, etc.) — these are output contract definitions, distinct from the shared intake YAMLs in `C:\us-tax\yamls\`.
 
-### Implemented Form 1040 Lines (2025)
+### Implemented Form 1040 Lines (2026)
 
 - **1a–1z** — Wages (W-2, household, tips, Medicaid waiver, dependent care, adoption, Form 8919, other earned, combat pay)
 - **2a/2b** — Interest (Schedule B if >$1,500; box 9 → Form 6251 AMT)
@@ -163,9 +163,10 @@ DELETE /api/user-data/reset             Clear all user data (test use)
 - **10** — Adjustments (Schedule 1 Part II lines 11–26, including the SE lines 15–17)
 - **11a/11b** — AGI: `line9 - line10`
 - **12a–12e** — Standard deduction (Schedule A for itemized; dependent worksheet; age/blind chart)
-- **13a** — QBI deduction (Form 8995 below threshold; Form 8995-A above; K-1 199A supported)
-- **13b** — Additional deductions (Schedule 1-A: tips, overtime, car loan interest, enhanced senior)
-- **14–15** — `line14 = line12e + line13a + line13b`; `line15 = max(0, line11b - line14)`
+- **12f** — Charitable contributions for non-itemizers ($1,000 / $2,000 MFJ; new for 2026)
+- **13a** — Additional deductions (Schedule 1-A: tips, overtime, car loan interest, enhanced senior)
+- **13b** — QBI deduction (Form 8995 below threshold; Form 8995-A above; K-1 199A supported)
+- **14–15** — `line14 = line12e + line12f + line13a + line13b`; `line15 = max(0, line11b - line14)`
 
 **Self-employment (2026-07-20):** Schedule 1 line 3 (Schedule C), line 6 (Schedule F), and line 8p
 (§461(l) excess business loss, Form 461) are computed; Schedule 2 line 4 (Schedule SE self-employment

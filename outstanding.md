@@ -273,7 +273,7 @@ the remaining items keep their numbers.
 
 ### 1E. Docs and code housekeeping
 
-117. **CLAUDE.md "Implemented Form 1040 Lines (2025)" still lists the 2025 order (R26-deductions-7, 2026-12-08)** - OPEN, owner edit:
+117. **CLAUDE.md "Implemented Form 1040 Lines (2025)" still lists the 2025 order (R26-deductions-7, 2026-12-08)** - DONE 2026-12-08 (owner approved; CLAUDE.md updated to the 2026 order):
      the 2026 Form 1040 has 12f (charitable deduction for non-itemizers), 13a = Schedule 1-A line 44, 13b = QBI, and line 14 = 12e + 12f +
      13a + 13b; CLAUDE.md says "13a - QBI", "13b - Schedule 1-A" and "line14 = line12e + line13a + line13b". The review agent may not
      edit CLAUDE.md itself; the backend output YAMLs were corrected (be 04cfb6ea).
@@ -789,44 +789,44 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 #### 2A-3. Questions from the overnight 2026 review (2026-12-07 night) - details in `lines_2026/_findings/review26_*.md`
 
-- **Q-R26-year (year box at the top).** The year box at the top of the app still offers 2023, 2024, 2025 and 2027, and on sign-in it
+- **Q-R26-year (year box at the top).** **ANSWERED 2026-12-08: yes - the year box shows only 2026 (top bar only; old data stays saved).** The year box at the top of the app still offers 2023, 2024, 2025 and 2027, and on sign-in it
   reopens the last year the person used - for anyone who used the app before December 2, that is 2025, and their 2025 data is then
   figured with 2026 rules. (Fixed tonight without asking: the app now only reopens 2026.) **Should the year box show only 2026?**
   (Changes the top bar only; old years' data stays in the database.)
-- **Q-R26-1098vli (car loan interest statement).** 2026 has a new IRS statement, Form 1098-VLI, that lenders send for car loan
+- **Q-R26-1098vli (car loan interest statement).** **ANSWERED 2026-12-08: yes - add a Form 1098-VLI statement screen that fills the Schedule 1-A car-loan row automatically, AND update the Select statements screen accordingly (offer Form 1098-VLI there). Download the IRS PDF first; screen must match the official form.** 2026 has a new IRS statement, Form 1098-VLI, that lenders send for car loan
   interest (the new car-loan deduction). The app has no screen for it; people type the interest on Additional deductions. **Add a
   Form 1098-VLI statement screen that fills the car-loan row automatically?** (Adds a new statement form; the IRS PDF must be
   downloaded first.)
-- **Q-R26-guam-2210 (late-payment penalty, Guam tax).** For the late-payment penalty, Virgin Islands tax is counted as tax
+- **Q-R26-guam-2210 (late-payment penalty, Guam tax).** **ANSWERED 2026-12-08: yes - treat Guam / CNMI tax (Form 5074, line 13z) like Virgin Islands tax: withholding on Forms 2210 / 2210-F.** For the late-payment penalty, Virgin Islands tax is counted as tax
   withheld (fixed tonight, the IRS says so). For Guam / Northern Mariana Islands tax (Form 5074) the IRS doesn't say. Counting it
   as withheld spreads it evenly over the year and usually lowers the penalty. **Treat Guam tax like Virgin Islands tax for the
   penalty?** (No screen or form change.)
-- **Q-R26-educator-17k (teachers' extra costs on Schedule A).** Teachers can take $350 of classroom costs off income; for 2026 an
+- **Q-R26-educator-17k (teachers' extra costs on Schedule A).** **ANSWERED 2026-12-08: yes, once the 2026 Schedule A instructions are published - add the amount box to Income adjustments then; until then no change (park).** Teachers can take $350 of classroom costs off income; for 2026 an
   itemizer can also deduct more "educator" costs on Schedule A, and the IRS says the Schedule A list is slightly different (for
   example a coach's equipment). The app only moves the part over $350. **Once the 2026 Schedule A instructions are out, add an
   amount "educator costs that only qualify for Schedule A" to Income adjustments?** Example: a coach who itemizes and spent $600 on
   team equipment gets nothing today. (Input screen only.)
-- **Q-R26-8844 (empowerment zone credit).** Businesses in certain poor areas get a credit for local employees' wages. The IRS
+- **Q-R26-8844 (empowerment zone credit).** **ANSWERED 2026-12-08: stop the credit for 2026 wages; keep carryforwards and partnership / K-1 amounts.** Businesses in certain poor areas get a credit for local employees' wages. The IRS
   instructions say this program ran only through December 31, 2025, and nothing in the 2026 IRS papers extends it. The app still
   gives the credit on 2026 wages (example: $20,000 of wages gives a $3,000 credit). **Stop the credit for 2026 wages (keep
   carryforwards and partnership amounts), or keep it until the IRS publishes a 2026 Form 8844?** (No layout change.)
-- **Q-R26-qof-old (opportunity fund gains from 2018-2025).** People who put a capital gain into an opportunity fund in 2018-2025
+- **Q-R26-qof-old (opportunity fund gains from 2018-2025).** **ANSWERED 2026-12-08: yes - add the list to Capital gain/loss (fund EIN, date invested, gain still deferred, short/long term); app adds the 2026 code Y inclusion less the 10% basis step-up after 5 years.** People who put a capital gain into an opportunity fund in 2018-2025
   delayed the tax; that delay ends December 31, 2026, so the gain is taxed on the 2026 return. The app never asks, so it is taxed only
   if the person types the row themselves. **Add a small list to the Capital gain/loss screen (fund's ID number, date invested, the
   gain still delayed, short or long term) so the app adds the 2026 income itself, less the 10% reduction after 5 years?** Example:
   $30,000 put in a fund in June 2021 means about $27,000 taxed in 2026. (Input screen; Form 8949 gets rows, layout unchanged.)
-- **Q-R26-qof-value (opportunity fund worth less at the end of 2026).** Since tonight's fix (R26-income-1, be 2f87abfc), a gain put
+- **Q-R26-qof-value (opportunity fund worth less at the end of 2026).** **ANSWERED 2026-12-08: yes - add the optional 'value of the fund share on December 31, 2026' box (Capital gain/loss and Business property sales); app uses the smaller amount.** Since tonight's fix (R26-income-1, be 2f87abfc), a gain put
   into an opportunity fund during 2026 is taxed on the 2026 return anyway (the delay ends December 31, 2026), and the app adds that
   income for each deferral itself. The law taxes less when the fund share is worth less than the gain put in on December 31, 2026
   (only the value, not the whole gain). Example: $40,000 of gain put in, the share worth $30,000 at year end - $30,000 is taxed, not
   $40,000. Today the person has to type that smaller row on Capital gain/loss. **Add an optional box "value of the fund share on
   December 31, 2026" next to the fund investment (Capital gain/loss and Business property sales) so the app uses the smaller
   amount?** (Input screens only; Form 8949 layout unchanged.)
-- **Q-R26-medical-miles (medical driving rate).** Driving to the doctor is deductible at a rate per mile. The app uses 21 cents
+- **Q-R26-medical-miles (medical driving rate).** **ANSWERED 2026-12-08: yes - split medical miles into January-June (20.5 cents) and July-December (23.5 cents) on Standard or itemized deductions and the Form 5329 medical exception, like moving miles.** Driving to the doctor is deductible at a rate per mile. The app uses 21 cents
   (2025). The 2026 IRS papers point to 20.5 cents before July 1 and 23.5 cents after June 30 (the same as moving). **Split the
   medical-miles box into January-June and July-December miles** (Standard or itemized deductions screen and the Form 5329 medical
   exception), as was done for moving miles? Until then the app keeps 21 cents. (Input screens only.)
-- **Q-R26b-hh-3 (main home in the U.S. asked twice).** Low-paid workers without a child can get the earned income credit only if
+- **Q-R26b-hh-3 (main home in the U.S. asked twice).** **ANSWERED 2026-12-08: yes - remove the question from the Earned income credit screen; use only the Address answer.** Low-paid workers without a child can get the earned income credit only if
   their home (and, on a joint return, the spouse's) was in the U.S. for more than half of 2026. The Address screen already asks this
   for each person, and since tonight it also ticks the new "2026 Residency" box on page 1 of Form 1040. The Earned income credit
   screen asks the same question a second time. Example: someone answers Yes on Address and No on the credit screen - Form 1040 says
@@ -834,27 +834,27 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   answer is used, and when the two differ a note names both screens; the credit screen's answer still wins.) **Remove the question
   from the Earned income credit screen and use only the Address answer?** Recommended: yes. (Input screen: Earned income credit
   loses one question; no statement or tax-return form change.)
-- **Q-R26b-hh-4 (Trump account for a newborn, Form 4547).** Parents of a child born in 2025-2028 who is a U.S. citizen can open a
+- **Q-R26b-hh-4 (Trump account for a newborn, Form 4547).** **ANSWERED 2026-12-08: (a) now - a Form 4547 Trump account reminder on the Dependent screen for a U.S.-citizen child born 2025-2028; (b) the Form 4547 tax-return form later, once the IRS form and instructions are in docs.** Parents of a child born in 2025-2028 who is a U.S. citizen can open a
   government-seeded "Trump account" (a $1,000 deposit from the Treasury) by filing Form 4547 with their 2026 return or online. The
   app says nothing about it. Example: a couple whose baby was born in May 2026 would miss the $1,000. **Add (a) a reminder on the
   Dependent screen for such a child, or (b) a Form 4547 tax-return form filled from the dependent's name, SSN and date of birth?**
   Recommended: (a) now; (b) once the IRS Form 4547 and its instructions are in our docs folder (they are not yet). (Input screen:
   Dependent, a note only; option (b) adds a new tax-return form.)
-- **Q-R26b-pk-1 (rental property address on Schedule E).** The 2026 Schedule E asks for each rental property's address in five
+- **Q-R26b-pk-1 (rental property address on Schedule E).** **ANSWERED 2026-12-08: (A) - add Apt., City, State and ZIP boxes to each rental property on Rental & royalty income; fill Schedule E line 1a's five boxes.** The 2026 Schedule E asks for each rental property's address in five
   separate boxes (number and street, apartment, city, state, ZIP), not one line. The Rental & royalty income screen has one "Address"
   box, and the app prints all of it in the street box, leaving city / state / ZIP empty. Example: "12 Oak St, Austin, TX 78701"
   lands under "Number and street". **Should we (A) add Apt., City, State and ZIP boxes to each rental property on the Rental &
   royalty income screen, or (B) keep the one box and let the app split it into the five boxes when it has the usual shape?**
   Recommended: (A) - typed boxes are always right; (B) can guess wrong on unusual addresses. Either way only the Schedule E
   display changes, not the tax. ((A) changes the Rental & royalty income input screen; (B) changes nothing on screen.)
-- **Q-R26b-se-1 (capitalized business interest, Form 8990 line 2).** The 2026 business-interest form (Form 8990) has a new line 2
+- **Q-R26b-se-1 (capitalized business interest, Form 8990 line 2).** **ANSWERED 2026-12-08: yes - add 'Capitalizable business interest (Form 8990 line 2)' to the Business interest screen.** The 2026 business-interest form (Form 8990) has a new line 2
   for interest a business adds to the cost of something it builds or produces instead of deducting it. From 2026 that interest also
   uses up the yearly business-interest limit. It only matters for a very large business (average sales over $32 million a year, or a
   tax shelter) that capitalizes interest. Example: $100,000 of ordinary interest + $50,000 capitalized, limit $90,000 -> only $40,000
   is deductible, not $90,000 as the app figures today. **Add one amount box "Capitalizable business interest (Form 8990 line 2)" to
   the Business interest input screen?** Recommended: yes (the app already figures lines 32-35 from it; only the input is missing).
   (Input screen: Business interest gets one box; the Form 8990 tax-return form already has the line.)
-- **Q-R26c-io-1 (gifts to charity on the foreign tax credit form, Form 1116 line 3b).** [review26c_international_other.md] Who:
+- **Q-R26c-io-1 (gifts to charity on the foreign tax credit form, Form 1116 line 3b).** **ANSWERED 2026-12-08: yes - count gifts to charity (Schedule A and line 12f) as Form 1116 line 3b deductions.** [review26c_international_other.md] Who:
   people who claim the foreign tax credit on Form 1116 and also give to charity - either the new 2026 charity deduction for people
   who don't itemize ($1,000, or $2,000 on a joint return, Form 1040 line 12f) or gifts listed on Schedule A. Form 1116 asks to spread
   "other deductions that don't relate to any income" between foreign and U.S. income (line 3b); today the app leaves charity out, so
@@ -864,7 +864,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   to any specific type of income"), and IRS Publication 514 for 2026 is not in our docs folder yet. **Count gifts to charity (Schedule
   A and the new line 12f) as line 3b deductions on Form 1116?** Recommended: yes - a gift to charity relates to no income, which is
   exactly what line 3b describes. (Only the Form 1116 tax-return form's numbers change; no input screen or statement changes.)
-- **Q-R26c-ret-1 (first minimum IRA withdrawal put off to April 1).** [review26c_retirement.md] Who: people who turned 73 in 2025
+- **Q-R26c-ret-1 (first minimum IRA withdrawal put off to April 1).** **ANSWERED 2026-12-08: yes - add the deferred-first-RMD yes/no + amount to IRA income and Pension / annuity income, shown only to a person who turned 73 last year.** [review26c_retirement.md] Who: people who turned 73 in 2025
   (born in 1952) and took their first required minimum withdrawal for 2025 in January-March 2026, as the law allows. They must still
   take the 2026 withdrawal by December 31, 2026 - two withdrawals in one year. Today the app knows only the 2026 one and counts the
   early-2026 payment toward it, so a missed withdrawal goes unnoticed and its 25% penalty (Form 5329 Part IX) is never shown.
@@ -874,7 +874,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   minimum withdrawal into this year? How much was it?"** Recommended: yes. (Input screens: IRA income and Pension / annuity income
   each get one yes/no and one amount; the Form 5329 tax-return form's Part IX numbers change, its layout does not; no statement
   changes.)
-- **Q-R26c-ret-2 (disaster withdrawals and the 10% early-withdrawal penalty).** [review26c_retirement.md] Who: people under 59 1/2
+- **Q-R26c-ret-2 (disaster withdrawals and the 10% early-withdrawal penalty).** **ANSWERED 2026-12-08: yes - show the qualified disaster distribution box to everyone with an early IRA withdrawal and add it to Pension / annuity income; leave the 10% penalty off that part.** [review26c_retirement.md] Who: people under 59 1/2
   who took money from an IRA or a 401(k)-type plan after a federally declared disaster (a "qualified disaster recovery distribution",
   up to $22,000 per disaster). The law says no 10% penalty on it, but the payer still prints code 1 ("early, no known exception") on
   Form 1099-R, so the app charges the penalty. Today the only "disaster" box is on the IRA income screen and is shown only to people
@@ -884,7 +884,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   penalty is left off that part?** The income itself stays taxed in full this year, as today (spreading it over 3 years on Form
   8915-F stays something the filer does on their own). Recommended: yes. (Input screens: IRA income - an existing box moves out of
   the after-tax block; Pension / annuity income - one new amount box. The Form 5329 tax-return form's numbers change, not its layout.)
-- **Q-R26d-st-1 (mortgage insurance paid ahead at closing, Form 1098 box 5).** [review26d_stmt_1099.md] Who: people who itemize and
+- **Q-R26d-st-1 (mortgage insurance paid ahead at closing, Form 1098 box 5).** **ANSWERED 2026-12-08: yes - add 'Part of box 5 paid ahead for later years' to Standard or itemized deductions (VA / RHS fees not spread); take it off box 5 before Schedule A line 8d.** [review26d_stmt_1099.md] Who: people who itemize and
   whose lender put a one-time mortgage insurance payment made at closing (common on FHA loans - the upfront premium) into box 5 of
   Form 1098 together with the monthly premiums. The IRS says box 5 includes prepaid premiums (Instructions for Form 1098 (Rev.
   December 2026), box 5), and a prepaid premium is deducted over the years it covers, not all at once (same instructions, "Prepaid
@@ -895,7 +895,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Form 1098" box (one amount, help: VA / RHS fees are not spread), and take it off box 5 before Schedule A line 8d?** Recommended:
   yes. (Input screen: Standard or itemized deductions gets one amount box; the Form 1098 statement screen does not change; the
   Schedule A tax-return form's line 8d number changes, not its layout.)
-- **Q-R26e-ui-5 (second Save click on the Form 8611 screen).** [review26e_ui_diffs.md] Who: people who recapture a low-income
+- **Q-R26e-ui-5 (second Save click on the Form 8611 screen).** **ANSWERED 2026-12-08: (a) yes - add the queued-save code to the Form 8611 screen (code only, no layout change). Owner permits this one Form 8611 edit.** [review26e_ui_diffs.md] Who: people who recapture a low-income
   housing credit (Form 8611, Recapture of Low-Income Housing Credit). The Save button at the bottom of every input screen now stays
   clickable while a save is still going, and a second click is saved right after the first. You asked us not to change the Form 8611
   screen, so it was left out - on that one screen a second click during a save is now silently ignored (before, the button was

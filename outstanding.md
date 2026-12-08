@@ -142,7 +142,8 @@ the remaining items keep their numbers.
     Form 8863 joint rule (2025 i8863 only); Form 8839 17,670 / 265,080 / 5,120; Form 8941 34,100 / 69,000 and premiums; Form 8881
     110,000; Form 3800 labels; Form 8801 2025 AMT figures; underpayment rate 7% from 1/1/2027 (Q2 2026 6%); i8960 worksheet 5.4% vs
     2/37; i6251 / i8995 / i8995a / i8615 / i8814 / i1040sj drafts; 2026 yearly-average currency rates and the 12/31/2026 Treasury
-    rates (Forms 1116 / 2555 / 8938); section 962 NCTI 40% / 90% (statute, fiscal-year CFCs not handled); 1065 / 1120-S K-1 drafts.
+    rates (Forms 1116 / 2555 / 8938); section 962 NCTI 40% / 90% (statute, fiscal-year CFCs not handled); 1065 / 1120-S K-1 drafts; section 415(c) annual additions limit `SE_RETIREMENT_DOLLAR_CAP` still $70,000 (2025) - no 2026 IRS text in
+    docs gives the 2026 figure (searched docs/books/2026 2026-12-08, R26-deductions-1); set it when Pub. 560 (2026) is published.
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.
@@ -272,6 +273,10 @@ the remaining items keep their numbers.
 
 ### 1E. Docs and code housekeeping
 
+117. **CLAUDE.md "Implemented Form 1040 Lines (2025)" still lists the 2025 order (R26-deductions-7, 2026-12-08)** - OPEN, owner edit:
+     the 2026 Form 1040 has 12f (charitable deduction for non-itemizers), 13a = Schedule 1-A line 44, 13b = QBI, and line 14 = 12e + 12f +
+     13a + 13b; CLAUDE.md says "13a - QBI", "13b - Schedule 1-A" and "line14 = line12e + line13a + line13b". The review agent may not
+     edit CLAUDE.md itself; the backend output YAMLs were corrected (be 04cfb6ea).
 49. **Previews on a separate return's tab are empty after a reload** - **DONE 2026-11-27**, see Part 4.
 42. **Intake YAMLs that said self-employment is out of scope** - **DONE 2026-11-26**: 17 YAMLs checked against the screens and
     compute and rewritten (10, 13b, 2555, 2ab, 4abc, 5abc, 6abcd, 7ab, 8 - each person); the Schedule C preview's stale comment fixed.

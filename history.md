@@ -1,3 +1,28 @@
+## 2026-12-08T03:30:00
+Review-26 batch G - the findings that needed no owner decision (text and one small age-65 fix). No amount changes on a 2026 return.
+- Backend messages now name the return year instead of 2025 (be e00d08a9): the farming-loss carryback note ("your 2026 net operating
+  loss ... carried back to 2024"), the S corporation basis note ("not deductible in 2026; it carries to 2027"), the Form 5498-SA notes
+  ("made in 2026 and 2027 for 2026"), Form 8912 ("the 2026 Form 1040 has no line"), Form 8859 ("Your 2025 joint return", "available
+  for 2027"), the homebuyer note ("the 2026 Schedule 2 has no line for it"), the car-loan and Form 4136 fuel-cost flags. The HSA note
+  for two spouses with family coverage now says "$8,750 ... ($4,375 each)" - the return already split $8,750, the note said $8,550.
+  The direct-deposit blockers no longer say "switch to paper-check delivery" (the IRS stopped most paper refund checks in October
+  2025); they say to turn off direct deposit and point to IRS.gov/ModernPayments. Still blocking.
+- Age 65 (be e00d08a9): "born before January 2 of (year - 64)" now uses the year being figured, so a 2025 return figured for a
+  carryforward is tested against January 2, 1961. Example: born January 1, 1962 - 65 on the 2026 return, not on the 2025 one. Test:
+  Review26MessageYearsTest.
+- Help texts (ui 3e4698e): long-term care premium limits $500 / $930 / $1,860 / $4,960 / $6,200; earned income credit income limits
+  $19,540 ... $70,244; premium tax credit - all of any excess advance payment is repaid and no credit over 400% of the poverty line;
+  Tax scenarios - no "New for 2025", energy upgrades earn no credit after 2025 (only a carryforward), clean vehicles only if acquired
+  by September 30, 2025; source lines re-cited to the 2026 IRS editions. The self-employed retirement help no longer calls $70,000
+  the 2026 limit, and the medical-miles help says 21 cents is the 2025 rate.
+- Comments, model docs and output YAMLs on the 2026 figures and the 2026 Form 1040 lines 12e-14 and 27a-33 (be 04cfb6ea); entity
+  year defaults follow the tax-year constant. Section 415(c) limit kept at $70,000: no 2026 IRS text gives the new figure (outstanding
+  #59 re-check). CLAUDE.md's "Implemented Form 1040 Lines" still has the 2025 order - left for the owner (outstanding 1E #117).
+- e2e batch-135 "#135 prepaid farm supplies" (be 7deef174): the 409 was right - a farm return with tax due figures a Form 2210-F
+  penalty and needs last year's tax; the spec now enters "filed, no tax". 4 passed.
+- Full backend unit suite: 5,086 tests, 0 failures, 0 errors (651 fresh reports). UI specs review26-help-texts (5) and
+  standard-deductions-help (3) pass; e2e low-medium-a2, form8912-creb-unused-warning, form8859-joint-to-separate 6 passed.
+
 ## 2026-12-08T02:30:00
 Review-26 batch wrap-up.
 - e2e sweep for the Schedule 3-A citizen question (since be 3e83c36b an unanswered "U.S. citizen, U.S. national or qualified

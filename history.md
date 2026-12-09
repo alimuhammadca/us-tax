@@ -1,3 +1,20 @@
+## 2026-12-09T07:00:00
+Review round 26s diff fixes df-1 .. df-6 (be 4d479766, 44aec5ec, e651ae4c, c2cc4e52, d937115e; ui 7ef6696). No owner decision.
+- Mortgage loan dates (df-1): the date on Form 1098 box 3 is now read when typed as 3/1/21, 03-01-2021, 3-1-21 or "March 1, 2021".
+  When one of your own Forms 1098 has no readable date, an older loan's date no longer gives all the debt the $1,000,000 limit (the
+  date-missing note shows instead). With dated loans from before and after December 16, 2017, each loan keeps its own limit (Pub. 936
+  Table 1). Example: a $600,000 2015 loan plus a $400,000 2021 loan, $50,000 interest - deduction $37,500 (was $50,000).
+- Refinanced loans (df-2): when Form 1098 box 3 shows a date after December 15, 2017 and the balance is over $750,000, a note says to
+  type the original loan date if the loan refinanced an older mortgage (the $1,000,000 limit then applies). Example: a 2015 loan
+  refinanced in 2021 at $880,000 - $29,820 with the note; with the 2015 date typed, $35,000.
+- Foreign earned income + AMT foreign tax credit (df-3): the test that decides the AMT Form 1116 line 18 now adds the exclusion less the
+  disallowed deductions (worksheet line 2c), not the full exclusion.
+- 529 / Coverdell (df-4): two beneficiary rows for the same student are now two separate tests, so the re-run after Form 8863 is not
+  skipped.
+- Profile save (df-5): two accounts that swapped email addresses can both save again; a sign-up saved twice at once answers the usual
+  "could not save" message instead of a server error.
+- Separate head of household returns (df-6): a W-2 with box a blank now stops the return even before the spouse's SSN is entered.
+
 ## 2026-12-09T06:00:00
 Review round 26r scenario set U fixes (be e90a2b38, 2e4579b1, c5154c62, ce6b8526; test 63af5a62). New owner question Q-R26r-su-1
 (outstanding.md 2A-3); a new fact added to Q-R26p-sr-1.

@@ -1,3 +1,6 @@
+## 2026-12-10T09:00:00
+- Form 5329 line 19 counts the allowed 529-to-Roth IRA move as a 2026 Roth contribution (Q-R26q-ss-4 follow-up; be cf046d21): an earlier-year Roth excess is no longer absorbed by room the move already used (2,000 carried + 10,000 moved -> line 19 0, line 24 4,500, 6% = 270).
+
 ## 2026-12-10T08:00:00
 - One request for the whole "Compute return" click (review26aa cf-4; be d9a04b19, ui a1f30ce, no migration): the page used to send
   one request per return (the household return, each spouse's separate return, each dependent's own return - 6 requests for a

@@ -1,3 +1,23 @@
+## 2026-12-09T23:55:00
+Five fixes from review round 26q (code changes since 26o) (be 12ecfcf7..f10fafce). No owner decision needed.
+- A household with a child who files her own return: computing the child's return in the middle of the household's (for the
+  dependent gross-income test) used to wipe about 55 figures the household had already worked out. Example: an installment sale
+  with section 453A interest of $X lost the interest from Schedule 2 although the checklist said it was there; the Form 8859 (DC
+  homebuyer credit) "enter each spouse's share" note disappeared; a registered domestic partner outside NV / WA / CA had business
+  income split anyway. All such figures are now saved and put back around the child's compute, and a test fails if a new one is
+  added without that protection (201 registered) (df-1, 12ecfcf7).
+- Form 1062 (farmland sale election) on a child with kiddie tax: refiguring the child's Form 8615 for Form 1062 line 9 no longer
+  changes what a brother or sister's Form 8615 line 7 reads (a $50,000 farmland gain stays taxed at the capital gain rate for the
+  sibling) (df-3, 094d4c11).
+- Profile screen: a person whose login was deleted and who signed up again with the same email can save their profile again (it
+  was refused with "please contact support" every time). The old profile is removed only when the login system no longer has that
+  old account (or has disabled it, or it now has another email); otherwise the save is still refused without saying why (df-2,
+  8dc62b0e).
+- The record of what a user chose when Compute return warned about unfinished checklist items: past 60 in an hour the newest
+  choice now replaces the latest record instead of being lost (df-4, 01fe6cde).
+- Last year's Form 1040 upload accepts a PDF that has a few bytes before its "%PDF-" header (some scanners and mail systems add
+  them) (df-5, f10fafce).
+
 ## 2026-12-09T23:15:00
 Three alternative minimum tax / foreign tax credit fixes from review round 26p scenario set Q (be f3699637..4ca10ce5).
 - Stock from an incentive stock option exercised in an earlier year and sold too soon (within 1 year of exercise or 2 years of

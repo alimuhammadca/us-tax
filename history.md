@@ -1,3 +1,15 @@
+## 2026-12-09T21:00:00
+Review 26l robustness fixes rb-1 .. rb-5 (be b157fe36, eac82620, fd10974a, 8644dc40, 84105dd5; ui a6da0b3, aebece0).
+- A minus amount typed on a statement box that can never be negative (for example Form W-2 box 5 "(48,000)", Form 1099-R box 2a,
+  Form 1095-A column C) is now left out of the return and blocks it with a message naming the statement and box (the user can fix it
+  or override). Example: W-2 box 5 of -48,000 used to add 1,392 of Medicare withholding credit to line 25c; now line 25d stays 3,000.
+- A Roth conversion typed on the IRA income screen with no Form 1099-R for it no longer makes the other IRA distribution tax-free:
+  20,000 distributed plus 50,000 typed as converted now gives line 4b 59,500 (was 41,667), and the return is blocked until the
+  conversion's Form 1099-R is entered or the amount is corrected.
+- IRA income screen amounts can't be typed below 0 any more (both spouses' screens), and an old negative value counts as 0.
+- A dependent with no date of birth, or one after December 31, 2026, now blocks the return (fix it on Dependents); saving a dependent
+  born after 2026 is refused. Before, the child tax credit and head of household were kept without knowing the child's age.
+
 ## 2026-12-09T20:30:00
 Review 26m df-5 (be 4ea0042d): checked, no tax change needed.
 - The finding said some Schedule A amounts on separate returns (state estimated tax, medical miles, mortgage insurance, estate tax on

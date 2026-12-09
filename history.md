@@ -9,7 +9,7 @@ from the contribution) - it is not a choice.
   line 20), so Form 8606 line 1 shows 6,480, and line 14 carries 6,480 of basis to next year. Your tax is unchanged.
 - A line 1 you typed on the IRA income screen still wins.
 - If you also took IRA money out or converted to a Roth this year, the new basis would change the taxable part; that case
-  keeps the earlier result (the deduction and income are already settled) and the notice still tells you the amount.
+  keeps the earlier result (the deduction and income are already settled) - enter line 1 yourself on the IRA income screen.
 Tests: Review26jIraPhaseOutForm8606Test, Review26jScenarioCTest (12 returns, all match).
 
 ## 2026-12-09T04:00:00

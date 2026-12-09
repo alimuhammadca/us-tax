@@ -441,6 +441,18 @@ sections:
         type: amount
         required: false
         label: "Part of your 2026 Form 1099-Q distributions rolled over to another 529 plan or ABLE account, or refunded and recontributed, within 60 days (Pub. 970)"
+      - name: qtpRothAccountOpen15Years
+        type: boolean
+        required: false
+        showIf: "a Form 1099-Q with box 4b (529 plan moved to a Roth IRA) in this person's name"
+        label: "Moved from a 529 plan to a Roth IRA (Form 1099-Q box 4b): had the 529 account been open more than 15 years?"
+        help: "V725 (owner Q-R26q-ss-4): No - the whole move is taxed like a withdrawal not used for school (earnings share on Schedule 1 line 8z + 10% on Form 5329 Part II). Blank = Yes."
+      - name: qtpRothRolloverPriorYears
+        type: amount
+        required: false
+        showIf: "a Form 1099-Q with box 4b (529 plan moved to a Roth IRA) in this person's name"
+        label: "Amounts moved from 529 plans to your Roth IRA in years before 2026"
+        help: "V725 (owner Q-R26q-ss-4): the $35,000 lifetime limit. The part of the 2026 move over the yearly IRA limit (less other IRA contributions) or the lifetime room is taxed (earnings share on Schedule 1 line 8z + 10% on Form 5329)."
       - name: ableRolledOverWithin60DaysAmount
         type: amount
         required: false

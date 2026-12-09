@@ -1,3 +1,36 @@
+## 2026-12-10T04:00:00
+Owner answers of 2026-12-09, batch C: alternative minimum tax, capital statements, mortgage on separate returns, 529 plans, last
+year's credits, home sales, divorced parents (be 8de06501, 4bad5035, 3ae3fbf0, ad615d82, 505d01f9, e67ac8da, 732a3407, 9d2e9d01,
+4195c264, 982bf2c1, aaa69089, d8065ab4, e75f9e2f; ui e2a5fa7, 57d4fe0, bd3de3c, 7ffc850, afcb7f8, 4418080, ec7e2e2). New columns
+V731-V734 (backend restart needed).
+- Alternative minimum tax (Q-R26ad-law-1): the 2026 "2/37" trim of itemized deductions (Schedule A line 18) is put back on Form 6251
+  line 3 - the law says the trim doesn't apply to AMT. Example: single, $900,000 wages, $100,000 itemized, $200,000 stock-option
+  spread: trim $5,405, Form 6251 line 3 -5,405, AMT $23,953 (was $25,466).
+- Capital gain/loss (Q-R26t-df-2b): "I received a Form 1099-B / 1099-DA" is checked per person on a joint return. Example: Ann says
+  Yes but only Bob's Form 1099-B is entered - the return stops and says none in her name is entered.
+- Separate returns (Q-R26n-sn-2): a Form 1098 in either spouse's name follows "Who paid - separate returns" (Both / blank = half
+  each). Example: Ida's Form 1098 $24,000, paid by both - $12,000 on each return (Hal's tax $10,338, Ida's $4,675). A Form 1098 with
+  no borrower number stays on the Family Head's return.
+- 529 plan moved to a Roth IRA (Q-R26q-ss-4): the part over the yearly IRA limit or the $35,000 lifetime limit is taxed - its share
+  of the earnings on Schedule 1 line 8z plus 10% on Form 5329. Other incomes asks (only with such a Form 1099-Q) how much was moved
+  in earlier years and whether the account was open more than 15 years. Example: $40,000 moved, earnings $16,000 - $13,000 taxable,
+  $1,300 additional tax. (V731)
+- Both spouses' 529 forms for the same child (Q-R26r-df-2): one test for the child's costs, the taxable part split by how much each
+  form paid out; the help says to enter the child's total once. Example: tuition $20,000, scholarship $6,000, each 529 paid $10,000
+  with $2,000 earnings - $1,200 taxable, $600 each (was $0 or $2,400).
+- Prior-year minimum tax credit (Q-R26k-cy1-2): when both spouses paid AMT on separate returns last year, Form 8801 Part I is figured
+  for each from their own Form 6251 and the credits are added. Example: his $4,000 + hers $2,500 = $6,500 (was $4,000).
+- Child care for last year's bills (Q-R26k-cy1-1): the Child care screen asks whose last-year bill it was (Family Head / Spouse) on a
+  joint return; Worksheet A uses that person's own last-year Form 2441. Example: his line 3 $1,000, hers $3,000, $600 of her bill
+  paid in 2026 - her form is used, no extra credit (his would have given $162). (V732)
+- Home sale after a home office or rental (Q-R26l-si-1): each home sale on Capital gain/loss asks "Depreciation claimed after May 6,
+  1997 (home office or rental use)" - that part of the gain is taxed (Schedule D line 19), the rest can be excluded. Example: $12,000
+  depreciation, $202,000 gain - $190,000 excluded, $12,000 taxed (tax $20,414 instead of $17,570). (V733)
+- Divorced or separated parents (Q-R26m-sl-1): the Dependent screen asks "Did you sign Form 8332 releasing this child to the other
+  parent?" for a child who lived with you more than half the year. Yes: no child tax credit / credit for other dependents for that
+  child; head of household and the earned income credit stay. Example: Dana's refund $2,029 (was $4,229). (V734)
+- S corporation owner's health insurance and QBI (Q-R26t-sv-note): no change.
+
 ## 2026-12-10T03:30:00
 Gambling business follow-up (Q-R26p-sr-1, be e872e470, ui 1eb7503): if the "Which Forms W-2G are from this business?" question on Business income is left unanswered while the gambling business has receipts and there are Forms W-2G, the return stops to ask (can be overridden with "Compute anyway", which keeps them on Schedule 1 line 8b); a new "None of these" choice answers it. Example: receipts $60,000, a $30,000 card-room W-2G not picked - stop; "None of these" - line 8b $30,000, no stop.
 

@@ -241,6 +241,13 @@ childcareExpenses:
           required: false
           label: Worksheet A — Prior-year expenses paid this year
           help: Enter if you paid last-year care expenses during this year.
+        - name: priorYearExpensesPaidFor
+          type: enum
+          options: [taxpayer, spouse]
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYear > 0"
+          label: Whose 2025 care bill was it? (Family Head / Spouse)
+          help: "V726 (owner Q-R26k-cy1-1): after two separate 2025 returns, Worksheet A uses that person's own 2025 Form 2441."
 
         # Pub 503 Worksheet A prior-year (2024-return) inputs for the exact Form 2441 line 9b
         # credit. Shown when priorYearQualifiedExpensesPaidThisYear > 0. Single 2024-return

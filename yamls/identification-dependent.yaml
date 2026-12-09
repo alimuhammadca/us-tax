@@ -31,6 +31,9 @@ sections:
       - {name: childLivedWithTaxpayerInUSA, type: boolean, label: In the United States for more than half the year (row 5b)}
       - {name: releasedByCustodialParent, type: boolean, label: "The other parent released the claim (Form 8332)",
          showIf: "monthsLivedWithTaxpayer < 7 and relationship is son / daughter / stepchild"}
+      - {name: releasedClaimToOtherParent, type: boolean, label: "Did you sign Form 8332 releasing this child to the other parent?",
+         showIf: "monthsLivedWithTaxpayer >= 7 and relationship is son / daughter / stepchild",
+         help: "V728 (owner Q-R26m-sl-1): Yes - no child tax credit / credit for other dependents for the child on this return; head of household and the earned income credit stay."}
 
   - name: child
     title: Qualifying child

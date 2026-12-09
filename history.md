@@ -1,3 +1,21 @@
+## 2026-12-09T08:40:00
+Review round 26y diff fixes df-1 to df-6 - be b4c8f901 (df-1), 88072448 (df-2), 37efbc3d (df-3), 6265bfc4 (df-4 + tests); ui
+c4b7c49 (df-2 link), af2bf69 (df-5), a6cd3d3 (df-6). No new field, no migration, no layout change.
+- Mortgage interest (df-1): when two Forms 1098 may be one loan moved to a new company or a second loan, the app no longer works out
+  the average balance from both box 2 amounts added together; it asks for the average balance and names both lenders. Example:
+  900,000 and 820,000 with a December 31 balance of 810,000 gave 29,644 of 50,000 interest; with the one-loan average 855,000 it is
+  43,850.
+- Mortgage interest (df-2): for the same pair, a filer who answers "Were your home loans over the limit?" = No is no longer blocked
+  when the loan counted once is within the limit. Example: 700,000 moved to a new company at 600,000 - all 40,000 of interest is
+  deducted, with a note naming both lenders (answer Yes and enter the average if it is a second loan).
+- Tips (df-3): the note for tips linked to a business that was renamed now says the tips were counted under the only business when
+  they were (it always said none were deducted).
+- Dependent statements (df-4): a Form W-2 with first name "A" and last name "Reyes Garcia" is again matched to a dependent Ana Reyes.
+- Saving (df-5): a dependent screen whose read before saving failed once can be saved again once a read works (it said "couldn't be
+  loaded - reload the page" until reopened).
+- Tips (df-6): removing a business and adding another in its place in one save no longer moves the old business's tips to the new
+  one; only a renamed business (same EIN or business code) takes its tips along.
+
 ## 2026-12-09T08:10:00
 Review round 26y scenario fixes sy-1 and sy-2 - be c7cda363 (sy-1), afe7432b (sy-2 + tests). Messages only; no amount, field or
 layout change.

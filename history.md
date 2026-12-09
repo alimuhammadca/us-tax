@@ -1,3 +1,14 @@
+## 2026-12-09T09:00:00
+Review round 26z constants k-1 to k-3 (text only) - be 57b3ae03, ui 948fa7f. No figure changed, no new field, no layout change.
+- Sales tax (k-1): the note for Schedule A line 5a figured from the optional sales tax tables now says it uses the 2025 tables and
+  that the IRS has not yet published the 2026 ones (it called them the 2026 tables). The 2026 tables join the re-check list (#59).
+- Depreciation help (k-2): the passenger-car help says a car keeps the caps of the year it was first used. Example: a car first
+  used in 2025 is capped at $19,600 on the 2026 return; $19,800 is the 2027 cap for a car first used in 2026.
+- Code comments (k-3): old 2025 figures next to 2026 values corrected (457(b) $24,500 / $49,000, casualty rule now permanent,
+  first-year car limit).
+- Re-check list #59: added the 2026 sales tax tables, the Form 5329 exception 22 $10,500 cap, the Q4 2026 7% rate for section 453A
+  interest and the 2026 below-market loan rates.
+
 ## 2026-12-09T08:40:00
 Review round 26y diff fixes df-1 to df-6 - be b4c8f901 (df-1), 88072448 (df-2), 37efbc3d (df-3), 6265bfc4 (df-4 + tests); ui
 c4b7c49 (df-2 link), af2bf69 (df-5), a6cd3d3 (df-6). No new field, no migration, no layout change.

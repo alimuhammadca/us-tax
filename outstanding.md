@@ -150,6 +150,11 @@ the remaining items keep their numbers.
     2/37; i6251 / i8995 / i8995a / i8615 / i8814 / i1040sj drafts; 2026 yearly-average currency rates and the 12/31/2026 Treasury
     rates (Forms 1116 / 2555 / 8938); section 962 NCTI 40% / 90% (statute, fiscal-year CFCs not handled); 1065 / 1120-S K-1 drafts; section 415(c) annual additions limit `SE_RETIREMENT_DOLLAR_CAP` still $70,000 (2025) - no 2026 IRS text in
     docs gives the 2026 figure (searched docs/books/2026 2026-12-08, R26-deductions-1); set it when Pub. 560 (2026) is published.
+    Added 2026-12-09 (review26z constants, k-1): the 2026 optional sales tax tables (2026 Instructions for Schedule A not out - the
+    app uses the 2025 tables, `OptionalSalesTax.TABLE_YEAR`; load `optional-*-2026.csv` when published); Form 5329 exception 22
+    (domestic abuse) cap $10,500 (Notice 2025-67 not in docs); Q4 2026 7% underpayment rate for the section 453A interest
+    (`Form6252Compute.UNDERPAYMENT_RATE_Q4`, IRB 2026-36 not in docs); the 2026 section 7872 below-market loan rates (AFR 3.60% /
+    3.96% / 3.82%, Rev. Rul. 2026-2 / 2026-12 not in docs).
 
 46. **Form 8960 line 5b for installment sales, like-kind exchanges and casualties** - **DONE 2026-11-27**, see Part 4.
 47. **Real estate professional safe harbor for K-1 box 2 and Form 4835 farm rentals** - **DONE 2026-11-27**, see Part 4.

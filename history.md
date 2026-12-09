@@ -1,3 +1,21 @@
+## 2026-12-09T04:00:00
+Review round 26r fixes (be a19ddc8a, 7b6f7c81, 1e0ff7ca, 8123abf6, bf38713f; ui 26fdc60). Two new owner questions: Q-R26r-df-1,
+Q-R26r-df-2 (outstanding.md 2A-3).
+- Account settings (security, df-4): saving your profile could delete ANOTHER person's saved name, phone and address when that
+  person had changed their sign-in email and a new account then used their old email. Now a profile is removed only when its
+  account no longer exists; for a live (or suspended) account only its stored email is brought up to date.
+- Gambling business (df-1): when Schedule C receipts were blank or lower than the Forms W-2G, the winnings were on no line of the
+  return. Now the W-2Gs leave Schedule 1 line 8b only up to the receipts; the rest stays on line 8b, with a checklist note.
+  Example: W-2G $30,000, receipts blank -> $30,000 on line 8b (was nothing).
+- AMT foreign tax credit (df-3): for Form 2555 filers, kiddie-tax returns and some others the app always used the longer AMT
+  worksheet for Form 1116 line 18, giving too much AMT credit; it now checks the IRS "adjustment exception" for them too.
+- 529 / Coverdell (df-5, df-6): when the education credit changes the taxable 529 amount, the self-employed health insurance /
+  premium tax credit balance, the oil and gas depletion limit and K-1 passive losses are now refigured on the new income (example:
+  line 17 + credit now equal the $8,400 premium); the extra pass runs only when a 529 result can actually change.
+- Income adjustments (df-7): typing the same student loan interest as a Form 1098-E (or the same estate excess deductions as a
+  Schedule K-1 (Form 1041)) now shows a "same amount twice?" note, like the early-withdrawal penalty; the student loan help now
+  starts "Interest not on an entered Form 1098-E".
+
 ## 2026-12-09T03:10:00
 Spouse pension statement messages (be a803609f). On a joint return where the spouse answered Yes to pension or annuity income
 but no Form 1099-R or Form RRB-1099-R in the spouse's name is entered, the blocking message now reads like the taxpayer's one and

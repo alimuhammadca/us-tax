@@ -1140,6 +1140,28 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the wedding". **Should the Premium tax credit screen ask every married couple with a Form 1095-A "Did you marry in 2026? In which
   month?"** Recommended: yes. (Changes: one new question on the Premium tax credit (Form 8962) input screen; Form 8962 lines 12-23
   column (b) get the right amounts - no tax-return form layout change.)
+- **Q-R26r-df-1 (a gambling business whose Schedule C receipts don't include its Forms W-2G).** [review26r_diffs.md, df-1] Who:
+  someone who gambles for a living (Business income screen: "gambling business" Yes) and has a Form W-2G (Certain Gambling
+  Winnings). Since review26p the app keeps that person's W-2Gs off the "other income" line (Schedule 1 line 8b), because the
+  business's winnings belong in its receipts on Schedule C line 1. But if the person left the receipts blank (or lower than the
+  W-2Gs), the winnings were on no line at all. Fixed for now without asking (be 7b6f7c81): the W-2Gs come off line 8b only up to the
+  business's receipts; anything above stays on line 8b, and a checklist note says which W-2Gs stayed and why. Example: W-2G $30,000,
+  receipts blank -> $30,000 stays on line 8b (taxed once); receipts $30,000 -> nothing on line 8b. **Which rule should the app keep?
+  (a) Add the W-2G amounts into the business's Schedule C receipts automatically when they are higher; (b) stop the return with a
+  blocking message until the receipts cover the W-2Gs; (c) ask on each Form W-2G statement "Is this from your gambling business?"
+  (Yes / No, new box) and use the answer.** Recommended: (c) - it is the same new box Q-R26p-sr-1 already asks for (a hobby win of a
+  professional stays on line 8b), so one answer settles both. (Changes: (a) Schedule C line 1 amount; (b) a new blocking message;
+  (c) one new Yes / No box on the Form W-2G statement screen. No tax-return form layout change in any case.)
+- **Q-R26r-df-2 (both spouses have a 529 / Coverdell form for the same child).** [review26r_diffs.md, df-2] Who: a married couple
+  filing jointly where each spouse has their own Form 1099-Q (Payments From Qualified Education Programs) for the same child. Today
+  the app tests each spouse's form on its own, and each test uses the child's whole college costs, scholarship and credit expenses -
+  so they are counted twice (or, if each spouse types only half the costs, the scholarship is subtracted twice). Example: child's
+  tuition $20,000, scholarship $6,000; mom's and dad's 529 forms each pay $10,000 with $2,000 of earnings. IRS answer (Pub. 970):
+  $1,200 of the earnings is taxable ($600 each). The app gives $0 when each types $20,000 of costs, or $2,400 when each types
+  $10,000. **Should the app combine the two spouses' forms for the same child into one test (costs, scholarship and credit expenses
+  counted once) and split the taxable part between them by how much each form paid out?** Recommended: yes. (Changes: Other incomes
+  screen - the help for the college-costs box says to enter the child's total once; Schedule 1 line 8z and each spouse's Form 5329
+  Part II get the right amounts - no tax-return form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

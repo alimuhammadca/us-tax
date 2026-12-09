@@ -1070,6 +1070,39 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the compute of Schedule A line 8a (and 8d / mortgage insurance) on separate returns - existing boxes, no layout change, no new
   input field; (b) only the "Who paid - separate returns" help text on the Standard or itemized deductions input screen. No
   statement changes either way.)
+- **Q-R26o-az-3 (limits on reading uploaded documents).** [review26o_authz.md, az-3] Who: anyone who uploads last year's Form 1040
+  (Personal > Last year's Form 1040) or a statement photo / PDF (the "read it for me" button on a statement screen). Each upload is
+  sent to Microsoft Azure Document Intelligence, which the app pays for per page. Today any signed-in account - including one that
+  has not paid - can do this as often as it likes. Example: a script with one new free account uploads 5,000 pages in a day; the
+  app pays for all 5,000. (The separate risk of one huge image crashing the app was fixed tonight without asking, be 9a615f5b: an
+  image larger than 50 megapixels is refused before it is opened.) **(a) Allow each account up to 50 document readings a day and
+  300 a month, free or paid; (b) the same limits, but only accounts that have paid (an access code) may use document reading at
+  all - free accounts type their figures; (c) no limit.** Recommended: (a) - a real household rarely needs more than 20-30 pages,
+  and keeping reading free helps people try the app. (Changes: no input screen or form changes; over the limit the upload shows
+  "You have reached today's limit for reading documents - you can still type the figures.")
+- **Q-R26o-az-4 (free preview of the tax result).** [review26o_authz.md, az-4] Who: accounts that have not paid. The paid-access
+  check runs only on "Compute return". Two other places run the full calculation without it: the joint-vs-separate comparison
+  (which returns the total tax for a joint return and for each spouse filing separately, and the savings) and the list of blocking
+  questions shown before computing. Example: a free account on the Filing status screen asks "joint or separate?" and sees "Joint:
+  $8,412 total tax; separate: $9,950 - joint saves $1,538" - the main paid answer. **(a) Keep both free as a preview; (b) keep the
+  blocking-questions list free, but the comparison shows totals only after paying (free accounts see "joint saves money" / "separate
+  saves money" without the dollar figures); (c) both require paid access.** Recommended: (b) - the questions list helps people
+  finish their data entry, and the recommendation alone still helps, while the dollar totals are the paid result. (Changes: the
+  joint-vs-separate result on the Filing status screen; no tax-return form or statement changes.)
+- **Q-R26o-az-5 (second sign-in step enforced by the server).** [review26o_authz.md, az-5] Who: every account. The app makes people
+  verify their email and set up a text-message (SMS) code as a second sign-in step, but only the web pages check this; the server
+  accepts any valid sign-in with just the password. Someone who calls the server directly can skip the text-message step, and a
+  staff (admin) account without the second step set up would be open to anyone with its password. Example: a script signs up 200
+  accounts with made-up email addresses and never verifies a phone. **(a) The server refuses every request (except finishing
+  sign-up) from an account without a verified email and the text-message step; (b) the server requires both only for staff
+  (admin) pages, filers stay as today; (c) no change.** Recommended: (a) - it is what the web pages already require of every
+  real user, so honest users notice nothing. (Changes: no screens or forms; existing accounts that never finished the text-message
+  step would be sent to finish it, which the sign-in pages already do.)
+- **Q-R26o-az-10 (old "support" staff role).** [review26o_authz.md, az-10] Who: staff accounts. The old role name "support" still
+  gives full admin powers (set roles, give paid access, disable accounts, export access codes); all such roles were renamed to
+  "admin" in an earlier update (V131). Example: if anyone ever adds the role "support" by hand in the database, that person becomes
+  a full admin without anyone noticing. **(a) Remove the old "support" name so only "admin" counts (after checking no account still
+  has it); (b) keep it.** Recommended: (a). (Changes: none for users; the admin pages work the same for "admin" accounts.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

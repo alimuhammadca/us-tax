@@ -1,3 +1,20 @@
+## 2026-12-09T11:00:00
+Review 26o security fixes az-1, -3 (part), -6, -7, -8, -9, -11, -12 (be e9566459, 9a615f5b, e1a6ea4a, e5940dd7, 0970aee8,
+70b7ae6a, f73f6145, beb1d50e). az-3 (limits), -4, -5, -10 parked as owner questions Q-R26o-az-3/-4/-5/-10 (outstanding.md 2A-3).
+- Account details (critical): the saved email is now always the one you signed in with; an email typed in the request is ignored.
+  Before, a new account could save someone else's email and the app deleted that person's saved name, phone and address. A saved
+  details row is now cleaned up only when its account no longer exists.
+- Phone number: "already associated with another account" is now told only to someone who has verified that phone by text
+  message, so nobody can test whether a stranger's number is registered; a copied number can no longer block its real owner.
+- A leftover database test page (/api/sql-health) that anyone could open was removed.
+- A disabled account is now refused even when the account's first-time setup fails, and if the disabled check itself cannot run
+  the request is stopped ("Something went wrong on our side").
+- Last year's Form 1040 upload: the file type is read from the file itself (PDF, PNG, JPG, TIFF, BMP only), and an image larger than
+  50 megapixels is refused before it is opened (one huge image could crash the app). The stored file is sent back as a download.
+- Data reset uses a parameter for the account id instead of pasting it into the database command (no behaviour change).
+- At most 60 "Compute return warned" records and 10 support requests per account per hour ("Too many requests ..." after that);
+  two more server log lines now record a scrambled account id instead of the real one.
+
 ## 2026-12-09T10:00:00
 Review 26o production-diff fixes df-1 / df-2 (be f6eb3cff, 6cf7424c).
 - Oil, gas or other mineral royalty on a joint return after two separate returns (2027 returns onward): each spouse's property rows

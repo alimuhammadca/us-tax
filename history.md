@@ -12,7 +12,7 @@ fbbf0d40, 8af7f42e; ui 7a85fed. No new field, no form change.
   the screen shows it ("Your spouse's vehicle 1", not "Vehicle #3"). A 529-to-Roth IRA move over the limits names whose Roth
   IRA it was; a dependent's belongs on the dependent's own return. The Form 8814 reminder opens the child's tab ("Child's int. &
   dividends"). Tips tied to no business: "their limit is $0" (it said "no business limit").
-- Form W-2 box 2 more than box 1 is "usually not" possible (pre-tax 401(k) deferrals can explain it); the W-2 screen reads the
+- Form W-2 box 2 more than box 1 is called unusual, not impossible (pre-tax 401(k) deferrals can explain it); the W-2 screen reads the
   social security wage base from the server; the blank-SSN excess social security note shows only when a credit is possible
   (two $30,000 W-2s: no note). Amounts in these messages print as "$12,500", and the tax year comes from the constant.
 

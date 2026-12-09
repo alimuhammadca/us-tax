@@ -1,3 +1,13 @@
+## 2026-12-09T17:00:00
+Review 26l fix sh-1 (be cf35cbe2, test 6863f8b0). Self-employed health insurance with a profitable business and a losing one.
+- Before: with one Schedule C business making a profit and another making a loss, the limit on the self-employed health
+  insurance deduction (Form 7206) subtracted the loss, so part of the premiums was pushed to Schedule A instead.
+- Now: Form 7206 line 4 is the profit of the business the plan is under, and line 5 leaves losses out (2026 Form 7206 lines 4-5;
+  Instructions for Form 7206: "your net profit (or wages) from that business on line 4").
+- Example: wages 30,000; business A profit 40,000 (plan under it); business B loss 10,000; premiums 30,000. Schedule 1 line 17
+  is now 30,000 (was 27,881), taxable income 11,781, tax 1,178, and the 2,119 qualified business loss now carries to 2027.
+- Tests: Review26lScenarioHTest (16 self-employment returns) added; MediumIrsFixesHelpersTest gets the loss case.
+
 ## 2026-12-09T16:00:00
 Review 26k fixes cy-1 and sd-3 (be 2c385887, ac90d3cb, d4c1b87a). Carryovers between years now follow the return they belong to.
 - cy-1 (tax amount, 2027 returns): every "carried from last year" amount (net operating loss, capital loss, charity, Form 8606 IRA

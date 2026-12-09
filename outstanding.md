@@ -1219,6 +1219,46 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Who: a married couple filing jointly where one spouse sold stock. Today the capital-gains screen's "I received a Form 1099-B / 1099-DA" answer is checked for the whole return (owner choice 2026-11-06, item 22), so if the taxpayer says "I got one" but only the SPOUSE's 1099-B is entered, the app does not stop - the taxpayer's own sale could be missing from Schedule D. Example: Ann says Yes, only Bob's 1099-B (sale gain 2,000) is entered; Ann's 5,000 sale never reaches line 7a. The social security, pension, dividend and other-income checks were changed today to look only at statements in that person's name.
   Choice: (a) make the capital check per person too (stop until Ann's own 1099-B is entered) - recommended, same as the other checks; (b) keep it return-level as decided on 2026-11-06. Screen affected: Capital gain/loss (message wording only); no form changes.
 
+- **Q-R26t-sv-3 (an S corporation loss that was too big for the owner's basis last year).** [review26t_scenarios_v.md, sv-3] Who: an
+  owner of an S corporation whose share of a loss was larger than their investment in the company ("basis", Form 7203) in an earlier
+  year. The IRS lets the leftover loss be deducted in a later year when there is basis again (i1040se 2026 p.10 and p.12, line 27
+  "PYA"), and it then counts against the business's qualified business income too (i8995 2026 p.3). Today the app says the leftover
+  "carries to 2027" but has no box to enter it, so it is never deducted. Example: 25,000 of 2025 loss left over; in 2026 the company
+  earns 40,000 - only 15,000 should be taxed (tax 11,416 instead of 15,816), and the QBI deduction is 3,000 instead of 8,000.
+  **Add one amount, "Loss not allowed in earlier years because of basis (Form 7203)", to each S corporation row on the Suspended
+  passive losses (Form 8582) screen (it already has the S corporation basis rows), filled automatically from last year's return?**
+  Recommended: yes - partnerships already have the same box. (Changes: one new amount on the Suspended passive losses input screen;
+  Schedule E prints the existing "PYA" line for it; Form 8995 line 3 takes the allowed part. No tax-return form layout change.)
+- **Q-R26t-sv-6 (a real estate professional who treats all rentals as one activity).** [review26t_scenarios_v.md, sv-6] Who: a
+  full-time real estate professional with several rentals. The IRS lets them elect to treat all their rentals as ONE activity, so the
+  "worked enough hours" (material participation) test is passed on the total (i1040se 2026 p.4, section 469(c)(7)(A); a statement is
+  attached the first year). The app asks the hours question separately for each property, so someone with 800 hours over three houses
+  (300 / 300 / 200 - none above 500) answers No three times and their rental losses become passive (often suspended). **Add one
+  Yes/No question to the Rental and royalty income screen - "Do you treat all your rental real estate as one activity (section
+  469(c)(7)(A) election)?" - and when Yes ask the hours question once for all the rentals, with a reminder to attach the election
+  statement in the first year?** Recommended: yes. (Changes: one new question on the Rental and royalty income input screen; when
+  Yes the per-property hours question is answered once. No statement or tax-return form layout change.)
+- **Q-R26t-sv-7 (trading one rental for another: how the new building is depreciated).** [review26t_scenarios_v.md, sv-7] Who: a
+  landlord who traded one rental for another (like-kind exchange, Form 8824). The IRS's normal rule keeps depreciating the old
+  building's leftover value on its old schedule and treats only the extra value as a new building; the landlord may instead elect
+  to start everything over as a new building, and must then attach a short statement ("Election made under section
+  1.168(i)-6(i)") (i4562, Section B). The app supports only starting over, and its reminder never mentions the statement. Example:
+  old building with 154,000 left on its schedule traded for a 380,000 one - normal rule: 154,000 keeps the old schedule and only
+  the rest starts new; the app starts all of it new. **(a) Add an option on the Depreciable assets screen, "This is the carried-over
+  part of a property I traded (keep the old schedule)", or (b) keep only the start-over method and just add the statement sentence
+  to the existing reminder?** Recommended: (b) now (no new field; the start-over method is always allowed), (a) later if wanted.
+  (Changes: (b) wording of two existing reminders only; (a) one new option on the Depreciable assets input screen. No tax-return
+  form layout change.)
+- **Q-R26t-sv-note (does an S corporation owner's health insurance deduction reduce the company's qualified business income?).**
+  [review26t_scenarios_v.md, note] Who: an owner of more than 2% of an S corporation who deducts health insurance on Schedule 1 line
+  17 and also gets the QBI deduction (Form 8995 / 8995-A) for the company. i8995a (2026) p.3 lists the self-employed health insurance
+  deduction among items that reduce QBI; but for an S corporation owner the deduction is limited by the S corporation WAGES, which
+  are not QBI, so whether it belongs to the company's QBI is not settled by the instructions. Today the app does not reduce the S
+  corporation's QBI. Example: QBI 100,000, health deduction 15,000, below the threshold - QBI deduction 20,000 today; 17,000 if it
+  reduces QBI. **Should the health insurance deduction of an S corporation owner reduce that company's QBI?** Recommended: no (keep
+  today's treatment) until the IRS says so - the deduction is tied to wages, not to QBI. (Changes: none for no; for yes, Form 8995 /
+  8995-A QBI of that company only - no screen or layout change.)
+
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.
 

@@ -1,3 +1,22 @@
+## 2026-12-09T15:00:00
+Review round 26t scenario group V (owners and investors) sv-1, sv-2, sv-4, sv-5 - backend (be e389a8bb, c7155e41, 353954ce, de1f6292,
+test b310ab9e). No owner decision, no layout change. Three owner questions parked (Q-R26t-sv-3, sv-6, sv-7) plus one note (sv-note).
+- Rental sold at a gain (sv-1): the Form 4797 gain of a rental sold in full now counts as that rental's passive income on Form 8582
+  (linked through the Business property sales "Which rental" choice), so it frees the other rentals' suspended losses. Example: five
+  rentals, one sold with a 157,510 gain and 21,250 of its own losses - all 36,750 of rental losses are now deducted (was 21,250,
+  with 15,500 carried); tax 42,975 instead of 47,284.
+- General partner with a section 179 deduction (sv-2): the self-employment earnings on the K-1 (box 14 code A) are reduced by the
+  section 179 deduction actually allowed before Schedule SE. Example: box 14 A 45,000, section 179 allowed 45,000 -> no SE tax
+  (was 6,358).
+- QBI and a K-1 loss limited by basis or at-risk (sv-4): only the allowed part of the loss reduces qualified business income, for
+  S corporation and partnership K-1s. Example: K-1 loss 50,000, basis 30,000, other QBI 100,000 -> QBI deduction 14,000 (was
+  10,000); the QBI loss carried to 2027 is 30,000 (was 50,000).
+- AMT on a nonpassive rental (sv-5): the AMT depreciation difference of a rental that is not passive (real estate professional,
+  short-term rental you materially participate in, self-rental) now goes to Form 6251 line 2l. Example: a building bought in 1996 on
+  such a rental -> line 2l (5,500). The review's other example (5-year property with the bonus election out) has no AMT adjustment
+  under the 2026 Form 6251 instructions, so that figure was corrected instead.
+- e2e: none changed; suggested to rerun the rental / K-1 specs (see the report).
+
 ## 2026-12-09T13:30:00
 Review round 26t diffs df-1 .. df-6 - backend (be 7f92441f, bd50cce5, 2075f51c, 2bb96ed7, f8e36730, abe7e0c9). No owner decision, no layout change.
 - Mortgage interest, Schedule A line 8a (df-1): with two dated loans (a 2015 loan of 600,000 and a 2021 loan of 400,000) the

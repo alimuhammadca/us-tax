@@ -1,3 +1,17 @@
+## 2026-12-09T04:30:00
+Review 26j scenarios C (R26j-sc-1) fixed (be 35660d28; scenario test 162e396b). When the IRA deduction is cut because you (or
+your spouse) are covered by a workplace retirement plan, the part of the contribution you can't deduct now goes on Form 8606
+line 1 by itself, and Form 8606 is filed. Before, the app looked at the deduction you typed (not the amount allowed after the
+cut), saw nothing left over, and made no Form 8606 - so that money was not recorded as basis and would have been taxed again
+when withdrawn. The IRS says to enter the difference on line 1 (Form 8606 instructions, line 1: subtract the allowed deduction
+from the contribution) - it is not a choice.
+- Example: single, wages 90,000 with a workplace plan, 7,500 put in a traditional IRA. Only 1,020 is deductible (Schedule 1
+  line 20), so Form 8606 line 1 shows 6,480, and line 14 carries 6,480 of basis to next year. Your tax is unchanged.
+- A line 1 you typed on the IRA income screen still wins.
+- If you also took IRA money out or converted to a Roth this year, the new basis would change the taxable part; that case
+  keeps the earlier result (the deduction and income are already settled) and the notice still tells you the amount.
+Tests: Review26jIraPhaseOutForm8606Test, Review26jScenarioCTest (12 returns, all match).
+
 ## 2026-12-09T04:00:00
 Review 26i scenarios B (R26i-sb-1) fixed (be a477c133). A Form 1099-R with box 7a code 1 (early distribution) for someone already
 59 1/2 no longer charges the 10% additional tax. The IRS says only a distribution before 59 1/2 is early, and the payer's code 1 is

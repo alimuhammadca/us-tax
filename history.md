@@ -1,3 +1,16 @@
+## 2026-12-09T03:40:00
+Review 26i Save as PDF fixes (R26i-pdf-1, -2, -7, -8, -9; ui 7471160, a199208, ccc7178, 3062bcb, 5a26c30):
+- **Names with letters like Ł or ễ no longer break Save as PDF.** The PDF's built-in font cannot draw them, and every form's
+  export failed. The PDF now prints "Lukasz Nguyen" for "Łukasz Nguyễn" (é, ü, ñ, ß stay as typed; anything the font has no
+  letter for becomes "?"). The saved data and the on-screen preview keep the name as typed.
+- **Boxes with printed parentheses no longer show a second minus sign.** Schedule E lines 22, 25, 31, 36 and Schedule SE line 1b
+  showed "(-5000)"; Form 8995 lines 18 / 19 showed "((5,000))". Now "(5000)" / "(5,000)", as the form prints the parentheses.
+- **Form 8995 lines 5 and 9 are whole dollars** ("2,001", was "2,000.6"), so lines 5 + 9 add to line 10.
+- **Form 8949 Save as PDF prints every sheet** (one per box A-L / per 11 sales), not only the sheet picked on screen.
+- **Form 1040 line 1c shows "12,345"** like every other line (was "12345").
+- Four questions added to outstanding.md 2A-3 (Q-R26i-pdf-3..6): pages the IRS says to attach - dependents 5+ on Form 1040, one
+  Form 8863 page 2 per student, extra Schedule E page 1s for property D onward, and a Form 2441 statement for provider / person 4+.
+
 ## 2026-12-09T03:10:00
 Review 26i help-text dates (R26i-hf-1..5) fixed - help text only, no tax change (ui a50e019). Each help said a fixed date with the
 tax year in it, so it showed the wrong year (or the 2025 weekend shift) on the 2026 screens:

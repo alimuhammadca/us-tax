@@ -1,3 +1,21 @@
+## 2026-12-09T22:00:00
+Review round 26w screen state ss-1 .. ss-4 - UI only (ui f790461, 800944a, 54ac27d, c24ce50). No owner decision, no layout change of a
+tax-return form or statement, no new field. Each fixes a way a screen could overwrite saved answers after a read of them failed.
+- Like-kind exchanges (ss-1): "Add the property received to Depreciable assets" re-reads Depreciable assets first; if that read fails
+  nothing is saved, an error shows and the button stays to try again. Before, the save replaced the whole list with the one new asset
+  (example: 5 assets -> 1).
+- Dependent screen (ss-2): last year's figures (Form 2210) for all dependents are kept in one saved list. They are now saved onto a
+  fresh read of that list; if it can't be read they are not saved and the screen says so. Before, a failed read deleted every other
+  dependent's figures.
+- Foreign earned income (ss-3): the line 2b amount (deductions you could not take) is saved on Other tax items onto a fresh read of
+  that screen; if the read fails it isn't written and the screen says so. Before, it could blank or undo the Other tax items answers.
+- Every personal screen (ss-4): when a screen's saved answers can't be loaded, the app now remembers that and will not save that screen
+  until a later load works (one shared check on every save, not 104 screen edits). Save and Reset are off with a note to reload the
+  page, a link that saves first just opens the other screen, and last year's rows are not filled in. Before, the blank or last-year
+  copy (example: Business income filled with 2025's businesses) replaced the 2026 answers on the next Save or link click.
+- e2e to rerun: like-kind-exchanges-screen, dependent-screen, form2210-underpayment-penalty, foreign-income-feitw-line2b,
+  other-tax-items-screen, business-income-screen, interest-income-screen, depreciation-asset-screen, se-tax-options-screen.
+
 ## 2026-12-09T21:00:00
 Review round 26v scenario group X (special filers) sx-1 .. sx-3 - be 68ef4908, 4bd9bd9c, c214048e; ui 14bc52d, 9d41311. No layout
 change, no new field. 14 hand-computed 2026 returns (Review26vScenarioXTest) now all match.

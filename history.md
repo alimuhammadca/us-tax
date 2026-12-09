@@ -1,3 +1,17 @@
+## 2026-12-09T23:15:00
+Three alternative minimum tax / foreign tax credit fixes from review round 26p scenario set Q (be f3699637..4ca10ce5).
+- Stock from an incentive stock option exercised in an earlier year and sold too soon (within 1 year of exercise or 2 years of
+  grant - a "disqualifying disposition"): the ordinary income the regular tax already counts (in the W-2) is now taken back out on
+  Form 6251 line 2k, as the IRS example shows. Example: 100 shares exercised 2025 at $100 (worth $1,000), sold 2026 for $75,000 -
+  line 2k (68,000) (was (3,000)), AMT 22,708 (was 40,908) (sq-1, f3699637).
+- Form 1116 line 18 now uses the IRS Worksheet for Line 18 whenever the qualified dividends / capital gains worksheet line 5 is over
+  $201,775 (single; $403,550 joint), even when all the qualified dividends are from U.S. companies. Example: single, $400,000 wages
+  ($80,000 earned in Japan), $100,000 U.S. dividends: line 18 424,440 (was 483,900), foreign tax credit 21,549 (was 18,901)
+  (sq-2, 86b5fc78).
+- Form 6251 line 8 (AMT foreign tax credit) now uses the AMT Worksheet for Line 18 when Part III lowered the tentative minimum tax
+  (IRS Form 6251 instructions, Step 4). Same example: line 8 21,881 (was 20,611), AMT 87,644 (sq-3, 254e519c).
+- Scenario regression test Review26pScenarioQTest (22 returns, all match) (4ca10ce5).
+
 ## 2026-12-09T22:30:00
 Two fixes from review round 26p scenario set R (be 4f853541..eb70e250, ui f8281e3).
 - A person who gambles as a business (Business income screen, "gambling business" Yes) no longer has their Form W-2G winnings

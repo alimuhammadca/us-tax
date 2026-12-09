@@ -1,3 +1,24 @@
+## 2026-12-09T21:00:00
+Tax and rounding fixes from review rounds 26k (group F) and 26p (rounding) (be c10d886b..9e0b8d24).
+- Tax Computation Worksheet (taxable income 100,000 or more): the tax is now figured exactly. A result ending in exactly 50 cents
+  used to round down by mistake; it now rounds up as the IRS rounding rule says. Example: married filing jointly, taxable income
+  720,000 -> 189,538.50 -> 189,539 (was 189,538). About 4,700 joint and 2,300 single / separate / head-of-household incomes in the
+  35% and 37% rows move up by $1 (sf-1, c10d886b).
+- A Schedule K-1 that only passes out interest, dividends, royalties or capital gains no longer stops the return asking "Did you
+  materially participate?" - those are investment income, not a business activity (Form 8582 instructions). The question is still
+  required when the K-1 has business or rental amounts (sf-3, c37b32b9).
+- Form 8582 line 11 now shows line 9 + line 10 also when all passive losses come from K-1s (two partnerships: 25,000, was 0) (sf-4,
+  095869f1). Scenario regression test Review26kScenarioFTest (cf29299d).
+- Form 4137 (tips): lines 11 and 12 are whole dollars, and line 13 adds them. Tips 1,010 -> 63 + 15 = 78 (was 77) on Schedule 2
+  line 16a (rd-1, a7555ec5).
+- Last year's tax (section 1341 credit, social security repayment): taxable income 15-24 gives $2 as the Tax Table says (was $1)
+  (rd-4, b521404b).
+- Form 8606: lines 11 and 12 are whole dollars with the six-place line 10, so line 13 adds them and the basis carried to next year
+  (line 14) matches the printed lines (example 2,941, was 2,940) (rd-2, bcc02f57).
+- Form 2555 line 40 now uses the printed three-place line 39 (200 days: 0.548 -> 72,829, was 72,822) (rd-3, b0181be5).
+- Form 8995-A line 24 and Form 8829 line 7 print four decimals of the percentage (66.6667%, 13.3333%) so the next lines add up;
+  Form 4972 line 21 uses the four-place line 20 shown on the form (rd-5, 66bf2761). Unit test Review26pRoundingTest (9e0b8d24).
+
 ## 2026-12-09T20:00:00
 Form 4797 Part IV recapture on a farm or rental now lands where the deduction was taken (be eb68ca50, review26o so-2b).
 - Part IV is the catch-up income when a truck or other section 179 / listed property drops to 50% business use or less. The IRS says

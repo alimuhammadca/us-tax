@@ -1,3 +1,26 @@
+## 2026-12-09T10:30:00
+Review round 26z diff fixes df-1 to df-6 - be 5b64a511 (df-4), 858dbf86 (df-5); ui 11d8921 (df-1 / df-2), b5b8fcf (df-3),
+72c264e (df-6). No new field, no tax-return form layout change.
+- Saved answers that could not be loaded (df-1 / df-2): the check that stops a blank screen from being saved over the saved answers
+  was rewritten instead of patched a fourth time. Each input screen now keeps its own "my answers loaded" state: it is set only by
+  that screen's own load and reset when it loads again. While a screen whose load failed is open, nothing is saved; reads made by
+  other parts of the app (or clicking the same sidebar link again) no longer turn saving back on. Example: a dependent's Employment
+  screen fails to load, the user clicks the link again and saves - before, the blank copy replaced the dependent's W-2 answers;
+  now the save is refused with "Reload the page to try again". Opening another dependent on the same screen now loads that
+  dependent's answers (it used to keep the first dependent's answers on screen).
+- Tips moved with a renamed business (df-3): renaming "Moreau Salon" to "Moreau Hair Studio" on Business income moves its tips on
+  Additional deductions again when the business has no EIN and no business code (most sole proprietors). An edited profession no
+  longer blocks it; a different EIN or code still means a different business.
+- Dependent's statement with swapped name boxes (df-4): a Form W-2 for Ana Reyes read as first name "REYES", last name "A" is the
+  dependent's again (it went to the parents' return).
+- Form 8814 reminder (df-5): only for a child the election can cover - no reminder when the child has other income (for example a
+  Form 1099-NEC, SSA-1099, Form 1099-R or a K-1 with business income), backup withholding on the Alaska dividend or a K-1, or only
+  $1,350 or less of interest and dividends (not required to file). On a separate return it says only the parent with the higher
+  taxable income can elect.
+- Mortgage average balance (df-6): on Standard or itemized deductions, a No to "Were your home loans more than $750,000" no longer
+  hides the December 31 balance / average boxes when Form 1098 box 2 is over the limit. Example: box 2 $760,000, December 31
+  $740,000 - the average $750,000 is within the limit, so all the interest is deducted without having to answer Yes.
+
 ## 2026-12-09T09:00:00
 Review round 26z constants k-1 to k-3 (text only) - be 57b3ae03, ui 948fa7f. No figure changed, no new field, no layout change.
 - Sales tax (k-1): the note for Schedule A line 5a figured from the optional sales tax tables now says it uses the 2025 tables and

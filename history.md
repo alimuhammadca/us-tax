@@ -1,3 +1,14 @@
+## 2026-12-09T03:10:00
+Review 26i help-text dates (R26i-hf-1..5) fixed - help text only, no tax change (ui a50e019). Each help said a fixed date with the
+tax year in it, so it showed the wrong year (or the 2025 weekend shift) on the 2026 screens:
+- Clean vehicle credit: no credit for a vehicle bought after September 30, 2025 (was "September 30, 2026").
+- Home energy credits: they ended for costs after December 31, 2025 (was 2026); for 2026 only a carryover from 2025 is used.
+- Depreciable assets, qualified production property: construction begun after January 19, 2025, in service after July 4, 2025.
+- Estimated tax payments, Other payments example: the second payment was due June 15, 2026 (was "June 16", the 2025 date).
+- Capital gain/loss, nominee Form 1099-DIV: by February 1, 2027 to the owner and March 1, 2027 on paper (was February 2 / March 2;
+  now figured from the year, moved off a weekend to the next business day).
+Test: review26i-help-dates.spec.ts.
+
 ## 2026-12-09T02:30:00
 Review 26h validations (R26h-va-1..4) fixed, plus owner answers Q-R26h-va-1 and Q-R26h-tt-2 (be 3a1e3fe2, 7718a610, 03ac616d,
 881e9282, ec3662a1; ui a282199, 2b5e5a2, bc8418e). No migration.

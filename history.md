@@ -1,3 +1,15 @@
+## 2026-12-09T12:00:00
+Review round 26s output contract oc-2, oc-5, oc-6 (be e8125509, 0657f095, 5e576f7b; database change V717). No owner decision; one
+question parked (Q-R26s-oc-7).
+- Form 4562 (oc-2): the dollar amounts were sent to the screen as plain numbers, and the form preview and Save as PDF only fill a box
+  with text, so lines 1-14, 17, 19, 21, 22, 25-29 and 43-44 showed empty. They now go out formatted like every other form. Example:
+  a cargo van, cost 30,000, 80% business use, section 179 5,000 -> line 26 shows 30,000 / 19,000 / 3,800 / 5,000 and line 22 8,800.
+- Form 4868 (oc-5): after a page reload the name, address, both SSNs and line 6 (balance due) were blank because they were never
+  saved. They are now saved. Example: line 4 9,000, line 5 7,500 -> line 6 1,500 still shows after F5.
+- Schedule 1 (oc-6): the 2026 box at the top for a Form 1099-K amount included in error or for personal items sold at a loss was
+  lost on reload; it is now saved. Example: 1,200 of personal items sold at a loss still shows after F5.
+- Parked Q-R26s-oc-7: ask which Form 4255 line a Schedule 2 line 1e / 1f amount came from, so the four boxes can be ticked.
+
 ## 2026-12-09T08:00:00
 Review round 26s false blockers fb-1, fb-4, fb-5 (be 8f435ed2, 2c0f010b, ae102fb9). No owner decision; three questions parked.
 - Options and forward contracts (fb-1): a Form 1099-B box 1d or Form 1099-DA box 1f proceeds amount may be negative (the 2026

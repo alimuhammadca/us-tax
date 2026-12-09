@@ -1205,6 +1205,15 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   **Should the Refund and amount owed screen offer "I don't know last year's tax - let the IRS figure any penalty", which leaves
   line 38 blank and turns the stop into a note?** Recommended: yes. (Changes: one new choice on the Refund and amount owed input
   screen; Form 1040 line 38 may stay blank. No tax-return form layout change.)
+- **Q-R26s-oc-7 (which Form 4255 line an "excessive payment" on Schedule 2 lines 1e / 1f came from).** [review26s_output_contract.md,
+  oc-7] Who: someone who got an elective (direct-pay) payment for a clean-energy credit, where the IRS Form 4255 shows part of it
+  was an "excessive payment" - rare, mostly business owners. Today the Other tax items screen asks only the amount for Schedule 2
+  line 1e (and line 1f); the 2026 Schedule 2 also has four small boxes next to each, saying which Form 4255 line the amount came from
+  (line 1a, 1c, 1d or 2a), and the app never ticks them (i1040gi 2026 p. 113: "check the applicable box and enter the amount").
+  Example: $4,000 from Form 4255 line 1c -> Schedule 2 line 1e shows 4,000 with no box ticked; the form wants box (ii) ticked.
+  **Add a "From Form 4255 line: 1a / 1c / 1d / 2a" choice (more than one allowed) next to each of the two amounts on Other tax
+  items, so the boxes get ticked?** Recommended: yes. (Changes: the Other tax items input screen gets two choices; the tax-return
+  Schedule 2 boxes already exist; no new form, no layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

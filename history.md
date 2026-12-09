@@ -1,3 +1,14 @@
+## 2026-12-09T09:10:00
+Slow household compute fixed - be 4eecb286. No new field, no form change, no tax figure changes.
+- A household with a married-filing-separately pair and 3 dependents filing their own returns took minutes to compute
+  (e2e multi-return-full-household timed out at 240 s). Each compute of a parent's return checks every dependent's gross
+  income by computing that dependent's own return in full, and one compute request computes the parent's return many times
+  over (the two separate returns' standard-or-itemized choice, the parent's figures for each child's kiddie tax and each
+  sibling). One request ran up to 128 whole-return computes, about 470 for the 5 returns.
+- The dependents' gross income is now figured once per request and reused (it comes only from the dependent's own return).
+  The same household now runs 30 / 30 / 38 / 38 / 38 computes (about 2 minutes for the whole spec instead of over 4).
+  Test: DependentGrossIncomeOncePerRequestTest.
+
 ## 2026-12-09T10:30:00
 Review round 26z diff fixes df-1 to df-6 - be 5b64a511 (df-4), 858dbf86 (df-5); ui 11d8921 (df-1 / df-2), b5b8fcf (df-3),
 72c264e (df-6). No new field, no tax-return form layout change.

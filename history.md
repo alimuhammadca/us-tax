@@ -1,3 +1,16 @@
+## 2026-12-09T15:30:00
+Review 26o scenario fixes so-1 and so-2 (be bf3083a1, e42b981f; tests 795c8511).
+- Farmland sold to a farmer with the Form 1062 installment election: when the tax was figured with farm income averaging
+  (Schedule J), with foreign earned income excluded, or on Form 8615, the "tax without the farmland gain" (Form 1062 line 9) is now
+  figured the same way, as the form says. Before, it used the plain tax rates, so a long-term gain taxed at 0% / 15% was counted as if
+  taxed at 22% / 24%. Example (O6): the deferred tax on Schedule 3 line 13e is 3,733 (was 11,575) and the first installment on Form
+  1040 line 24b is 933 (was 2,894), so 18,194 (with a 122 underpayment penalty) is owed with the return instead of 12,246.
+- Selling farm equipment: the depreciation recapture (section 1245) on a tractor used in a farm now counts as that farm's qualified
+  business income for the 20% QBI deduction (Form 8995). Example (O6b): QBI 121,522 (was 111,522), deduction 24,304, 480 less tax.
+  It goes to the farm named under "Which rental, farm or business" on Business property sales, or to the only farm. With two farms
+  and no farm picked, the "could not be attributed" notice now appears (it used to stay silent). The same applies to a rental that
+  uses the rental real estate safe harbor: recapture on its appliances now counts in its QBI.
+
 ## 2026-12-09T11:00:00
 Review 26o security fixes az-1, -3 (part), -6, -7, -8, -9, -11, -12 (be e9566459, 9a615f5b, e1a6ea4a, e5940dd7, 0970aee8,
 70b7ae6a, f73f6145, beb1d50e). az-3 (limits), -4, -5, -10 parked as owner questions Q-R26o-az-3/-4/-5/-10 (outstanding.md 2A-3).

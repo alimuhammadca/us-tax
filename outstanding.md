@@ -23,8 +23,10 @@ the remaining items keep their numbers.
 48. **TY2026 re-check when the IRS publishes the 2026 forms (owner 2026-12-03: "Follow the law, mark to re-check").** Each was
     built from the statute or the November 2026 draft instructions:
     - Schedule 3-A line 5 (income tax liability) taken as Form 1040 line 24; the form is unpublished; no Schedule 3-A preview yet.
-    - Form 1062 (unpublished): line 14 = tax with less tax without the gain by the line 16 method (credits and AMT not
-      refigured; Form 2555 / 8615 / Schedule J returns use the rate schedule difference); no Form 1062 preview yet.
+    - DONE 2026-12-09 (be bf3083a1, review26o so-1) Form 1062: published (Rev. December 2025, f1062.pdf / i1062.pdf in docs);
+      line 9 "Refigure your income tax on line 1 using line 8 as your taxable income" now refigures the same way line 16 was
+      (Schedule J, Foreign Earned Income Tax Worksheet, Form 8615 too) - no more rate schedule difference (only a typed Form 8615
+      line 18 keeps it). Preview and lines 1-15 were done earlier (Q-D26-1062-1).
     - Schedule A: the 0.5% charitable floor's order against the percentage limits and its carryforward; the line 18 Itemized
       Deductions Worksheet (2/37, QBI figured before it); line 13 (Charitable Contribution Limitation Worksheet line 6) not filled.
     - QBI 400 minimum: ~~all QBI taken as active~~ - fixed 2026-12-07 (be df5786e2, D26-13b-1): Schedule C / F line G / E "No",

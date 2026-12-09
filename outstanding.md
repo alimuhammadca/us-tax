@@ -1035,7 +1035,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Capital gain/loss input screen gets one amount per home sale; the tax-return Form 8949 row (basis, column (g) exclusion, column
   (h) gain) and Schedule D line 19 then show it - existing boxes, no layout change; no statement changes.)
 - **Q-R26k-cy1-2 (prior-year minimum tax credit, when BOTH spouses paid AMT on separate returns last year).** **ANSWERED 2026-12-09: yes - figure Form 8801 Part I once per spouse from each one's 2025 Form 6251 and add the two credits.** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed separate returns last year, both paying alternative minimum tax, and now file jointly. Form 8801 Part I refigures last year's AMT using last year's Form 6251 lines; the IRS instructions don't say how to do that from two separate returns. Example: his 2025 AMT $4,000, hers $2,500: the app fills Form 8801 lines 1, 2, 14 and 16 from HIS Form 6251 only, so her $2,500 never becomes a credit (the carryforward on line 26 is already added from both). When only one of them paid AMT the app now uses that one's return (no question there). **Should the app figure Part I once per spouse (each with their own 2025 Form 6251 and married-filing-separately amounts) and add the two credits on the joint Form 8801?** Recommended: yes - each credit comes from that person's own AMT. (Changes: the tax-return Form 8801 lines 1-25; no input screen change.)
-- **Q-R26l-sj-f1 (a repayment or an education refund that belongs to one spouse, when the household switches between joint and separate returns).** **ANSWERED 2026-12-09: (1) yes - add 'Whose income was repaid: Family Head / Spouse' to the claim-of-right repayment; (2) the whole education recapture goes on the return of the person who now gets the Form 1098-T.** [review26l_scenarios_j.md, sj-f1] Who:
+- **Q-R26l-sj-f1 (a repayment or an education refund that belongs to one spouse, when the household switches between joint and separate returns).** **ANSWERED 2026-12-09: (1) yes - add 'Whose income was repaid: Family Head / Spouse' to the claim-of-right repayment; (2) the whole education recapture goes on the return of the person who now gets the Form 1098-T.** **DONE 2026-12-09 (be 92a4ae8e, ui 01c5420 - (1) "Whose income was repaid" V729; (2) separate return after a joint year takes the joint ECR record, only the return with the Form 1098-T reports it).** [review26l_scenarios_j.md, sj-f1] Who:
   couples who filed separate returns last year and joint this year (or the other way round) and this year (a) repay income under a
   claim of right (Pub. 525, over $3,000), or (b) get a Form 1098-T box 4 refund for tuition a credit was claimed on last year. The IRS
   refigures "your tax for the earlier year" / "your education credit" on the return that had the income or the credit, but the
@@ -1138,7 +1138,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   moved in earlier years; has the account been open 15 years)?** Recommended: (b). (Changes: Form 1099-Q statement - none; Other
   incomes screen - two new questions under (b); tax-return forms Schedule 1 line 8z and Form 5329 Part II / Part IV get the
   amounts - no layout change.)
-- **Q-R26q-st-3 (a couple who married in 2026, each with their own Marketplace policy before the wedding).** **ANSWERED 2026-12-09: yes - ask every married couple with a Form 1095-A 'Did you marry in 2026? In which month?' on the Premium tax credit screen.** [review26q_scenarios_t.md,
+- **Q-R26q-st-3 (a couple who married in 2026, each with their own Marketplace policy before the wedding).** **ANSWERED 2026-12-09: yes - ask every married couple with a Form 1095-A 'Did you marry in 2026? In which month?' on the Premium tax credit screen.** **DONE 2026-12-09 (be 00354a51, ui ac38a92 - "Did you marry in 2026? In which month?" V728; column (b) uses the month without Part V).** [review26q_scenarios_t.md,
   st-3] Who: a married couple with a Form 1095-A (Health Insurance Marketplace Statement) who married during 2026 and each had their
   own Marketplace policy before the wedding. For those months the premium tax credit must be figured on both policies' "benchmark
   plan" amounts added together (Form 8962 column (b)). Today the app drops one when the two amounts happen to be equal - e.g. both
@@ -1182,7 +1182,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   SSN is entered (as now), or (b) give the W-2 to the spouse whose name is printed on it without asking?** Recommended: (a) - a
   misspelled name would quietly move wages to the wrong return. (Changes: none for (a); for (b) the W-2's wages, withholding and
   tips go on the named spouse's return. No new field, no tax-return form layout change.)
-- **Q-R26s-fb-2 (a Form 1099-NEC for a one-time job or a hobby, not a business).** **ANSWERED 2026-12-09: owner: 'If 1099-NEC is a statement then it cannot be modified' - no change to the Form 1099-NEC statement; keep the current stop + override.** [review26s_false_blockers.md, fb-2] Who:
+- **Q-R26s-fb-2 (a Form 1099-NEC for a one-time job or a hobby, not a business).** **ANSWERED 2026-12-09: owner: 'If 1099-NEC is a statement then it cannot be modified' - no change to the Form 1099-NEC statement; keep the current stop + override.** **DONE 2026-12-09 (no change - the Form 1099-NEC statement is not modified).** [review26s_false_blockers.md, fb-2] Who:
   someone who got a Form 1099-NEC (Nonemployee Compensation) for a one-time job or a hobby and has no business. The 2026 Form
   1099-NEC instructions for the recipient say such money (a sporadic activity or a hobby) goes on Schedule 1 "Other income", not on a
   business schedule. Today the app stops that return ("Form 1099-NEC without a business") and the only way on is "override" - even
@@ -1210,7 +1210,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   **Should the Refund and amount owed screen offer "I don't know last year's tax - let the IRS figure any penalty", which leaves
   line 38 blank and turns the stop into a note?** Recommended: yes. (Changes: one new choice on the Refund and amount owed input
   screen; Form 1040 line 38 may stay blank. No tax-return form layout change.)
-- **Q-R26s-oc-7 (which Form 4255 line an "excessive payment" on Schedule 2 lines 1e / 1f came from).** **ANSWERED 2026-12-09: yes - 'From Form 4255 line: 1a / 1c / 1d / 2a' choice (multiple allowed) next to Schedule 2 lines 1e / 1f amounts on Other tax items; the boxes get ticked.** [review26s_output_contract.md,
+- **Q-R26s-oc-7 (which Form 4255 line an "excessive payment" on Schedule 2 lines 1e / 1f came from).** **ANSWERED 2026-12-09: yes - 'From Form 4255 line: 1a / 1c / 1d / 2a' choice (multiple allowed) next to Schedule 2 lines 1e / 1f amounts on Other tax items; the boxes get ticked.** **DONE 2026-12-09 (be e3630fc7, ui bb70b90 - Form 4255 line choices V730; Schedule 2 boxes ticked and kept on out_schedule_2).** [review26s_output_contract.md,
   oc-7] Who: someone who got an elective (direct-pay) payment for a clean-energy credit, where the IRS Form 4255 shows part of it
   was an "excessive payment" - rare, mostly business owners. Today the Other tax items screen asks only the amount for Schedule 2
   line 1e (and line 1f); the 2026 Schedule 2 also has four small boxes next to each, saying which Form 4255 line the amount came from
@@ -1263,7 +1263,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   reduces QBI. **Should the health insurance deduction of an S corporation owner reduce that company's QBI?** Recommended: no (keep
   today's treatment) until the IRS says so - the deduction is tied to wages, not to QBI. (Changes: none for no; for yes, Form 8995 /
   8995-A QBI of that company only - no screen or layout change.)
-- **Q-R26u-sw-2 (a missed yearly withdrawal from an inherited IRA, for someone under 73).** **ANSWERED 2026-12-09: (a) show the existing required/taken question on Pension withdrawals to anyone with a code 4 Form 1099-R.** [review26u_scenarios_w.md, sw-2] Who:
+- **Q-R26u-sw-2 (a missed yearly withdrawal from an inherited IRA, for someone under 73).** **ANSWERED 2026-12-09: (a) show the existing required/taken question on Pension withdrawals to anyone with a code 4 Form 1099-R.** **DONE 2026-12-09 (ui e1d8eb6 - the RMD step shows for a code 4 Form 1099-R at any age, with inherited-account help; no backend change).** [review26u_scenarios_w.md, sw-2] Who:
   someone who inherited an IRA from a parent who was already taking required withdrawals. The beneficiary must then take a minimum
   every year (Pub. 590-B 2025 p.9, own life expectancy, Table I), and what is missed is taxed at 25% (Form 5329 Part IX, i5329 2026).
   Today only people 73 and older see the "required minimum withdrawal" question, and only on the Pension withdrawals screen - the IRA
@@ -1283,7 +1283,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   file Form 8833 saying which treaty article applies. **Add Form 8833 as a new tax-return form (with a small input screen for the
   treaty country, article and amount)?** Recommended: later - few filers need it, and a treaty exemption on a pension is uncommon.
   (Changes for yes: a new input screen and a new tax-return form, Form 8833; nothing else changes.)
-- **Q-R26v-sx-reverse (reverse mortgage: interest added to the loan is not deductible until paid).** **ANSWERED 2026-12-09: yes - 'this is a reverse mortgage' checkbox on the mortgage interest input screen (personal deductions screen); only interest actually paid is deducted.** [review26v_scenarios_x.md, "Not
+- **Q-R26v-sx-reverse (reverse mortgage: interest added to the loan is not deductible until paid).** **ANSWERED 2026-12-09: yes - 'this is a reverse mortgage' checkbox on the mortgage interest input screen (personal deductions screen); only interest actually paid is deducted.** **DONE 2026-12-09 (be e3eb599e, ui 4f59d95 - checkbox V727; the interest box asks for interest actually paid; Schedule A note).** [review26v_scenarios_x.md, "Not
   tested"] Who: an older homeowner with a reverse mortgage who itemizes. The interest on a reverse mortgage is usually added to the
   loan balance each year instead of being paid; it can be deducted only when it is actually paid, normally when the loan is paid
   off (Pub. 936). The app has no way to know a loan is a reverse mortgage, so someone who types the interest that was added to the
@@ -1328,7 +1328,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   and try again" message instead of the result, and the Dependents input screen refusing a 31st dependent with a plain message.
   (Changes: the Compute button / warnings list message and the Dependents input screen only; no tax-return form or statement
   changes.)
-- **Q-R26x-df-2 (two mortgage statements that may be one loan moved to a new company, or two loans).** **ANSWERED 2026-12-09: owner: 'you cannot add a checkbox to a statement. find another way to address this issue.' - no field on the Form 1098 statement; resolve it from the data already on the statements and personal screens (not the statement).**
+- **Q-R26x-df-2 (two mortgage statements that may be one loan moved to a new company, or two loans).** **ANSWERED 2026-12-09: owner: 'you cannot add a checkbox to a statement. find another way to address this issue.' - no field on the Form 1098 statement; resolve it from the data already on the statements and personal screens (not the statement).** **DONE 2026-12-09 (be 9fad8e0a - no statement field; the pair is settled from the same lender, last year's Forms 1098 or the December 31 balance; otherwise the average-balance question stays (see history.md)).**
   [review26x_diffs.md, df-2] Who: a homeowner with two mortgage statements (Form 1098) that show the same loan start date (box 3),
   where one of them also shows a 2026 "acquired" date (box 11) and a lower balance (box 2). That happens in two very different
   cases: (1) one mortgage moved to a new company during the year after a big extra payment - the same debt counted once; and (2) a
@@ -1365,7 +1365,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   filer should not have to remember the other tab; (b) if (a) is too slow. (Changes: no input screen, statement or tax-return
   form layout change - Form 1040 line 26 of both separate returns stays right; with (b), one new message on the Tax Return tab.)
 - **Q-R26ac-df-5 (community-property separate return: may a spouse who did no crypto transactions answer No to the digital
-  asset question?).** **ANSWERED 2026-12-09: require Yes - keep the hard stop for a community-property share of a Form 1099-DA.** [review26ac df-5] Who: a married couple filing separate returns in a community-property state (for
+  asset question?).** **ANSWERED 2026-12-09: require Yes - keep the hard stop for a community-property share of a Form 1099-DA.** **DONE 2026-12-09 (no change - the hard stop is kept).** [review26ac df-5] Who: a married couple filing separate returns in a community-property state (for
   example California) who entered a community share. Only the spouse sold crypto, but half of the sale is reported on the other
   spouse's return (Pub. 555). Today the app will not figure the other spouse's return until the digital asset question on page
   1 of Form 1040 is answered Yes, because a Form 1099-DA share is on that return. Example: the spouse sells $20,000 of crypto
@@ -1384,7 +1384,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Example: single, $900,000 wages, $100,000 itemized, $200,000 stock-option (ISO) spread. The trim is $5,405; the app's AMT comes out about $1,513 too high because the trim is not added back.
   Choice: (a) add the trim back on Form 6251 as an "other adjustment" (line 3) now - recommended, it follows the law; (b) follow the draft form literally until the final IRS instructions come out. Only the Form 6251 tax-return form changes; no input screen changes.
 
-- **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).** **ANSWERED 2026-12-09: yes - add 'Form 8949 correction code(s)' and 'Correction amount' below the Form 1099-DA boxes, as on Form 1099-B.**
+- **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).** **ANSWERED 2026-12-09: yes - add 'Form 8949 correction code(s)' and 'Correction amount' below the Form 1099-DA boxes, as on Form 1099-B.** **DONE 2026-12-09 (be ca327d10, ui da41a83 - Form 1099-DA screen has the two correction fields; saved V725).**
   [review26ae_statements.md st-2] Who: anyone with a 2026 Form 1099-DA (crypto broker statement) whose cost basis (box 1g) or
   term is wrong - often for coins moved in from another wallet or broker. From 2026 crypto brokers report your cost; when it is
   wrong, the IRS says to keep the broker's figure on Form 8949 and add a correction code and amount (Form 8949 instructions, code
@@ -1394,7 +1394,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   boxes on the Form 1099-DA statement screen?** Recommended: yes - add the two fields like Form 1099-B (the compute already reads
   them; Form 8949 then shows code B and the adjustment, and the correction amount is split on community-property separate
   returns). (Changes: only the Form 1099-DA statement screen gets two fields; Form 8949 shows the code and amount.)
-- **Q-R26ae-st-3 (community-property separate returns: split Form 1099-G box 10 paid family leave like unemployment?).** **ANSWERED 2026-12-09: split Form 1099-G box 10 paid family leave like unemployment on community-property separate returns, with a note that state law decides.**
+- **Q-R26ae-st-3 (community-property separate returns: split Form 1099-G box 10 paid family leave like unemployment?).** **ANSWERED 2026-12-09: split Form 1099-G box 10 paid family leave like unemployment on community-property separate returns, with a note that state law decides.** **DONE 2026-12-09 (be 8ed05209, ui f051b62 - box 10 split like unemployment, Form 8958 line 12 row, state-law note).**
   [review26ae_statements.md st-3] Who: a married couple in a community-property state (for example California) filing separate
   returns, where one spouse got paid family leave from a state program. The app already splits one spouse's unemployment benefits
   half and half between the two returns. From 2026 Form 1099-G also has box 10, paid family leave benefits - today the app puts
@@ -1403,7 +1403,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   it with the recipient?** Recommended: split, like unemployment, unless the state's law says otherwise. Note: the 2026 IRS texts
   in docs are silent on this (Pub. 555 is not in docs); whether these benefits are community income is a state-law question, and
   the app treats unemployment the same way today. (Changes: no input screen; the two returns' Schedule 1 line 8z and Form 8958.)
-- **Q-R26ae-st-4 (Form 1098-VLI: make "For calendar year" an entry cell?).** **ANSWERED 2026-12-09: yes - make Form 1098-VLI 'For calendar year' an entry cell (wrong-year warning).** [review26ae_statements.md st-4] Who: anyone with a
+- **Q-R26ae-st-4 (Form 1098-VLI: make "For calendar year" an entry cell?).** **ANSWERED 2026-12-09: yes - make Form 1098-VLI 'For calendar year' an entry cell (wrong-year warning).** **DONE 2026-12-09 (be cc4b5ce1, ui 8826f98 - Form 1098-VLI "For calendar year" entry cell, saved V726 and read on upload).** [review26ae_statements.md st-4] Who: anyone with a
   Form 1098-VLI (car loan interest for the new 2026 deduction). The lender keeps using the same form year after year and writes
   the year in a box at the top. Our screen shows "2026" there as fixed text, so if someone types in next year's Form 1098-VLI by
   mistake, the app can't warn them - the interest is deducted on Schedule 1-A with no note. Example: a 2027 Form 1098-VLI with

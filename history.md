@@ -1,3 +1,46 @@
+## 2026-12-10T03:00:00
+Owner answers of 2026-12-09, batch E: crypto corrections, car loan statement year, family leave, inherited IRAs, reverse mortgages,
+marriage month, repayments, Form 4255 boxes, two mortgage statements (be ca327d10, cc4b5ce1, 8ed05209, e3eb599e, 00354a51, 92a4ae8e,
+e3630fc7, 9fad8e0a, 4eede881; ui da41a83, 8826f98, f051b62, e1d8eb6, 4f59d95, ac38a92, 01c5420, bb70b90).
+- Form 1099-DA (crypto) statement (Q-R26ae-st-2): "Form 8949 correction code(s)" and "Correction amount" below the boxes, as on Form
+  1099-B. Example: coins bought for $6,000, sold for $9,000, broker shows $0 cost - code B, amount -6000: Form 8949 shows (e) 0, (f) B,
+  (g) (6,000), gain $3,000 instead of $9,000. On community-property separate returns the amount is split like the boxes. (V725)
+- Form 1098-VLI (car loan interest) statement (Q-R26ae-st-4): "For calendar year" is now a box you type in, and the upload reads it,
+  so a 2027 statement typed into the 2026 return gets the "statement is for a different year" warning. (V726)
+- Paid family leave, community-property separate returns (Q-R26ae-st-3): Form 1099-G box 10 is split half and half like
+  unemployment. Example: wife's box 10 $12,000 -> $6,000 on each return's Schedule 1 line 8z, a Form 8958 row, and a note that state
+  law decides whether these benefits are community income.
+- Inherited IRA withdrawals (Q-R26u-sw-2): Pension withdrawals now shows the required minimum withdrawal step to anyone with a Form
+  1099-R code 4 (inherited account), whatever their age, with a note and help. Example: a 45-year-old who had to take $12,195 and took
+  $8,000 enters $4,195 - Form 5329 Part IX $1,049.
+- Reverse mortgage (Q-R26v-sx-reverse): a "This is a reverse mortgage" tick box on the mortgage interest part of Standard or itemized
+  deductions. Ticked, the interest box asks for interest actually paid this year (not interest added to the loan balance), with help,
+  and the return notes what was deducted. Example: $9,000 added to the balance, nothing paid - nothing deducted. (V727)
+- Premium tax credit (Q-R26q-st-3): every married couple with a Form 1095-A is asked "Did you marry in 2026? In which month?". Form 8962
+  then adds both spouses' benchmark amounts for the months before the marriage even without the year-of-marriage election. Example:
+  both $450 a month, married in June, income $40,000 - credit $2,976 instead of $276. (V728)
+- Repaid income and education refunds (Q-R26l-sj-f1): (1) on a joint return the claim-of-right repayment asks "Whose income was repaid:
+  Family Head / Spouse", and last year's taxable income and filing status come from that person's separate return (example: hers
+  $90,000, not his $40,000) (V729). (2) On separate returns after a joint year, the whole education credit recapture goes on the return
+  of the person who gets the Form 1098-T (example: box 4 $1,400 on Ann's lifetime learning credit of $1,600 -> $280 on that return; the
+  other return has none).
+- Form 4255 boxes on Schedule 2 (Q-R26s-oc-7): Other tax items asks "From Form 4255 line: 1a / 1c / 1d / 2a" (more than one allowed)
+  next to the line 1e and line 1f amounts; Schedule 2 ticks those boxes. Example: $4,000 from line 1c -> line 1e 4,000 with the line 1c
+  box ticked. (V730)
+- Two mortgage statements with the same loan start date (Q-R26x-df-2, no change to the Form 1098 statement): the app now settles the
+  pair from what is already entered, in this order: (a) both statements come from the same lender (name or TIN) - two loans, because
+  a company does not take over a loan it already has; (b) last year's Forms 1098 showed two loans with that start date - two loans;
+  (c) the December 31 mortgage balance typed on Standard or itemized deductions is not more than the balance the new company took
+  over (box 2 of the statement with a box 11 date) - one loan, because a first mortgage plus a second loan could not fit in it;
+  (d) last year's Forms 1098 showed exactly one loan with that start date, from the first statement's lender, with a box 2 not below
+  this year's - one loan. One loan: its balance is counted once. A note names both lenders and the reason. If none applies, both
+  balances are counted and the average balance is asked for, as before. Example: a $600,000 loan from 2019, moved to a new company at
+  $497,000, December 31 balance $490,000 - one loan, average $545,000, all $24,000 of interest deducted, no question. Known limit of
+  (d): a home equity line opened the same day that had no Form 1098 last year (under $600 of interest) would be read as one loan.
+- Q-R26s-fb-2 and Q-R26ac-df-5: no change (Form 1099-NEC statement not modified; the hard stop is kept).
+- Six new database columns/migrations (V725-V730) - backend restart needed. The YAML intake specs were not changed (they don't list
+  these screens' newer fields).
+
 ## 2026-12-09T15:20:00
 Separate returns (Q-R26ac-df-3 follow-up, be dc464ec0, ui de13ee3): computing one spouse's separate return saves the other spouse's refigured return only when that return has no blocking messages; otherwise it is left as it was and this return shows a note "Your spouse's separate return also needs to be computed again - open your spouse's tab and compute".
 

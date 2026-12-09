@@ -1,3 +1,21 @@
+## 2026-12-09T22:30:00
+Checklist messages: right person, right screen, right blocking (review26ab msg-4, msg-5, msg-8 .. msg-18) - be d55bbb35, 85c88af5,
+fbbf0d40, 8af7f42e; ui 7a85fed. No new field, no form change.
+- "Compute anyway" no longer passes three blocking messages: a married-filing-separately W-2 with no employee SSN (its wages
+  would be on neither return), the digital asset question answered No while a Form 1099-DA shows a sale, and a dividend holding
+  near an ex-dividend date with its dates missing (only you know whether the stock was held 61 days; the message said the
+  dividend "is still treated as qualified" and now says it must be answered).
+- Refinanced mortgage note: instead of "type the old loan's date" (which gave the whole new loan, cash-out included, the
+  $1,000,000 limit), it says to enter the old loan's balance in "Part of the balance from loans before December 16, 2017".
+  Example: $700,000 refinanced into $900,000, average $880,000, interest $44,000 -> $37,488 deductible, not $44,000.
+- The spouse's gambling business note and the spouse's car loan vehicles open the spouse's screens, and a vehicle is named as
+  the screen shows it ("Your spouse's vehicle 1", not "Vehicle #3"). A 529-to-Roth IRA move over the limits names whose Roth
+  IRA it was; a dependent's belongs on the dependent's own return. The Form 8814 reminder opens the child's tab ("Child's int. &
+  dividends"). Tips tied to no business: "their limit is $0" (it said "no business limit").
+- Form W-2 box 2 more than box 1 is "usually not" possible (pre-tax 401(k) deferrals can explain it); the W-2 screen reads the
+  social security wage base from the server; the blank-SSN excess social security note shows only when a credit is possible
+  (two $30,000 W-2s: no note). Amounts in these messages print as "$12,500", and the tax year comes from the constant.
+
 ## 2026-12-09T21:00:00
 Joint estimated tax payments on separate returns: exact split, head-of-household split, clearer note (review26ab msg-1, msg-2,
 msg-3, msg-6, msg-7) - be 4ffe8a05, 34a658be. No new field, no form change.

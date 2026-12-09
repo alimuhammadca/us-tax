@@ -1308,6 +1308,21 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (blank = the whole allowed amount, as today)?** Recommended: yes - most people leave it blank, and the rare partner whose old loss
   was not qualified gets the right deduction. (Changes: one optional box per partnership on the Suspended passive losses input
   screen; no tax-return form layout change - Form 8995 line 3 / Form 8995-A line 4 just get a different amount.)
+- **Q-R26x-sec-2 (a limit on how often one account can press Compute, and on the number of dependents).**
+  [review26x_security.md, sec-2] Who: every account - but in practice only someone trying to slow the site down would notice. Today
+  nothing limits how often one account can run Compute, open the warnings list or use the "joint or separate?" comparison, or how
+  many of them it runs at the same time, and nothing limits how many dependents one return can list. One compute is already a
+  chain of several full passes, and it is repeated for each dependent. Example: one account with 200 dependents opening the
+  warnings list over and over from a few browser tabs could keep the server busy for everyone, so other people's screens would
+  wait or time out. **Add (a) a "one compute at a time" limit per account (a second compute that arrives while the first is still
+  running waits for a message instead of running), (b) an hourly limit per account, and (c) a limit of 30 dependents per
+  return?** Recommended: yes - (a) now, (b) generous, about 120 computes an hour (the review's example of 30 an hour is too tight
+  for a family that edits and re-computes all evening), and (c) 30 dependents (the printed Form 1040 has 4 rows plus a
+  continuation statement, so real households stay far below). The app already has a per-account limit for support requests
+  (`PerUserRateLimiter`), which could be reused. What the user sees: normally nothing; at the limit, a short "please wait a moment
+  and try again" message instead of the result, and the Dependents input screen refusing a 31st dependent with a plain message.
+  (Changes: the Compute button / warnings list message and the Dependents input screen only; no tax-return form or statement
+  changes.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

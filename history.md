@@ -1,3 +1,19 @@
+## 2026-12-09T23:50:00
+Review round 26x security fixes sec-1 and sec-3 - be 07cea1f2 (sec-1), 19fd8e04 (sec-3). No UI change, no migration, no layout change
+of a tax-return form or statement. One owner question parked: Q-R26x-sec-2 (outstanding.md 2A-3 - limits on how often one account
+can run Compute, and on the number of dependents).
+- Very long address text (sec-1): splitting the Schedule C line E city / state / ZIP and the Form 8824 line 8 address into their
+  boxes no longer slows down badly on very long text (a megabyte of spaces took hours of server time per compute and could stall
+  the site for everyone; now about a tenth of a second). Text over 200 characters is simply not split - it stays whole in the first
+  box, like any text that does not look like an address. Normal addresses split exactly as before.
+- Saving an input screen (sec-1): a text answer over 1,000 characters (5,000 for explanation / statement / notes / description /
+  address boxes - the longest screen box allows 2,000) is now refused with "An answer is too long. Shorten it ... and save again."
+- Sign-in required everywhere (sec-3): the server now refuses any web address that does not say who may use it, so a new screen's
+  server part that forgets the sign-in check stays closed instead of open to anyone. All of today's addresses already required
+  sign-in, so nothing changes for users. A test checks every one.
+- e2e to run: none needed (backend-only; a business-income or like-kind-exchange save/compute spec can be run as a smoke check).
+  Backend restart needed (application.properties changed).
+
 ## 2026-12-09T23:30:00
 Review round 26w diff fixes df-1 .. df-9 - be 064c5956 (df-1), a66eca89 (df-3), 13a69df7 (df-9), 65f13c5b (df-6), de58add0 (df-7),
 b5460718 (df-8), 52e5c69b (df-5), f9433fda (df-2 / df-4). No UI change, no migration, no layout change of a tax-return form or

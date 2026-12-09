@@ -1,3 +1,18 @@
+## 2026-12-09T16:00:00
+Review 26k fixes cy-1 and sd-3 (be 2c385887, ac90d3cb, d4c1b87a). Carryovers between years now follow the return they belong to.
+- cy-1 (tax amount, 2027 returns): every "carried from last year" amount (net operating loss, capital loss, charity, Form 8606 IRA
+  basis, Form 5329 excess contributions, foreign tax credit, passive / at-risk losses, home office, credits ...) used to be read only
+  from last year's household return. Now: a joint return after two separate returns reads both separate returns and adds them
+  (Instructions for Form 172, "Separate to joint return": treat the separate carryover as a joint carryover), each person's own
+  figures (like IRA basis) going to that person; a separate return reads its own separate return from last year; a dependent's own
+  return reads the dependent's own return from last year.
+- Example: 2026 separate returns, the spouse's own return carried $30,000 IRA basis, $4,000 charity and a $12,000 NOL. On the 2027
+  joint return her Form 8606 line 2 is 30,000 and the charity and NOL carryovers come in with the Family Head's. A 15-year-old's
+  2026 return carried a $6,000 capital loss: his 2027 return now uses it (Schedule D line 14 6,000).
+- sd-3 (missing message): on separate returns after a joint return (married filing separately, or both spouses head of household),
+  each spouse's return now shows the "joint carryovers were not brought in - enter your own share" message, and the capital loss
+  note now also shows on a head of household return.
+
 ## 2026-12-09T15:00:00
 Owner answer Q-R26k-sd-2 (be e0d5f45c, migration V716; ui 8e66526). A shared bill paid in unequal parts on separate returns.
 - On the Deductions (Schedule A) screen, "Who paid - separate returns" now shows a "Family Head paid (%)" box next to each item when

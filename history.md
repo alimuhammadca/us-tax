@@ -1,3 +1,14 @@
+## 2026-12-09T16:00:00
+Two small screen fixes (ui d5c33b0, e01016b).
+- Profile settings (the account dialog in the header): the email is now shown read-only with the hint "This is the email you sign in
+  with", and saving no longer sends it - the server already always keeps the verified sign-in email (be e9566459), so typing a new
+  one there looked like it worked but never did.
+- Standard or itemized deductions: the "Did you pay interest or points on a mortgage?" answer is not saved, so the mortgage part only
+  reopened when a mortgage amount was typed on the screen. It now also reopens when this person has a Form 1098 with an amount
+  (both people's on a joint return; on separate returns only the Family Head's own), or when "Part of box 5 paid ahead", who paid the
+  mortgage interest / points, or the Family Head's share was saved. Example: a user whose only mortgage figures are on a Form 1098
+  now sees the box 5 paid-ahead box when they come back to the screen.
+
 ## 2026-12-09T18:00:00
 Review 26o shared-state fixes ss-1 .. ss-7 (be febd4479, d7850bc5, 3325f93e, 28fadb57, 9918de45).
 - Security (critical): the "Suspended passive losses" screen's last-year list (GET /api/passive-carryforward/prior-year) now reads

@@ -1,3 +1,16 @@
+## 2026-12-09T19:00:00
+Joint estimated tax payments on two separate returns now add up and follow each return's real tax (review26ab cf-1, cf-2) -
+be ecbd5383, 3726a5b3. No new field, no form change.
+- When a married couple files separately, paid estimated tax together and entered no agreed share, each return claims the
+  payments in proportion to the tax on the two separate returns (2026 Form 1040 instructions, line 26; Pub. 505). In a
+  community-property state the app read the other spouse's tax from a working copy that did not split a business between the
+  spouses, so the numbers were wrong. Example (California, husband's business earns 80,000, wife has no income, 12,000 paid
+  together): his return showed 12,000 and hers about 1,316 - 13,316 claimed of 12,000 paid. Now his return claims 10,348 and
+  hers 1,652 (taxes 12,805 and 2,047). The two returns also always add up exactly (one return rounds, the other takes the rest).
+- If the database fails while that figure is read, the app now writes a log line and shows the half-and-half split with the
+  "your spouse's tax is not available here" message, instead of silently using a wrong figure for the rest of the request.
+- Screens / forms affected: Form 1040 line 26 (and Form 2210) on the separate returns. Other computed returns unchanged.
+
 ## 2026-12-09T16:00:00
 Household compute made much faster (review26aa cf-1, cf-2, cf-3, cf-5, cf-7) and one joint-estimated-payment amount fixed (cf-8) -
 be 1eca7b87 (test harness), d752b631, 1d017fec, 973cc75c, c3e52918, 8e1bfc28, 7fb6e672, a1150cc1. No new field, no form change.

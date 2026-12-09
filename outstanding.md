@@ -1077,7 +1077,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the compute of Schedule A line 8a (and 8d / mortgage insurance) on separate returns - existing boxes, no layout change, no new
   input field; (b) only the "Who paid - separate returns" help text on the Standard or itemized deductions input screen. No
   statement changes either way.)
-- **Q-R26o-az-3 (limits on reading uploaded documents).** **ANSWERED 2026-12-09: (a) 50 document readings a day and 300 a month per account, free or paid.** [review26o_authz.md, az-3] Who: anyone who uploads last year's Form 1040
+- **Q-R26o-az-3 (limits on reading uploaded documents).** **ANSWERED 2026-12-09: (a) 50 document readings a day and 300 a month per account, free or paid.** **DONE 2026-12-09 (be 4efcaa63 - 50 readings a day / 300 a month (last 24 hours / 30 days), counted per upload sent to Azure, on the prior-year Form 1040 and statement uploads)** [review26o_authz.md, az-3] Who: anyone who uploads last year's Form 1040
   (Personal > Last year's Form 1040) or a statement photo / PDF (the "read it for me" button on a statement screen). Each upload is
   sent to Microsoft Azure Document Intelligence, which the app pays for per page. Today any signed-in account - including one that
   has not paid - can do this as often as it likes. Example: a script with one new free account uploads 5,000 pages in a day; the
@@ -1087,7 +1087,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   all - free accounts type their figures; (c) no limit.** Recommended: (a) - a real household rarely needs more than 20-30 pages,
   and keeping reading free helps people try the app. (Changes: no input screen or form changes; over the limit the upload shows
   "You have reached today's limit for reading documents - you can still type the figures.")
-- **Q-R26o-az-4 (free preview of the tax result).** **ANSWERED 2026-12-09: (a) keep both free as a preview.** [review26o_authz.md, az-4] Who: accounts that have not paid. The paid-access
+- **Q-R26o-az-4 (free preview of the tax result).** **ANSWERED 2026-12-09: (a) keep both free as a preview.** **DONE 2026-12-09 (no change)** [review26o_authz.md, az-4] Who: accounts that have not paid. The paid-access
   check runs only on "Compute return". Two other places run the full calculation without it: the joint-vs-separate comparison
   (which returns the total tax for a joint return and for each spouse filing separately, and the savings) and the list of blocking
   questions shown before computing. Example: a free account on the Filing status screen asks "joint or separate?" and sees "Joint:
@@ -1096,7 +1096,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   saves money" without the dollar figures); (c) both require paid access.** Recommended: (b) - the questions list helps people
   finish their data entry, and the recommendation alone still helps, while the dollar totals are the paid result. (Changes: the
   joint-vs-separate result on the Filing status screen; no tax-return form or statement changes.)
-- **Q-R26o-az-5 (second sign-in step enforced by the server).** **ANSWERED 2026-12-09: (a) the server requires a verified email and the text-message step for every account (except finishing sign-up).** [review26o_authz.md, az-5] Who: every account. The app makes people
+- **Q-R26o-az-5 (second sign-in step enforced by the server).** **ANSWERED 2026-12-09: (a) the server requires a verified email and the text-message step for every account (except finishing sign-up).** **DONE 2026-12-09 (be 062b4375 - VerifiedAccountFilter: verified email + enrolled phone factor read from the Firebase account; /profiles/me exempt; e2e shared account checked (verified + phone factor))** [review26o_authz.md, az-5] Who: every account. The app makes people
   verify their email and set up a text-message (SMS) code as a second sign-in step, but only the web pages check this; the server
   accepts any valid sign-in with just the password. Someone who calls the server directly can skip the text-message step, and a
   staff (admin) account without the second step set up would be open to anyone with its password. Example: a script signs up 200
@@ -1105,7 +1105,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (admin) pages, filers stay as today; (c) no change.** Recommended: (a) - it is what the web pages already require of every
   real user, so honest users notice nothing. (Changes: no screens or forms; existing accounts that never finished the text-message
   step would be sent to finish it, which the sign-in pages already do.)
-- **Q-R26o-az-10 (old "support" staff role).** **ANSWERED 2026-12-09: (b) keep the 'support' role.** [review26o_authz.md, az-10] Who: staff accounts. The old role name "support" still
+- **Q-R26o-az-10 (old "support" staff role).** **ANSWERED 2026-12-09: (b) keep the 'support' role.** **DONE 2026-12-09 (no change)** [review26o_authz.md, az-10] Who: staff accounts. The old role name "support" still
   gives full admin powers (set roles, give paid access, disable accounts, export access codes); all such roles were renamed to
   "admin" in an earlier update (V131). Example: if anyone ever adds the role "support" by hand in the database, that person becomes
   a full admin without anyone noticing. **(a) Remove the old "support" name so only "admin" counts (after checking no account still
@@ -1170,7 +1170,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   counted once) and split the taxable part between them by how much each form paid out?** Recommended: yes. (Changes: Other incomes
   screen - the help for the college-costs box says to enter the child's total once; Schedule 1 line 8z and each spouse's Form 5329
   Part II get the right amounts - no tax-return form layout change.)
-- **Q-R26r-su-1 (a married couple living apart, two head of household returns, one Form W-2 with no SSN).** **ANSWERED 2026-12-09: (a) keep stopping until the SSN is entered.** [review26r_scenarios_u.md,
+- **Q-R26r-su-1 (a married couple living apart, two head of household returns, one Form W-2 with no SSN).** **ANSWERED 2026-12-09: (a) keep stopping until the SSN is entered.** **DONE 2026-12-09 (no change - still a stop, and since Q-R26ab-msg-4 it cannot be overridden)** [review26r_scenarios_u.md,
   su-1] Who: a married couple who lived apart all year and each file as head of household (the separate-returns split), where one
   Form W-2 (Wage and Tax Statement) has box a (the employee's SSN) blank but the employee's name printed on it. Each separate return
   includes only the W-2s issued to that spouse, so the app can't tell which return this W-2 belongs on. Before tonight its wages
@@ -1313,7 +1313,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (blank = the whole allowed amount, as today)?** Recommended: yes - most people leave it blank, and the rare partner whose old loss
   was not qualified gets the right deduction. (Changes: one optional box per partnership on the Suspended passive losses input
   screen; no tax-return form layout change - Form 8995 line 3 / Form 8995-A line 4 just get a different amount.)
-- **Q-R26x-sec-2 (a limit on how often one account can press Compute, and on the number of dependents).** **ANSWERED 2026-12-09: one compute at a time per account only (no hourly cap, no dependents cap).**
+- **Q-R26x-sec-2 (a limit on how often one account can press Compute, and on the number of dependents).** **ANSWERED 2026-12-09: one compute at a time per account only (no hourly cap, no dependents cap).** **DONE 2026-12-09 (be 703c3e3a / ui f8538bc - one calculation at a time per account: a second concurrent Compute / messages list / joint-vs-separate request gets a 429 "A calculation is already running - please wait a moment."; the page queues its own calculation requests)**
   [review26x_security.md, sec-2] Who: every account - but in practice only someone trying to slow the site down would notice. Today
   nothing limits how often one account can run Compute, open the warnings list or use the "joint or separate?" comparison, or how
   many of them it runs at the same time, and nothing limits how many dependents one return can list. One compute is already a
@@ -1342,7 +1342,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   of guessing from the balances?** Recommended: yes - one click settles it, and the average-balance question then appears only
   when the debt really is over the limit. (Changes: one Yes/No per such pair on the Standard or itemized deductions input screen;
   no tax-return form or statement layout change - Schedule A line 8a just gets the right amount.)
-- **Q-R26ab-msg-4 (a W-2 with no employee SSN on separate returns: allow "Compute anyway" or not?).** **ANSWERED 2026-12-09: (b) hard stop - MFS_W2_MISSING_EMPLOYEE_SSN becomes non-overrideable until box a is typed.**
+- **Q-R26ab-msg-4 (a W-2 with no employee SSN on separate returns: allow "Compute anyway" or not?).** **ANSWERED 2026-12-09: (b) hard stop - MFS_W2_MISSING_EMPLOYEE_SSN becomes non-overrideable until box a is typed.** **DONE 2026-12-09 (be 519a9a32 - MFS_W2_MISSING_EMPLOYEE_SSN in NonOverrideableFlags)**
   [review26ab msg-4] Who: a married couple filing separate returns (or separate head of household returns) where one Form W-2
   has box a (the employee's social security number) blank. Today the return stops with a message asking for box a, but - your
   earlier choice - the message can be overridden with "Compute anyway". If it is overridden, the app can't tell whose W-2 it

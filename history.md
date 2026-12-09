@@ -1,3 +1,22 @@
+## 2026-12-10T01:00:00
+Owner answers of 2026-12-09, security and messages batch (be 519a9a32, 703c3e3a, 4efcaa63, 062b4375; ui f8538bc). No new field,
+no form layout change.
+- A Form W-2 with box a (the employee's social security number) blank on separate returns is now a hard stop: "Compute anyway" no
+  longer works until box a is typed on the Form W-2 screen (Q-R26ab-msg-4). Example: a $50,000 W-2 without box a can no longer be
+  left off both spouses' returns.
+- One calculation at a time per account (Q-R26x-sec-2): if Compute return, the messages list or the "joint or separate?"
+  comparison is already running for an account (say in another browser tab), a second one gets "A calculation is already running
+  - please wait a moment." instead of running. The page itself now sends its own calculations one after another. No hourly limit
+  and no limit on dependents.
+- Document reading (Q-R26o-az-3): each account can have up to 50 documents read a day and 300 a month (each upload of last year's
+  Form 1040 or a statement photo / PDF counts once, however many pages). Over the limit the upload says "You have reached today's
+  limit for reading documents - you can still type the figures."
+- Sign-in (Q-R26o-az-5): the server now refuses requests from an account that has not verified its email and set up the
+  text-message code - the same rule the sign-in pages already apply. Finishing sign-up still works; the sign-in pages send an
+  unfinished account to finish.
+- No change, as answered: the free preview stays free (Q-R26o-az-4), the old "support" staff role stays (Q-R26o-az-10), and the
+  head of household W-2-without-SSN case keeps stopping (Q-R26r-su-1).
+
 ## 2026-12-10T00:30:00
 Review26af round 34 (be 1a21cf0b, fdcf0909). No new field, no form layout change.
 - Early IRA / pension withdrawals: when every Form 1099-R shows code 1 and the 10% is owed on the whole amount, the return now

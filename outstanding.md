@@ -1023,7 +1023,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 - **Q-R26k-sf-2 (partner's half-SE-tax deduction and the 20% business-income deduction).** [review26k_scenarios_f.md] **DONE 01cfef4b / - - ANSWERED 2026-12-08: yes - subtract only the share of the half-SE-tax deduction that comes from the business profit (K-1 box 1), not the part from guaranteed payments (Reg. 1.199A-3 proportional rule).** Example: box 1 120,000, guaranteed payments 30,000, half SE tax 10,597 -> QBI 111,522, deduction 22,304 (was 21,881).
 - **Q-R26k-cy1-1 (child care credit for last year's bills, when BOTH spouses claimed it on separate returns last year).** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed two separate returns last year (for example both as head of household, each with a child) and BOTH claimed the child and dependent care credit, then file jointly this year and pay some of last year's child care bills this year. The IRS worksheet for "last year's expenses paid this year" (Instructions for Form 2441, Worksheet A) asks for "your 2025 Form 2441" lines 3 and 6 and last year's income, but says nothing about having two Forms 2441. Example: his 2025 Form 2441 line 3 $1,000, hers $3,000, and $600 of her 2025 daycare bill paid in January 2026: the app fills the worksheet from HIS form only. When only one of them claimed the credit the app now uses that one's form (no question there). **Should the worksheet use, for each person, their own 2025 Form 2441 (two worksheets, the credit added on Form 2441 line 9b)?** Recommended: yes - each bill belongs to the person who claimed that child's care last year. (Changes: the tax-return Form 2441 line 9b; the Child care input screen would need to say whose bill was paid; no new form.)
-- **Q-R26l-si-1 (selling your main home after claiming home-office or rental depreciation on it).** [review26l_scenarios_i.md] Who:
+- **Q-R26l-si-1 (selling your main home after claiming home-office or rental depreciation on it).** **ANSWERED 2026-12-09: yes - add 'Depreciation claimed after May 6, 1997 (home office or rental use)' to each home sale on Capital gain/loss; taxed as unrecaptured section 1250 gain.** [review26l_scenarios_i.md] Who:
   people who sell their main home and, in earlier years, claimed depreciation on part of it - a home office (Form 8829) or a time
   when it (or a room) was rented out. The tax law lets most of the home-sale gain go untaxed, but NOT the part equal to the
   depreciation claimed after May 6, 1997 - that part is taxed (at most 25%) (Instructions for Form 4797 p.3-4, "you cannot exclude
@@ -1034,8 +1034,8 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Capital gain/loss screen?** Recommended: yes - it is the IRS rule, and only filers who type an amount are affected. (Changes: the
   Capital gain/loss input screen gets one amount per home sale; the tax-return Form 8949 row (basis, column (g) exclusion, column
   (h) gain) and Schedule D line 19 then show it - existing boxes, no layout change; no statement changes.)
-- **Q-R26k-cy1-2 (prior-year minimum tax credit, when BOTH spouses paid AMT on separate returns last year).** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed separate returns last year, both paying alternative minimum tax, and now file jointly. Form 8801 Part I refigures last year's AMT using last year's Form 6251 lines; the IRS instructions don't say how to do that from two separate returns. Example: his 2025 AMT $4,000, hers $2,500: the app fills Form 8801 lines 1, 2, 14 and 16 from HIS Form 6251 only, so her $2,500 never becomes a credit (the carryforward on line 26 is already added from both). When only one of them paid AMT the app now uses that one's return (no question there). **Should the app figure Part I once per spouse (each with their own 2025 Form 6251 and married-filing-separately amounts) and add the two credits on the joint Form 8801?** Recommended: yes - each credit comes from that person's own AMT. (Changes: the tax-return Form 8801 lines 1-25; no input screen change.)
-- **Q-R26l-sj-f1 (a repayment or an education refund that belongs to one spouse, when the household switches between joint and separate returns).** [review26l_scenarios_j.md, sj-f1] Who:
+- **Q-R26k-cy1-2 (prior-year minimum tax credit, when BOTH spouses paid AMT on separate returns last year).** **ANSWERED 2026-12-09: yes - figure Form 8801 Part I once per spouse from each one's 2025 Form 6251 and add the two credits.** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed separate returns last year, both paying alternative minimum tax, and now file jointly. Form 8801 Part I refigures last year's AMT using last year's Form 6251 lines; the IRS instructions don't say how to do that from two separate returns. Example: his 2025 AMT $4,000, hers $2,500: the app fills Form 8801 lines 1, 2, 14 and 16 from HIS Form 6251 only, so her $2,500 never becomes a credit (the carryforward on line 26 is already added from both). When only one of them paid AMT the app now uses that one's return (no question there). **Should the app figure Part I once per spouse (each with their own 2025 Form 6251 and married-filing-separately amounts) and add the two credits on the joint Form 8801?** Recommended: yes - each credit comes from that person's own AMT. (Changes: the tax-return Form 8801 lines 1-25; no input screen change.)
+- **Q-R26l-sj-f1 (a repayment or an education refund that belongs to one spouse, when the household switches between joint and separate returns).** **ANSWERED 2026-12-09: (1) yes - add 'Whose income was repaid: Family Head / Spouse' to the claim-of-right repayment; (2) the whole education recapture goes on the return of the person who now gets the Form 1098-T.** [review26l_scenarios_j.md, sj-f1] Who:
   couples who filed separate returns last year and joint this year (or the other way round) and this year (a) repay income under a
   claim of right (Pub. 525, over $3,000), or (b) get a Form 1098-T box 4 refund for tuition a credit was claimed on last year. The IRS
   refigures "your tax for the earlier year" / "your education credit" on the return that had the income or the credit, but the
@@ -1049,7 +1049,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   separate returns after a joint year, put the whole education recapture on the return of the person who now gets the Form 1098-T
   (the student's parent who claims the student)?** Recommended: yes - the refund follows the student. (Changes: one choice on the
   Standard or itemized deductions input screen; no tax-return form or statement layout change.)
-- **Q-R26m-sl-1 (a divorced or separated parent whose child lives with her, and who signed the child tax credit over to the other parent).** [review26m_scenarios_l.md, sl-1] Who:
+- **Q-R26m-sl-1 (a divorced or separated parent whose child lives with her, and who signed the child tax credit over to the other parent).** **ANSWERED 2026-12-09: yes - Yes/No on the Dependent screen 'Did you sign Form 8332 releasing this child to the other parent?'; Yes removes CTC/ODC for that child, HOH/EIC stay.** [review26m_scenarios_l.md, sl-1] Who:
   a custodial parent (the child lives with her more than half the year) who signed Form 8332 (Release/Revocation of Release of Claim
   to Exemption for Child by Custodial Parent) so the other parent can claim the child for the child tax credit. The IRS rule
   (Instructions for Form 1040 2026, Children of divorced or separated parents): only the other parent then gets the child tax credit
@@ -1063,7 +1063,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   screen) instead?** Recommended: (a) - it matches how people enter a child who lives with them, and the app can then do the rest.
   (Changes: (a) the Dependents input screen gets one yes/no question; the tax-return Form 1040 Dependents row (7) child tax credit
   box and Schedule 8812 then leave that child out - existing boxes, no layout change; no statement changes. (b) help text only.)
-- **Q-R26n-sn-2 (married couple filing separate returns; the mortgage statement is in one spouse's name but both paid it).** [review26n_scenarios_n.md, sn-2] Who: a
+- **Q-R26n-sn-2 (married couple filing separate returns; the mortgage statement is in one spouse's name but both paid it).** **ANSWERED 2026-12-09: follow 'Who paid' for Form 1098 interest on separate returns (Both / blank = 50/50).** [review26n_scenarios_n.md, sn-2] Who: a
   married couple filing separately who both itemize, where the Form 1098 (Mortgage Interest Statement) names only one of them as the
   borrower but the mortgage was paid from their joint account. Today the app puts ALL the Form 1098 interest on the named borrower's
   return and none on the other spouse's, even though the "Who paid - separate returns" question on the Standard or itemized
@@ -1077,7 +1077,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the compute of Schedule A line 8a (and 8d / mortgage insurance) on separate returns - existing boxes, no layout change, no new
   input field; (b) only the "Who paid - separate returns" help text on the Standard or itemized deductions input screen. No
   statement changes either way.)
-- **Q-R26o-az-3 (limits on reading uploaded documents).** [review26o_authz.md, az-3] Who: anyone who uploads last year's Form 1040
+- **Q-R26o-az-3 (limits on reading uploaded documents).** **ANSWERED 2026-12-09: (a) 50 document readings a day and 300 a month per account, free or paid.** [review26o_authz.md, az-3] Who: anyone who uploads last year's Form 1040
   (Personal > Last year's Form 1040) or a statement photo / PDF (the "read it for me" button on a statement screen). Each upload is
   sent to Microsoft Azure Document Intelligence, which the app pays for per page. Today any signed-in account - including one that
   has not paid - can do this as often as it likes. Example: a script with one new free account uploads 5,000 pages in a day; the
@@ -1087,7 +1087,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   all - free accounts type their figures; (c) no limit.** Recommended: (a) - a real household rarely needs more than 20-30 pages,
   and keeping reading free helps people try the app. (Changes: no input screen or form changes; over the limit the upload shows
   "You have reached today's limit for reading documents - you can still type the figures.")
-- **Q-R26o-az-4 (free preview of the tax result).** [review26o_authz.md, az-4] Who: accounts that have not paid. The paid-access
+- **Q-R26o-az-4 (free preview of the tax result).** **ANSWERED 2026-12-09: (a) keep both free as a preview.** [review26o_authz.md, az-4] Who: accounts that have not paid. The paid-access
   check runs only on "Compute return". Two other places run the full calculation without it: the joint-vs-separate comparison
   (which returns the total tax for a joint return and for each spouse filing separately, and the savings) and the list of blocking
   questions shown before computing. Example: a free account on the Filing status screen asks "joint or separate?" and sees "Joint:
@@ -1096,7 +1096,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   saves money" without the dollar figures); (c) both require paid access.** Recommended: (b) - the questions list helps people
   finish their data entry, and the recommendation alone still helps, while the dollar totals are the paid result. (Changes: the
   joint-vs-separate result on the Filing status screen; no tax-return form or statement changes.)
-- **Q-R26o-az-5 (second sign-in step enforced by the server).** [review26o_authz.md, az-5] Who: every account. The app makes people
+- **Q-R26o-az-5 (second sign-in step enforced by the server).** **ANSWERED 2026-12-09: (a) the server requires a verified email and the text-message step for every account (except finishing sign-up).** [review26o_authz.md, az-5] Who: every account. The app makes people
   verify their email and set up a text-message (SMS) code as a second sign-in step, but only the web pages check this; the server
   accepts any valid sign-in with just the password. Someone who calls the server directly can skip the text-message step, and a
   staff (admin) account without the second step set up would be open to anyone with its password. Example: a script signs up 200
@@ -1105,12 +1105,12 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (admin) pages, filers stay as today; (c) no change.** Recommended: (a) - it is what the web pages already require of every
   real user, so honest users notice nothing. (Changes: no screens or forms; existing accounts that never finished the text-message
   step would be sent to finish it, which the sign-in pages already do.)
-- **Q-R26o-az-10 (old "support" staff role).** [review26o_authz.md, az-10] Who: staff accounts. The old role name "support" still
+- **Q-R26o-az-10 (old "support" staff role).** **ANSWERED 2026-12-09: (b) keep the 'support' role.** [review26o_authz.md, az-10] Who: staff accounts. The old role name "support" still
   gives full admin powers (set roles, give paid access, disable accounts, export access codes); all such roles were renamed to
   "admin" in an earlier update (V131). Example: if anyone ever adds the role "support" by hand in the database, that person becomes
   a full admin without anyone noticing. **(a) Remove the old "support" name so only "admin" counts (after checking no account still
   has it); (b) keep it.** Recommended: (a). (Changes: none for users; the admin pages work the same for "admin" accounts.)
-- **Q-R26p-sr-1 (a professional gambler who also has a Form W-2G from a hobby win).** [review26p_scenarios_r.md, sr-1] Who: someone
+- **Q-R26p-sr-1 (a professional gambler who also has a Form W-2G from a hobby win).** **ANSWERED 2026-12-09: ask on Business income (no new statement box): the gambling business row asks 'Which Forms W-2G are from this business?' (pick from the list); unpicked W-2Gs stay on Schedule 1 line 8b.** [review26p_scenarios_r.md, sr-1] Who: someone
   who gambles for a living (their Business income screen has "gambling business" Yes) and also has a Form W-2G (Certain Gambling
   Winnings). Before tonight the app put every W-2G on the "other income" line (Schedule 1 line 8b) AND the same winnings were in the
   business's receipts on Schedule C, so they were taxed twice (example: a poker player with a $30,000 W-2G paid about $4,658 too
@@ -1126,7 +1126,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the business's receipts loses it from the return entirely when the receipts are still at least the total of all the W-2Gs (e.g.
   receipts $60,000, W-2Gs $10,000 + a $5,000 lottery win: the $5,000 is on no line, with only a checklist note) - the same new box
   fixes it.
-- **Q-R26q-ss-4 (money moved from a 529 college account into a Roth IRA).** [review26q_scenarios_s.md, ss-4] Who: someone whose
+- **Q-R26q-ss-4 (money moved from a 529 college account into a Roth IRA).** **ANSWERED 2026-12-09: (b) also tax the part over the yearly / lifetime limit (earnings share on Schedule 1 line 8z + 10% on Form 5329).** [review26q_scenarios_s.md, ss-4] Who: someone whose
   Form 1099-Q (Payments From Qualified Education Programs) has box 4b checked - money moved from a 529 college savings account
   straight into the student's Roth retirement account. The law allows only up to the yearly retirement-account limit ($7,500 in
   2026, less anything else the person put into an IRA) and $35,000 over a lifetime, and only from a 529 account open more than 15
@@ -1138,7 +1138,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   moved in earlier years; has the account been open 15 years)?** Recommended: (b). (Changes: Form 1099-Q statement - none; Other
   incomes screen - two new questions under (b); tax-return forms Schedule 1 line 8z and Form 5329 Part II / Part IV get the
   amounts - no layout change.)
-- **Q-R26q-st-3 (a couple who married in 2026, each with their own Marketplace policy before the wedding).** [review26q_scenarios_t.md,
+- **Q-R26q-st-3 (a couple who married in 2026, each with their own Marketplace policy before the wedding).** **ANSWERED 2026-12-09: yes - ask every married couple with a Form 1095-A 'Did you marry in 2026? In which month?' on the Premium tax credit screen.** [review26q_scenarios_t.md,
   st-3] Who: a married couple with a Form 1095-A (Health Insurance Marketplace Statement) who married during 2026 and each had their
   own Marketplace policy before the wedding. For those months the premium tax credit must be figured on both policies' "benchmark
   plan" amounts added together (Form 8962 column (b)). Today the app drops one when the two amounts happen to be equal - e.g. both
@@ -1148,7 +1148,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the wedding". **Should the Premium tax credit screen ask every married couple with a Form 1095-A "Did you marry in 2026? In which
   month?"** Recommended: yes. (Changes: one new question on the Premium tax credit (Form 8962) input screen; Form 8962 lines 12-23
   column (b) get the right amounts - no tax-return form layout change.)
-- **Q-R26r-df-1 (a gambling business whose Schedule C receipts don't include its Forms W-2G).** [review26r_diffs.md, df-1] Who:
+- **Q-R26r-df-1 (a gambling business whose Schedule C receipts don't include its Forms W-2G).** **ANSWERED 2026-12-09: same as Q-R26p-sr-1 - picked W-2Gs belong to the business (Schedule C receipts), unpicked stay on line 8b.** [review26r_diffs.md, df-1] Who:
   someone who gambles for a living (Business income screen: "gambling business" Yes) and has a Form W-2G (Certain Gambling
   Winnings). Since review26p the app keeps that person's W-2Gs off the "other income" line (Schedule 1 line 8b), because the
   business's winnings belong in its receipts on Schedule C line 1. But if the person left the receipts blank (or lower than the
@@ -1160,7 +1160,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (Yes / No, new box) and use the answer.** Recommended: (c) - it is the same new box Q-R26p-sr-1 already asks for (a hobby win of a
   professional stays on line 8b), so one answer settles both. (Changes: (a) Schedule C line 1 amount; (b) a new blocking message;
   (c) one new Yes / No box on the Form W-2G statement screen. No tax-return form layout change in any case.)
-- **Q-R26r-df-2 (both spouses have a 529 / Coverdell form for the same child).** [review26r_diffs.md, df-2] Who: a married couple
+- **Q-R26r-df-2 (both spouses have a 529 / Coverdell form for the same child).** **ANSWERED 2026-12-09: yes - combine both spouses' 529 forms for the same child into one test; split the taxable part by payout; help text says enter the child's total once.** [review26r_diffs.md, df-2] Who: a married couple
   filing jointly where each spouse has their own Form 1099-Q (Payments From Qualified Education Programs) for the same child. Today
   the app tests each spouse's form on its own, and each test uses the child's whole college costs, scholarship and credit expenses -
   so they are counted twice (or, if each spouse types only half the costs, the scholarship is subtracted twice). Example: child's
@@ -1170,7 +1170,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   counted once) and split the taxable part between them by how much each form paid out?** Recommended: yes. (Changes: Other incomes
   screen - the help for the college-costs box says to enter the child's total once; Schedule 1 line 8z and each spouse's Form 5329
   Part II get the right amounts - no tax-return form layout change.)
-- **Q-R26r-su-1 (a married couple living apart, two head of household returns, one Form W-2 with no SSN).** [review26r_scenarios_u.md,
+- **Q-R26r-su-1 (a married couple living apart, two head of household returns, one Form W-2 with no SSN).** **ANSWERED 2026-12-09: (a) keep stopping until the SSN is entered.** [review26r_scenarios_u.md,
   su-1] Who: a married couple who lived apart all year and each file as head of household (the separate-returns split), where one
   Form W-2 (Wage and Tax Statement) has box a (the employee's SSN) blank but the employee's name printed on it. Each separate return
   includes only the W-2s issued to that spouse, so the app can't tell which return this W-2 belongs on. Before tonight its wages
@@ -1182,7 +1182,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   SSN is entered (as now), or (b) give the W-2 to the spouse whose name is printed on it without asking?** Recommended: (a) - a
   misspelled name would quietly move wages to the wrong return. (Changes: none for (a); for (b) the W-2's wages, withholding and
   tips go on the named spouse's return. No new field, no tax-return form layout change.)
-- **Q-R26s-fb-2 (a Form 1099-NEC for a one-time job or a hobby, not a business).** [review26s_false_blockers.md, fb-2] Who:
+- **Q-R26s-fb-2 (a Form 1099-NEC for a one-time job or a hobby, not a business).** **ANSWERED 2026-12-09: owner: 'If 1099-NEC is a statement then it cannot be modified' - no change to the Form 1099-NEC statement; keep the current stop + override.** [review26s_false_blockers.md, fb-2] Who:
   someone who got a Form 1099-NEC (Nonemployee Compensation) for a one-time job or a hobby and has no business. The 2026 Form
   1099-NEC instructions for the recipient say such money (a sporadic activity or a hobby) goes on Schedule 1 "Other income", not on a
   business schedule. Today the app stops that return ("Form 1099-NEC without a business") and the only way on is "override" - even
@@ -1191,7 +1191,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (hobby or one-time job)", which is reported on Schedule 1 line 8 and removes the stop (as the Form 1099-K "personal items" box
   already does)?** Recommended: yes. (Changes: one new amount box on the Other incomes input screen; the stop's message stops naming
   Form 1099-MISC boxes it never checks. No statement or tax-return form layout change.)
-- **Q-R26s-fb-3 (early retirement-plan withdrawal with an exception to the 10% penalty).** [review26s_false_blockers.md, fb-3] Who:
+- **Q-R26s-fb-3 (early retirement-plan withdrawal with an exception to the 10% penalty).** **ANSWERED 2026-12-09: reword to 'Does an exception apply?' on Pension withdrawals and IRA income.** [review26s_false_blockers.md, fb-3] Who:
   someone under 59 1/2 who took money from a work retirement plan (Form 1099-R code 1) but has an exception to the 10% additional
   tax - for example, left the job in or after the year they turned 55. The 2026 Form 5329 instructions say a code-1 distribution
   with an exception must be shown on Form 5329 line 2. The screen asks "Do you owe the 10% early withdrawal penalty on these
@@ -1201,7 +1201,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   be reworded to "Does an exception to the 10% additional tax apply?" (Yes -> pick the exception; No -> the full 10%), or should the
   exception box show after "No" instead of stopping the return?** Recommended: reword to "Does an exception apply?". (Changes: the
   wording / order of two questions on the Pension withdrawals and IRA income input screens; no statement or tax-return form change.)
-- **Q-R26s-fb-6 (owes $1,000 or more but doesn't have last year's tax for the underpayment penalty).** [review26s_false_blockers.md,
+- **Q-R26s-fb-6 (owes $1,000 or more but doesn't have last year's tax for the underpayment penalty).** **ANSWERED 2026-12-09: yes - offer 'Let the IRS figure my penalty' on Refund and amount owed (line 38 blank, no Form 2210, no stop).** [review26s_false_blockers.md,
   fb-6] Who: someone who owes $1,000 or more when filing and doesn't have last year's return at hand. The app works out the
   late-estimated-tax penalty (Form 2210) and needs last year's total tax for it; without it the return cannot be finished (a stop
   that can't be overridden). The IRS also allows leaving the penalty line (Form 1040 line 38) empty and letting the IRS figure the
@@ -1210,7 +1210,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   **Should the Refund and amount owed screen offer "I don't know last year's tax - let the IRS figure any penalty", which leaves
   line 38 blank and turns the stop into a note?** Recommended: yes. (Changes: one new choice on the Refund and amount owed input
   screen; Form 1040 line 38 may stay blank. No tax-return form layout change.)
-- **Q-R26s-oc-7 (which Form 4255 line an "excessive payment" on Schedule 2 lines 1e / 1f came from).** [review26s_output_contract.md,
+- **Q-R26s-oc-7 (which Form 4255 line an "excessive payment" on Schedule 2 lines 1e / 1f came from).** **ANSWERED 2026-12-09: yes - 'From Form 4255 line: 1a / 1c / 1d / 2a' choice (multiple allowed) next to Schedule 2 lines 1e / 1f amounts on Other tax items; the boxes get ticked.** [review26s_output_contract.md,
   oc-7] Who: someone who got an elective (direct-pay) payment for a clean-energy credit, where the IRS Form 4255 shows part of it
   was an "excessive payment" - rare, mostly business owners. Today the Other tax items screen asks only the amount for Schedule 2
   line 1e (and line 1f); the 2026 Schedule 2 also has four small boxes next to each, saying which Form 4255 line the amount came from
@@ -1220,11 +1220,11 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   items, so the boxes get ticked?** Recommended: yes. (Changes: the Other tax items input screen gets two choices; the tax-return
   Schedule 2 boxes already exist; no new form, no layout change.)
 
-- **Q-R26t-df-2b (capital-gain "have you entered every Form 1099-B?" check on a joint return).** [review26t_diffs.md df-2 follow-up]
+- **Q-R26t-df-2b (capital-gain "have you entered every Form 1099-B?" check on a joint return).** **ANSWERED 2026-12-09: (a) per person - the capital 1099-B / 1099-DA gate checks the person's own statements.** [review26t_diffs.md df-2 follow-up]
   Who: a married couple filing jointly where one spouse sold stock. Today the capital-gains screen's "I received a Form 1099-B / 1099-DA" answer is checked for the whole return (owner choice 2026-11-06, item 22), so if the taxpayer says "I got one" but only the SPOUSE's 1099-B is entered, the app does not stop - the taxpayer's own sale could be missing from Schedule D. Example: Ann says Yes, only Bob's 1099-B (sale gain 2,000) is entered; Ann's 5,000 sale never reaches line 7a. The social security, pension, dividend and other-income checks were changed today to look only at statements in that person's name.
   Choice: (a) make the capital check per person too (stop until Ann's own 1099-B is entered) - recommended, same as the other checks; (b) keep it return-level as decided on 2026-11-06. Screen affected: Capital gain/loss (message wording only); no form changes.
 
-- **Q-R26t-sv-3 (an S corporation loss that was too big for the owner's basis last year).** [review26t_scenarios_v.md, sv-3] Who: an
+- **Q-R26t-sv-3 (an S corporation loss that was too big for the owner's basis last year).** **ANSWERED 2026-12-09: yes - add 'Loss not allowed in earlier years because of basis (Form 7203)' per S corporation row on Suspended passive losses, filled from last year's return when available; counts in QBI.** [review26t_scenarios_v.md, sv-3] Who: an
   owner of an S corporation whose share of a loss was larger than their investment in the company ("basis", Form 7203) in an earlier
   year. The IRS lets the leftover loss be deducted in a later year when there is basis again (i1040se 2026 p.10 and p.12, line 27
   "PYA"), and it then counts against the business's qualified business income too (i8995 2026 p.3). Today the app says the leftover
@@ -1234,7 +1234,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   passive losses (Form 8582) screen (it already has the S corporation basis rows), filled automatically from last year's return?**
   Recommended: yes - partnerships already have the same box. (Changes: one new amount on the Suspended passive losses input screen;
   Schedule E prints the existing "PYA" line for it; Form 8995 line 3 takes the allowed part. No tax-return form layout change.)
-- **Q-R26t-sv-6 (a real estate professional who treats all rentals as one activity).** [review26t_scenarios_v.md, sv-6] Who: a
+- **Q-R26t-sv-6 (a real estate professional who treats all rentals as one activity).** **ANSWERED 2026-12-09: yes - one Yes/No on Rental and royalty income for the section 469(c)(7)(A) election; hours asked once when Yes; first-year statement reminder.** [review26t_scenarios_v.md, sv-6] Who: a
   full-time real estate professional with several rentals. The IRS lets them elect to treat all their rentals as ONE activity, so the
   "worked enough hours" (material participation) test is passed on the total (i1040se 2026 p.4, section 469(c)(7)(A); a statement is
   attached the first year). The app asks the hours question separately for each property, so someone with 800 hours over three houses
@@ -1243,7 +1243,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   469(c)(7)(A) election)?" - and when Yes ask the hours question once for all the rentals, with a reminder to attach the election
   statement in the first year?** Recommended: yes. (Changes: one new question on the Rental and royalty income input screen; when
   Yes the per-property hours question is answered once. No statement or tax-return form layout change.)
-- **Q-R26t-sv-7 (trading one rental for another: how the new building is depreciated).** [review26t_scenarios_v.md, sv-7] Who: a
+- **Q-R26t-sv-7 (trading one rental for another: how the new building is depreciated).** **ANSWERED 2026-12-09: add the option now - 'carried-over basis keeps its old schedule' on Depreciable assets (normal rule), start-over stays as the election with its statement reminder.** [review26t_scenarios_v.md, sv-7] Who: a
   landlord who traded one rental for another (like-kind exchange, Form 8824). The IRS's normal rule keeps depreciating the old
   building's leftover value on its old schedule and treats only the extra value as a new building; the landlord may instead elect
   to start everything over as a new building, and must then attach a short statement ("Election made under section
@@ -1254,7 +1254,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   to the existing reminder?** Recommended: (b) now (no new field; the start-over method is always allowed), (a) later if wanted.
   (Changes: (b) wording of two existing reminders only; (a) one new option on the Depreciable assets input screen. No tax-return
   form layout change.)
-- **Q-R26t-sv-note (does an S corporation owner's health insurance deduction reduce the company's qualified business income?).**
+- **Q-R26t-sv-note (does an S corporation owner's health insurance deduction reduce the company's qualified business income?).** **ANSWERED 2026-12-09: no - keep as is (S corporation owner's health deduction does not reduce the company's QBI).**
   [review26t_scenarios_v.md, note] Who: an owner of more than 2% of an S corporation who deducts health insurance on Schedule 1 line
   17 and also gets the QBI deduction (Form 8995 / 8995-A) for the company. i8995a (2026) p.3 lists the self-employed health insurance
   deduction among items that reduce QBI; but for an S corporation owner the deduction is limited by the S corporation WAGES, which
@@ -1263,7 +1263,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   reduces QBI. **Should the health insurance deduction of an S corporation owner reduce that company's QBI?** Recommended: no (keep
   today's treatment) until the IRS says so - the deduction is tied to wages, not to QBI. (Changes: none for no; for yes, Form 8995 /
   8995-A QBI of that company only - no screen or layout change.)
-- **Q-R26u-sw-2 (a missed yearly withdrawal from an inherited IRA, for someone under 73).** [review26u_scenarios_w.md, sw-2] Who:
+- **Q-R26u-sw-2 (a missed yearly withdrawal from an inherited IRA, for someone under 73).** **ANSWERED 2026-12-09: (a) show the existing required/taken question on Pension withdrawals to anyone with a code 4 Form 1099-R.** [review26u_scenarios_w.md, sw-2] Who:
   someone who inherited an IRA from a parent who was already taking required withdrawals. The beneficiary must then take a minimum
   every year (Pub. 590-B 2025 p.9, own life expectancy, Table I), and what is missed is taxed at 25% (Form 5329 Part IX, i5329 2026).
   Today only people 73 and older see the "required minimum withdrawal" question, and only on the Pension withdrawals screen - the IRA
@@ -1275,7 +1275,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   question and the compute already handles it. (Changes: (a) when the question shows on the Pension withdrawals input screen, plus
   its help; (b) two new amounts on the IRA income input screen. Form 5329 Part IX and Schedule 2 line 8 then fill; no tax-return
   form layout change.)
-- **Q-R26v-sx-8833 (a tax treaty claim on a foreign pension: add Form 8833?).** [review26v_scenarios_x.md, "Not tested"] Who: someone
+- **Q-R26v-sx-8833 (a tax treaty claim on a foreign pension: add Form 8833?).** **ANSWERED 2026-12-09: add it now - Form 8833 as a new tax-return form with a small input screen (treaty country, article, amount).** [review26v_scenarios_x.md, "Not tested"] Who: someone
   living in the U.S. who gets a pension from another country and claims that a tax treaty makes part or all of it tax-free here. A
   person who takes a position like that must usually attach Form 8833 (Treaty-Based Return Position Disclosure) to the return. The app
   has no Form 8833 and no screen for it, so such a person can't attach it (only the social security treaty note says it is not needed
@@ -1283,7 +1283,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   file Form 8833 saying which treaty article applies. **Add Form 8833 as a new tax-return form (with a small input screen for the
   treaty country, article and amount)?** Recommended: later - few filers need it, and a treaty exemption on a pension is uncommon.
   (Changes for yes: a new input screen and a new tax-return form, Form 8833; nothing else changes.)
-- **Q-R26v-sx-reverse (reverse mortgage: interest added to the loan is not deductible until paid).** [review26v_scenarios_x.md, "Not
+- **Q-R26v-sx-reverse (reverse mortgage: interest added to the loan is not deductible until paid).** **ANSWERED 2026-12-09: yes - 'this is a reverse mortgage' checkbox on the mortgage interest input screen (personal deductions screen); only interest actually paid is deducted.** [review26v_scenarios_x.md, "Not
   tested"] Who: an older homeowner with a reverse mortgage who itemizes. The interest on a reverse mortgage is usually added to the
   loan balance each year instead of being paid; it can be deducted only when it is actually paid, normally when the loan is paid
   off (Pub. 936). The app has no way to know a loan is a reverse mortgage, so someone who types the interest that was added to the
@@ -1292,7 +1292,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   mortgage interest input screen, so that only interest actually paid this year is deducted (with a short help text)?** Recommended:
   yes. (Changes: one new checkbox and help text on the mortgage interest input screen; Schedule A line 8 then leaves out the unpaid
   interest - no tax-return form layout change.)
-- **Q-R26w-ss-5 (leaving an input screen without clicking Save).** [review26w_screen_state.md, ss-5] Who: anyone who types on an
+- **Q-R26w-ss-5 (leaving an input screen without clicking Save).** **ANSWERED 2026-12-09: (b) ask 'Leave without saving?' (Save / Leave / Stay) when there are unsaved changes on Next, Prev or the sidebar.** [review26w_screen_state.md, ss-5] Who: anyone who types on an
   input screen and then clicks Next, Prev or another screen in the left menu without clicking Save first. Today what was typed is
   thrown away with no warning. Example: on Interest income someone types $2,400 of interest that has no Form 1099 and clicks Next;
   coming back the box is empty and Form 1040 line 2b is $2,400 too low, with no message anywhere. (The links inside a screen already
@@ -1300,7 +1300,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   partial save never blocks, and the screen still says what is left to answer); or (b) ask "You have unsaved changes - leave
   anyway?".** Recommended: (a) - your rule is "always save partial, then warn", and (a) never loses typing. (Changes: the Prev /
   Save / Next bar and the left menu on every input screen; no tax-return form or statement changes.)
-- **Q-R26w-df-2 (a partnership loss held back in an earlier year because the partner's basis ran out, and allowed now).**
+- **Q-R26w-df-2 (a partnership loss held back in an earlier year because the partner's basis ran out, and allowed now).** **ANSWERED 2026-12-09: yes - optional 'qualified part' amount per partnership on Suspended passive losses; blank = allowed amount.**
   [review26w_diffs.md, df-2] Who: a partner whose share of a partnership loss could not be deducted in an earlier year because
   their basis (their investment in the partnership) ran out, and who can deduct it this year. The 20% business-income deduction
   (Form 8995 / 8995-A) must then subtract the loss on line 3 - but only its "qualified" part (Instructions for Form 8995, 2026,
@@ -1313,7 +1313,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (blank = the whole allowed amount, as today)?** Recommended: yes - most people leave it blank, and the rare partner whose old loss
   was not qualified gets the right deduction. (Changes: one optional box per partnership on the Suspended passive losses input
   screen; no tax-return form layout change - Form 8995 line 3 / Form 8995-A line 4 just get a different amount.)
-- **Q-R26x-sec-2 (a limit on how often one account can press Compute, and on the number of dependents).**
+- **Q-R26x-sec-2 (a limit on how often one account can press Compute, and on the number of dependents).** **ANSWERED 2026-12-09: one compute at a time per account only (no hourly cap, no dependents cap).**
   [review26x_security.md, sec-2] Who: every account - but in practice only someone trying to slow the site down would notice. Today
   nothing limits how often one account can run Compute, open the warnings list or use the "joint or separate?" comparison, or how
   many of them it runs at the same time, and nothing limits how many dependents one return can list. One compute is already a
@@ -1328,7 +1328,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   and try again" message instead of the result, and the Dependents input screen refusing a 31st dependent with a plain message.
   (Changes: the Compute button / warnings list message and the Dependents input screen only; no tax-return form or statement
   changes.)
-- **Q-R26x-df-2 (two mortgage statements that may be one loan moved to a new company, or two loans).**
+- **Q-R26x-df-2 (two mortgage statements that may be one loan moved to a new company, or two loans).** **ANSWERED 2026-12-09: owner: 'you cannot add a checkbox to a statement. find another way to address this issue.' - no field on the Form 1098 statement; resolve it from the data already on the statements and personal screens (not the statement).**
   [review26x_diffs.md, df-2] Who: a homeowner with two mortgage statements (Form 1098) that show the same loan start date (box 3),
   where one of them also shows a 2026 "acquired" date (box 11) and a lower balance (box 2). That happens in two very different
   cases: (1) one mortgage moved to a new company during the year after a big extra payment - the same debt counted once; and (2) a
@@ -1342,7 +1342,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   of guessing from the balances?** Recommended: yes - one click settles it, and the average-balance question then appears only
   when the debt really is over the limit. (Changes: one Yes/No per such pair on the Standard or itemized deductions input screen;
   no tax-return form or statement layout change - Schedule A line 8a just gets the right amount.)
-- **Q-R26ab-msg-4 (a W-2 with no employee SSN on separate returns: allow "Compute anyway" or not?).**
+- **Q-R26ab-msg-4 (a W-2 with no employee SSN on separate returns: allow "Compute anyway" or not?).** **ANSWERED 2026-12-09: (b) hard stop - MFS_W2_MISSING_EMPLOYEE_SSN becomes non-overrideable until box a is typed.**
   [review26ab msg-4] Who: a married couple filing separate returns (or separate head of household returns) where one Form W-2
   has box a (the employee's social security number) blank. Today the return stops with a message asking for box a, but - your
   earlier choice - the message can be overridden with "Compute anyway". If it is overridden, the app can't tell whose W-2 it
@@ -1352,7 +1352,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   stop?** Recommended: (b) - the fix is one field the filer can read off the W-2, and an override files two wrong returns. A
   review agent changed it to (b) on 2026-12-09 (be d55bbb35) without asking; that part was undone (be 5a7d5487) and waits for
   you. (Changes: no screen, statement or tax-return form changes - only whether "Compute anyway" is offered for this message.)
-- **Q-R26ac-df-3 (separate returns that split joint estimated tax by each return's tax: refigure the other spouse's return too?).**
+- **Q-R26ac-df-3 (separate returns that split joint estimated tax by each return's tax: refigure the other spouse's return too?).** **ANSWERED 2026-12-09: refigure both - computing one spouse's separate return also refigures and saves the other's.**
   [review26ac df-3] Who: a married couple filing separate returns who paid estimated tax together and did not type an agreed
   share, so the app divides the payments by the tax on each separate return (Pub. 505). Each spouse's return is computed and
   saved on its own, from that spouse's Tax Return tab. Example: $10,000 paid together. The Family Head's return is computed
@@ -1365,7 +1365,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   filer should not have to remember the other tab; (b) if (a) is too slow. (Changes: no input screen, statement or tax-return
   form layout change - Form 1040 line 26 of both separate returns stays right; with (b), one new message on the Tax Return tab.)
 - **Q-R26ac-df-5 (community-property separate return: may a spouse who did no crypto transactions answer No to the digital
-  asset question?).** [review26ac df-5] Who: a married couple filing separate returns in a community-property state (for
+  asset question?).** **ANSWERED 2026-12-09: require Yes - keep the hard stop for a community-property share of a Form 1099-DA.** [review26ac df-5] Who: a married couple filing separate returns in a community-property state (for
   example California) who entered a community share. Only the spouse sold crypto, but half of the sale is reported on the other
   spouse's return (Pub. 555). Today the app will not figure the other spouse's return until the digital asset question on page
   1 of Form 1040 is answered Yes, because a Form 1099-DA share is on that return. Example: the spouse sells $20,000 of crypto
@@ -1379,12 +1379,12 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   disposal by you; the app would then skip the community-share copies of Forms 1099-DA in this check. (Changes: no input
   screen, statement or tax-return form change - only whether this message stops the return on the Digital assets screen.)
 
-- **Q-R26ad-law-1 (alternative minimum tax and the 2026 "2/37" trim of itemized deductions).** [review26ad_law_changes.md law-1]
+- **Q-R26ad-law-1 (alternative minimum tax and the 2026 "2/37" trim of itemized deductions).** **ANSWERED 2026-12-09: (a) add the 2/37 trim back on Form 6251 as an other adjustment (line 3) now.** [review26ad_law_changes.md law-1]
   Who: very high-income people who itemize and also owe alternative minimum tax (AMT). For 2026 the law trims their itemized deductions a little (Schedule A line 18, the "2/37" rule) - about $5,400 on $100,000 of deductions. The tax law (IRC 56(b)(1)(F)) says that trim does not apply when figuring AMT, but the IRS's 2026 draft Form 6251 and its instructions print no line for adding it back.
   Example: single, $900,000 wages, $100,000 itemized, $200,000 stock-option (ISO) spread. The trim is $5,405; the app's AMT comes out about $1,513 too high because the trim is not added back.
   Choice: (a) add the trim back on Form 6251 as an "other adjustment" (line 3) now - recommended, it follows the law; (b) follow the draft form literally until the final IRS instructions come out. Only the Form 6251 tax-return form changes; no input screen changes.
 
-- **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).**
+- **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).** **ANSWERED 2026-12-09: yes - add 'Form 8949 correction code(s)' and 'Correction amount' below the Form 1099-DA boxes, as on Form 1099-B.**
   [review26ae_statements.md st-2] Who: anyone with a 2026 Form 1099-DA (crypto broker statement) whose cost basis (box 1g) or
   term is wrong - often for coins moved in from another wallet or broker. From 2026 crypto brokers report your cost; when it is
   wrong, the IRS says to keep the broker's figure on Form 8949 and add a correction code and amount (Form 8949 instructions, code
@@ -1394,7 +1394,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   boxes on the Form 1099-DA statement screen?** Recommended: yes - add the two fields like Form 1099-B (the compute already reads
   them; Form 8949 then shows code B and the adjustment, and the correction amount is split on community-property separate
   returns). (Changes: only the Form 1099-DA statement screen gets two fields; Form 8949 shows the code and amount.)
-- **Q-R26ae-st-3 (community-property separate returns: split Form 1099-G box 10 paid family leave like unemployment?).**
+- **Q-R26ae-st-3 (community-property separate returns: split Form 1099-G box 10 paid family leave like unemployment?).** **ANSWERED 2026-12-09: split Form 1099-G box 10 paid family leave like unemployment on community-property separate returns, with a note that state law decides.**
   [review26ae_statements.md st-3] Who: a married couple in a community-property state (for example California) filing separate
   returns, where one spouse got paid family leave from a state program. The app already splits one spouse's unemployment benefits
   half and half between the two returns. From 2026 Form 1099-G also has box 10, paid family leave benefits - today the app puts
@@ -1403,7 +1403,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   it with the recipient?** Recommended: split, like unemployment, unless the state's law says otherwise. Note: the 2026 IRS texts
   in docs are silent on this (Pub. 555 is not in docs); whether these benefits are community income is a state-law question, and
   the app treats unemployment the same way today. (Changes: no input screen; the two returns' Schedule 1 line 8z and Form 8958.)
-- **Q-R26ae-st-4 (Form 1098-VLI: make "For calendar year" an entry cell?).** [review26ae_statements.md st-4] Who: anyone with a
+- **Q-R26ae-st-4 (Form 1098-VLI: make "For calendar year" an entry cell?).** **ANSWERED 2026-12-09: yes - make Form 1098-VLI 'For calendar year' an entry cell (wrong-year warning).** [review26ae_statements.md st-4] Who: anyone with a
   Form 1098-VLI (car loan interest for the new 2026 deduction). The lender keeps using the same form year after year and writes
   the year in a box at the top. Our screen shows "2026" there as fixed text, so if someone types in next year's Form 1098-VLI by
   mistake, the app can't warn them - the interest is deducted on Schedule 1-A with no note. Example: a 2027 Form 1098-VLI with

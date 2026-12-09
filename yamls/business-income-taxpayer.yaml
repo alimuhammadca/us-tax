@@ -115,6 +115,12 @@ sections:
         placeholder: 0.00
         label: Gross receipts or sales (line 1)
         help: Total business income before expenses. Imported 1099-NEC/1099-K/1099-MISC amounts can pre-fill this.
+      - name: w2gEntryIds   # V720 (owner Q-R26p-sr-1 / Q-R26r-df-1, 2026-12-09)
+        type: multiselect
+        required: false
+        label: Which Forms W-2G are from this business?
+        showIf: "isWageringBusiness == true && the person has Forms W-2G"
+        help: Picks from the person's Forms W-2G (statement entry ids). Picked winnings are this gambling business's (in Schedule C receipts, off Schedule 1 line 8b); a Form W-2G not picked stays on Schedule 1 line 8b. No change to the Form W-2G statement.
       - name: form1099NecExplanation   # V581 (owner-approved 2026-11-26, parked item 8)
         type: text
         required: false

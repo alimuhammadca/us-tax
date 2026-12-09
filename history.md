@@ -1,3 +1,24 @@
+## 2026-12-10T03:00:00
+Owner answers of 2026-12-09: gambling W-2Gs per business, S corporation and partnership losses held back by basis, real estate
+professional's one-activity election, like-kind exchange depreciation (be a3ec39aa, 40261885; ui fc69c22, 244321d, 1c764d8, 7abedc5;
+migrations V722-V724).
+- Gambling business (Q-R26p-sr-1, Q-R26r-df-1): a gambling business on Business income asks "Which Forms W-2G are from this
+  business?". Only the picked ones are business winnings (off Schedule 1 line 8b); the others stay on line 8b. Example: a poker pro's
+  $30,000 card-room W-2G picked, a $5,000 lottery W-2G not picked - line 8b $5,000. The Form W-2G statement is unchanged.
+- S corporation loss held back by basis (Q-R26t-sv-3): each S corporation on Suspended passive losses has "Loss not allowed in
+  earlier years because of basis (Form 7203)". It is deducted up to this year's basis as its own "PYA" line on Schedule E and
+  reduces the business income deduction (Form 8995 line 3); what is still over the basis is filled in next year automatically.
+  Example: 25,000 held back, the company earns 40,000 - Schedule 1 line 5 15,000, tax 11,416 instead of 15,816.
+- Partnership loss held back by basis (Q-R26w-df-2): optional "Qualified part of that loss allowed this year" per partnership;
+  Form 8995 line 3 uses it when entered, else the whole allowed amount. Example: 10,000 allowed, qualified part 0 - deduction 24,000
+  instead of 22,000.
+- Real estate professional (Q-R26t-sv-6): Rental and royalty income asks "Do you treat all your rental real estate as one activity
+  (section 469(c)(7)(A) election)?"; with Yes the hours questions are asked once for all rentals, and the checklist reminds to attach
+  the election statement in the first year. Example: 300 / 300 / 200 hours over three houses now count as 800 together.
+- Like-kind exchange (Q-R26t-sv-7): Depreciable assets has "This is the carried-over part of a property I traded (keep the old
+  schedule)" - the normal rule; the extra basis is its own new asset. Starting over as new property stays the election, and the
+  checklist now names its statement "Election made under section 1.168(i)-6(i)".
+
 ## 2026-12-10T02:00:00
 Owner answers of 2026-12-09: unsaved changes, early-withdrawal exception, penalty figured by the IRS, separate returns kept in step
 (be 1fb5e4d1, d03ab08d, e79ed66b; ui f017512, d4cfa04, b8fab4d, 491d826, 2517bb2).

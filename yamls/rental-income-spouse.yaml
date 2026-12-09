@@ -27,6 +27,22 @@ sections:
         type: boolean
         required: false
         label: "Did you qualify as a real estate professional in 2026 (more than 750 hours and more than half of your work in real estate businesses)?"  # Yes / No (2026-11-06 screen review)
+      - name: rentalRealEstateOneActivityElection   # V721 (owner Q-R26t-sv-6, 2026-12-09)
+        type: boolean
+        required: false
+        label: "Treat all rental real estate as one activity (the section 469(c)(7)(A) election)?"
+        showIf: "isRealEstateProfessional == true"
+        help: "Instructions for Schedule E - first-year statement: qualifying taxpayer making the election under section 469(c)(7)(A). With Yes the hours questions are answered once (below), not per property."
+      - name: groupedMaterialParticipation   # V721
+        type: boolean
+        required: false
+        label: "Did your spouse materially participate in all the rental real estate taken together (e.g. more than 500 hours in 2026 in total)?"
+        showIf: "isRealEstateProfessional == true && rentalRealEstateOneActivityElection == true"
+      - name: groupedReProNiitSafeHarbor500Hours   # V721 - Instructions for Form 8960 safe harbor on the grouped activity
+        type: boolean
+        required: false
+        label: "More than 500 hours on all the rental real estate taken together in 2026, or in each of any 5 of the 10 years before?"
+        showIf: "isRealEstateProfessional == true && rentalRealEstateOneActivityElection == true && groupedMaterialParticipation == true"
       - name: claims199aRentalSafeHarbor
         type: boolean
         required: false

@@ -53,6 +53,11 @@ sections:
         required: false
         placeholder: 2025-03-01
         label: Date placed in service (YYYY-MM-DD)
+      - name: likeKindCarryoverBasis   # V722 (owner Q-R26t-sv-7, 2026-12-09)
+        type: boolean
+        required: false
+        label: This is the carried-over part of a property I traded (keep the old schedule)
+        help: Instructions for Form 4562, Section B / Reg. 1.168(i)-6 - the carried-over basis keeps the traded property's schedule (its date placed in service, method, period, convention); the extra basis is its own new asset. Unticked with the whole basis as new property is the election (statement "Election made under section 1.168(i)-6(i)").
       - name: costBasis
         type: amount
         required: false

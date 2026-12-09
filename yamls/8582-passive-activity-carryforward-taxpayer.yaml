@@ -84,3 +84,30 @@ sections:
         type: amount
         required: false
         label: "Loss not allowed in earlier years because of basis"
+      - name: priorYearBasisLossQualifiedPart   # owner Q-R26w-df-2 (2026-12-09; JSON row, no column)
+        type: amount
+        required: false
+        label: "Qualified part of that loss allowed this year (Form 8995 line 3) - optional"
+        showIf: "priorYearBasisSuspendedLoss > 0"
+        help: "i8995 (2026) p.3 - only the qualified portion of a previously suspended loss is a qualified net loss carryforward. Blank = the whole allowed amount."
+
+  - name: sCorpBasis   # V691 (Q-D26-k1-3); owner Q-R26t-sv-3 (2026-12-09) added priorYearBasisSuspendedLoss
+    title: "Your stock basis in an S corporation"
+    multiplicity: multiple
+    fields:
+      - name: corporationEin
+        type: select
+        required: true
+        label: "S corporation (Schedule K-1 item A)"
+      - name: stockBasisBeforeDistributions
+        type: amount
+        required: false
+        label: "Stock basis before this year's payouts (Form 7203 line 6)"
+      - name: priorYearBasisSuspendedLoss
+        type: amount
+        required: false
+        label: "Loss not allowed in earlier years because of basis (Form 7203)"
+        help: "Deducted up to this year's basis (Schedule K-1 (Form 1120-S) screen) on its own Schedule E line 28 'PYA' row; a Form 8995 line 3 qualified loss; the rest carries and is filled next year from this year's return."
+      - name: heldOneYearOrLess
+        type: boolean
+        required: false

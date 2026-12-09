@@ -1110,7 +1110,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   "admin" in an earlier update (V131). Example: if anyone ever adds the role "support" by hand in the database, that person becomes
   a full admin without anyone noticing. **(a) Remove the old "support" name so only "admin" counts (after checking no account still
   has it); (b) keep it.** Recommended: (a). (Changes: none for users; the admin pages work the same for "admin" accounts.)
-- **Q-R26p-sr-1 (a professional gambler who also has a Form W-2G from a hobby win).** **ANSWERED 2026-12-09: ask on Business income (no new statement box): the gambling business row asks 'Which Forms W-2G are from this business?' (pick from the list); unpicked W-2Gs stay on Schedule 1 line 8b.** [review26p_scenarios_r.md, sr-1] Who: someone
+- **Q-R26p-sr-1 (a professional gambler who also has a Form W-2G from a hobby win).** **ANSWERED 2026-12-09: ask on Business income (no new statement box): the gambling business row asks 'Which Forms W-2G are from this business?' (pick from the list); unpicked W-2Gs stay on Schedule 1 line 8b.** **DONE 2026-12-09 (be a3ec39aa / ui fc69c22 - Business income gambling business row "Which Forms W-2G are from this business?" (V722 w2gEntryIds); unpicked W-2Gs stay on Schedule 1 line 8b)** [review26p_scenarios_r.md, sr-1] Who: someone
   who gambles for a living (their Business income screen has "gambling business" Yes) and also has a Form W-2G (Certain Gambling
   Winnings). Before tonight the app put every W-2G on the "other income" line (Schedule 1 line 8b) AND the same winnings were in the
   business's receipts on Schedule C, so they were taxed twice (example: a poker player with a $30,000 W-2G paid about $4,658 too
@@ -1148,7 +1148,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   the wedding". **Should the Premium tax credit screen ask every married couple with a Form 1095-A "Did you marry in 2026? In which
   month?"** Recommended: yes. (Changes: one new question on the Premium tax credit (Form 8962) input screen; Form 8962 lines 12-23
   column (b) get the right amounts - no tax-return form layout change.)
-- **Q-R26r-df-1 (a gambling business whose Schedule C receipts don't include its Forms W-2G).** **ANSWERED 2026-12-09: same as Q-R26p-sr-1 - picked W-2Gs belong to the business (Schedule C receipts), unpicked stay on line 8b.** [review26r_diffs.md, df-1] Who:
+- **Q-R26r-df-1 (a gambling business whose Schedule C receipts don't include its Forms W-2G).** **ANSWERED 2026-12-09: same as Q-R26p-sr-1 - picked W-2Gs belong to the business (Schedule C receipts), unpicked stay on line 8b.** **DONE 2026-12-09 (be a3ec39aa / ui fc69c22 - same pick list as Q-R26p-sr-1; picked W-2Gs come off line 8b up to the business receipts (existing rule), unpicked stay)** [review26r_diffs.md, df-1] Who:
   someone who gambles for a living (Business income screen: "gambling business" Yes) and has a Form W-2G (Certain Gambling
   Winnings). Since review26p the app keeps that person's W-2Gs off the "other income" line (Schedule 1 line 8b), because the
   business's winnings belong in its receipts on Schedule C line 1. But if the person left the receipts blank (or lower than the
@@ -1224,7 +1224,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Who: a married couple filing jointly where one spouse sold stock. Today the capital-gains screen's "I received a Form 1099-B / 1099-DA" answer is checked for the whole return (owner choice 2026-11-06, item 22), so if the taxpayer says "I got one" but only the SPOUSE's 1099-B is entered, the app does not stop - the taxpayer's own sale could be missing from Schedule D. Example: Ann says Yes, only Bob's 1099-B (sale gain 2,000) is entered; Ann's 5,000 sale never reaches line 7a. The social security, pension, dividend and other-income checks were changed today to look only at statements in that person's name.
   Choice: (a) make the capital check per person too (stop until Ann's own 1099-B is entered) - recommended, same as the other checks; (b) keep it return-level as decided on 2026-11-06. Screen affected: Capital gain/loss (message wording only); no form changes.
 
-- **Q-R26t-sv-3 (an S corporation loss that was too big for the owner's basis last year).** **ANSWERED 2026-12-09: yes - add 'Loss not allowed in earlier years because of basis (Form 7203)' per S corporation row on Suspended passive losses, filled from last year's return when available; counts in QBI.** [review26t_scenarios_v.md, sv-3] Who: an
+- **Q-R26t-sv-3 (an S corporation loss that was too big for the owner's basis last year).** **ANSWERED 2026-12-09: yes - add 'Loss not allowed in earlier years because of basis (Form 7203)' per S corporation row on Suspended passive losses, filled from last year's return when available; counts in QBI.** **DONE 2026-12-09 (be 40261885 / ui 244321d - S corporation row priorYearBasisSuspendedLoss (JSON, no migration): Schedule E PYA line, Form 8995 line 3, unallowed part carried to next year (PriorYearCarryFill SCORP_BASIS); V2b now the IRS figures)** [review26t_scenarios_v.md, sv-3] Who: an
   owner of an S corporation whose share of a loss was larger than their investment in the company ("basis", Form 7203) in an earlier
   year. The IRS lets the leftover loss be deducted in a later year when there is basis again (i1040se 2026 p.10 and p.12, line 27
   "PYA"), and it then counts against the business's qualified business income too (i8995 2026 p.3). Today the app says the leftover
@@ -1234,7 +1234,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   passive losses (Form 8582) screen (it already has the S corporation basis rows), filled automatically from last year's return?**
   Recommended: yes - partnerships already have the same box. (Changes: one new amount on the Suspended passive losses input screen;
   Schedule E prints the existing "PYA" line for it; Form 8995 line 3 takes the allowed part. No tax-return form layout change.)
-- **Q-R26t-sv-6 (a real estate professional who treats all rentals as one activity).** **ANSWERED 2026-12-09: yes - one Yes/No on Rental and royalty income for the section 469(c)(7)(A) election; hours asked once when Yes; first-year statement reminder.** [review26t_scenarios_v.md, sv-6] Who: a
+- **Q-R26t-sv-6 (a real estate professional who treats all rentals as one activity).** **ANSWERED 2026-12-09: yes - one Yes/No on Rental and royalty income for the section 469(c)(7)(A) election; hours asked once when Yes; first-year statement reminder.** **DONE 2026-12-09 (be 40261885 / ui 1c764d8 - V723 rentalRealEstateOneActivityElection + grouped material participation / 500-hour answers; statement reminder RENTAL_ONE_ACTIVITY_ELECTION_STATEMENT)** [review26t_scenarios_v.md, sv-6] Who: a
   full-time real estate professional with several rentals. The IRS lets them elect to treat all their rentals as ONE activity, so the
   "worked enough hours" (material participation) test is passed on the total (i1040se 2026 p.4, section 469(c)(7)(A); a statement is
   attached the first year). The app asks the hours question separately for each property, so someone with 800 hours over three houses
@@ -1243,7 +1243,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   469(c)(7)(A) election)?" - and when Yes ask the hours question once for all the rentals, with a reminder to attach the election
   statement in the first year?** Recommended: yes. (Changes: one new question on the Rental and royalty income input screen; when
   Yes the per-property hours question is answered once. No statement or tax-return form layout change.)
-- **Q-R26t-sv-7 (trading one rental for another: how the new building is depreciated).** **ANSWERED 2026-12-09: add the option now - 'carried-over basis keeps its old schedule' on Depreciable assets (normal rule), start-over stays as the election with its statement reminder.** [review26t_scenarios_v.md, sv-7] Who: a
+- **Q-R26t-sv-7 (trading one rental for another: how the new building is depreciated).** **ANSWERED 2026-12-09: add the option now - 'carried-over basis keeps its old schedule' on Depreciable assets (normal rule), start-over stays as the election with its statement reminder.** **DONE 2026-12-09 (be 40261885 / ui 7abedc5 - V724 likeKindCarryoverBasis on Depreciable assets; start-over gets FORM_8824_START_OVER_ELECTION_STATEMENT ("Election made under section 1.168(i)-6(i)"))** [review26t_scenarios_v.md, sv-7] Who: a
   landlord who traded one rental for another (like-kind exchange, Form 8824). The IRS's normal rule keeps depreciating the old
   building's leftover value on its old schedule and treats only the extra value as a new building; the landlord may instead elect
   to start everything over as a new building, and must then attach a short statement ("Election made under section
@@ -1300,7 +1300,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   partial save never blocks, and the screen still says what is left to answer); or (b) ask "You have unsaved changes - leave
   anyway?".** Recommended: (a) - your rule is "always save partial, then warn", and (a) never loses typing. (Changes: the Prev /
   Save / Next bar and the left menu on every input screen; no tax-return form or statement changes.)
-- **Q-R26w-df-2 (a partnership loss held back in an earlier year because the partner's basis ran out, and allowed now).** **ANSWERED 2026-12-09: yes - optional 'qualified part' amount per partnership on Suspended passive losses; blank = allowed amount.**
+- **Q-R26w-df-2 (a partnership loss held back in an earlier year because the partner's basis ran out, and allowed now).** **ANSWERED 2026-12-09: yes - optional 'qualified part' amount per partnership on Suspended passive losses; blank = allowed amount.** **DONE 2026-12-09 (be 40261885 / ui 244321d - partnership row priorYearBasisLossQualifiedPart (JSON): replaces the basis part of the allowed line 3 amount, capped at it)**
   [review26w_diffs.md, df-2] Who: a partner whose share of a partnership loss could not be deducted in an earlier year because
   their basis (their investment in the partnership) ran out, and who can deduct it this year. The 20% business-income deduction
   (Form 8995 / 8995-A) must then subtract the loss on line 3 - but only its "qualified" part (Instructions for Form 8995, 2026,

@@ -1,3 +1,12 @@
+## 2026-12-09T15:00:00
+Owner answer Q-R26k-sd-2 (be 19970708, migration V716; ui 8e66526). A shared bill paid in unequal parts on separate returns.
+- On the Deductions (Schedule A) screen, "Who paid - separate returns" now shows a "Family Head paid (%)" box next to each item when
+  "Both of us" is picked (0 to 100; blank = half each). Each separate return (married filing separately, or both spouses filing as
+  head of household) deducts its share; the parts that go with an item (mortgage balances, donor-advised fund part, casualty details)
+  follow the same share. Instructions for Schedule A: spouses who paid jointly and file separately figure the portion each can claim.
+- Example: $20,000 mortgage interest, Family Head 60% -> his Schedule A line 8a 12,000, hers 8,000; his tax 4,291 (was 4,531), hers
+  3,355 (was 3,115).
+
 ## 2026-12-09T14:00:00
 Review 26k fix se-1 and owner answer Q-R26k-sf-2 (be e4a9812e, 01cfef4b; scenario test 03faa897).
 - se-1 (tax amount): a Form 1098-VLI (Vehicle Loan Interest Statement) whose VIN matches a vehicle typed on Additional deductions

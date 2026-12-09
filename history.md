@@ -1,3 +1,12 @@
+## 2026-12-09T20:30:00
+Review 26m df-5 (be 4ea0042d): checked, no tax change needed.
+- The finding said some Schedule A amounts on separate returns (state estimated tax, medical miles, mortgage insurance, estate tax on
+  IRD, and similar) were always split half and half. They are not: each already follows the "paid by" answer of the item it belongs
+  to, and the Family Head's share when both paid. Example: 8,000 of state estimated tax with state income tax paid 60% by the Family
+  Head -> 4,800 on his return, 3,200 on hers.
+- The one amount that really has no "paid by" question is last year's charity carryover; it stays half and half (now listed in the
+  code). A test now fails if a new Schedule A amount is added without a "paid by" answer to follow.
+
 ## 2026-12-09T20:00:00
 Review 26l scenario set J fixes (credits; be 8f0e539f, df745c6a, 12927ed7).
 - Form 8959 (Additional Medicare Tax) is no longer produced just because Form W-2 box 6 is a few cents above 1.45% of box 5. The

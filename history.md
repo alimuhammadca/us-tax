@@ -1,3 +1,19 @@
+## 2026-12-09T08:00:00
+Review round 26s false blockers fb-1, fb-4, fb-5 (be 8f435ed2, 2c0f010b, ae102fb9). No owner decision; three questions parked.
+- Options and forward contracts (fb-1): a Form 1099-B box 1d or Form 1099-DA box 1f proceeds amount may be negative (the 2026
+  instructions say a loss from closing a written option or forward contract is shown that way). It no longer stops the return and
+  is no longer left out. Example: a written call closed at a $1,200 loss -> line 7a -$1,200.
+- "Have you entered it yet?" answers (fb-4): when a screen was answered "Not yet" and the statement was entered afterwards, the return
+  no longer stops until the screen is reopened - a statement on file now counts. Covers Forms 1099-G and 1099-C (Other incomes),
+  1099-DIV (Dividend income), capital statements, pension statements (yours and your spouse's) and Forms SSA-1099 / RRB-1099. With no
+  statement on file the stop stays.
+- Shortened SSNs (fb-5): a statement that shows only the last four digits of the SSN (XXX-XX-1701 or ***-**-1701, allowed on
+  employee and payee copies) now goes to the one household member whose SSN ends that way. Before, on separate returns such a W-2
+  was quietly left off. Example: married filing separately, W-2s of $50,000 (shortened SSN) and $10,000 -> wages $60,000 and
+  withholding $6,000 (was $10,000 / $1,000). When both spouses' SSNs end the same way, the return stops and names the W-2.
+- Parked as owner questions in outstanding.md 2A-3: Q-R26s-fb-2 (a Form 1099-NEC that is not business income), Q-R26s-fb-3 (the
+  early-withdrawal penalty question when an exception applies), Q-R26s-fb-6 (let the IRS figure the underpayment penalty).
+
 ## 2026-12-09T07:00:00
 Review round 26s diff fixes df-1 .. df-6 (be 4d479766, 44aec5ec, e651ae4c, c2cc4e52, d937115e; ui 7ef6696). No owner decision.
 - Mortgage loan dates (df-1): the date on Form 1098 box 3 is now read when typed as 3/1/21, 03-01-2021, 3-1-21 or "March 1, 2021".

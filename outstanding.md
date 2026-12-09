@@ -1177,6 +1177,34 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   SSN is entered (as now), or (b) give the W-2 to the spouse whose name is printed on it without asking?** Recommended: (a) - a
   misspelled name would quietly move wages to the wrong return. (Changes: none for (a); for (b) the W-2's wages, withholding and
   tips go on the named spouse's return. No new field, no tax-return form layout change.)
+- **Q-R26s-fb-2 (a Form 1099-NEC for a one-time job or a hobby, not a business).** [review26s_false_blockers.md, fb-2] Who:
+  someone who got a Form 1099-NEC (Nonemployee Compensation) for a one-time job or a hobby and has no business. The 2026 Form
+  1099-NEC instructions for the recipient say such money (a sporadic activity or a hobby) goes on Schedule 1 "Other income", not on a
+  business schedule. Today the app stops that return ("Form 1099-NEC without a business") and the only way on is "override" - even
+  when the person already typed the amount as other income on the Other incomes screen. Example: a $1,200 fee for judging a contest,
+  W-2 wages $55,000. **Should the Other incomes screen get one more amount box, "Form 1099-NEC money that is not from a business
+  (hobby or one-time job)", which is reported on Schedule 1 line 8 and removes the stop (as the Form 1099-K "personal items" box
+  already does)?** Recommended: yes. (Changes: one new amount box on the Other incomes input screen; the stop's message stops naming
+  Form 1099-MISC boxes it never checks. No statement or tax-return form layout change.)
+- **Q-R26s-fb-3 (early retirement-plan withdrawal with an exception to the 10% penalty).** [review26s_false_blockers.md, fb-3] Who:
+  someone under 59 1/2 who took money from a work retirement plan (Form 1099-R code 1) but has an exception to the 10% additional
+  tax - for example, left the job in or after the year they turned 55. The 2026 Form 5329 instructions say a code-1 distribution
+  with an exception must be shown on Form 5329 line 2. The screen asks "Do you owe the 10% early withdrawal penalty on these
+  distributions?"; the person honestly answers "No" - and the app stops the return, telling them to answer "Yes" and then type the
+  exception number (the exception box shows only after "Yes"). Example: born 1970, left the job at 56, 401(k) payout $20,000 code 1:
+  answering No stops the return; answering Yes with exception 01 gives Form 5329 line 2 $20,000 and no penalty. **Should the question
+  be reworded to "Does an exception to the 10% additional tax apply?" (Yes -> pick the exception; No -> the full 10%), or should the
+  exception box show after "No" instead of stopping the return?** Recommended: reword to "Does an exception apply?". (Changes: the
+  wording / order of two questions on the Pension withdrawals and IRA income input screens; no statement or tax-return form change.)
+- **Q-R26s-fb-6 (owes $1,000 or more but doesn't have last year's tax for the underpayment penalty).** [review26s_false_blockers.md,
+  fb-6] Who: someone who owes $1,000 or more when filing and doesn't have last year's return at hand. The app works out the
+  late-estimated-tax penalty (Form 2210) and needs last year's total tax for it; without it the return cannot be finished (a stop
+  that can't be overridden). The IRS also allows leaving the penalty line (Form 1040 line 38) empty and letting the IRS figure the
+  penalty and send a bill (Instructions for Form 2210: "If you want us to figure the penalty for you, complete your return as usual.
+  Leave the penalty line on your return blank; don't file Form 2210."). Example: owes $2,141, never kept last year's return.
+  **Should the Refund and amount owed screen offer "I don't know last year's tax - let the IRS figure any penalty", which leaves
+  line 38 blank and turns the stop into a note?** Recommended: yes. (Changes: one new choice on the Refund and amount owed input
+  screen; Form 1040 line 38 may stay blank. No tax-return form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

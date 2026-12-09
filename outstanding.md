@@ -1005,6 +1005,9 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   required information. Be sure to put your name and social security number (SSN) on the statement", and the same for "more than
   three qualifying persons" on line 2. (Changes: one added statement page on the Form 2441 preview / PDF; no input screen.)
 
+- **Q-R26j-re-3 (blank "paid by" when the Family Head files head of household while married and living apart).** [review26j_reachability.md] **ANSWERED 2026-12-08: keep 50/50 for a blank; show the existing "who paid it" question on that household (no decision needed for showing it).**
+- **Q-R26j-re-7 (Trump account excess on the child's own return).** [review26j_reachability.md] **ANSWERED 2026-12-08: yes - add a Trump account part to the dependent's tab (excess put in, excess taken out, year-end value) and file the child's own Form 5329 Parts X / XI on the dependent's own return.**
+
 ### 2B. Other parked items
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)

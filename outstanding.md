@@ -1056,6 +1056,20 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   screen) instead?** Recommended: (a) - it matches how people enter a child who lives with them, and the app can then do the rest.
   (Changes: (a) the Dependents input screen gets one yes/no question; the tax-return Form 1040 Dependents row (7) child tax credit
   box and Schedule 8812 then leave that child out - existing boxes, no layout change; no statement changes. (b) help text only.)
+- **Q-R26n-sn-2 (married couple filing separate returns; the mortgage statement is in one spouse's name but both paid it).** [review26n_scenarios_n.md, sn-2] Who: a
+  married couple filing separately who both itemize, where the Form 1098 (Mortgage Interest Statement) names only one of them as the
+  borrower but the mortgage was paid from their joint account. Today the app puts ALL the Form 1098 interest on the named borrower's
+  return and none on the other spouse's, even though the "Who paid - separate returns" question on the Standard or itemized
+  deductions screen says that when you both paid (or leave it blank) the amount is split 50/50 - and a mortgage amount TYPED on that
+  screen is split 50/50. The IRS rule (2026 Form 1098, borrower copy): "Each borrower is entitled to deduct only the amount each
+  borrower paid" - each spouse deducts what they actually paid. Example: Ida's Form 1098 shows $24,000; they paid it from the joint
+  account and left "Who paid" at "Both of us". Today Ida deducts $24,000 and Hal $0, so Hal pays about $2,640 more tax (Ida about
+  $1,440 less). **(a) Follow the "Who paid" answer for the Form 1098 too (default 50/50 -> $12,000 on each return); or (b) keep the
+  whole Form 1098 on the named borrower's return and change the "Who paid" text to say a Form 1098 goes to the borrower named on it
+  unless the amount is typed?** Recommended: (a) - the IRS rule is that each spouse deducts what they actually paid. (Changes: (a)
+  the compute of Schedule A line 8a (and 8d / mortgage insurance) on separate returns - existing boxes, no layout change, no new
+  input field; (b) only the "Who paid - separate returns" help text on the Standard or itemized deductions input screen. No
+  statement changes either way.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

@@ -1,3 +1,15 @@
+## 2026-12-09T09:00:00
+Review 26n scenario set N (who owns each statement) fixes sn-1 / sn-3 / sn-4 (be 4dbb7864, 40643802, c3e177c7, test dce9e17a; ui
+033c16a). sn-2 parked as owner question Q-R26n-sn-2 (outstanding.md 2A-3).
+- A Form W-2 with box a (SSN) left blank on a return that is not joint now also counts for the excess social security credit
+  (Schedule 3 line 11) and Form 8959 - it already counted in wages and withholding. Example: single, two employers, W-2s $150,000
+  and $60,000 (the second with box a blank): credit $1,581 and Additional Medicare Tax $90 now appear; she owes $3,643 (before $5,134).
+- Separate returns: the spouse who reports her half of a joint account (no Form 1099 of her own) is no longer blocked by "add each
+  Form 1099-DIV ..." because of the other spouse's Form 1099-DIV; the "no 1099-DIV entries" note is not shown when her dividends are
+  entered as dividends without a Form 1099-DIV. No amount changes.
+- Joint return: a Form W-2 with box a blank and social security tax withheld now gets a note (not blocking) that it is left out of
+  the excess social security credit until box a is entered.
+
 ## 2026-12-09T08:00:00
 Review 26n help texts vs. the 2026 IRS rules (hb-1 .. hb-6) fixed (be ac3403ad, b9c1f08d, 3e16abb2; ui c399dd2, 8f1e6e8, e58f8c8,
 a781129, 41acadd, 0b52c79).

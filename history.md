@@ -1,3 +1,22 @@
+## 2026-12-09T23:30:00
+Review 26l robustness fixes rb-6 to rb-10 - typing mistakes in amounts and the vehicle number (be aaed84e1, 791c6806, b7bb9dcc,
+a930be63, 7c8b3be8, e8e26304; ui d4780cb, 3f9b959, c4708cc, e4c0f89, 9ec2956).
+- Form W-2: when box 2 (federal tax withheld) is more than box 1 (wages), or box 4 / box 6 is more than the social security /
+  Medicare rate allows, the screen shows a warning under the statement and the return shows a message naming the employer. The
+  save is never blocked. Example: box 1 1,000 and box 2 900,000 (a typo for 9,000) used to give a 900,473 refund with no message.
+  The same for Form W-2G box 4 more than box 1.
+- Form 1099-R box 2a (taxable amount) more than box 1, and Form 1099-DIV box 1b (qualified dividends) more than box 1a: a warning
+  on the screen and a message on the return; the return uses the part only up to the whole (box 2a up to box 1 when box 1 is
+  entered; box 1b up to box 1a).
+- Additional deductions (car loan interest): the VIN must be 17 letters and digits without I, O or Q, like the clean vehicle
+  screen. A VIN such as "ABC" now shows a warning on the screen, and the return leaves that vehicle's interest out with a
+  message (the IRS needs the VIN to take the deduction).
+- Capital gain/loss, married filing separately: "Your share of this sale (%)" takes 1 to 100; a 0 or 150 already saved is named
+  in a message (the whole Form 1099-S amount is used) instead of being ignored silently.
+- An amount of 1,000,000,000,000,000 or more no longer makes the save fail with a server error: the screen does not send an amount
+  over 999,999,999,999.99 and says so, and the backend answers such an amount (and any value the database cannot hold) with a
+  plain "too large" message.
+
 ## 2026-12-09T22:30:00
 Review 26m scenario set K and fix sk-1 (be a5564a0f, 7194aa82).
 - A minister's housing that is not taxed (the housing allowance, the rental value of a church-provided home, and meals and lodging)

@@ -1,3 +1,17 @@
+## 2026-12-09T20:00:00
+Form 4797 Part IV recapture on a farm or rental now lands where the deduction was taken (be eb68ca50, review26o so-2b).
+- Part IV is the catch-up income when a truck or other section 179 / listed property drops to 50% business use or less. The IRS says
+  to report it as other income on the same schedule the deduction was taken on (Form 4797 instructions, line 35; Schedule F line 8).
+- A Form 4797 typed with Part IV (it has no "which farm or business" box) used to go to Schedule 1 line 4 for a farmer with no
+  Schedule C, so no self-employment tax. Now, when the person's only farm or rental is one farm, it goes to that farm's Schedule F
+  line 8 (self-employment income and QBI); for one rental property, to its Schedule E line 3. With two farms, or a farm and a rental,
+  it stays on line 4 and the "Form 4797 recapture could not be attributed" notice now shows (it used to need a Schedule C).
+  Example: farm 40,000 + truck recapture 1,760 -> Schedule F 41,760, half self-employment tax 2,950 (was line 4 1,760, 2,826).
+- A truck entered as a depreciation asset of the farm already worked this way; one Schedule C still takes the typed Part IV as before.
+- A Business property sale linked to a qualified joint venture farm no longer raises the notice: its section 1245 / 1250 gain is split
+  between the spouses' qualified business income by their QJV shares (Schedule F instructions: divide all items by your interests).
+  Example: farm 40,000 + recapture 3,000 at 60 / 40 -> QBI 25,800 / 17,200; self-employment income stays 24,000 / 16,000.
+
 ## 2026-12-09T16:00:00
 Two small screen fixes (ui d5c33b0, e01016b).
 - Profile settings (the account dialog in the header): the email is now shown read-only with the hint "This is the email you sign in

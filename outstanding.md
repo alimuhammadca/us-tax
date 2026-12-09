@@ -1005,8 +1005,8 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   required information. Be sure to put your name and social security number (SSN) on the statement", and the same for "more than
   three qualifying persons" on line 2. (Changes: one added statement page on the Form 2441 preview / PDF; no input screen.)
 
-- **Q-R26j-re-3 (blank "paid by" when the Family Head files head of household while married and living apart).** [review26j_reachability.md] **ANSWERED 2026-12-08: keep 50/50 for a blank; show the existing "who paid it" question on that household (no decision needed for showing it).**
-- **Q-R26j-re-7 (Trump account excess on the child's own return).** [review26j_reachability.md] **ANSWERED 2026-12-08: yes - add a Trump account part to the dependent's tab (excess put in, excess taken out, year-end value) and file the child's own Form 5329 Parts X / XI on the dependent's own return.**
+- **Q-R26j-re-3 (blank "paid by" when the Family Head files head of household while married and living apart).** [review26j_reachability.md] **DONE 7ab838c1 / 2d8c7b5 - ANSWERED 2026-12-08: keep 50/50 for a blank; show the existing "who paid it" question on that household (no decision needed for showing it).**
+- **Q-R26j-re-7 (Trump account excess on the child's own return).** [review26j_reachability.md] **DONE a8c3f022 / 9ace9d3 - ANSWERED 2026-12-08: yes - add a Trump account part to the dependent's tab (excess put in, excess taken out, year-end value) and file the child's own Form 5329 Parts X / XI on the dependent's own return.**
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables (the three V712 tables, the four V389/V394 tables, pf_capital_gain_loss, pf_kiddie_income). If production holds duplicate taxpayer / spouse rows for the same user and year, startup fails. Before the next deploy (prod Postgres must be started by the deploy workflow), run a duplicate check on those tables, or add a dedupe changeset. Dev had none.

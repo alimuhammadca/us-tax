@@ -1,3 +1,26 @@
+## 2026-12-09T08:30:00
+Review 26j reachability (R26j-re-1 to re-10) fixed, with owner answers Q-R26j-re-3 and Q-R26j-re-7 (be 94f29edf..ecaa93bc, ddafb25e;
+ui 5750ec3..20edda9). Migration V715.
+- Line 12f: picking "Standard deduction" now shows "Cash gifts to charity (Form 1040 line 12f)" and keeps the amounts on Save.
+  Example: single, wages 60,000, $800 to a church -> line 12f 800, taxable income 43,100 (before: the gift was wiped).
+- Credit for the elderly or disabled, spouse on a separate return: checked - her answers were already saved (the review misread a
+  help key); now pinned by tests.
+- Family Head files head of household while married and living apart: the "who paid it" question on Standard or itemized
+  deductions now shows; a blank still counts half each (owner). The spouse's Premium tax credit, Foreign tax credit, Mortgage
+  interest credit and Prior-year minimum tax credit screens are her own return's screens (before: "goes on the Family Head's").
+- Income adjustments: a spouse who elects head of household on her own return can enter student loan interest.
+- Capital gain/loss: the first question also asks about a Qualified Opportunity Fund investment from 2018-2025 still held (the
+  deferral ends December 31, 2026, with no sale).
+- Trump account (owner): the dependent's Income adjustments has a "Trump account" part for a child under 18 - excess put in,
+  excess taken out, value on December 31. The child's own return gets Form 5329 Part X (example: $2,000 over, worth $9,000 ->
+  $120 on Schedule 2 line 18) and Part XI from the child's Form 1099-R box 7d.
+- Checklist buttons: the Form 5329 early-distribution messages open the right person's IRA (or pension) screen; the disaster
+  distribution box shows whether "owe the additional tax?" is Yes or No; messages from a dependent's own return about the
+  dependent's Income adjustments / Additional deductions / Estimated tax payments get a Fix button; Schedule 3-A, first-RMD and
+  opportunity-fund messages open the spouse's copy when her answer is the missing one.
+Tests: Review26jReachabilityTest (8), full backend suite 5,362 / 0 failures; UI specs 202 pass; e2e review26j-reachability 4/4
+and 20 related specs 106/106.
+
 ## 2026-12-09T06:30:00
 Owner answers Q-R26i-pdf-3 to -6 built (be 4bb933d4, c0641b12; ui 15b3044, 3c43f3e, c307efd, 7bffcb6). Added pages only -
 the existing pages of each form are unchanged. Each shows on the tax-return preview and in Save as PDF.

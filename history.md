@@ -1,3 +1,12 @@
+## 2026-12-10T08:00:00
+- One request for the whole "Compute return" click (review26aa cf-4; be d9a04b19, ui a1f30ce, no migration): the page used to send
+  one request per return (the household return, each spouse's separate return, each dependent's own return - 6 requests for a
+  married-filing-separately household with 3 dependents filing), and each started its calculations from scratch. Now one request
+  (POST /api/tax-return/compute-all) figures and saves them all in the same order and shares the work: 34 -> 17 whole-return
+  calculations for that household. Every saved return is identical to before (checked return by return). A return with items to
+  review comes back with its messages without stopping the others; "Compute anyway" sends only those returns. Each tab shows its own
+  return as before; computing one return on its own tab still uses its own request.
+
 ## 2026-12-10T07:00:00
 - Form 6251 (Alternative Minimum Tax) adds up on the printed form (R26af-fz-3 / fz-4 / fz-5; be c91cf4fb): line 6 is now the
   whole-dollar line 4 minus line 5 (it could be $1 off when the exemption phase-out ended in 50 cents), and line 7 is figured on it.

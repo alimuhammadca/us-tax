@@ -236,6 +236,11 @@ sections:
         required: false
         label: "Amounts that reduce these expenses (optional)"
         showIf: "(educatorExpensesLine11 ?? 0) > 0 && isEligibleEducator != false"
+      - name: educatorExpensesItemizedOnly
+        type: number
+        required: false
+        label: "Other educator expenses that count only if you itemize (for example a coach's equipment) - optional"
+        help: "V737 (owner Q-R26-educator-17k; 2026 draft Instructions for Schedule A, line 17k): expenses that qualify only for the itemized deduction (health / PE supplies, instructional activity outside the classroom, interscholastic coaches with 900 hours) - no dollar limit; Schedule A line 17k with the part over the $350 Schedule 1 line 11 limit."
 
   - name: form2106Line12Expenses
     title: "Reservist / performing artist / fee-basis official expenses (Form 2106 Part I -> Schedule 1 line 12)"

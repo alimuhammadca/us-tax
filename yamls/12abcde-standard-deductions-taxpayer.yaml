@@ -469,7 +469,19 @@ sections:
         type: number
         required: false
         label: Gambling losses
-        help: Enter your total gambling losses for the year (Schedule A line 17a). From 2026 only 90% of the losses count, and no more than the gambling winnings you reported as income (Schedule 1 line 8b), per IRC §165(d) as amended by P.L. 119-21. Any excess is automatically dropped.
+        help: Enter your total gambling losses for the year (Schedule A line 17a). From 2026 only 90% of the losses count, and no more than the gambling winnings you reported as income (Schedule 1 line 8b, plus any reported on Schedule C or E below), per IRC §165(d) as amended by P.L. 119-21. Any excess is automatically dropped.
+      - name: gamblingWinningsOnScheduleCOrE
+        type: boolean
+        required: false
+        label: Did you report any gambling winnings on Schedule C or Schedule E instead of as other income?
+        showIf: "(gamblingLossesDeduction ?? 0) > 0"
+        help: "V736 (owner Q-D26-sch-a-3; 2026 draft Instructions for Schedule A, line 17a): Yes checks the line 17a box."
+      - name: gamblingWinningsScheduleCOrEAmount
+        type: number
+        required: false
+        label: Gambling winnings reported on Schedule C or E
+        showIf: "gamblingWinningsOnScheduleCOrE == true"
+        help: Counts in the line 17a limit with the Schedule 1 line 8b winnings.
       - name: otherAllowedItemizedDeductions
         type: number
         required: false

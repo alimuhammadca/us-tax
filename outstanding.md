@@ -27,8 +27,11 @@ the remaining items keep their numbers.
       line 9 "Refigure your income tax on line 1 using line 8 as your taxable income" now refigures the same way line 16 was
       (Schedule J, Foreign Earned Income Tax Worksheet, Form 8615 too) - no more rate schedule difference (only a typed Form 8615
       line 18 keeps it). Preview and lines 1-15 were done earlier (Q-D26-1062-1).
-    - Schedule A: the 0.5% charitable floor's order against the percentage limits and its carryforward; the line 18 Itemized
-      Deductions Worksheet (2/37, QBI figured before it); line 13 (Charitable Contribution Limitation Worksheet line 6) not filled.
+    - ~~Schedule A: the 0.5% charitable floor's order against the percentage limits and its carryforward; the line 18 Itemized
+      Deductions Worksheet (2/37, QBI figured before it); line 13 (Charitable Contribution Limitation Worksheet line 6) not filled.~~
+      Revised 2026-12-09 to the 2026 DRAFT Instructions for Schedule A (Dec 8, 2026; be 22804382, ui 0d27863): worksheet line 7 =
+      lines 11 + 12 + 14 less 0.5% of line 11b -> line 15 (the app's order already), line 13 "Reserved for future use" (blank);
+      line 18 worksheet at the printed 5.4% (0.054), base line 11b - 13a - 13b. Re-check when the final instructions are out.
     - QBI 400 minimum: ~~all QBI taken as active~~ - fixed 2026-12-07 (be df5786e2, D26-13b-1): Schedule C / F line G / E "No",
       passive or unanswered K-1s and Form 4835 farm rentals are not active QBI.
     - (2026 rebuild step 32, D26-sch-a-5) Medical mileage rate: 21 cents kept (`ReferenceData.MEDICAL_MILEAGE_RATE`); no 2026 Pub. 502 /
@@ -150,8 +153,7 @@ the remaining items keep their numbers.
     2/37; i6251 / i8995 / i8995a / i8615 / i8814 / i1040sj drafts; 2026 yearly-average currency rates and the 12/31/2026 Treasury
     rates (Forms 1116 / 2555 / 8938); section 962 NCTI 40% / 90% (statute, fiscal-year CFCs not handled); 1065 / 1120-S K-1 drafts; section 415(c) annual additions limit `SE_RETIREMENT_DOLLAR_CAP` still $70,000 (2025) - no 2026 IRS text in
     docs gives the 2026 figure (searched docs/books/2026 2026-12-08, R26-deductions-1); set it when Pub. 560 (2026) is published.
-    Added 2026-12-09 (review26z constants, k-1): the 2026 optional sales tax tables (2026 Instructions for Schedule A not out - the
-    app uses the 2025 tables, `OptionalSalesTax.TABLE_YEAR`; load `optional-*-2026.csv` when published); Form 5329 exception 22
+    Added 2026-12-09 (review26z constants, k-1): Form 5329 exception 22
     (domestic abuse) cap $10,500 (Notice 2025-67 not in docs); Q4 2026 7% underpayment rate for the section 453A interest
     (`Form6252Compute.UNDERPAYMENT_RATE_Q4`, IRB 2026-36 not in docs); the 2026 section 7872 below-market loan rates (AFR 3.60% /
     3.96% / 3.82%, Rev. Rul. 2026-2 / 2026-12 not in docs).
@@ -198,8 +200,9 @@ the remaining items keep their numbers.
       carryover deducted this year, CharitableCarryoverUsed; line 13 = 15 - 14); 2026 hover tooltips on the Form 1040, Schedule 1-A,
       2, 3 and A previews. Schedule 3 line 13b (section 1341 credit) stays subtracted (2025 i2210 lists it; the i1040 list is "for
       most people").
-      RE-CHECK with the 2026 Schedule A worksheet / Pub. 526: whether the 0.5% floor applies before the line 14 carryover (today it
-      applies to the total; if the floor is above this year's gifts the printed line 13 shows a negative).
+      ~~RE-CHECK with the 2026 Schedule A worksheet / Pub. 526: whether the 0.5% floor applies before the line 14 carryover (today it
+      applies to the total; if the floor is above this year's gifts the printed line 13 shows a negative).~~ Settled 2026-12-09 by the
+      2026 draft Schedule A worksheet (floor on lines 11 + 12 + 14; line 13 reserved, left blank - ui 0d27863).
 
 61. **2026 label check of the statements and tax-return previews (incl. IRS drafts)** - owner 2026-12-05: "double check labels of all
     the new statements and new tax return forms for 2026 including the draft versions". DONE (ui 0053f03, be 906ab792): statement
@@ -703,7 +706,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - (Existing item 58: the 2026 election to treat the SE-tax deduction as a passive deduction on Form 8582 - still open.)
 - **Q-D26-sch-a-2 (line 12e, Schedule A line 8).** **DONE 39910aad / b0479fd - ANSWERED 2026-12-07: YES - ask whether all of the home loan was used to buy, build or improve the home, and the part not so used; check the Schedule A line 8 box.** Add a question "Was all of the home loan used to buy, build or improve the home?"
   (with the part not so used) so the line 8 box is checked and that part's interest is figured as the IRS says? [step32_11b-12e.md]
-- **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** **ANSWERED 2026-12-07: YES - build once the 2026 Schedule A instructions are published (winnings on Schedule C / E question + amount, line 17a box).** Add a field for gambling winnings reported on Schedule C or E, used in the line
+- **Q-D26-sch-a-3 (line 12e, Schedule A line 17a).** **ANSWERED 2026-12-07: YES - build once the 2026 Schedule A instructions are published (winnings on Schedule C / E question + amount, line 17a box).** **DONE 2026-12-09 (be 000321d2 V736, ui 0d27863) - per the 2026 DRAFT Schedule A instructions: Standard or itemized deductions asks the Schedule C / E winnings (Yes + amount) under gambling losses; line 17a = lesser of 90% of the losses or line 8b + those winnings; the line 17a box is checked.** Add a field for gambling winnings reported on Schedule C or E, used in the line
   17a limit and its checkbox? (Best decided once the 2026 Schedule A instructions are out.) [step32_11b-12e.md]
 - **Q-D26-sch-1a-3 (line 13a, Schedule 1-A overtime).** **DONE 1414561f / 9fa8ab8 - ANSWERED 2026-12-07: YES - remove the total-overtime-pay and rate fields; a typed overtime amount counts only when no W-2 code TT / 1099 overtime exists for that person.** Remove the "total pay for the overtime hours" and "rate" fields from the
   Additional deductions screen, and let a typed overtime amount count only when no W-2 (code TT) / 1099 for that person is entered -
@@ -812,7 +815,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   withheld (fixed tonight, the IRS says so). For Guam / Northern Mariana Islands tax (Form 5074) the IRS doesn't say. Counting it
   as withheld spreads it evenly over the year and usually lowers the penalty. **Treat Guam tax like Virgin Islands tax for the
   penalty?** (No screen or form change.)
-- **Q-R26-educator-17k (teachers' extra costs on Schedule A).** **ANSWERED 2026-12-08: yes, once the 2026 Schedule A instructions are published - add the amount box to Income adjustments then; until then no change (park).** Teachers can take $350 of classroom costs off income; for 2026 an
+- **Q-R26-educator-17k (teachers' extra costs on Schedule A).** **ANSWERED 2026-12-08: yes, once the 2026 Schedule A instructions are published - add the amount box to Income adjustments then; until then no change (park).** **DONE 2026-12-09 (be 1a790281 V737, ui 64b4059) - per the 2026 DRAFT Schedule A instructions: Income adjustments asks each person's "educator expenses that count only if you itemize" (no dollar limit); Schedule A line 17k = the part over the $350 Schedule 1 line 11 limit + that amount (draft example 500 + 100 -> 350 / 250).** Teachers can take $350 of classroom costs off income; for 2026 an
   itemizer can also deduct more "educator" costs on Schedule A, and the IRS says the Schedule A list is slightly different (for
   example a coach's equipment). The app only moves the part over $350. **Once the 2026 Schedule A instructions are out, add an
   amount "educator costs that only qualify for Schedule A" to Income adjustments?** Example: a coach who itemizes and spent $600 on

@@ -44,6 +44,11 @@ sections:
         required: false
         label: "Amounts that reduce these expenses (optional)"
         showIf: "hadIncomeAdjustmentsForSchedule1 === true && (educatorExpensesLine11 ?? 0) > 0 && isEligibleEducator !== false"
+      - name: educatorExpensesItemizedOnly
+        type: amount
+        required: false
+        label: "Other educator expenses that count only if you itemize (for example a coach's equipment) - optional"
+        showIf: "hadIncomeAdjustmentsForSchedule1 === true"
       - name: line12ExpenseCategory
         type: select
         required: false

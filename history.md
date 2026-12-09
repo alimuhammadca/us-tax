@@ -1,3 +1,20 @@
+## 2026-12-10T10:00:00
+- Schedule A follows the 2026 Instructions for Schedule A - a DRAFT (posted by the IRS on December 8, 2026; revise when the final
+  edition is out). Gambling (owner Q-D26-sch-a-3; be 000321d2, ui 0d27863, migration V736): under gambling losses, Standard or
+  itemized deductions now asks whether any gambling winnings were reported on Schedule C or Schedule E, and how much. Those winnings
+  count in the limit with the Schedule 1 winnings, and the new box on Schedule A line 17a is checked. Example: losses $10,000,
+  Schedule 1 winnings $3,000, Schedule C winnings $4,000 - the deduction is the smaller of $9,000 (90% of the losses) or $7,000.
+- Teachers who itemize (owner Q-R26-educator-17k; be 1a790281, ui 64b4059, migration V737): Income adjustments has a new amount,
+  "Other educator expenses that count only if you itemize" (for example a coach's equipment or health class supplies). It goes on
+  Schedule A line 17k with no dollar limit, next to the part of the regular educator expenses over the $350 Schedule 1 limit. The
+  draft's example: $500 of classroom supplies and $100 that qualify only for Schedule A -> $350 on Schedule 1 line 11, $250 on line
+  17k. A return whose only itemized item is line 17k now gets a Schedule A too.
+- Also from the draft (be 22804382, ui 0d27863, no migration): the limit on itemized deductions for the highest incomes (Schedule A
+  line 18) uses the worksheet's printed 5.4% instead of 2/37 (5.405%) - e.g. $100,000 of deductions over the limit is cut by $5,400,
+  not $5,405 (Form 6251 puts back the same amount); Schedule A line 13 is now "reserved" and left blank, line 15 shows the charity
+  worksheet's line 7 (gifts + carryover less 0.5% of AGI - the amount did not change); and the optional sales tax tables are the
+  2026 ones (the IRS raised the 2025 tables by inflation - e.g. Texas, $90,000-$100,000, one person: $885 -> $915).
+
 ## 2026-12-10T09:00:00
 - Form 5329 line 19 counts the allowed 529-to-Roth IRA move as a 2026 Roth contribution (Q-R26q-ss-4 follow-up; be cf046d21): an earlier-year Roth excess is no longer absorbed by room the move already used (2,000 carried + 10,000 moved -> line 19 0, line 24 4,500, 6% = 270).
 

@@ -1287,6 +1287,14 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   mortgage interest input screen, so that only interest actually paid this year is deducted (with a short help text)?** Recommended:
   yes. (Changes: one new checkbox and help text on the mortgage interest input screen; Schedule A line 8 then leaves out the unpaid
   interest - no tax-return form layout change.)
+- **Q-R26w-ss-5 (leaving an input screen without clicking Save).** [review26w_screen_state.md, ss-5] Who: anyone who types on an
+  input screen and then clicks Next, Prev or another screen in the left menu without clicking Save first. Today what was typed is
+  thrown away with no warning. Example: on Interest income someone types $2,400 of interest that has no Form 1099 and clicks Next;
+  coming back the box is empty and Form 1040 line 2b is $2,400 too low, with no message anywhere. (The links inside a screen already
+  save first.) **Choose: (a) save automatically when leaving the screen - the same way the links inside a screen already do (a
+  partial save never blocks, and the screen still says what is left to answer); or (b) ask "You have unsaved changes - leave
+  anyway?".** Recommended: (a) - your rule is "always save partial, then warn", and (a) never loses typing. (Changes: the Prev /
+  Save / Next bar and the left menu on every input screen; no tax-return form or statement changes.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

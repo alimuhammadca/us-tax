@@ -1,3 +1,28 @@
+## 2026-12-09T23:00:00
+Review round 26w screen state ss-6a, ss-6 .. ss-10 - ui 42c8ed0, 1ffeaa4, 92d1a4e, 817b125, f971944, 7358e34; be f41fc9cf, a401bc91,
+572ee051. No layout change of a tax-return form or statement. One owner question parked: Q-R26w-ss-5 (outstanding.md 2A-3 - leaving a
+screen with Next / Prev / the left menu without Save loses the typing: save automatically, or ask first?).
+- Save partial (ss-6a): Child and dependent care, Employment income (Family Head and spouse), Tip income (both), Uncollected social
+  security and Medicare (both), Medicaid waiver payments (both), Other earned income and Adoption expenses no longer refuse Save when
+  an answer is missing. They save, then say "Saved. Still to answer: ..." (example: a care provider with no address yet).
+- Additional deductions (ss-6): the business a tip came from is saved by its name, not its place in the list. Before, removing a
+  business moved the tips to another business's limit or dropped them (example: $8,000 of salon tips lost after removing the ride
+  share business). Old saved links still work; a link to a removed business shows "(not found - pick again)". V718 widens the columns.
+- Interest income (ss-7): answering No after Yes on the Family Head's copy now also clears the frozen deposit, prior-year savings bond
+  and market discount (section 1278(b)) answers and Form 8815; the compute also ignores them when the answer is No (before: line 2b
+  $500 too low, Schedule B attached).
+- Like-kind exchanges (ss-8): a double click on "Add the property received to Depreciable assets" adds it once, and never when it is
+  already there (before: the property could be depreciated twice).
+- Dependent's Employment income (ss-9): lists only the dependent's own Forms W-2 (before: the parent's $60,000 W-2 was offered and
+  auto-picked as the child's inmate wages); the Family Head's copy no longer counts the spouse's W-2s.
+- Child and dependent care (ss-10): with a Form W-2 box 10 amount, the employer-benefits part (and Form 2441 Part III answers such as
+  the forfeited amount) stays on the screen and is saved even after No to "did you pay for care" - the IRS requires Part III whenever
+  box 10 has an amount. Before, the return was blocked with no way to answer.
+- e2e to rerun (backend dev restart needed for V718 first): line1f-adoption-benefits, additional-deductions-tips-per-business,
+  childcare-screen, line1e-dependent-care, employment-form4852-inmate-link, line1c-tip-income, line1g-uncollected-ss-medicare,
+  line1h-other-earned-income, medicaid-waiver, medicaid-waiver-screen, interest-income-screen, line2ab-interest-income,
+  like-kind-exchanges-screen.
+
 ## 2026-12-09T22:00:00
 Review round 26w screen state ss-1 .. ss-4 - UI only (ui f790461, 800944a, 54ac27d, c24ce50). No owner decision, no layout change of a
 tax-return form or statement, no new field. Each fixes a way a screen could overwrite saved answers after a read of them failed.

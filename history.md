@@ -1,3 +1,14 @@
+## 2026-12-10T00:30:00
+Review26af round 34 (be 1a21cf0b, fdcf0909). No new field, no form layout change.
+- Early IRA / pension withdrawals: when every Form 1099-R shows code 1 and the 10% is owed on the whole amount, the return now
+  ticks the Schedule 2 line 5 "Form 5329 not required" box and no longer prepares Form 5329 (2026 Form 1040 instructions,
+  Schedule 2 line 5). Example: one IRA Form 1099-R, code 1, $12,345 taxable -> Schedule 2 line 5 $1,235 with the box ticked, no
+  Form 5329. With an exception, a rollover, a blank box 2a or another code on any Form 1099-R, Form 5329 is still prepared.
+- Tests only: separate-return test computes now know both spouses' SSNs; the invariant fuzz test is in the normal suite (200
+  households) and now also covers tips, overtime, car loan interest, AMT, children's own returns (Form 8615), Form 8814, Form 2555,
+  more Form 1099-R codes and Form 1062. Found three small Form 6251 display issues (reported, not fixed): line 6 can be $1 off,
+  and the $0-AMT Form 6251 shows line 5 as 0 and leaves out some line 2 items. No tax amount changes.
+
 ## 2026-12-09T23:55:00
 Review26ae statements fix (be 530d9d01). No new field, no form change.
 - Married filing separately in a community-property state: half of the accrued market discount on a Form 1099-DA (box 1h) now

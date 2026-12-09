@@ -1,3 +1,19 @@
+## 2026-12-10T11:00:00
+- Trump accounts - Form 4547 (owner Q-R26b-hh-4 part b; be 4dce277b, ui b011c1b + a15117a, migration V738 - backend restart needed).
+  The IRS's final Form 4547 (Trump Account Election(s), December 2025) and its instructions are out, so the app now prepares the
+  form and files it with the return. On the Dependent screen, a child under 18 gets "Make the Trump account election for this child
+  (Form 4547)?"; on Yes it asks whether the child already has a Trump account, the $1,000 pilot program contribution (only for a child
+  born 2025-2028), who makes the election on a joint return, and whether the child lives at your address (if not, the child's
+  address). Example: Mia, born May 10, 2026, a U.S. citizen with a social security number - Form 4547 lists the Family Head in Part I
+  and Mia in Part II with the boxes for "same address", "authorized to open the account" (line 6) and the pilot program contribution
+  (line 7) checked. One form holds two children; a third child goes on a second copy. A child who can't have an account (18 or older
+  at the end of 2027, when the election is made with this return, or no valid social security number) gets a note and no form; the
+  pilot box stays blank, with a note, for a child not born 2025-2028 or not a U.S. citizen. The form has no Form 1040 line and does
+  not change the tax. It is listed under Tax Return (preview + Save as PDF). Form 4547 must not be attached to Form 1040-X (an
+  amended return): "Do not attach Form 4547 to Form 1040-X. Do not amend Form 1040, 1040-SR, or 1040-NR to attach Form 4547"
+  (Instructions for Form 4547, p. 3) - an election after filing is made on its own (trumpaccounts.gov). The county (Part I and line 5d)
+  is not asked, so it stays blank.
+
 ## 2026-12-10T10:00:00
 - Schedule A follows the 2026 Instructions for Schedule A - a DRAFT (posted by the IRS on December 8, 2026; revise when the final
   edition is out). Gambling (owner Q-D26-sch-a-3; be 000321d2, ui 0d27863, migration V736): under gambling losses, Standard or

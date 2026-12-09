@@ -64,6 +64,33 @@ sections:
     fields:
       - {name: claimedByMfs, type: select, options: [taxpayer, spouse]}
 
+  - name: trumpAccount
+    title: Trump account (Form 4547)
+    showIf: "the child is under 18 at the end of the year (born after December 31 of tax year - 18), or the election is already Yes"
+    note: "V736 (owner Q-R26b-hh-4 part b, 2026-12-09): Form 4547 (Trump Account Election(s), Rev. December 2025), filed with the return;
+      no tax effect. Saved as the record's trumpAccount JSON object (dependent.trump_account_json). Compute Form4547Compute: one form per
+      person making the election, two children each; a child born before January 1 of (tax year - 16) or without a valid SSN gets the
+      advisory FORM_4547_CHILD_NOT_ELIGIBLE and no form; line 7 only for a child born 2025-2028 marked a U.S. citizen
+      (FORM_4547_PILOT_NOT_ELIGIBLE otherwise); already open + no pilot -> FORM_4547_NOTHING_TO_ELECT. County (Part I, line 5d) is not asked."
+    fields:
+      - {name: trumpAccount.election, type: boolean, label: "Make the Trump account election for this child (Form 4547)?"}
+      - {name: trumpAccount.alreadyOpen, type: boolean, label: "Does the child already have a Trump account? (Yes: line 6 blank)",
+         showIf: "election and the child is eligible"}
+      - {name: trumpAccount.pilotContribution, type: boolean, label: "Ask for the $1,000 pilot program contribution (Form 4547 line 7)?",
+         showIf: "election, eligible and born 2025-2028"}
+      - {name: trumpAccount.electionBy, type: radio, options: [taxpayer, spouse], label: "Who makes the election (Part I)? (blank = Family Head)",
+         showIf: "election, eligible, joint return"}
+      - {name: trumpAccount.sameAddress, type: boolean, label: "Does the child live with you at your home address? (line 5 box)",
+         showIf: "election and eligible"}
+      - {name: trumpAccount.street, type: text, label: "Line 5a", showIf: "sameAddress == false"}
+      - {name: trumpAccount.apartment, type: text, label: "Line 5b", showIf: "sameAddress == false"}
+      - {name: trumpAccount.city, type: text, label: "Line 5c", showIf: "sameAddress == false"}
+      - {name: trumpAccount.state, type: text, label: "Line 5e (2 letters)", showIf: "sameAddress == false"}
+      - {name: trumpAccount.zipCode, type: text, label: "Line 5f", showIf: "sameAddress == false"}
+      - {name: trumpAccount.foreignCountry, type: text, label: "Line 5g", showIf: "sameAddress == false"}
+      - {name: trumpAccount.foreignProvince, type: text, label: "Line 5h", showIf: "sameAddress == false"}
+      - {name: trumpAccount.foreignPostalCode, type: text, label: "Line 5i", showIf: "sameAddress == false"}
+
   - name: priorYearTax
     title: 2025 figures for the dependent's underpayment penalty (Form 2210)
     showIf: "the app prepares the dependent's own return (dependent_own) and the dependent isn't married"

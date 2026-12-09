@@ -1,3 +1,20 @@
+## 2026-12-09T21:00:00
+Review round 26v scenario group X (special filers) sx-1 .. sx-3 - be 68ef4908, 4bd9bd9c, c214048e; ui 14bc52d, 9d41311. No layout
+change, no new field. 14 hand-computed 2026 returns (Review26vScenarioXTest) now all match.
+- Charity through an IRA (sx-1): the part of a qualified charitable distribution (an IRA gift sent straight to a charity) over the
+  2026 limit of $111,000 is taxed, and it is a cash gift. Before, it counted only if you itemize; now, with the standard deduction,
+  it also counts on Form 1040 line 12f (up to $1,000, or $2,000 married filing jointly). Example: a couple gives 115,000 from an IRA
+  -> 4,000 taxed, line 12f 2,000, tax 8,837 (was 9,077). The IRA screens and the notes say so. A partnership / S corporation's cash
+  gifts (Schedule K-1 code A) stay Schedule A only, as the K-1 instructions say.
+- Business income vs Forms 1099-K (sx-2): the note when the 1099 total is more than the business income no longer says "include all
+  of it" - personal items sold at a gain go on Form 8949, money received by mistake stays out.
+- Overtime typed from pay stubs (sx-3): when no Form W-2 shows box 12 code TT, the typed overtime still counts (owner rule) but a
+  short note now says the 2026 instructions allow only the code TT amount and to ask the employer for a corrected W-2.
+- New owner questions in outstanding.md 2A-3: Q-R26v-sx-8833 (add Form 8833 for a treaty claim on a foreign pension; recommended
+  later) and Q-R26v-sx-reverse (a "reverse mortgage" checkbox so unpaid interest is not deducted; recommended yes).
+- e2e to rerun: IRA income / QCD and standard deduction (line 12f), business income (Schedule C) with Forms 1099-K, Additional
+  deductions overtime.
+
 ## 2026-12-09T19:00:00
 Review round 26v (diff review of the 26t fixes) df-1 .. df-7 - backend only (be 46b20abf, 1d70f41f, 58054a29, df7d821c, 8b564f71,
 82e4bcb7, 40f68f4c; tests in Review26vDfFixesTest). No owner decision, no layout change, no new field or flag.

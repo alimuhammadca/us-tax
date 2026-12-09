@@ -1270,6 +1270,23 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   question and the compute already handles it. (Changes: (a) when the question shows on the Pension withdrawals input screen, plus
   its help; (b) two new amounts on the IRA income input screen. Form 5329 Part IX and Schedule 2 line 8 then fill; no tax-return
   form layout change.)
+- **Q-R26v-sx-8833 (a tax treaty claim on a foreign pension: add Form 8833?).** [review26v_scenarios_x.md, "Not tested"] Who: someone
+  living in the U.S. who gets a pension from another country and claims that a tax treaty makes part or all of it tax-free here. A
+  person who takes a position like that must usually attach Form 8833 (Treaty-Based Return Position Disclosure) to the return. The app
+  has no Form 8833 and no screen for it, so such a person can't attach it (only the social security treaty note says it is not needed
+  there). Example: a retiree with a 24,000 pension from a country whose treaty taxes it only there would leave it off line 5b and must
+  file Form 8833 saying which treaty article applies. **Add Form 8833 as a new tax-return form (with a small input screen for the
+  treaty country, article and amount)?** Recommended: later - few filers need it, and a treaty exemption on a pension is uncommon.
+  (Changes for yes: a new input screen and a new tax-return form, Form 8833; nothing else changes.)
+- **Q-R26v-sx-reverse (reverse mortgage: interest added to the loan is not deductible until paid).** [review26v_scenarios_x.md, "Not
+  tested"] Who: an older homeowner with a reverse mortgage who itemizes. The interest on a reverse mortgage is usually added to the
+  loan balance each year instead of being paid; it can be deducted only when it is actually paid, normally when the loan is paid
+  off (Pub. 936). The app has no way to know a loan is a reverse mortgage, so someone who types the interest that was added to the
+  balance this year would get it deducted on Schedule A line 8. Example: 9,000 of interest added to a reverse mortgage in 2026 and
+  nothing paid - deductible 0, but typed in it would cut taxable income by 9,000. **Add a "this is a reverse mortgage" checkbox on the
+  mortgage interest input screen, so that only interest actually paid this year is deducted (with a short help text)?** Recommended:
+  yes. (Changes: one new checkbox and help text on the mortgage interest input screen; Schedule A line 8 then leaves out the unpaid
+  interest - no tax-return form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

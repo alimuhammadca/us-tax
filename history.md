@@ -1,3 +1,6 @@
+## 2026-12-10T03:30:00
+Gambling business follow-up (Q-R26p-sr-1, be e872e470, ui 1eb7503): if the "Which Forms W-2G are from this business?" question on Business income is left unanswered while the gambling business has receipts and there are Forms W-2G, the return stops to ask (can be overridden with "Compute anyway", which keeps them on Schedule 1 line 8b); a new "None of these" choice answers it. Example: receipts $60,000, a $30,000 card-room W-2G not picked - stop; "None of these" - line 8b $30,000, no stop.
+
 ## 2026-12-10T03:00:00
 Owner answers of 2026-12-09, batch E: crypto corrections, car loan statement year, family leave, inherited IRAs, reverse mortgages,
 marriage month, repayments, Form 4255 boxes, two mortgage statements (be ca327d10, cc4b5ce1, 8ed05209, e3eb599e, 00354a51, 92a4ae8e,

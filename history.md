@@ -1,3 +1,17 @@
+## 2026-12-09T08:10:00
+Review round 26y scenario fixes sy-1 and sy-2 - be c7cda363 (sy-1), afe7432b (sy-2 + tests). Messages only; no amount, field or
+layout change.
+- Form 8814 reminder (sy-1): the note "add the child on the Child's interest and dividends form" now shows only for a dependent the
+  parents could actually make the Form 8814 election for (Instructions for Form 8814: their child under 19, or under 24 if a
+  full-time student; only interest and dividends; less than $13,500; no joint return; no tax withheld). Example: a man who claims
+  his 72-year-old mother with a bank Form 1099-INT no longer gets it, and neither does a 16-year-old with a Form W-2. The note
+  "the parent's Form 8814 election for this child was not applied because the child files their own return" now shows only when the
+  parents had added that child on the Child's interest and dividends form.
+- Duplicate employer warning (sy-2): on a married filing separately return in a community property state, the other spouse's half
+  share of a Form W-2 is no longer counted as a second W-2 from that employer, so the "two W-2s share the same employer EIN" note
+  no longer appears on each spouse's return. Two real W-2s from one employer for the same person still get it.
+- Tests: Review26yScenarioYTest (10 scenarios, all green), Review26ySyFixesTest.
+
 ## 2026-12-10T00:30:00
 Review round 26x diff fixes df-1 to df-7 - be a7b81987 (df-2), 60a29d99 (df-3), 3a1bedb9 (df-4 / df-5), 645805c4 (df-6), 90f4d730
 (df-7, migration V719 - full backend restart needed), c7d45ba2 (tests); ui 63551d1 (df-1), 857782e (df-3), 2576cb6 (df-7). No layout

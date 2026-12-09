@@ -1352,6 +1352,32 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   stop?** Recommended: (b) - the fix is one field the filer can read off the W-2, and an override files two wrong returns. A
   review agent changed it to (b) on 2026-12-09 (be d55bbb35) without asking; that part was undone (be 5a7d5487) and waits for
   you. (Changes: no screen, statement or tax-return form changes - only whether "Compute anyway" is offered for this message.)
+- **Q-R26ac-df-3 (separate returns that split joint estimated tax by each return's tax: refigure the other spouse's return too?).**
+  [review26ac df-3] Who: a married couple filing separate returns who paid estimated tax together and did not type an agreed
+  share, so the app divides the payments by the tax on each separate return (Pub. 505). Each spouse's return is computed and
+  saved on its own, from that spouse's Tax Return tab. Example: $10,000 paid together. The Family Head's return is computed
+  when his tax is $12,000 and hers $3,000, so his return keeps $8,000. Then a W-2 is added for the spouse (her tax becomes
+  $12,000) and only her tab is computed: her return keeps $5,000. The two saved returns now claim $13,000 of the $10,000 paid,
+  and nothing says the Family Head's return is out of date. Options: (a) computing one spouse's separate return also refigures
+  and saves the other spouse's return whenever joint payments are divided by tax; (b) at minimum, a warning on the other tab
+  ("your share of the joint estimated tax changed - compute this return again") that blocks e-filing until it is recomputed.
+  **Refigure the other return automatically?** Recommended: (a) - the two shares must always add up to what was paid, and the
+  filer should not have to remember the other tab; (b) if (a) is too slow. (Changes: no input screen, statement or tax-return
+  form layout change - Form 1040 line 26 of both separate returns stays right; with (b), one new message on the Tax Return tab.)
+- **Q-R26ac-df-5 (community-property separate return: may a spouse who did no crypto transactions answer No to the digital
+  asset question?).** [review26ac df-5] Who: a married couple filing separate returns in a community-property state (for
+  example California) who entered a community share. Only the spouse sold crypto, but half of the sale is reported on the other
+  spouse's return (Pub. 555). Today the app will not figure the other spouse's return until the digital asset question on page
+  1 of Form 1040 is answered Yes, because a Form 1099-DA share is on that return. Example: the spouse sells $20,000 of crypto
+  (Form 1099-DA box 1f); $10,000 is on your return; you answered No - the return is stopped. The 2026 Form 1040 instructions
+  ask whether "at any time during 2026, you (a) received (as a reward, award, or payment for property or services); or (b)
+  sold, exchanged, or otherwise disposed of a digital asset (or any financial interest in any digital asset)". The filer did
+  none of these himself; the instructions also count "an ownership stake in an account that holds one or more digital assets"
+  as a financial interest, which is why this is not clear-cut. **Let the No answer stand for a spouse who did no transactions,
+  even with a community share on the return?** Recommended: yes - the question asks what you did, the sale was the other
+  spouse's (who answers Yes on their own return), and the half reported here is a community-property income split, not a
+  disposal by you; the app would then skip the community-share copies of Forms 1099-DA in this check. (Changes: no input
+  screen, statement or tax-return form change - only whether this message stops the return on the Digital assets screen.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

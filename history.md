@@ -1,3 +1,17 @@
+## 2026-12-09T23:45:00
+Review26ac fixes (be f7c536ee, cd5b6ade, ea7130c8, 38b54966). No new field, no form change.
+- A married-filing-separately return is no longer stopped by an unfinished dividend holding row on the spouse's Dividend
+  income screen - the spouse's dividends are not on this return.
+- Estimated tax paid jointly, separate returns, no agreed share: if the other spouse's separate return can't be read, the
+  return now stops with a message (compute again, the other return first, or enter the agreed share) instead of silently
+  taking half while the other return takes its tax share; "Compute anyway" keeps the half split.
+- The 529-to-Roth IRA note (Form 1099-Q box 4b) on a separate return now says the spouse's Form 1099-Q is the spouse's and
+  any taxable part goes on the spouse's separate return (it said "not you or your spouse").
+- Refinanced mortgage note: only new borrowing used to buy, build or improve the home falls under the $750,000 limit; interest
+  on cash taken out for other purposes is not deductible (Schedule A instructions, line 8).
+- Parked for the owner: Q-R26ac-df-3 (refigure the other spouse's return when joint estimated tax shares change) and
+  Q-R26ac-df-5 (community-property crypto share and the digital asset question), outstanding.md 2A-3.
+
 ## 2026-12-09T23:00:00
 Reverted review26ab msg-4 (be 5a7d5487): MFS_W2_MISSING_EMPLOYEE_SSN is overrideable again - an owner decision an agent may not reverse; msg-12 / msg-13 stay non-overrideable. Hard-stop question parked as Q-R26ab-msg-4 (outstanding.md 2A-3).
 

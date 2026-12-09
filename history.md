@@ -1,3 +1,12 @@
+## 2026-12-09T22:30:00
+Review 26m scenario set K and fix sk-1 (be a5564a0f, 7194aa82).
+- A minister's housing that is not taxed (the housing allowance, the rental value of a church-provided home, and meals and lodging)
+  no longer counts as earned income for the additional child tax credit (Schedule 8812 line 18a), as the 2026 Schedule 8812
+  instructions say. It still counts for the earned income credit. Example: Form W-2 6,000 plus an 18,000 allowance, one child -
+  line 18a 4,304 (was 22,304), additional child tax credit 271 (was 1,700). A minister with an approved Form 4361 is treated the same.
+- 15 new hand-computed test returns for special situations (clergy, military, farmers, U.S. territories, foreign income, tips,
+  disability, gig sellers, Alaska, nonresident spouse) - all match.
+
 ## 2026-12-09T22:00:00
 Review 26m carryover bridge fixes df-1, df-2, df-3, df-4, df-6, df-7 (be 63ae1999, 64cfe843, b4667fb6, fa577ec2, 2196fa2a, 3dffd861).
 These only matter from the 2027 return on, when last year's return is saved here.

@@ -1,3 +1,10 @@
+## 2026-12-09T03:10:00
+Spouse pension statement messages (be a803609f). On a joint return where the spouse answered Yes to pension or annuity income
+but no Form 1099-R or Form RRB-1099-R in the spouse's name is entered, the blocking message now reads like the taxpayer's one and
+names the spouse's Pension withdrawals screen and its questions ("Your spouse answered Yes to pension or annuity income ..."), in
+place of the old "Pension/annuity distributions are indicated" text. Same for the spouse's "received but not entered" 1099-R /
+RRB-1099-R messages. Wording only; nothing figured changes. e2e specs now give every seeded dependent a date of birth (be c7d9d44b).
+
 ## 2026-12-10T01:30:00
 Review round 26q, health scenarios (be 071d8705, a810cf8b). No owner decision needed except st-3's new question.
 - Married couples filing jointly: the spouse's own Form 1095-A (Health Insurance Marketplace Statement) is now recognised - the app

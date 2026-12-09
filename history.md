@@ -1,3 +1,14 @@
+## 2026-12-10T06:00:00
+- Leaving a screen without saving, completed (Q-R26w-ss-5; ui 8c2938f, be d3f67b0a): "Leave without saving?" (Save / Leave / Stay)
+  now also comes up on the person tabs (Family Head / Spouse / dependents), Add spouse / Add dependent, the "Back to ..." link, and on
+  every statement screen (Form W-2, Forms 1099, ...): the left menu and the tabs, and the statement's Entry list and Add another, which
+  read another statement into the boxes. Example: $2,400 typed in a Form 1099-INT and Add another clicked - Stay keeps it, Save saves
+  it first. Nothing changed: no question.
+- Form 8833 (Treaty-Based Return Position Disclosure Under Section 6114 or 7701(b)) lines 4 and 5 (Q-R26v-sx-8833; be 686bf20b,
+  ui b400ae0, no new columns): the Tax treaty positions screen now asks the limitation on benefits provision relied on (line 4, if
+  any) and whether Regulations section 301.6114-1(b) requires the reporting (line 5 Yes / No, with the subsection after a Yes), and
+  the form prints them.
+
 ## 2026-12-10T05:00:00
 - Child care for last year's bills, follow-up (Q-R26k-cy1-1; be fd152c18, ui 14e14d3, V735 - backend restart needed): on a joint
   return the Child care screen takes each spouse's own last-year bill paid this year (the "whose bill" question is gone); each runs

@@ -1118,6 +1118,18 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   line?** Recommended: yes. (Changes: one new Yes / No box on the Form W-2G statement screen; Schedule 1 line 8b and Schedule C use
   it - no tax-return form layout change. Without it, a pro's hobby win stays in the business, where it is taxed the same but can
   absorb business losses it should not.)
+- **Q-R26q-ss-4 (money moved from a 529 college account into a Roth IRA).** [review26q_scenarios_s.md, ss-4] Who: someone whose
+  Form 1099-Q (Payments From Qualified Education Programs) has box 4b checked - money moved from a 529 college savings account
+  straight into the student's Roth retirement account. The law allows only up to the yearly retirement-account limit ($7,500 in
+  2026, less anything else the person put into an IRA) and $35,000 over a lifetime, and only from a 529 account open more than 15
+  years. Today the app leaves the move out of income completely; since tonight (be 94a0b2c7) it shows a warning on the checklist
+  when the move is over the yearly or lifetime limit. Example: $40,000 moved in one year - $32,500 is over the limit and should be
+  taxed like a non-school withdrawal (its share of the account's earnings, $13,000 when the earnings are $16,000, on Schedule 1
+  line 8z, plus a 10% extra tax of $1,300 on Form 5329). **Should the app (a) only warn (as now), or (b) also tax the part over the
+  yearly limit (Schedule 1 line 8z + 10% on Form 5329), which needs two new questions on the Other incomes screen (how much was
+  moved in earlier years; has the account been open 15 years)?** Recommended: (b). (Changes: Form 1099-Q statement - none; Other
+  incomes screen - two new questions under (b); tax-return forms Schedule 1 line 8z and Form 5329 Part II / Part IV get the
+  amounts - no layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

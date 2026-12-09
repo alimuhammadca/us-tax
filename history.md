@@ -1,3 +1,17 @@
+## 2026-12-10T00:30:00
+Review round 26q, education scenarios (be 7691d70e..f977cea2, ui 9804b1b). No owner decision needed except ss-4's tax part.
+- 529 plan / Coverdell ESA money and the education credits: the expenses taken off before figuring the taxable part of a Form 1099-Q
+  now follow what Form 8863 actually did for each student. Example: parents earning $200,000 get no American opportunity credit
+  (phased out), so none of the $4,000 is "used for the credit" - the taxable 529 earnings drop from $4,000 to $3,000 and the tax
+  from $27,220 to $27,000. A student who already had the credit for four years falls back to the lifetime learning credit with all
+  $9,000 of her expenses, so the taxable part rises from $4,000 to $5,250 (ss-1, 21c107f9).
+- When the 529 screen's "tax-free scholarships" box is blank, the scholarship already entered on the Education credits screen is
+  used (example: a $6,000 scholarship - taxable 529 earnings $4,000, not $2,500) (ss-2, fb7eb126).
+- Form 5329 now appears when a 529 / Coverdell / ABLE withdrawal is taxable even if no 10% extra tax is due (example: a graduate
+  student's $1,500 Coverdell earnings all excepted because of her lifetime learning credit) (ss-3, 7691d70e).
+- A Form 1099-Q with box 4b (529 money moved to a Roth IRA) over the yearly IRA limit or the $35,000 lifetime limit now shows a
+  checklist warning; whether the app should also tax the excess is owner question Q-R26q-ss-4 (ss-4, 94a0b2c7 / ui 9804b1b).
+
 ## 2026-12-09T23:55:00
 Five fixes from review round 26q (code changes since 26o) (be 12ecfcf7..f10fafce). No owner decision needed.
 - A household with a child who files her own return: computing the child's return in the middle of the household's (for the

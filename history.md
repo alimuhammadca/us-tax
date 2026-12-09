@@ -1,3 +1,13 @@
+## 2026-12-09T11:00:00
+Review 26k fix sd-1 (be ff19b36d, test d12d7ef3). No tax amount changes.
+- Married filing separately, both returns: when the household itemizes (both separate returns itemize, or one files head of
+  household and itemizes), Form 1040 line 12b "Spouse itemizes on a separate return" is now checked on each married filing
+  separately return. Before, the deduction was right but the box stayed blank. A head of household return never gets it.
+  Example: Robin and Ivy file separately, itemized 30,200 + 12,000 beats standard 16,100 + 16,100 -> both itemize, 12b on both.
+- New test Review26kScenarioDTest (11 household scenarios). Its D1 mortgage split keeps the current half-each "joint" figures until
+  the owner answers Q-R26k-sd-2 (a 60/40 share box).
+Tests: Review26kScenarioDTest 11/11, MFS / Section63c6 / line 12b / constant-pool tests, TaxReturnComputeServiceTest, Review26* pass.
+
 ## 2026-12-09T10:00:00
 Review 26k fixes df-1 and df-2 (be bfdcdc8f, d6c26b61). No tax amount changes.
 - Database update V714: a new step (714.2a) first removes leftover duplicate Family Head / spouse rows on nine personal screens

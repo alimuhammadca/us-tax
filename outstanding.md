@@ -59,9 +59,13 @@ the remaining items keep their numbers.
     - IRS yearly average exchange rates for 2026 are not published: Canadian / German social security benefits, accrued Form 1116
       taxes and Form 2555 pay / housing entered in a foreign currency are NOT converted on a 2026 return (advisory asks for U.S.
       dollars). Add the 2026 column to Form1116YearlyRate (RATE_YEAR) when the IRS posts it.
-    - Qualified disaster loss on a 2026 return (incident periods end by 08/03/2025): only an advisory
-      (CASUALTY_DISASTER_BEFORE_RETURN_YEAR) - there is no "year the loss was sustained" input, so the 2025 incident is still counted.
-      Decide with the owner: a "sustained in 2026 (reimbursement claim settled)" question, or gate it off.
+    - ~~Qualified disaster loss on a 2026 return (incident periods end by 08/03/2025)~~ **CLOSED 2026-12-08 (review26l):** the
+      2025 window no longer applies - i6251 (2026 draft) p.1: P.L. 119-108 "permanently extended the special rules for certain
+      personal casualty losses attributable to major disasters"; i1040gi (2026) p.7 "made permanent" and p.37 "disasters occurring in
+      2016 and subsequent years". The app already follows it (D26-4684-1, `isQualifiedDisaster`, 2026-12-06): a 2026 major disaster
+      gets $500 / no 10% of AGI / Schedule A line 17b (review26l scenario I7 matched). An incident that ended in an earlier year still
+      gets the CASUALTY_DISASTER_BEFORE_RETURN_YEAR advisory (deducted the year sustained, or later only when a reimbursement claim
+      settled - i4684 Disaster year); that is the general year-sustained rule, not a qualified-disaster gap. Nothing left to decide.
 49. **Schedule J still figures the current year as 2025** - **DONE 2026-12-04** (e9df9ee1, V630). ScheduleJCompute / ScheduleJWorksheets: the 2026 return's
     base years are 2023-2025 and its current year 2026 (thresholds row 2026: 0% 49,450 / 98,900 / 66,200; 32% start 201,775 /
     403,550 / 201,750; 20% 545,500 / 306,850 / 613,700 / 579,600; 2025 rate schedules for the base year).
@@ -1012,6 +1016,17 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 
 - **Q-R26k-sf-2 (partner's half-SE-tax deduction and the 20% business-income deduction).** [review26k_scenarios_f.md] **DONE 01cfef4b / - - ANSWERED 2026-12-08: yes - subtract only the share of the half-SE-tax deduction that comes from the business profit (K-1 box 1), not the part from guaranteed payments (Reg. 1.199A-3 proportional rule).** Example: box 1 120,000, guaranteed payments 30,000, half SE tax 10,597 -> QBI 111,522, deduction 22,304 (was 21,881).
 - **Q-R26k-cy1-1 (child care credit for last year's bills, when BOTH spouses claimed it on separate returns last year).** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed two separate returns last year (for example both as head of household, each with a child) and BOTH claimed the child and dependent care credit, then file jointly this year and pay some of last year's child care bills this year. The IRS worksheet for "last year's expenses paid this year" (Instructions for Form 2441, Worksheet A) asks for "your 2025 Form 2441" lines 3 and 6 and last year's income, but says nothing about having two Forms 2441. Example: his 2025 Form 2441 line 3 $1,000, hers $3,000, and $600 of her 2025 daycare bill paid in January 2026: the app fills the worksheet from HIS form only. When only one of them claimed the credit the app now uses that one's form (no question there). **Should the worksheet use, for each person, their own 2025 Form 2441 (two worksheets, the credit added on Form 2441 line 9b)?** Recommended: yes - each bill belongs to the person who claimed that child's care last year. (Changes: the tax-return Form 2441 line 9b; the Child care input screen would need to say whose bill was paid; no new form.)
+- **Q-R26l-si-1 (selling your main home after claiming home-office or rental depreciation on it).** [review26l_scenarios_i.md] Who:
+  people who sell their main home and, in earlier years, claimed depreciation on part of it - a home office (Form 8829) or a time
+  when it (or a room) was rented out. The tax law lets most of the home-sale gain go untaxed, but NOT the part equal to the
+  depreciation claimed after May 6, 1997 - that part is taxed (at most 25%) (Instructions for Form 4797 p.3-4, "you cannot exclude
+  gain to the extent of that depreciation"; Schedule D instructions, Unrecaptured Section 1250 Gain Worksheet line 12). Example:
+  $12,000 of home-office depreciation and a $202,000 gain on the sale - $12,000 should be taxable (Schedule D line 19 12,000, about
+  $2,844 more tax at a $120,000 salary); today the app taxes $0, and there is no place on the Capital gain/loss screen to say the
+  home was depreciated. **Add a "Depreciation claimed after May 6, 1997 (home office or rental use)" amount to each home sale on the
+  Capital gain/loss screen?** Recommended: yes - it is the IRS rule, and only filers who type an amount are affected. (Changes: the
+  Capital gain/loss input screen gets one amount per home sale; the tax-return Form 8949 row (basis, column (g) exclusion, column
+  (h) gain) and Schedule D line 19 then show it - existing boxes, no layout change; no statement changes.)
 - **Q-R26k-cy1-2 (prior-year minimum tax credit, when BOTH spouses paid AMT on separate returns last year).** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed separate returns last year, both paying alternative minimum tax, and now file jointly. Form 8801 Part I refigures last year's AMT using last year's Form 6251 lines; the IRS instructions don't say how to do that from two separate returns. Example: his 2025 AMT $4,000, hers $2,500: the app fills Form 8801 lines 1, 2, 14 and 16 from HIS Form 6251 only, so her $2,500 never becomes a credit (the carryforward on line 26 is already added from both). When only one of them paid AMT the app now uses that one's return (no question there). **Should the app figure Part I once per spouse (each with their own 2025 Form 6251 and married-filing-separately amounts) and add the two credits on the joint Form 8801?** Recommended: yes - each credit comes from that person's own AMT. (Changes: the tax-return Form 8801 lines 1-25; no input screen change.)
 
 ### 2B. Other parked items

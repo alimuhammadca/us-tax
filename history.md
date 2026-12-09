@@ -1,3 +1,16 @@
+## 2026-12-09T19:00:00
+Review 26l scenario set I fixes (capital and property; be 702f4dff, 070b44ca, 81de9be8, c4fbaaaf; ui f1e9172).
+- A Form 1099-B / 1099-DA sale where the filer typed Form 8949 correction code T (the broker showed the wrong term) now moves to the
+  other part of Form 8949 / Schedule D (Instructions for Form 8949 p.10, code T). Example: wash-sale replacement shares bought at a
+  second broker, shown short term, codes BT, gain 2,900 -> Schedule D line 15 2,900 at the 15% rate; tax 9,061 instead of 9,194.
+- Code W (a wash sale the broker's box 1g got wrong or did not show) can now be typed on the Form 1099-B screen and stays in Form
+  8949 column (f) next to its column (g) amount.
+- The "looks like real estate ... recaptured as ordinary income" message no longer fires on a Business property sales row the filer
+  marked as Equipment just because its description says "duplex".
+- New test class Review26lScenarioITest (12 hand-computed returns). The main-home sale after home-office depreciation is parked as
+  owner question Q-R26l-si-1 (2A-3); its two tests are pinned to today's figures. Closed the section-1 note about qualified disasters
+  ending in 2025 - the 2026 texts made those rules permanent and the app already follows them.
+
 ## 2026-12-09T18:00:00
 Review 26k follow-up cy-1b (be c54d80bc, 394d9319). Carryovers kept and read across separate and joint returns.
 - Saving: a separate return (married filing separately or a spouse's head of household return) and a child's own return now keep

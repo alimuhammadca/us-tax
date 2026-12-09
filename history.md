@@ -1,3 +1,18 @@
+## 2026-12-10T07:00:00
+- Form 6251 (Alternative Minimum Tax) adds up on the printed form (R26af-fz-3 / fz-4 / fz-5; be c91cf4fb): line 6 is now the
+  whole-dollar line 4 minus line 5 (it could be $1 off when the exemption phase-out ended in 50 cents), and line 7 is figured on it.
+  A $0-AMT form now shows the exemption on line 5 (e.g. $90,100 when line 4 is zero or less) and every adjustment that makes up line 4
+  (for example the standard deduction add-back on line 2a and the stock option amount on line 2i). Following the Form 6251 "Who Must
+  File" list, a return with line 4 at or below zero that claims the prior-year minimum tax credit (Form 8801) or another listed credit
+  now attaches the form too.
+- 529 account moved to a Roth IRA, over the limit (Q-R26q-ss-4 follow-up; be ad351df3, ui d82ad2f): the part over the yearly or
+  lifetime limit is also an excess Roth IRA contribution - 6% tax on Form 5329 Part IV, carried to 2027 like other Roth excess. Example:
+  $40,000 moved, $32,500 over -> $1,950. Taken back out by the due date (Income adjustments screen, the questions now show for a
+  Form 1099-Q with box 4b checked): no 6%.
+- Like-kind exchange, carried-over basis (Q-R26t-sv-7 follow-up; be c299059f): Form 4562 shows that row in Part III Section B in the
+  year of the exchange (the row of its recovery class, with the month the new property was received and the basis carried over),
+  not on line 17; in later years it is on line 17 like other older assets.
+
 ## 2026-12-10T06:00:00
 - Leaving a screen without saving, completed (Q-R26w-ss-5; ui 8c2938f, be d3f67b0a): "Leave without saving?" (Save / Leave / Stay)
   now also comes up on the person tabs (Family Head / Spouse / dependents), Add spouse / Add dependent, the "Back to ..." link, and on

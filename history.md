@@ -1,3 +1,14 @@
+## 2026-12-09T10:00:00
+Review 26o production-diff fixes df-1 / df-2 (be f6eb3cff, 6cf7424c).
+- Oil, gas or other mineral royalty on a joint return after two separate returns (2027 returns onward): each spouse's property rows
+  now take last year's year-end mineral basis from that spouse's own return. When both spouses reported a property with the same
+  name and it is entered once this year, the two bases are added and a note (not blocking) names the property so you can confirm
+  it is one property. Example: "Smith lease" $40,000 on each separate return -> $80,000 basis this year (before $40,000, so cost
+  depletion was half). Two different properties with the same name, one on each spouse's screen, keep their own basis.
+- Saving a number too large or text too long for its box still gives "A value you entered is too large ..." (now raised inside
+  the save, so it reliably reaches you); other database errors show the general "Something went wrong" message and are logged in
+  full for fixing. No amount changes.
+
 ## 2026-12-09T09:00:00
 Review 26n scenario set N (who owns each statement) fixes sn-1 / sn-3 / sn-4 (be 4dbb7864, 40643802, c3e177c7, test dce9e17a; ui
 033c16a). sn-2 parked as owner question Q-R26n-sn-2 (outstanding.md 2A-3).

@@ -1,3 +1,21 @@
+## 2026-12-09T13:30:00
+Review round 26t diffs df-1 .. df-6 - backend (be 7f92441f, bd50cce5, 2075f51c, 2bb96ed7, f8e36730, abe7e0c9). No owner decision, no layout change.
+- Mortgage interest, Schedule A line 8a (df-1): with two dated loans (a 2015 loan of 600,000 and a 2021 loan of 400,000) the
+  "enter the earlier date of a refinanced loan" note no longer appears - each loan already gets its own limit (37,500 deductible).
+  Following the note there used to give 50,000.
+- Refinance during the year (df-3): when the Forms 1098 show a loan taken out in 2026 next to another loan, the two box 2 balances
+  are no longer added up (they are the same debt). The Standard or itemized deductions screen asks for the average balance instead.
+  Example: 800,000 loan from 2015 refinanced on 05/01/2026 at 790,000 -> was 31,646 deductible; with the average 790,000 and the
+  2015 date entered, 50,000.
+- "Received but not entered" checks on a joint return (df-2): a statement in the spouse's name no longer answers the taxpayer's
+  question. Example: you said you received a Form SSA-1099, only your spouse's is entered -> the return still asks for yours.
+  Same for Form 1099-R / RRB-1099-R (Pension withdrawals), Form 1099-DIV (Dividend income) and Forms 1099-G / 1099-C (Other incomes).
+- Digital assets (df-4): a Form 1099-DA with only a negative box 1f (a loss on closing a position) still asks to tick Yes on page 1.
+- Statements with only the last four SSN digits (df-5): they go to the household member ending that way only when the name on the
+  statement fits too. Example: a bank account in your mother's name ending like your child's SSN now stays on your return (with the
+  "no SSN" note) instead of being left off as the child's.
+- Profile save (df-6): two accounts that swapped emails saving at the same moment get "could not save" instead of an error page.
+
 ## 2026-12-09T12:30:00
 Review round 26s output contract oc-1, oc-3, oc-4 - screen side (ui 1bcf9e3, 8e47f31, aa0143f). No owner decision, no layout change.
 - Spouse tab and a dependent's own-return tab (oc-3): 66 tax-return previews (Schedules C, D, E, F, SE, Forms 8949, 8962, 8863,

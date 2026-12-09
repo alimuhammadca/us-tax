@@ -1,3 +1,18 @@
+## 2026-12-09T12:00:00
+Review 26k fixes cy-2 to cy-5 (be 6eac9638, 782c7d70, e568564b, 3abd1949). Figures a 2026 return now leaves for the 2027 return.
+No 2026 tax amount changes; no migration (each figure is kept in the return's saved carryover records).
+- cy-2 Form 8606: when a birth/adoption (or emergency, domestic abuse, terminal illness) Roth IRA distribution is paid back, the
+  2026 Line 25c Worksheet line 5 (the basis the repayment restores) is added to next year's line 22. Example: basis 8,000, a 5,000
+  distribution repaid in full -> next year's line 22 starts at 8,000 (was 3,000).
+- cy-3 Form 5329 Part X (Trump accounts): an excess left in the account (line 60) comes back as next year's line 56, so the 6% tax
+  repeats until it is taken out - on the household return and on a child's own return. Example: 2,000 left in -> 2027 tax 120.
+- cy-4 Form 4835 (farm rental): crop insurance deferred to next year (line 5c) comes back on next year's line 5d of the same
+  property. Example: 20,000 deferred -> 2027 line 5d 20,000.
+- cy-5 Form 6251 line 2c: the AMT copy of Form 4952 keeps its own line 7 and next year's AMT line 2 uses it, not the regular one.
+  Example: regular carryforward 4,000, AMT 1,000 -> 2027 AMT line 2 1,000.
+Tests: Review26kCarryTo2027Test 8/8, PriorYearCarry*, CropDeferral, Form4952Amt, Form 5329 / Trump, TaxReturnComputeServiceTest,
+constant-pool pass.
+
 ## 2026-12-09T11:00:00
 Review 26k fix sd-1 (be ff19b36d, test d12d7ef3). No tax amount changes.
 - Married filing separately, both returns: when the household itemizes (both separate returns itemize, or one files head of

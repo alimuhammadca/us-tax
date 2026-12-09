@@ -1,3 +1,12 @@
+## 2026-12-09T10:00:00
+Review 26k fixes df-1 and df-2 (be bfdcdc8f, d6c26b61). No tax amount changes.
+- Database update V714: a new step (714.2a) first removes leftover duplicate Family Head / spouse rows on nine personal screens
+  (for example two Capital gain/loss rows saved by pressing Save and Next quickly), keeping the newest. Without it the app could
+  not start after the update on a database holding such a duplicate. The dev backend needs a restart to run it (it removes nothing there).
+- Code tidy-up: the IRA phase-out refill for Form 8606 line 1, the Form 5329 exception 12 checks and the joint capital loss
+  carryover hold moved out of the main compute class into their helper classes (IraNondeductible, Form5329Age,
+  JointToSeparateCarry). Same results; the main class's constant pool went from 32,164 to 32,151 entries.
+
 ## 2026-12-09T08:30:00
 Review 26j reachability (R26j-re-1 to re-10) fixed, with owner answers Q-R26j-re-3 and Q-R26j-re-7 (be 94f29edf..ecaa93bc, ddafb25e;
 ui 5750ec3..20edda9). Migration V715.

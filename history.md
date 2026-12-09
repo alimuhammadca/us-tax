@@ -1,3 +1,14 @@
+## 2026-12-09T13:00:00
+Review 26k fixes sg-1 to sg-3 (be 8377b6c1, 086a72cd, 33600449; scenario test d60d098c). IRA Form 1099-R with box 2a blank.
+- sg-1 (tax amount): a traditional, SEP or SIMPLE IRA Form 1099-R with box 2a blank (box 2b "taxable amount not determined" checked,
+  or just left empty) now counts box 1 as the taxable amount on line 4b and in the 10% early-distribution tax (Form 1099-R 2026
+  p. 7; Instructions for Form 1040 2026 p. 30). Rollovers still come off after. Example: code 1, box 1 25,000, 20,000 rolled over ->
+  line 4b 5,000 and Form 5329 10% tax 500 (was 0 and 0).
+- sg-2 (text): the "IRA income screen doesn't say whether you have basis" note shows only when that question is unanswered, not when
+  it was answered No; it now says box 1 is taxable when box 2a is blank.
+- sg-3 (text): the disaster-distribution note shows the amount entered and, above $22,000, that the rest is still subject to the 10%
+  additional tax. Example: 25,000 entered -> "$25,000 is entered ... the other $3,000 is still subject to the 10% additional tax".
+
 ## 2026-12-09T12:00:00
 Review 26k fixes cy-2 to cy-5 (be 6eac9638, 782c7d70, e568564b, 3abd1949). Figures a 2026 return now leaves for the 2027 return.
 No 2026 tax amount changes; no migration (each figure is kept in the return's saved carryover records).

@@ -1,3 +1,20 @@
+## 2026-12-10T02:00:00
+Owner answers of 2026-12-09: unsaved changes, early-withdrawal exception, penalty figured by the IRS, separate returns kept in step
+(be 1fb5e4d1, d03ab08d, e79ed66b; ui f017512, d4cfa04, b8fab4d, 491d826, 2517bb2).
+- Leaving a screen without saving (Q-R26w-ss-5): on every personal input screen, Prev, Next and the left menu now ask "Leave without
+  saving?" with Save / Leave / Stay when something was typed and not saved. Example: $2,400 of interest typed on Interest income and
+  Next clicked - the question appears; Save saves it and moves on. Nothing is asked when nothing changed.
+- Early retirement withdrawals (Q-R26s-fb-3): Pension withdrawals and IRA income (Family Head and spouse) ask "Does an exception to
+  the 10% additional tax apply?" - Yes asks the exception number, No means the full 10%. Example: born 1970, left the job at 56, a
+  $20,000 401(k) payout with code 1 - Yes, exception 01: Form 5329 line 2 $20,000 and no additional tax; the return is no longer
+  stopped.
+- Underpayment penalty (Q-R26s-fb-6): Refund and amount owed has a new tick box "Let the IRS figure my penalty" when you owe. Ticked,
+  Form 1040 line 38 stays blank, no Form 2210 is filed and last year's tax is no longer required; the IRS sends a bill if a penalty
+  is due. New database column (V721) - backend restart needed.
+- Separate returns of spouses (Q-R26ac-df-3): when estimated tax paid together is divided by each return's tax, computing one
+  spouse's separate return also refigures and saves the other's, so the two always claim exactly what was paid (example: $10,000
+  paid together can no longer show as $8,000 + $5,000).
+
 ## 2026-12-10T01:30:00
 Owner answer Q-R26v-sx-8833 (be 4d64836a, ui 9aadc80): Form 8833, Treaty-Based Return Position Disclosure, can now be filed.
 - New input screen "Tax treaty positions (Form 8833)" under Incomes, for the Family Head and the spouse: a yes/no question, then one

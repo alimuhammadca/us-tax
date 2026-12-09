@@ -1191,7 +1191,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   (hobby or one-time job)", which is reported on Schedule 1 line 8 and removes the stop (as the Form 1099-K "personal items" box
   already does)?** Recommended: yes. (Changes: one new amount box on the Other incomes input screen; the stop's message stops naming
   Form 1099-MISC boxes it never checks. No statement or tax-return form layout change.)
-- **Q-R26s-fb-3 (early retirement-plan withdrawal with an exception to the 10% penalty).** **ANSWERED 2026-12-09: reword to 'Does an exception apply?' on Pension withdrawals and IRA income.** [review26s_false_blockers.md, fb-3] Who:
+- **Q-R26s-fb-3 (early retirement-plan withdrawal with an exception to the 10% penalty).** **ANSWERED 2026-12-09: reword to 'Does an exception apply?' on Pension withdrawals and IRA income.** **DONE 2026-12-09 (be 1fb5e4d1 / ui f017512)** - both screens, both copies ask "Does an exception to the 10% additional tax apply?" (Yes: the exception number; No: the full 10%, replacing the "Full additional tax" tick); any answer, or an exception number alone, no longer stops the return. Example: born 1970, left the job at 56, $20,000 code 1 - Yes + 01: Form 5329 line 2 $20,000, no additional tax. [review26s_false_blockers.md, fb-3] Who:
   someone under 59 1/2 who took money from a work retirement plan (Form 1099-R code 1) but has an exception to the 10% additional
   tax - for example, left the job in or after the year they turned 55. The 2026 Form 5329 instructions say a code-1 distribution
   with an exception must be shown on Form 5329 line 2. The screen asks "Do you owe the 10% early withdrawal penalty on these
@@ -1201,7 +1201,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   be reworded to "Does an exception to the 10% additional tax apply?" (Yes -> pick the exception; No -> the full 10%), or should the
   exception box show after "No" instead of stopping the return?** Recommended: reword to "Does an exception apply?". (Changes: the
   wording / order of two questions on the Pension withdrawals and IRA income input screens; no statement or tax-return form change.)
-- **Q-R26s-fb-6 (owes $1,000 or more but doesn't have last year's tax for the underpayment penalty).** **ANSWERED 2026-12-09: yes - offer 'Let the IRS figure my penalty' on Refund and amount owed (line 38 blank, no Form 2210, no stop).** [review26s_false_blockers.md,
+- **Q-R26s-fb-6 (owes $1,000 or more but doesn't have last year's tax for the underpayment penalty).** **ANSWERED 2026-12-09: yes - offer 'Let the IRS figure my penalty' on Refund and amount owed (line 38 blank, no Form 2210, no stop).** **DONE 2026-12-09 (be d03ab08d V721 / ui d4cfa04, 2517bb2)** - a tick box "Let the IRS figure my penalty" when the return owes: line 38 blank, no Form 2210 or 2210-F, no stop for last year's tax (a note instead); the waiver / annualized-income questions are hidden then. [review26s_false_blockers.md,
   fb-6] Who: someone who owes $1,000 or more when filing and doesn't have last year's return at hand. The app works out the
   late-estimated-tax penalty (Form 2210) and needs last year's total tax for it; without it the return cannot be finished (a stop
   that can't be overridden). The IRS also allows leaving the penalty line (Form 1040 line 38) empty and letting the IRS figure the
@@ -1292,7 +1292,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   mortgage interest input screen, so that only interest actually paid this year is deducted (with a short help text)?** Recommended:
   yes. (Changes: one new checkbox and help text on the mortgage interest input screen; Schedule A line 8 then leaves out the unpaid
   interest - no tax-return form layout change.)
-- **Q-R26w-ss-5 (leaving an input screen without clicking Save).** **ANSWERED 2026-12-09: (b) ask 'Leave without saving?' (Save / Leave / Stay) when there are unsaved changes on Next, Prev or the sidebar.** [review26w_screen_state.md, ss-5] Who: anyone who types on an
+- **Q-R26w-ss-5 (leaving an input screen without clicking Save).** **ANSWERED 2026-12-09: (b) ask 'Leave without saving?' (Save / Leave / Stay) when there are unsaved changes on Next, Prev or the sidebar.** **DONE 2026-12-09 (ui 491d826)** - Prev, Next and the left menu ask "Leave without saving?" (Save / Leave / Stay) on every personal input screen with the shared bar when its boxes read differently from when it was first touched or last saved; never when nothing changed. Save presses the screen's own Save and leaves once it is saved. Not covered: the person tabs and the "Back to ..." links; statement screens (they have their own toolbar). [review26w_screen_state.md, ss-5] Who: anyone who types on an
   input screen and then clicks Next, Prev or another screen in the left menu without clicking Save first. Today what was typed is
   thrown away with no warning. Example: on Interest income someone types $2,400 of interest that has no Form 1099 and clicks Next;
   coming back the box is empty and Form 1040 line 2b is $2,400 too low, with no message anywhere. (The links inside a screen already
@@ -1352,7 +1352,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   stop?** Recommended: (b) - the fix is one field the filer can read off the W-2, and an override files two wrong returns. A
   review agent changed it to (b) on 2026-12-09 (be d55bbb35) without asking; that part was undone (be 5a7d5487) and waits for
   you. (Changes: no screen, statement or tax-return form changes - only whether "Compute anyway" is offered for this message.)
-- **Q-R26ac-df-3 (separate returns that split joint estimated tax by each return's tax: refigure the other spouse's return too?).** **ANSWERED 2026-12-09: refigure both - computing one spouse's separate return also refigures and saves the other's.**
+- **Q-R26ac-df-3 (separate returns that split joint estimated tax by each return's tax: refigure the other spouse's return too?).** **ANSWERED 2026-12-09: refigure both - computing one spouse's separate return also refigures and saves the other's.** **DONE 2026-12-09 (be e79ed66b / ui b8fab4d)** - when joint estimated tax is divided by tax (no agreed share, MFS or head-of-household split), computing one spouse's separate return also computes and saves the other's (one extra compute; not saved if a stop that can't be overridden blocks it). Compute return still computes each return once; only when one spouse's return is refused is the other computed again to refigure it.
   [review26ac df-3] Who: a married couple filing separate returns who paid estimated tax together and did not type an agreed
   share, so the app divides the payments by the tax on each separate return (Pub. 505). Each spouse's return is computed and
   saved on its own, from that spouse's Tax Return tab. Example: $10,000 paid together. The Family Head's return is computed

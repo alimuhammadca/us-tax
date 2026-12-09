@@ -69,6 +69,12 @@ sections:
       - {name: boxEAllocatedPriorYearTax, type: amount, showIf: "a joint 2025 return, not joint for 2026 (box E) - your share of its tax (blank: figured from the two above)"}
       # Box E, joint for 2025 after separate 2024 returns (2026-11-15): the spouse's 2024 worksheet (the priorYearTax keys) is asked
       # here and saved on refund-and-amount-owed-spouse; the compute adds the two figures (JointPriorYearTax).
+  - name: irsFiguresPenalty
+    title: Underpayment penalty (line 38)
+    showIf: "the return owes (line 37)"
+    fields:
+      # V721 (owner answer Q-R26s-fb-6, 2026-12-09): line 38 blank, no Form 2210 / 2210-F, last year's tax not required; the waiver section is hidden.
+      - {name: letIrsFigurePenalty, type: boolean, label: "Let the IRS figure my penalty"}
   - name: waiver
     title: Penalty waiver and annualized income (Form 2210 Part II)
     fields:

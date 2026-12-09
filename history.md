@@ -1,3 +1,20 @@
+## 2026-12-09T18:00:00
+Review 26o shared-state fixes ss-1 .. ss-7 (be febd4479, d7850bc5, 3325f93e, 28fadb57, 9918de45).
+- Security (critical): the "Suspended passive losses" screen's last-year list (GET /api/passive-carryforward/prior-year) now reads
+  only your own last-year return. Before, it could show the partnership names and at-risk amounts of the last user whose return was
+  computed on the same server thread.
+- Security (critical): computing a separate return (married filing separately / head-of-household split) or a child's own return no
+  longer switches halfway to the household's view when the child's return is computed for the gross-income test. Before, the rest of
+  that return could pick up last year's carryovers of the household - or of another user whose return was computed on the same
+  thread.
+- A child's own return computed inside the parents' return no longer wipes the parents' figures. Example: a married couple with a
+  2025 charitable carryover and a teenager who files her own return - Schedule A line 13 now keeps the carryover (it used to come out
+  without it). The same for the Form 1116 carryover and carryback, the AMT Form 4952 line 2, the dealer section 1256 self-employment
+  income and the advisories. A re-run figure of the parents' return (NOL limit, Form 8815 exclusion, claim-of-right credit, ...) no
+  longer leaks into the child's return or the other spouse's community-property view.
+- Every compute and every request now ends with all compute working data cleared from the server thread (also after a crash), and
+  the access-code failure list is bounded.
+
 ## 2026-12-09T15:30:00
 Review 26o scenario fixes so-1 and so-2 (be bf3083a1, e42b981f; tests 795c8511).
 - Farmland sold to a farmer with the Form 1062 installment election: when the tax was figured with farm income averaging

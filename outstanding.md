@@ -1028,6 +1028,20 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Capital gain/loss input screen gets one amount per home sale; the tax-return Form 8949 row (basis, column (g) exclusion, column
   (h) gain) and Schedule D line 19 then show it - existing boxes, no layout change; no statement changes.)
 - **Q-R26k-cy1-2 (prior-year minimum tax credit, when BOTH spouses paid AMT on separate returns last year).** [review26k_carry_to_2027.md, cy-1b] Who: a couple who filed separate returns last year, both paying alternative minimum tax, and now file jointly. Form 8801 Part I refigures last year's AMT using last year's Form 6251 lines; the IRS instructions don't say how to do that from two separate returns. Example: his 2025 AMT $4,000, hers $2,500: the app fills Form 8801 lines 1, 2, 14 and 16 from HIS Form 6251 only, so her $2,500 never becomes a credit (the carryforward on line 26 is already added from both). When only one of them paid AMT the app now uses that one's return (no question there). **Should the app figure Part I once per spouse (each with their own 2025 Form 6251 and married-filing-separately amounts) and add the two credits on the joint Form 8801?** Recommended: yes - each credit comes from that person's own AMT. (Changes: the tax-return Form 8801 lines 1-25; no input screen change.)
+- **Q-R26l-sj-f1 (a repayment or an education refund that belongs to one spouse, when the household switches between joint and separate returns).** [review26l_scenarios_j.md, sj-f1] Who:
+  couples who filed separate returns last year and joint this year (or the other way round) and this year (a) repay income under a
+  claim of right (Pub. 525, over $3,000), or (b) get a Form 1098-T box 4 refund for tuition a credit was claimed on last year. The IRS
+  refigures "your tax for the earlier year" / "your education credit" on the return that had the income or the credit, but the
+  instructions don't say how to split a JOINT return's figure when the couple now files separately, and the claim-of-right screen
+  doesn't say whose income was repaid. Today: (a) joint after two separate - the app no longer fills last year's taxable income (it
+  used to take the Family Head's even when the income was the spouse's), so the filer types it; (b) separate after joint - no
+  automatic education recapture is figured on either separate return (the filer types it on Other tax items). Example: his 2025
+  separate taxable income $40,000, hers $90,000; she repays $5,000 of 2025 income in 2026 on a joint return - the refigure must use
+  her $90,000 (and her 2025 status), not his. **(1) Add a "Whose income was repaid: Family Head / Spouse" choice to the claim-of-right
+  repayment on Standard or itemized deductions, so the app fills that person's last-year figures?** Recommended: yes. **(2) On
+  separate returns after a joint year, put the whole education recapture on the return of the person who now gets the Form 1098-T
+  (the student's parent who claims the student)?** Recommended: yes - the refund follows the student. (Changes: one choice on the
+  Standard or itemized deductions input screen; no tax-return form or statement layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

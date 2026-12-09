@@ -1,3 +1,17 @@
+## 2026-12-09T20:00:00
+Review 26l scenario set J fixes (credits; be 8f0e539f, df745c6a, 12927ed7).
+- Form 8959 (Additional Medicare Tax) is no longer produced just because Form W-2 box 6 is a few cents above 1.45% of box 5. The
+  Additional Medicare Tax withheld (Form 8959 line 22 -> Form 1040 line 25c) now counts only when the return has to file Form 8959
+  (any one W-2 over $200,000, or Medicare wages plus self-employment income - or railroad pay - over the filing-status limit).
+  Example: married filing jointly, wages 48,500, box 6 703.60 - line 25c was $1 too high and the refund $1 too high (1,618 -> 1,617).
+- Last year's figures for three refigures now come from the right return when the household switched between separate and joint
+  returns: the repaid Social Security refigure uses the return of the person who repaid; the claim-of-right refigure takes last
+  year's taxable income and filing status from that year's own return (not filled on a joint return after two separate ones - see
+  question); education credit recapture refigures each separate return's credit and adds them on the joint return (before, only
+  one was used).
+- New test classes Review26lScenarioJTest (19 hand-computed credit returns) and Review26lSjF1PriorReadsTest. Owner question
+  Q-R26l-sj-f1 added to outstanding.md 2A-3.
+
 ## 2026-12-09T19:00:00
 Review 26l scenario set I fixes (capital and property; be 702f4dff, 070b44ca, 81de9be8, c4fbaaaf; ui f1e9172).
 - A Form 1099-B / 1099-DA sale where the filer typed Form 8949 correction code T (the broker showed the wrong term) now moves to the

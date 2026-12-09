@@ -1,3 +1,6 @@
+## 2026-12-09T15:20:00
+Separate returns (Q-R26ac-df-3 follow-up, be dc464ec0, ui de13ee3): computing one spouse's separate return saves the other spouse's refigured return only when that return has no blocking messages; otherwise it is left as it was and this return shows a note "Your spouse's separate return also needs to be computed again - open your spouse's tab and compute".
+
 ## 2026-12-10T03:00:00
 Owner answers of 2026-12-09: gambling W-2Gs per business, S corporation and partnership losses held back by basis, real estate
 professional's one-activity election, like-kind exchange depreciation (be a3ec39aa, 40261885; ui fc69c22, 244321d, 1c764d8, 7abedc5;

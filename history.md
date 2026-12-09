@@ -1,3 +1,18 @@
+## 2026-12-10T01:30:00
+Review round 26q, health scenarios (be 071d8705, a810cf8b). No owner decision needed except st-3's new question.
+- Married couples filing jointly: the spouse's own Form 1095-A (Health Insurance Marketplace Statement) is now recognised - the app
+  read the spouse's Social Security number from a screen that never stores it. Example: a couple who married in June, each with
+  their own policy before the wedding, was repaying $372 of advance premium tax credit instead of $2,304 (st-2). A spouse-only Form
+  1095-A with advance payments now also stops the return until the Premium tax credit screen is answered (was silently ignored).
+- The "year of marriage" alternative calculation (Form 8962 Part V) is used only when the couple got too much in advance payments,
+  as the IRS instructions say. Example: a couple with $40,000 income who got less in advance than their credit lost the whole $3,036
+  difference; it now goes to Schedule 3 line 9 (st-1).
+- A dependent's own Form 1095-A with advance payments now stops the return until the Premium tax credit screen is answered, so the
+  $864 the family owes back is not dropped (st-4).
+- A couple who each had a policy before the wedding now get both "benchmark plan" amounts added for the months before the marriage
+  even when the two are equal, when the wedding month is known (st-3). Whether to ask every married couple the month is owner
+  question Q-R26q-st-3.
+
 ## 2026-12-10T00:30:00
 Review round 26q, education scenarios (be 7691d70e..f977cea2, ui 9804b1b). No owner decision needed except ss-4's tax part.
 - 529 plan / Coverdell ESA money and the education credits: the expenses taken off before figuring the taxable part of a Form 1099-Q

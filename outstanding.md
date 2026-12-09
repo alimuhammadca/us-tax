@@ -1130,6 +1130,16 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   moved in earlier years; has the account been open 15 years)?** Recommended: (b). (Changes: Form 1099-Q statement - none; Other
   incomes screen - two new questions under (b); tax-return forms Schedule 1 line 8z and Form 5329 Part II / Part IV get the
   amounts - no layout change.)
+- **Q-R26q-st-3 (a couple who married in 2026, each with their own Marketplace policy before the wedding).** [review26q_scenarios_t.md,
+  st-3] Who: a married couple with a Form 1095-A (Health Insurance Marketplace Statement) who married during 2026 and each had their
+  own Marketplace policy before the wedding. For those months the premium tax credit must be figured on both policies' "benchmark
+  plan" amounts added together (Form 8962 column (b)). Today the app drops one when the two amounts happen to be equal - e.g. both
+  $450 a month: January-June is figured on $450 instead of $900. In our example (married in June, $40,000 income) the couple gets
+  $276 of credit instead of $2,976. Since tonight (be 071d8705) the app adds both whenever it knows the month of the wedding - but it
+  asks the month only when the couple answers Yes to "unmarried on January 1, married on December 31, with advance payments before
+  the wedding". **Should the Premium tax credit screen ask every married couple with a Form 1095-A "Did you marry in 2026? In which
+  month?"** Recommended: yes. (Changes: one new question on the Premium tax credit (Form 8962) input screen; Form 8962 lines 12-23
+  column (b) get the right amounts - no tax-return form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

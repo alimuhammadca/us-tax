@@ -1215,6 +1215,10 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   items, so the boxes get ticked?** Recommended: yes. (Changes: the Other tax items input screen gets two choices; the tax-return
   Schedule 2 boxes already exist; no new form, no layout change.)
 
+- **Q-R26t-df-2b (capital-gain "have you entered every Form 1099-B?" check on a joint return).** [review26t_diffs.md df-2 follow-up]
+  Who: a married couple filing jointly where one spouse sold stock. Today the capital-gains screen's "I received a Form 1099-B / 1099-DA" answer is checked for the whole return (owner choice 2026-11-06, item 22), so if the taxpayer says "I got one" but only the SPOUSE's 1099-B is entered, the app does not stop - the taxpayer's own sale could be missing from Schedule D. Example: Ann says Yes, only Bob's 1099-B (sale gain 2,000) is entered; Ann's 5,000 sale never reaches line 7a. The social security, pension, dividend and other-income checks were changed today to look only at statements in that person's name.
+  Choice: (a) make the capital check per person too (stop until Ann's own 1099-B is entered) - recommended, same as the other checks; (b) keep it return-level as decided on 2026-11-06. Screen affected: Capital gain/loss (message wording only); no form changes.
+
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.
 

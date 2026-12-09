@@ -1,3 +1,15 @@
+## 2026-12-09T12:30:00
+Review round 26s output contract oc-1, oc-3, oc-4 - screen side (ui 1bcf9e3, 8e47f31, aa0143f). No owner decision, no layout change.
+- Spouse tab and a dependent's own-return tab (oc-3): 66 tax-return previews (Schedules C, D, E, F, SE, Forms 8949, 8962, 8863,
+  4868, 8959, 8606, 5329 and the rest) showed the household / Family Head's forms on the Spouse tab of separate returns and on a
+  child's own-return tab. Every preview now shows the selected tab's own return; the household tab is unchanged. Example: a couple
+  on separate returns, the wife sold stock at a 5,000 gain -> her Spouse tab Schedule D now shows 5,000 (it showed the husband's
+  empty form), and her own Form 4868 shows her name and SSN. A return not figured yet shows blank, never another person's form.
+- Form 1116 (oc-1): the foreign tax credit on line 35 and Part IV (lines 25-33) were always blank. Example: a passive-category credit
+  of 640 -> lines 27, 32, 33 and 35 show 640; with a second, general-category form of 300, line 28 shows 300 and line 32 940.
+- Form 8962 (oc-4): line 9 was ticked "Yes" whenever the year-of-marriage calculation was chosen, even when it was not used. It now
+  follows the figured return: chosen but no excess advance payments -> line 9 "No", line 10 answered, Part V blank.
+
 ## 2026-12-09T12:00:00
 Review round 26s output contract oc-2, oc-5, oc-6 (be e8125509, 0657f095, 5e576f7b; database change V717). No owner decision; one
 question parked (Q-R26s-oc-7).

@@ -969,7 +969,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-R26h-va-1 (qualifying surviving spouse - paid over half the cost of the home).** [review26h_validations.md] **DONE be 3a1e3fe2 / ui a282199 - ANSWERED 2026-12-08: yes - when qualifying surviving spouse is chosen, the Filing status screen asks "Did you pay more than half the cost of keeping up your home?" (as for head of household) and blocks that status on a No.**
 - **Q-R26h-up-1 (uploading Form 1098-VLI / 499R-2 / W-2PR).** [review26h_upload_2026.md] **DONE a50c1933 / - - ANSWERED 2026-12-08: teach the upload to read the Form 1098-VLI boxes 1-7 (general document reader / field-mappings.json); test with a sample built from the official 2026 PDF.** Today every upload on that screen fails with "Document extraction is not supported".
 
-- **Q-R26i-pdf-3 (a fifth and later dependent on Form 1040).** **ANSWERED 2026-12-08: yes - add the 'Form 1040 (2026) - Dependents (continued)' page after page 2 (preview and Save as PDF) listing dependent 5 onward.** [review26i_pdf_export.md] Who: a family claiming five or more
+- **Q-R26i-pdf-3 (a fifth and later dependent on Form 1040).** **DONE - / 15b3044 - ANSWERED 2026-12-08: yes - add the 'Form 1040 (2026) - Dependents (continued)' page after page 2 (preview and Save as PDF) listing dependent 5 onward.** [review26i_pdf_export.md] Who: a family claiming five or more
   dependents. Form 1040 has four dependent rows. Today the app ticks "more than four dependents" but prints dependent 5 onward
   nowhere - not in the Form 1040 preview, not in Save as PDF - although Schedule 8812 line 4 counts them. Example: five children
   -> rows 1-4 filled, the box ticked, the fifth child (name, SSN, relationship, months, child tax credit / other dependents credit
@@ -978,7 +978,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Instructions for Form 1040 (i1040gi p. 20) require it: "If you have more than four dependents, check the box under Dependents on
   page 1 of Form 1040 or 1040-SR and include a statement showing the information requested in the Dependents section." (Changes:
   one added statement page on the Form 1040 preview / PDF, same pattern as the Form 4137 continuation page; no input screen.)
-- **Q-R26i-pdf-4 (Form 8863 page 2 for each student).** **ANSWERED 2026-12-08: yes - one Form 8863 page 2 (Part III) per student on the preview and PDF.** [review26i_pdf_export.md] Who: parents claiming an education credit
+- **Q-R26i-pdf-4 (Form 8863 page 2 for each student).** **DONE - / 3c43f3e - ANSWERED 2026-12-08: yes - one Form 8863 page 2 (Part III) per student on the preview and PDF.** [review26i_pdf_export.md] Who: parents claiming an education credit
   for two or more students. Form 8863 page 2 (Part III) is filled for one student. Today the app prints page 2 for the first
   student only, while line 1 / line 10 add up all students. Example: two students, each with a $1,000 American opportunity credit
   on line 30 -> line 1 shows 2,000, the only page 2 shows student A; student B (name, SSN, school, Form 1098-T answers, lines
@@ -986,7 +986,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Recommended: yes - the 2026 Form 8863 says on page 1 "Complete a separate Part III on page 2 for each student for whom you're
   claiming either credit" and on page 2 "Use additional copies of page 2 as needed for each student." (Changes: extra page 2s
   on the Form 8863 preview / PDF; no input screen.)
-- **Q-R26i-pdf-5 (Schedule E with four or more rental / royalty properties).** **ANSWERED 2026-12-08: yes - an extra Schedule E page 1 for every further three properties (D-F, G-I ...), lines 23a-26 on the first Schedule E only.** [review26i_pdf_export.md] Who: a landlord with
+- **Q-R26i-pdf-5 (Schedule E with four or more rental / royalty properties).** **DONE 4bb933d4 / c307efd - ANSWERED 2026-12-08: yes - an extra Schedule E page 1 for every further three properties (D-F, G-I ...), lines 23a-26 on the first Schedule E only.** [review26i_pdf_export.md] Who: a landlord with
   four or more rental or royalty properties. Schedule E page 1 has three columns (A, B, C). Today property D onward is counted in
   the totals (lines 23a-26) but printed nowhere. Example: four rentals with $10,000 rent each -> line 23a 40,000, columns A-C show
   30,000; property D (address, type, days, lines 3-22) is missing. **Shall the Schedule E preview and PDF add an extra page 1 for
@@ -995,7 +995,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   properties, complete and attach as many Schedules E as you need to list them. But answer lines A and B and fill in lines 23a
   through 26 on only one Schedule E." (Changes: extra Schedule E page 1s on the preview / PDF; the backend sends the extra
   columns; no input screen.)
-- **Q-R26i-pdf-6 (Form 2441 with four or more care providers or children in care).** **ANSWERED 2026-12-08: yes - a 'Form 2441 (2026) - continuation' statement page listing providers 4+ and qualifying persons 4+, with name and SSN.** [review26i_pdf_export.md] Who: a family
+- **Q-R26i-pdf-6 (Form 2441 with four or more care providers or children in care).** **DONE c0641b12 / 7bffcb6 - ANSWERED 2026-12-08: yes - a 'Form 2441 (2026) - continuation' statement page listing providers 4+ and qualifying persons 4+, with name and SSN.** [review26i_pdf_export.md] Who: a family
   paying four or more care providers, or with four or more qualifying persons. Form 2441 line 1 and line 2 have three rows each.
   Today the app ticks the "more than 3" box but prints the fourth one nowhere. Example: four children in day care -> line 2 rows
   1-3, the box ticked, child 4 (name, SSN, expenses) missing. **Shall the Form 2441 preview and PDF add a "Form 2441 (2026) -

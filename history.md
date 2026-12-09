@@ -1,3 +1,21 @@
+## 2026-12-09T06:30:00
+Owner answers Q-R26i-pdf-3 to -6 built (be 4bb933d4, c0641b12; ui 15b3044, 3c43f3e, c307efd, 7bffcb6). Added pages only -
+the existing pages of each form are unchanged. Each shows on the tax-return preview and in Save as PDF.
+- Form 1040: with five or more dependents, a "Form 1040 (2026) - Dependents (continued)" page after page 2 lists dependent 5
+  onward with the same columns as the Dependents section (name, SSN, relationship, lived with you / in the U.S., student /
+  disabled, child tax credit / credit for other dependents), with your name(s) and SSN at the top (2026 Form 1040 instructions
+  p. 20). Example: six children -> rows 1-4 on the form, children 5 and 6 on the added page.
+- Form 8863: one page 2 (Part III) per student - page 1 once, then student A's page 2, student B's page 2 ... Before, only the
+  first student's page 2 was shown.
+- Schedule E: property D onward goes on an extra page 1, three properties per page (D-F in columns A-C, then G-I ...). Lines A,
+  B and the totals 23a-26 stay on the first Schedule E only (2026 Schedule E instructions). Example: four rentals -> line 23a
+  adds all four; property D appears in column A of the extra page. The backend now sends those columns.
+- Form 2441: with four or more care providers or qualifying persons, a "Form 2441 (2026) - continuation" page lists provider 4
+  onward (name, address, identifying number, household employee, amount paid) and person 4 onward (name, SSN, disabled box,
+  expenses), with your name and SSN (2026 Form 2441 instructions p. 3). The backend no longer drops the fourth one; the "more
+  than 3" box is also ticked when there are four or more.
+Tests: Review26iContinuationPagesTest (backend), continuation-pages.spec (UI).
+
 ## 2026-12-09T05:30:00
 Review 26j data integrity (R26j-di-1 to di-6) fixed (be a35d7275, 9223dbfe, 9223bf90, cd2a87c5, 30f188e8, aa61fc8d, aa611a73;
 database change V714). No change to any amount or form.

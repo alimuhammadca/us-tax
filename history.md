@@ -1,3 +1,24 @@
+## 2026-12-09T16:00:00
+Household compute made much faster (review26aa cf-1, cf-2, cf-3, cf-5, cf-7) and one joint-estimated-payment amount fixed (cf-8) -
+be 1eca7b87 (test harness), d752b631, 1d017fec, 973cc75c, c3e52918, 8e1bfc28, 7fb6e672, a1150cc1. No new field, no form change.
+- A married couple filing separately with 3 children filing their own returns: each "Compute return" request used to compute
+  30 whole returns (the household return, each separate return) or 38 (each child's return). Now 2 / 4 / 4 / 8 / 8 / 8.
+  - The check whether a dependent earned too much to be claimed (the $5,300 gross income test) no longer computes the parents'
+    returns and the brothers' and sisters' returns inside each child's return - it needs only the child's own income (cf-1).
+  - That check now computes a dependent's return only for a dependent it applies to (an adult relative with no income typed on
+    the Dependents screen); children under 19 or students under 24 are skipped (cf-2).
+  - A child's kiddie tax (Form 8615) reads each parent's return once per request instead of again for every brother and
+    sister (cf-3); the other spouse's return used to divide joint payments is figured once per request (cf-5).
+- Every computed return was checked to be identical before and after (706 returns from the scenario and multi-return tests).
+- Fixed amount (cf-8): separate returns with joint estimated tax payments and no agreed share divide the payments by each
+  spouse's tax (Pub. 505). The other spouse's tax was read from a version of their return that ignored the rule that both
+  separate returns use the same standard-or-itemized choice. Example: his mortgage interest 30,000, her real estate tax 2,000 -
+  both returns take the standard deduction, his tax is 2,176, hers 1,623; her return read his tax as 0 and claimed all 10,000
+  of the joint payments. Now she claims 4,272 and he 5,728. Changes: Form 1040 line 26 of the separate returns.
+- cf-4 (one backend request for the whole click instead of 1 + 2 + one per child) is not done yet.
+- Tests: Review26aaComputeFanoutTest, ComputeFanoutHouseholdTest (pass counts pinned), ComputeEquivalenceHarnessTest
+  (opt-in: -Dcf.equivalence=true). e2e to run: multi-return-full-household.spec.ts.
+
 ## 2026-12-09T14:00:00
 Screen load lock narrowed, plus fixes found in its review (review26aa ll-1 .. ll-9) - ui e898db3, fb34d1d, 7d21647, 52df6d1. No new field, no form change, no tax figure changes.
 - Each input screen now names the saved forms it loads and saves (usually just its own; Refund and amount owed also the spouse's

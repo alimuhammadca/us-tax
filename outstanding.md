@@ -1042,6 +1042,20 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   separate returns after a joint year, put the whole education recapture on the return of the person who now gets the Form 1098-T
   (the student's parent who claims the student)?** Recommended: yes - the refund follows the student. (Changes: one choice on the
   Standard or itemized deductions input screen; no tax-return form or statement layout change.)
+- **Q-R26m-sl-1 (a divorced or separated parent whose child lives with her, and who signed the child tax credit over to the other parent).** [review26m_scenarios_l.md, sl-1] Who:
+  a custodial parent (the child lives with her more than half the year) who signed Form 8332 (Release/Revocation of Release of Claim
+  to Exemption for Child by Custodial Parent) so the other parent can claim the child for the child tax credit. The IRS rule
+  (Instructions for Form 1040 2026, Children of divorced or separated parents): only the other parent then gets the child tax credit
+  or the credit for other dependents for that child; she still counts the child for head of household and the earned income credit.
+  Today, if she lists the child on our Dependents screen (the natural thing to do), the app still gives her the $2,200 child tax
+  credit - both parents end up claiming it, and the IRS will take one back with a notice. Example: Dana, child lives with her all
+  year, she signed the release: her refund shows $4,229 instead of $2,029. **(a) Add a yes/no question on the Dependents screen,
+  "You released your claim to this child to the other parent for 2026 (Form 8332)" - Yes: no child tax credit / credit for other
+  dependents for her for that child, but the child still counts for head of household and the earned income credit; or (b) only
+  add a note telling her not to list the child and to name the child on the Filing status screen (and the earned income credit
+  screen) instead?** Recommended: (a) - it matches how people enter a child who lives with them, and the app can then do the rest.
+  (Changes: (a) the Dependents input screen gets one yes/no question; the tax-return Form 1040 Dependents row (7) child tax credit
+  box and Schedule 8812 then leave that child out - existing boxes, no layout change; no statement changes. (b) help text only.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

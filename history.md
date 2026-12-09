@@ -1,3 +1,20 @@
+## 2026-12-09T06:00:00
+Review 26m scenario set L (life events in 2026) fixes sl-2 / sl-3 (be c02416d0, 4cfc6486, 3e56eafe; ui 6ecd72a, db37721).
+- A baby born in the year (or a child who died in the year) counts as having lived with you all year when your home was the child's
+  home for more than half the time the child was alive (Instructions for Form 1040 2026). Example: a baby born December 20 and
+  entered as "1 month" with you used to get the $500 credit for other dependents; now she gets the $2,200 child tax credit (joint
+  return in the example: line 19 4,400). The same for head of household and the earned income credit (Schedule EIC line 6 shows 12).
+  The Dependents screen no longer asks the other-parent release and support questions for such a child, and shows a note under
+  the months saying you can enter 12.
+- Inherited shares or digital assets are long term however long you held them (Instructions for Form 8949). The Form 1099-B, Form
+  1099-DA and Capital gain/loss screens now say so: type INHERITED as the date acquired, or on a Form 1099-B that shows short term,
+  enter correction code T. "INHERITED" typed on a Form 1099-DA (box 6 blank) is now long term, as it already was on a Form 1099-B.
+  The app does not guess an inheritance from a date.
+- Parked for the owner: Q-R26m-sl-1 (outstanding.md 2A-3) - a custodial parent who signed Form 8332 still gets the child tax
+  credit when she lists the child as a dependent (refund 4,229 instead of 2,029).
+- New test class Review26mScenarioLTest (20 returns); L2a and L9b pinned to today's figures with comments naming the question / the
+  help text.
+
 ## 2026-12-09T23:30:00
 Review 26l robustness fixes rb-6 to rb-10 - typing mistakes in amounts and the vehicle number (be aaed84e1, 791c6806, b7bb9dcc,
 a930be63, 7c8b3be8, e8e26304; ui d4780cb, 3f9b959, c4708cc, e4c0f89, 9ec2956).

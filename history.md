@@ -1,3 +1,15 @@
+## 2026-12-10T01:30:00
+Owner answer Q-R26v-sx-8833 (be 4d64836a, ui 9aadc80): Form 8833, Treaty-Based Return Position Disclosure, can now be filed.
+- New input screen "Tax treaty positions (Form 8833)" under Incomes, for the Family Head and the spouse: a yes/no question, then one
+  card per position - treaty country, article(s), the tax-law section the treaty changes, the payor, what the item is (a foreign
+  pension or something else) and its amount, and an explanation. Each position becomes its own Form 8833 in the Tax Return section.
+- Example: a retiree whose 24,000 pension from Ireland is entered as a Form 1099-R, and whose treaty taxes it only there, answers
+  Yes to "take it off line 5b": Form 1040 line 5a stays 24,000 and line 5b becomes 0. Without that answer nothing on the return
+  changes except the new form.
+- The form's lines 4 and 5 are not asked and stay blank. The help notes that the IRS usually doesn't require Form 8833 for a
+  treaty claim on a pension; it is produced anyway when a position is entered.
+- New database table (V720) - backend restart needed.
+
 ## 2026-12-10T01:00:00
 Owner answers of 2026-12-09, security and messages batch (be 519a9a32, 703c3e3a, 4efcaa63, 062b4375; ui f8538bc). No new field,
 no form layout change.

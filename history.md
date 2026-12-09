@@ -1,3 +1,15 @@
+## 2026-12-09T14:00:00
+Review 26k fix se-1 and owner answer Q-R26k-sf-2 (be e4a9812e, 01cfef4b; scenario test 03faa897).
+- se-1 (tax amount): a Form 1098-VLI (Vehicle Loan Interest Statement) whose VIN matches a vehicle typed on Additional deductions
+  now also answers "secured by a first lien" and "car, minivan, van, SUV, pickup or motorcycle" with Yes when they are blank (a typed
+  No still wins) - a lender files the form only for such a loan (Instructions for Form 1098-VLI 2026 p. 1). Example: box 1 1,900 ->
+  Schedule 1-A line 36 1,900 instead of a stop asking for those two answers; tax 1,033, refund 1,167.
+- Q-R26k-sf-2 (tax amount): for a partner paid guaranteed payments, only the part of the half-SE-tax, SE health insurance and SE
+  retirement deductions that comes from the K-1 box 1 profit is taken off the business income for the 20% deduction (guaranteed
+  payments are not business income - Instructions for Form 8995 / 8995-A 2026 p. 3). Example: box 1 120,000, guaranteed payments
+  30,000, half SE tax 10,597 -> 8,478 subtracted, business income 111,522, deduction 22,304 (was 21,881), tax about 148 lower.
+  Changes Form 8995 / 8995-A and Form 1040 line 13a; no input screen changes.
+
 ## 2026-12-09T13:00:00
 Review 26k fixes sg-1 to sg-3 (be 8377b6c1, 086a72cd, 33600449; scenario test d60d098c). IRA Form 1099-R with box 2a blank.
 - sg-1 (tax amount): a traditional, SEP or SIMPLE IRA Form 1099-R with box 2a blank (box 2b "taxable amount not determined" checked,

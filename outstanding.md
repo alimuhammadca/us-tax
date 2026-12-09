@@ -1384,6 +1384,33 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Example: single, $900,000 wages, $100,000 itemized, $200,000 stock-option (ISO) spread. The trim is $5,405; the app's AMT comes out about $1,513 too high because the trim is not added back.
   Choice: (a) add the trim back on Form 6251 as an "other adjustment" (line 3) now - recommended, it follows the law; (b) follow the draft form literally until the final IRS instructions come out. Only the Form 6251 tax-return form changes; no input screen changes.
 
+- **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).**
+  [review26ae_statements.md st-2] Who: anyone with a 2026 Form 1099-DA (crypto broker statement) whose cost basis (box 1g) or
+  term is wrong - often for coins moved in from another wallet or broker. From 2026 crypto brokers report your cost; when it is
+  wrong, the IRS says to keep the broker's figure on Form 8949 and add a correction code and amount (Form 8949 instructions, code
+  B). The Form 1099-B (stock) screen already has "Form 8949 correction code(s)" and "Correction amount" below the boxes; the
+  Form 1099-DA screen has nothing, so a user either reports too much gain or types over the broker's box. Example: coins bought
+  for $6,000 and sold for $9,000, broker shows $0 cost - tax on $9,000 instead of $3,000. **Add the same two fields below the
+  boxes on the Form 1099-DA statement screen?** Recommended: yes - add the two fields like Form 1099-B (the compute already reads
+  them; Form 8949 then shows code B and the adjustment, and the correction amount is split on community-property separate
+  returns). (Changes: only the Form 1099-DA statement screen gets two fields; Form 8949 shows the code and amount.)
+- **Q-R26ae-st-3 (community-property separate returns: split Form 1099-G box 10 paid family leave like unemployment?).**
+  [review26ae_statements.md st-3] Who: a married couple in a community-property state (for example California) filing separate
+  returns, where one spouse got paid family leave from a state program. The app already splits one spouse's unemployment benefits
+  half and half between the two returns. From 2026 Form 1099-G also has box 10, paid family leave benefits - today the app puts
+  all of it on the spouse who received it. Example: wife's Form 1099-G box 10 $12,000 -> today $12,000 on her Schedule 1 line 8z
+  and $0 on his; split -> $6,000 on each return's line 8z, shown on Form 8958. **Split it half and half like unemployment, or keep
+  it with the recipient?** Recommended: split, like unemployment, unless the state's law says otherwise. Note: the 2026 IRS texts
+  in docs are silent on this (Pub. 555 is not in docs); whether these benefits are community income is a state-law question, and
+  the app treats unemployment the same way today. (Changes: no input screen; the two returns' Schedule 1 line 8z and Form 8958.)
+- **Q-R26ae-st-4 (Form 1098-VLI: make "For calendar year" an entry cell?).** [review26ae_statements.md st-4] Who: anyone with a
+  Form 1098-VLI (car loan interest for the new 2026 deduction). The lender keeps using the same form year after year and writes
+  the year in a box at the top. Our screen shows "2026" there as fixed text, so if someone types in next year's Form 1098-VLI by
+  mistake, the app can't warn them - the interest is deducted on Schedule 1-A with no note. Example: a 2027 Form 1098-VLI with
+  $1,800 interest typed into the 2026 return is deducted with no warning. **Make that box an entry cell (as on Form 1099-NEC and
+  Form 1099-K), so the existing "statement is for a different year" warning works for it?** Recommended: yes - make it an entry
+  cell. (Changes: only the Form 1098-VLI statement screen - the printed year becomes a 4-digit entry cell.)
+
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.
 

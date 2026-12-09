@@ -1,3 +1,11 @@
+## 2026-12-09T23:55:00
+Review26ae statements fix (be 530d9d01). No new field, no form change.
+- Married filing separately in a community-property state: half of the accrued market discount on a Form 1099-DA (box 1h) now
+  goes on each return, like the proceeds and cost. Example: proceeds 10,000, cost 8,000, market discount 400, all community ->
+  each return shows interest 200 and gain 800 (it showed interest 400 and gain 600 on both).
+- Parked for the owner: Q-R26ae-st-2 (correction code / amount fields on the Form 1099-DA screen), Q-R26ae-st-3 (split
+  Form 1099-G box 10 family leave on community-property separate returns), Q-R26ae-st-4 (Form 1098-VLI calendar year entry cell).
+
 ## 2026-12-09T23:45:00
 Review26ac fixes (be f7c536ee, cd5b6ade, ea7130c8, 38b54966). No new field, no form change.
 - A married-filing-separately return is no longer stopped by an unfinished dividend holding row on the spouse's Dividend

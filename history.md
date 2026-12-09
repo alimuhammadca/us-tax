@@ -1,3 +1,25 @@
+## 2026-12-09T19:00:00
+Review round 26v (diff review of the 26t fixes) df-1 .. df-7 - backend only (be 46b20abf, 1d70f41f, 58054a29, df7d821c, 8b564f71,
+82e4bcb7, 40f68f4c; tests in Review26vDfFixesTest). No owner decision, no layout change, no new field or flag.
+- Statements found by the last four SSN digits (df-1): a statement whose name is the legal form of a nickname (W-2 "MICHAEL REYES"
+  for dependent "Mike"), "LAST FIRST" without a comma, or carries a second surname keeps its person; a match to you or your spouse is
+  never dropped by name. Example: a child's 8,000 W-2 no longer lands on the parents' line 1a; a spouse "Bob" keeps his "ROBERT"
+  W-2's excess social security credit; a separate return no longer gets a false "no SSN" block.
+- Mortgage moved to a new servicer (df-2): two Forms 1098 with the same loan date, the later with an acquisition date (box 11), are
+  one loan - its balance is counted once and no refinance / average-balance question is raised. Example: 600,000 / 594,000 ->
+  line 8a 28,800 (was 24,250).
+- Rental asset sold at a loss while the rental continues (df-3): the loss is a passive loss of that rental (Form 8582); only the
+  allowed part stays on Form 4797, the rest is carried with the rental. Example: rental loss 8,000 + appliance loss 5,000, income
+  160,000 -> nothing deducted, 13,000 carried (was 5,000 deducted).
+- QBI (df-4, df-5): unreimbursed partnership expenses are no longer cut by the basis ratio (K-1 QBI (14,000), was (12,000)); a
+  partnership loss from an earlier year allowed now goes on Form 8995 line 3, not into that K-1's own line (line 2 30,000, line 3
+  (10,000), line 4 20,000).
+- Form 8582 rows (df-6): a sold rental's gain row now goes in its own part (Part V for a short-term rental) with the rental's name.
+- AMT (df-7): a vacation home used as a home (more than 14 days) now puts its AMT depreciation difference on Form 6251 line 2l.
+  Example: 1997 cabin, AMT depreciation 5,500 -> line 2l (5,500).
+- e2e: none changed; suggested to rerun the statement-owner / dependent-income, mortgage-interest (Schedule A), rental / Form 8582,
+  QBI and AMT specs.
+
 ## 2026-12-09T17:00:00
 Review round 26u scenario group W (life events) sw-1, sw-3, sw-4, sw-5 - backend (be a7668df9, a041dfec, test fe71355f), UI (ui
 fa50848, f8ae128, 4e3d7c3). No layout change, no new field. One owner question parked (Q-R26u-sw-2).

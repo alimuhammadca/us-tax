@@ -1,3 +1,16 @@
+## 2026-12-09T04:00:00
+Review 26i scenarios B (R26i-sb-1) fixed (be a477c133). A Form 1099-R with box 7a code 1 (early distribution) for someone already
+59 1/2 no longer charges the 10% additional tax. The IRS says only a distribution before 59 1/2 is early, and the payer's code 1 is
+then wrong - Form 5329 exception 12 ("the amount you received when you were age 59 1/2 or older").
+- If you were 59 1/2 on January 1, 2026 (born on or before July 1, 1966), every code 1 / J / S amount is exception 12: Form 5329
+  line 2 = line 1 with code 12, line 4 0, Schedule 2 line 8 0, and the return is no longer blocked. Form 5329 is still filed to
+  show it (IRS: file it when an exception applies that box 7a doesn't show). Example: Dana, born March 1, 1964, IRA 1099-R 20,000
+  code 1 -> tax 14,232 (was 15,932 after answering Yes, or blocked).
+- If you turn 59 1/2 during 2026, the app can't tell which payments came after that day (Form 1099-R has no date), so the block
+  stays - but the message now says "You turn 59 1/2 on March 1, 2026", explains exception 12, names the right screen (IRA income or
+  Pension withdrawals) with its question, and no longer shows an internal field name.
+Tests: Review26iScenarioBTest (14 returns, all match), Review26iException12Test.
+
 ## 2026-12-09T03:40:00
 Review 26i Save as PDF fixes (R26i-pdf-1, -2, -7, -8, -9; ui 7471160, a199208, ccc7178, 3062bcb, 5a26c30):
 - **Names with letters like Ł or ễ no longer break Save as PDF.** The PDF's built-in font cannot draw them, and every form's

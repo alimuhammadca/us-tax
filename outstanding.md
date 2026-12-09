@@ -1379,6 +1379,11 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   disposal by you; the app would then skip the community-share copies of Forms 1099-DA in this check. (Changes: no input
   screen, statement or tax-return form change - only whether this message stops the return on the Digital assets screen.)
 
+- **Q-R26ad-law-1 (alternative minimum tax and the 2026 "2/37" trim of itemized deductions).** [review26ad_law_changes.md law-1]
+  Who: very high-income people who itemize and also owe alternative minimum tax (AMT). For 2026 the law trims their itemized deductions a little (Schedule A line 18, the "2/37" rule) - about $5,400 on $100,000 of deductions. The tax law (IRC 56(b)(1)(F)) says that trim does not apply when figuring AMT, but the IRS's 2026 draft Form 6251 and its instructions print no line for adding it back.
+  Example: single, $900,000 wages, $100,000 itemized, $200,000 stock-option (ISO) spread. The trim is $5,405; the app's AMT comes out about $1,513 too high because the trim is not added back.
+  Choice: (a) add the trim back on Form 6251 as an "other adjustment" (line 3) now - recommended, it follows the law; (b) follow the draft form literally until the final IRS instructions come out. Only the Form 6251 tax-return form changes; no input screen changes.
+
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.
 

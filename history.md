@@ -1,5 +1,5 @@
 ## 2026-12-09T15:00:00
-Owner answer Q-R26k-sd-2 (be 19970708, migration V716; ui 8e66526). A shared bill paid in unequal parts on separate returns.
+Owner answer Q-R26k-sd-2 (be e0d5f45c, migration V716; ui 8e66526). A shared bill paid in unequal parts on separate returns.
 - On the Deductions (Schedule A) screen, "Who paid - separate returns" now shows a "Family Head paid (%)" box next to each item when
   "Both of us" is picked (0 to 100; blank = half each). Each separate return (married filing separately, or both spouses filing as
   head of household) deducts its share; the parts that go with an item (mortgage balances, donor-advised fund part, casualty details)

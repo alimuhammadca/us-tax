@@ -1,3 +1,6 @@
+## 2026-12-09T23:00:00
+Reverted review26ab msg-4 (be 5a7d5487): MFS_W2_MISSING_EMPLOYEE_SSN is overrideable again - an owner decision an agent may not reverse; msg-12 / msg-13 stay non-overrideable. Hard-stop question parked as Q-R26ab-msg-4 (outstanding.md 2A-3).
+
 ## 2026-12-09T22:30:00
 Checklist messages: right person, right screen, right blocking (review26ab msg-4, msg-5, msg-8 .. msg-18) - be d55bbb35, 85c88af5,
 fbbf0d40, 8af7f42e; ui 7a85fed. No new field, no form change.

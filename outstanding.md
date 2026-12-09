@@ -1342,6 +1342,16 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   of guessing from the balances?** Recommended: yes - one click settles it, and the average-balance question then appears only
   when the debt really is over the limit. (Changes: one Yes/No per such pair on the Standard or itemized deductions input screen;
   no tax-return form or statement layout change - Schedule A line 8a just gets the right amount.)
+- **Q-R26ab-msg-4 (a W-2 with no employee SSN on separate returns: allow "Compute anyway" or not?).**
+  [review26ab msg-4] Who: a married couple filing separate returns (or separate head of household returns) where one Form W-2
+  has box a (the employee's social security number) blank. Today the return stops with a message asking for box a, but - your
+  earlier choice - the message can be overridden with "Compute anyway". If it is overridden, the app can't tell whose W-2 it
+  is, so that W-2's wages and withholding go on NEITHER separate return and both returns under-report. Example: a $50,000 W-2
+  with box a blank; both spouses press "Compute anyway" -> $50,000 of wages (and its withholding) are on no return. Options:
+  (a) keep it overrideable (current); (b) make it a hard stop until the SSN is typed on the Form W-2 screen. **Make it a hard
+  stop?** Recommended: (b) - the fix is one field the filer can read off the W-2, and an override files two wrong returns. A
+  review agent changed it to (b) on 2026-12-09 (be d55bbb35) without asking; that part was undone (be 5a7d5487) and waits for
+  you. (Changes: no screen, statement or tax-return form changes - only whether "Compute anyway" is offered for this message.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

@@ -1105,6 +1105,19 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   "admin" in an earlier update (V131). Example: if anyone ever adds the role "support" by hand in the database, that person becomes
   a full admin without anyone noticing. **(a) Remove the old "support" name so only "admin" counts (after checking no account still
   has it); (b) keep it.** Recommended: (a). (Changes: none for users; the admin pages work the same for "admin" accounts.)
+- **Q-R26p-sr-1 (a professional gambler who also has a Form W-2G from a hobby win).** [review26p_scenarios_r.md, sr-1] Who: someone
+  who gambles for a living (their Business income screen has "gambling business" Yes) and also has a Form W-2G (Certain Gambling
+  Winnings). Before tonight the app put every W-2G on the "other income" line (Schedule 1 line 8b) AND the same winnings were in the
+  business's receipts on Schedule C, so they were taxed twice (example: a poker player with a $30,000 W-2G paid about $4,658 too
+  much). Fixed tonight without asking (be 03c06a6f): every W-2G of a person who has a gambling business is now treated as business
+  winnings - it stays off line 8b, its withholding is still credited, and a note on the checklist names the W-2G. The open choice:
+  a professional poker player who ALSO wins $5,000 on a state lottery ticket as a pastime would, under the IRS rule (line 8b is
+  "gambling winnings not attributable to a trade or business"), report the lottery win on line 8b, not in the business. Today the
+  app has no way to tell the two apart. **Should each Form W-2G statement screen get one Yes / No question "Won in your gambling
+  business?" (pre-set to Yes when the person has a gambling business, otherwise No), so a hobby win can be kept on the other-income
+  line?** Recommended: yes. (Changes: one new Yes / No box on the Form W-2G statement screen; Schedule 1 line 8b and Schedule C use
+  it - no tax-return form layout change. Without it, a pro's hobby win stays in the business, where it is taxed the same but can
+  absorb business losses it should not.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

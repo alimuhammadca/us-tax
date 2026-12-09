@@ -1,3 +1,15 @@
+## 2026-12-09T22:30:00
+Two fixes from review round 26p scenario set R (be 4f853541..eb70e250, ui f8281e3).
+- A person who gambles as a business (Business income screen, "gambling business" Yes) no longer has their Form W-2G winnings
+  counted twice. The W-2G used to go on Schedule 1 line 8b (other income) on top of the same winnings in the business's Schedule C
+  receipts. Now the W-2G counts as business winnings only (IRS: line 8b is "gambling winnings not attributable to a trade or
+  business"); its tax withheld is still credited once, and a checklist note names the W-2G (and warns when the business's receipts
+  are smaller than the W-2Gs). Example: a poker player with a $30,000 W-2G: total income 49,500 (was 79,500), tax 3,469 (was 8,127),
+  refund 6,389 (sr-1, 03c06a6f). Open question for the owner: Q-R26p-sr-1 (a Yes / No "Won in your gambling business?" on each W-2G).
+- Form 8839 (adoption) line 5 now shows $17,670 for a U.S. child with special needs whose adoption became final in 2026, even with no
+  expenses, as the IRS instructions say; it showed 0 while line 6 already used 17,670. No tax amount changes (sr-2, 4f853541).
+- Scenario regression test Review26pScenarioRTest (15 returns, all match) and Review26pSrFixesTest (eb70e250, 03c06a6f).
+
 ## 2026-12-09T21:00:00
 Tax and rounding fixes from review rounds 26k (group F) and 26p (rounding) (be c10d886b..9e0b8d24).
 - Tax Computation Worksheet (taxable income 100,000 or more): the tax is now figured exactly. A result ending in exactly 50 cents

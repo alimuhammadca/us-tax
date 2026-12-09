@@ -1,3 +1,19 @@
+## 2026-12-09T05:30:00
+Review 26j data integrity (R26j-di-1 to di-6) fixed (be a35d7275, 9223dbfe, 9223bf90, cd2a87c5, 30f188e8, aa61fc8d, aa611a73;
+database change V714). No change to any amount or form.
+- Removing a dependent now works when the dependent files their own return, or has entries on their own tab (estimated tax
+  payments, car loan, IRA questions, own children). Before, the removal failed with an error: the dependent's own return, the
+  dependent's "person" record and the estimated-payment / car-loan rows were still in the database when the dependent was
+  deleted. They are now removed first, together with the dependent's prior-year tax answers (which used to be left behind).
+- A save on a dependent's tab only accepts that user's own dependents. Example: an account sending entries for dependent number
+  57 that belongs to someone else now gets "This dependent is not on your Dependents list" instead of storing a row that would
+  later stop the other person from removing that dependent or resetting their data. The data reset also clears such rows.
+- The database again keeps one row per year for the taxpayer and for the spouse on nine input screens (estimated tax payments,
+  income adjustments, additional deductions, employment, tips, Medicaid waiver, Form 8919, capital gain/loss, kiddie income) -
+  two saves at the same moment could have made two rows.
+- Database fallbacks that still said tax year 2025 now say 2026 (safety nets only - every save sets the year itself).
+- The e2e statement database check now knows the Form 1098-VLI table (a test sample still needs to be added).
+
 ## 2026-12-09T04:30:00
 Review 26j scenarios C (R26j-sc-1) fixed (be 35660d28; scenario test 162e396b). When the IRA deduction is cut because you (or
 your spouse) are covered by a workplace retirement plan, the part of the contribution you can't deduct now goes on Form 8606

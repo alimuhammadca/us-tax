@@ -1,3 +1,18 @@
+## 2026-12-09T21:00:00
+Joint estimated tax payments on separate returns: exact split, head-of-household split, clearer note (review26ab msg-1, msg-2,
+msg-3, msg-6, msg-7) - be 4ffe8a05, 34a658be. No new field, no form change.
+- The share is now figured on the TOTAL paid and rounded once, as Pub. 505 words it; the Family Head's return rounds, the
+  spouse's return takes the rest, so the two returns always add up to what was paid. Example: an agreed 50% of four 1,001
+  payments gave 2,004 on each return (4,008 of 4,004 paid); now 2,002 and 2,002. The California example above is now 10,346 /
+  1,654 (it was 10,348 / 1,652 because each payment was rounded separately).
+- A head-of-household-split couple (one files head of household, the other separately) now divides by the two returns' tax too.
+  Before, the head-of-household return took half while the other took its tax share - more than was paid.
+- The note on each return says what goes on this return and what goes on the other one ("$1,654 (13.8%) goes on this return and
+  $10,346 on the other separate return"), so the spouse's copy on the Family Head's checklist no longer contradicts itself;
+  "the share you entered" appears only on the Family Head's return. The note now opens the Family Head's Estimated tax payments
+  (the only screen with "Your agreed share (%)") and says that % is the Family Head's share.
+- Screens / forms affected: Form 1040 line 26 (and Form 2210) on separate returns; the checklist note. Other returns unchanged.
+
 ## 2026-12-09T19:00:00
 Joint estimated tax payments on two separate returns now add up and follow each return's real tax (review26ab cf-1, cf-2) -
 be ecbd5383, 3726a5b3. No new field, no form change.

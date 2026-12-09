@@ -1,3 +1,20 @@
+## 2026-12-09T06:00:00
+Review round 26r scenario set U fixes (be e90a2b38, 2e4579b1, c5154c62, ce6b8526; test 63af5a62). New owner question Q-R26r-su-1
+(outstanding.md 2A-3); a new fact added to Q-R26p-sr-1.
+- Married couple living apart, two head of household returns (su-1): a Form W-2 with the employee's SSN (box a) blank had its wages
+  on neither return but its tip deduction on both. Now both returns stop with "enter the employee's social security number (box a)"
+  naming the employer and the employee printed on the W-2 (as for married filing separately), and the W-2's tips / overtime count
+  nowhere until the SSN is entered. Example: Ivy's $46,000 W-2 with $3,000 of tips - before, $46,000 missing and $3,000 deducted twice.
+- Minister with a Schedule C (su-2): the business's qualified business income deduction took off the whole deductible half of
+  self-employment tax, including the part from the church salary and housing allowance. Now only the business's share comes off
+  (also for the SEP / self-employed health insurance limits). Example: $10,000 of wedding fees beside $58,000 of salary and housing -
+  QBI deduction $1,179 (was the $400 minimum), refund $90 higher.
+- Mortgage interest (su-3): when the loan date on the Standard or itemized deductions screen is blank, the date on Form 1098 box 3
+  now sets the debt limit. Example: a 2015 loan of $800,000 - all $30,000 of interest deductible (the $1,000,000 limit) with no
+  request for the average balance (before: a blocking request, then only $28,470).
+- Net investment income tax (su-4): a farm truck or farmland sold with the "which farm" link blank now counts as the person's only
+  farm's (as it already did for the QBI deduction), so it is left out of net investment income. Example: $72,000 of farm sale gains,
+  NIIT $0 (was $1,777).
 ## 2026-12-09T04:00:00
 Review round 26r fixes (be a19ddc8a, 7b6f7c81, 1e0ff7ca, 8123abf6, bf38713f; ui 26fdc60). Two new owner questions: Q-R26r-df-1,
 Q-R26r-df-2 (outstanding.md 2A-3).

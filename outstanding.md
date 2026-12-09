@@ -1117,7 +1117,10 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   business?" (pre-set to Yes when the person has a gambling business, otherwise No), so a hobby win can be kept on the other-income
   line?** Recommended: yes. (Changes: one new Yes / No box on the Form W-2G statement screen; Schedule 1 line 8b and Schedule C use
   it - no tax-return form layout change. Without it, a pro's hobby win stays in the business, where it is taxed the same but can
-  absorb business losses it should not.)
+  absorb business losses it should not.) New fact (review26r su-5, 2026-12-09): a pro who correctly leaves the hobby win OUT of
+  the business's receipts loses it from the return entirely when the receipts are still at least the total of all the W-2Gs (e.g.
+  receipts $60,000, W-2Gs $10,000 + a $5,000 lottery win: the $5,000 is on no line, with only a checklist note) - the same new box
+  fixes it.
 - **Q-R26q-ss-4 (money moved from a 529 college account into a Roth IRA).** [review26q_scenarios_s.md, ss-4] Who: someone whose
   Form 1099-Q (Payments From Qualified Education Programs) has box 4b checked - money moved from a 529 college savings account
   straight into the student's Roth retirement account. The law allows only up to the yearly retirement-account limit ($7,500 in
@@ -1162,6 +1165,18 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   counted once) and split the taxable part between them by how much each form paid out?** Recommended: yes. (Changes: Other incomes
   screen - the help for the college-costs box says to enter the child's total once; Schedule 1 line 8z and each spouse's Form 5329
   Part II get the right amounts - no tax-return form layout change.)
+- **Q-R26r-su-1 (a married couple living apart, two head of household returns, one Form W-2 with no SSN).** [review26r_scenarios_u.md,
+  su-1] Who: a married couple who lived apart all year and each file as head of household (the separate-returns split), where one
+  Form W-2 (Wage and Tax Statement) has box a (the employee's SSN) blank but the employee's name printed on it. Each separate return
+  includes only the W-2s issued to that spouse, so the app can't tell which return this W-2 belongs on. Before tonight its wages
+  counted on NEITHER return while its tip deduction (box 12 code TP) counted on BOTH (example: Ivy's $46,000 W-2 with $3,000 of tips -
+  $46,000 of wages and $2,500 of withholding missing, the $3,000 tip deduction taken twice, about $330 of tax and her $890 earned
+  income credit wrong). Fixed for now without asking (be e90a2b38): both returns stop with the message already used for married
+  filing separately - "enter the employee's social security number (box a) on <employer> (box 1 46000, employee Ivy Ames)" - and the
+  W-2's tips and overtime are on neither return until the SSN is entered. **Should the app (a) keep stopping the return until the
+  SSN is entered (as now), or (b) give the W-2 to the spouse whose name is printed on it without asking?** Recommended: (a) - a
+  misspelled name would quietly move wages to the wrong return. (Changes: none for (a); for (b) the W-2's wages, withholding and
+  tips go on the named spouse's return. No new field, no tax-return form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

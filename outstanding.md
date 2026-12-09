@@ -1258,6 +1258,18 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   reduces QBI. **Should the health insurance deduction of an S corporation owner reduce that company's QBI?** Recommended: no (keep
   today's treatment) until the IRS says so - the deduction is tied to wages, not to QBI. (Changes: none for no; for yes, Form 8995 /
   8995-A QBI of that company only - no screen or layout change.)
+- **Q-R26u-sw-2 (a missed yearly withdrawal from an inherited IRA, for someone under 73).** [review26u_scenarios_w.md, sw-2] Who:
+  someone who inherited an IRA from a parent who was already taking required withdrawals. The beneficiary must then take a minimum
+  every year (Pub. 590-B 2025 p.9, own life expectancy, Table I), and what is missed is taxed at 25% (Form 5329 Part IX, i5329 2026).
+  Today only people 73 and older see the "required minimum withdrawal" question, and only on the Pension withdrawals screen - the IRA
+  income screen, where an inherited IRA's Form 1099-R (code 4) is entered, has no such question. Example: a 45-year-old daughter who
+  inherited her father's IRA had to take $12,195 in 2026 and took $8,000 - she can't enter that, so the $1,049 penalty (25% of
+  $4,195) is missing from her return. **(a) Also show the existing "required minimum withdrawal" question (required / taken) on
+  Pension withdrawals to anyone with an inherited-account Form 1099-R (code 4), whatever their age, with help for an inherited
+  account; or (b) add a "required this year / taken" pair to the IRA income screen?** Recommended: (a) - it reuses the existing
+  question and the compute already handles it. (Changes: (a) when the question shows on the Pension withdrawals input screen, plus
+  its help; (b) two new amounts on the IRA income input screen. Form 5329 Part IX and Schedule 2 line 8 then fill; no tax-return
+  form layout change.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

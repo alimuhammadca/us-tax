@@ -1,3 +1,20 @@
+## 2026-12-09T17:00:00
+Review round 26u scenario group W (life events) sw-1, sw-3, sw-4, sw-5 - backend (be a7668df9, a041dfec, test fe71355f), UI (ui
+fa50848, f8ae128, 4e3d7c3). No layout change, no new field. One owner question parked (Q-R26u-sw-2).
+- Early-withdrawal exceptions on the wrong kind of account (sw-1): the Form 5329 exceptions that the IRS limits to employer plans
+  (06 payments to a former spouse under a court order, 13 governmental 457 plan, 17 federal phased retirement) no longer remove the
+  10% when typed on the IRA income screen, and the IRA-only ones (07 health insurance while unemployed, 08 higher education, 09 first
+  home) no longer remove it when typed on Pension withdrawals; a note on the checklist says why. Examples: 06 typed on a 30,000 IRA
+  withdrawal -> 10% tax 3,000 (was 0); 07 typed on a 10,000 401(k) withdrawal -> 1,000 (was 460).
+- Home received from a spouse or ex-spouse (sw-3): the Capital gain/loss help now says to enter the spouse's purchase date and cost,
+  not the transfer date - their years count for the home-sale exclusion and make the gain long term.
+- Last year's 1040 upload (sw-4): it now reads the "Deceased" dates and the box for treating a nonresident spouse as a U.S. resident.
+  If the spouse died, next year is no longer pre-filled as married filing jointly with that spouse; the date goes to the Filing
+  status screen's "Date your spouse died". A checked nonresident-spouse box carries forward (the choice stays in effect until ended).
+- Nonresident spouse help (sw-5): a choice made in an earlier year to treat the spouse as a U.S. resident still counts - answer No
+  while it is in effect (married for head of household unless you lived apart July-December).
+- e2e: none changed; suggested to rerun the prior-year 1040 upload, filing-status and IRA / pension specs.
+
 ## 2026-12-09T15:00:00
 Review round 26t scenario group V (owners and investors) sv-1, sv-2, sv-4, sv-5 - backend (be e389a8bb, c7155e41, 353954ce, de1f6292,
 test b310ab9e). No owner decision, no layout change. Three owner questions parked (Q-R26t-sv-3, sv-6, sv-7) plus one note (sv-note).

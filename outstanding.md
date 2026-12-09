@@ -1295,6 +1295,19 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   partial save never blocks, and the screen still says what is left to answer); or (b) ask "You have unsaved changes - leave
   anyway?".** Recommended: (a) - your rule is "always save partial, then warn", and (a) never loses typing. (Changes: the Prev /
   Save / Next bar and the left menu on every input screen; no tax-return form or statement changes.)
+- **Q-R26w-df-2 (a partnership loss held back in an earlier year because the partner's basis ran out, and allowed now).**
+  [review26w_diffs.md, df-2] Who: a partner whose share of a partnership loss could not be deducted in an earlier year because
+  their basis (their investment in the partnership) ran out, and who can deduct it this year. The 20% business-income deduction
+  (Form 8995 / 8995-A) must then subtract the loss on line 3 - but only its "qualified" part (Instructions for Form 8995, 2026,
+  p.3): the business's status and the percentage are fixed in the year the loss arose, and a loss from before 2018 or a
+  capital-type loss does not count. Example: a partner in a professional-services partnership (say a law firm) who earned well
+  over the limit in 2024 had $10,000 of 2024 loss held back; that loss should not reduce this year's business income, but the app
+  cannot tell and subtracts the whole $10,000 (20% deduction $2,000 lower). Since today's fix the app already subtracts only the
+  part actually allowed in taxable income this year. **Add one optional amount, "qualified part of last year's held-back loss",
+  per partnership on the Suspended passive losses (Form 8582) screen, which Form 8995 / 8995-A line 3 would use when entered
+  (blank = the whole allowed amount, as today)?** Recommended: yes - most people leave it blank, and the rare partner whose old loss
+  was not qualified gets the right deduction. (Changes: one optional box per partnership on the Suspended passive losses input
+  screen; no tax-return form layout change - Form 8995 line 3 / Form 8995-A line 4 just get a different amount.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

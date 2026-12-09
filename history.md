@@ -1,3 +1,28 @@
+## 2026-12-09T23:30:00
+Review round 26w diff fixes df-1 .. df-9 - be 064c5956 (df-1), a66eca89 (df-3), 13a69df7 (df-9), 65f13c5b (df-6), de58add0 (df-7),
+b5460718 (df-8), 52e5c69b (df-5), f9433fda (df-2 / df-4). No UI change, no migration, no layout change of a tax-return form or
+statement. One owner question parked: Q-R26w-df-2 (outstanding.md 2A-3 - an optional "qualified part" of a partnership loss held back
+by basis and allowed now).
+- AMT for a home also rented out (df-1): Form 6251 line 2l now compares the depreciation actually deducted after the rent limit,
+  regular and AMT (example: a cabin whose rent leaves room for only $6,400 of depreciation - line 2l 0, not $200).
+- Long-term care exception 24 (df-3): it is for employer plans only (Form 5329 instructions, 2026). Typed on the IRA income screen
+  it no longer removes the 10% (example: $2,600 IRA withdrawal - $260 tax, with a note).
+- Form 5329 line 2 (df-9): an exception the app drops (wrong kind of account, exception 01 or a plan's exception 02 not met) no
+  longer prints its number on line 2, and no longer turns another real exception into "99".
+- Two mortgage statements with the same start date (df-6): a statement from a new loan servicer is read as the same loan only when
+  another statement shows about the same balance. A first mortgage ($700,000) and a home equity line ($150,000) that started the same
+  day stay two loans (over the $750,000 limit, so the interest is limited).
+- Statement names (df-7): a middle initial no longer counts as a dependent's first name ("MARGARET A REYES" is not the child Ana
+  Reyes, even when the last four digits of the number match).
+- Last year's Form 1040 upload (df-8): the "Deceased" date is read only from its own line and only in that return's year - an SSN
+  like 512-20-1987 below it is no longer read as a date of death (which had turned a joint return into a surviving-spouse one).
+- Rental sale loss and the 20% business-income deduction (df-5): the safe-harbor rental figures no longer pick up a sale loss from
+  the main run (example: safe-harbor rental $20,000 with a $5,000 refrigerator loss - qualified business income $20,000, was $15,000).
+- Partnership losses held back in an earlier year (df-2 / df-4): Form 8995 line 3 now holds only the part allowed in taxable income
+  this year (a passive partnership's share that Form 8582 holds back again stays out), and a loss held back by the at-risk rules is
+  included too (example: $10,000 at-risk carryover, $5,000 profit this year - line 3 ($10,000), no 20% deduction on the $5,000).
+- e2e to run: none needed for the UI; related backend scenarios are pinned in Review26wDfFixesTest and PriorYear1040DeceasedPrefillTest.
+
 ## 2026-12-09T23:00:00
 Review round 26w screen state ss-6a, ss-6 .. ss-10 - ui 42c8ed0, 1ffeaa4, 92d1a4e, 817b125, f971944, 7358e34; be f41fc9cf, a401bc91,
 572ee051. No layout change of a tax-return form or statement. One owner question parked: Q-R26w-ss-5 (outstanding.md 2A-3 - leaving a

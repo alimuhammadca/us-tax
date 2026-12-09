@@ -1,3 +1,19 @@
+## 2026-12-09T18:00:00
+Review 26k follow-up cy-1b (be c54d80bc, 394d9319). Carryovers kept and read across separate and joint returns.
+- Saving: a separate return (married filing separately or a spouse's head of household return) and a child's own return now keep
+  every carryover for next year, even when there was no return of last year here: the lower cost of an asset after a credit or a
+  casualty, the at-risk limit on business property sales (it was not even applied on such a return), the foreign tax loss accounts
+  and the AMT foreign tax carryover by year. The charity carryover read on a separate return is now used, and the "foreign taxes
+  accrued" choice is checked on a separate return for that person.
+- Joint return after two separate returns: each rental's own suspended passive loss (Form 8582) comes from both returns (a home
+  owned together, half on each, is one rental with both halves); the spouse's business receipts for Form 8826 come from her return;
+  the spouse's home office carryover goes back on her own office (before, all of it landed on the Family Head's); the child care
+  worksheet for last year's bills and Form 8801 lines 1-16 use the return that actually had the credit / AMT when only one did.
+- Example: 2026 separate returns - his office carried $1,000, hers $2,500. 2027 joint: her Form 8829 line 25 2,000 and line 31 500,
+  his line 25 1,000 (was 3,500 all on his).
+- Two owner questions in outstanding.md 2A-3: Q-R26k-cy1-1 (both claimed the child care credit last year) and Q-R26k-cy1-2 (both
+  paid AMT last year).
+
 ## 2026-12-09T17:00:00
 Review 26l fix sh-1 (be cf35cbe2, test 6863f8b0). Self-employed health insurance with a profitable business and a losing one.
 - Before: with one Schedule C business making a profit and another making a loss, the limit on the self-employed health

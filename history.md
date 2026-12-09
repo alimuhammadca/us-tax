@@ -1,3 +1,18 @@
+## 2026-12-09T14:00:00
+Screen load lock narrowed, plus fixes found in its review (review26aa ll-1 .. ll-9) - ui e898db3, fb34d1d, 7d21647, 52df6d1. No new field, no form change, no tax figure changes.
+- Each input screen now names the saved forms it loads and saves (usually just its own; Refund and amount owed also the spouse's
+  copy; the dependent screen the dependents list and last year's dependent figures). Only a failed read of one of those forms
+  turns off that screen's Save. A failed read of something the screen only shows (filing status, names, statements) no longer
+  locks it, and a failed screen no longer blocks saves of other forms (for example Remove the spouse).
+- The red "couldn't be loaded" line no longer flashes while a screen is still loading; it shows only after a read failed.
+- Business income / Farm income: a business removed and another added in its place no longer carries the first one's tip link
+  when the old row had an EIN or business code and the new one does not (Bakery -> Ride Share).
+- Standard or itemized deductions: if the Forms 1098 can't be read, the saved December 31 balance is kept (it used to be hidden
+  and cleared on the next Save).
+- EIC compare on a Combat pay screen that couldn't load now says to reload, not "complete the rest of your return".
+- Remove the spouse: if the clear fails, the spouse tab stays and a message says so. Add dependent twice keeps what was typed.
+- An unexpected error while a screen loads now ends the load and keeps Save off, instead of leaving the screen stuck.
+
 ## 2026-12-09T09:10:00
 Slow household compute fixed - be 4eecb286. No new field, no form change, no tax figure changes.
 - A household with a married-filing-separately pair and 3 dependents filing their own returns took minutes to compute

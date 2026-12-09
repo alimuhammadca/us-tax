@@ -1,3 +1,9 @@
+## 2026-12-10T05:00:00
+- Child care for last year's bills, follow-up (Q-R26k-cy1-1; be fd152c18, ui 14e14d3, V735 - backend restart needed): on a joint
+  return the Child care screen takes each spouse's own last-year bill paid this year (the "whose bill" question is gone); each runs
+  Worksheet A with that person's own last-year Form 2441 and the two are added on Form 2441 line 9b. Example: his line 3 $1,000,
+  hers $3,000; $200 of his bill and $600 of hers paid in January 2026 - his worksheet $54, hers $0, line 9b $54.
+
 ## 2026-12-10T04:00:00
 Owner answers of 2026-12-09, batch C: alternative minimum tax, capital statements, mortgage on separate returns, 529 plans, last
 year's credits, home sales, divorced parents (be 8de06501, 4bad5035, 3ae3fbf0, ad615d82, 505d01f9, e67ac8da, 732a3407, 9d2e9d01,

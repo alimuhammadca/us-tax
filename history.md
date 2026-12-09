@@ -1,3 +1,19 @@
+## 2026-12-09T08:00:00
+Review 26n help texts vs. the 2026 IRS rules (hb-1 .. hb-6) fixed (be ac3403ad, b9c1f08d, 3e16abb2; ui c399dd2, 8f1e6e8, e58f8c8,
+a781129, 41acadd, 0b52c79).
+- Early withdrawal penalty, student loan interest and estate/trust excess deductions (Schedule 1 lines 18, 21, 24k): the amount typed
+  on Income adjustments is now ADDED to the entered statements, as the screen label says ("not on an entered statement"). Example:
+  Form 1098-E $1,200 plus $450 typed for a loan with no Form 1098-E -> line 21 $1,650 (before: $1,200). The $2,500 limit still
+  applies to the sum. The line 18 note now appears only when the typed penalty equals a statement's penalty (same penalty twice?).
+  This replaces the older "larger of the two" rule.
+- Earned income credit with no qualifying child: an UNMARRIED head of household (e.g. one supporting a dependent parent) can now take
+  it; only a married person filing as head of household is stopped (2026 Form 1040 instructions, EIC Step 4 question 1). Example:
+  age 30, wages $10,000 -> credit $664 (before: $0).
+- Education credits screen: from 2026 an ITIN never qualifies - a single filer with an ITIN, or a dependent student with an ITIN or
+  ATIN, now sees a "no education credit" warning instead of the "ITIN issued by the due date?" question. No amount changes.
+- Help texts: overtime (enter every overtime statement once any is entered), educator expenses (the part over $350 goes on Schedule A
+  line 17k for an itemizer), extension of time (EFTPS dropped - the IRS is discontinuing it).
+
 ## 2026-12-09T07:00:00
 Review 26n flag messages (fa-1 .. fa-9) fixed (be 846c5731, 987e5d99, 7899a30c, 8ac90a74, 47813c75). No tax amount changes.
 - Messages now name the screen and the field label the user sees, not internal field names or review ids. Example: the blocker for

@@ -241,13 +241,44 @@ childcareExpenses:
           required: false
           label: Worksheet A — Prior-year expenses paid this year
           help: Enter if you paid last-year care expenses during this year.
-        - name: priorYearExpensesPaidFor
-          type: enum
-          options: [taxpayer, spouse]
+        # Owner Q-R26k-cy1-1 (V735): on a joint return the field above is the Family Head's 2025 bill paid this
+        # year; the spouse's bill and her own 2025 Form 2441 figures are separate. Worksheet A runs once per
+        # person and the two results are added on Form 2441 line 9b.
+        - name: priorYearQualifiedExpensesPaidThisYearSpouse
+          type: amount
           required: false
-          showIf: "joint return and priorYearQualifiedExpensesPaidThisYear > 0"
-          label: Whose 2025 care bill was it? (Family Head / Spouse)
-          help: "V726 (owner Q-R26k-cy1-1): after two separate 2025 returns, Worksheet A uses that person's own 2025 Form 2441."
+          showIf: "joint return"
+          label: Worksheet A — Spouse's 2025 care bill paid this year
+        - name: prior2024SpouseForm2441Line3
+          type: amount
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 Form 2441 line 3
+        - name: prior2024SpouseForm2441Line6
+          type: amount
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 Form 2441 line 6
+        - name: prior2024SpouseDeductedExcludedBenefits
+          type: amount
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 excluded or deducted dependent care benefits
+        - name: prior2024SpouseOwnEarnedIncome
+          type: amount
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 earned income
+        - name: prior2024SpouseAgi
+          type: amount
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 AGI
+        - name: prior2024SpouseQualifyingPersonCount
+          type: integer
+          required: false
+          showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
+          label: Spouse's 2025 number of qualifying persons
 
         # Pub 503 Worksheet A prior-year (2024-return) inputs for the exact Form 2441 line 9b
         # credit. Shown when priorYearQualifiedExpensesPaidThisYear > 0. Single 2024-return

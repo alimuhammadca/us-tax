@@ -1009,6 +1009,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-R26j-re-7 (Trump account excess on the child's own return).** [review26j_reachability.md] **ANSWERED 2026-12-08: yes - add a Trump account part to the dependent's tab (excess put in, excess taken out, year-end value) and file the child's own Form 5329 Parts X / XI on the dependent's own return.**
 
 ### 2B. Other parked items
+- **PRE-DEPLOY CHECK (V714, 2026-12-08):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables (the three V712 tables, the four V389/V394 tables, pf_capital_gain_loss, pf_kiddie_income). If production holds duplicate taxpayer / spouse rows for the same user and year, startup fails. Before the next deploy (prod Postgres must be started by the deploy workflow), run a duplicate check on those tables, or add a dedupe changeset. Dev had none.
 
 1. **Optional section 965 exclusion on Form 2210 line 8** (Refund and amount owed) - **DONE 2026-12-08 (be d4d70e1a, ui d917854, V693; owner Q-2B-1-2210-965)**: "Section 965 tax included in last year's tax" asked and left out of the Form 2210 line 8 / Form 2210-F line 10 prior-year tax (i2210 (2026) p. 4; i2210f (2026) p. 3). Was: Owner 2026-11-15 "skipped for now"; the 110% AGI test after separate 2024 returns uses the Family Head's AGI pending IRS clarity. (hist L15-18)
 2. **No Form 8615 preview or PDF** - **DONE 2026-11-27** (owner-approved, staged), see Part 4.

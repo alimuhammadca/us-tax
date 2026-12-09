@@ -1,3 +1,13 @@
+## 2026-12-09T07:00:00
+Review 26n flag messages (fa-1 .. fa-9) fixed (be 846c5731, 987e5d99, 7899a30c, 8ac90a74, 47813c75). No tax amount changes.
+- Messages now name the screen and the field label the user sees, not internal field names or review ids. Example: the blocker for
+  incarceration wages larger than all W-2 wages now says to untick a source under Incarceration wages on the Employment screen.
+- The dividend "not held long enough" note no longer appears with $0; the reminder about Form 1098-T box 4 stops once you answer
+  the education credit pay-back question on Other tax items (No included).
+- The Schedule SE farm optional method note now states both tests ($11,340 gross farm income, or net farm profit under $8,186).
+  The Schedule 1 line 18 note says the larger of the typed amount and the Forms 1099-INT / 1099-OID total is deducted.
+- Amounts in messages print the same way everywhere: "$1,500", "-$1,200" (not "$1500.0000" or "$-1200").
+
 ## 2026-12-09T06:00:00
 Review 26m scenario set L (life events in 2026) fixes sl-2 / sl-3 (be c02416d0, 4cfc6486, 3e56eafe; ui 6ecd72a, db37721).
 - A baby born in the year (or a child who died in the year) counts as having lived with you all year when your home was the child's

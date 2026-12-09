@@ -1,3 +1,16 @@
+## 2026-12-09T22:00:00
+Review 26m carryover bridge fixes df-1, df-2, df-3, df-4, df-6, df-7 (be 63ae1999, 64cfe843, b4667fb6, fa577ec2, 2196fa2a, 3dffd861).
+These only matter from the 2027 return on, when last year's return is saved here.
+- Separate returns after a joint return: the joint alternative minimum tax foreign tax carryover, the royalty depletion carryover
+  and the credit from last year's AMT (Form 8801 Part I) are no longer brought in whole on each spouse's return. They are held and
+  listed in the "joint carryovers" notice, like the other joint carryovers. Example: a 6,000 joint AMT foreign tax carryover used
+  to give each spouse 6,000 more foreign tax for AMT. The Form 1116 carryback no longer uses the joint year's room either.
+- A joint return after two separate returns now adds both returns' AMT Form 4952 carryforward (5,000 + 3,000 = 8,000, was 3,000)
+  and bond premium carryforward (400 + 250 = 650, was 400), keeps both spouses' education credit records and both spouses' mineral
+  property bases.
+- The spouse's separate return now finds her own asset recaptured under Form 4797 Part IV last year. The Family Head's separate
+  return and a dependent's own return no longer get a false "crop insurance deferral not matched" note.
+
 ## 2026-12-09T21:00:00
 Review 26l robustness fixes rb-1 .. rb-5 (be b157fe36, eac82620, fd10974a, 8644dc40, 84105dd5; ui a6da0b3, aebece0).
 - A minus amount typed on a statement box that can never be negative (for example Form W-2 box 5 "(48,000)", Form 1099-R box 2a,

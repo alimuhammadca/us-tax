@@ -64,6 +64,13 @@ sections:
         required: true
         label: ZIP code
         showIf: "isForeignAddress == false"
+      - name: county
+        type: text
+        required: false
+        label: County (optional)
+        placeholder: e.g. Suffolk
+        showIf: "isForeignAddress == false"
+        help: "The county of your home address. Optional - used only on Form 4547 (Trump Account Election(s)), Part I. Owner answer Q-R26b-hh-4c (2026-12-09); stored in pf_address.county (V739)."
       - name: foreignCountry
         type: text
         required: true

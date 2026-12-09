@@ -1,3 +1,11 @@
+## 2026-12-10T11:30:00
+- County box for Form 4547 (owner Q-R26b-hh-4c; be 832c265e, ui 11a9b26, migration V739 - backend restart needed). The Address
+  screen (Family Head, and the spouse's own address) has a new optional "County" box for a U.S. address, and the Dependent screen's
+  Trump account section has one for the child's own address. Form 4547 (Trump Account Election(s)) now prints them: Part I "County"
+  and line 5d. Example: Ann lives in Boston and types "Suffolk" - Part I says Suffolk; her son Leo lives in Salem, "Essex" goes on his
+  line 5d. Leaving it blank leaves the box blank; the last-year Form 1040 upload never fills it. Tests: Form4547ComputeTest (county
+  printed), UI specs for both Address screens and the Dependent screen. e2e to run: form-4547-trump-account.spec.ts and the address specs.
+
 ## 2026-12-10T11:00:00
 - Trump accounts - Form 4547 (owner Q-R26b-hh-4 part b; be 4dce277b, ui b011c1b + a15117a, migration V738 - backend restart needed).
   The IRS's final Form 4547 (Trump Account Election(s), December 2025) and its instructions are out, so the app now prepares the

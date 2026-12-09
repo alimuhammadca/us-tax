@@ -1323,6 +1323,20 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   and try again" message instead of the result, and the Dependents input screen refusing a 31st dependent with a plain message.
   (Changes: the Compute button / warnings list message and the Dependents input screen only; no tax-return form or statement
   changes.)
+- **Q-R26x-df-2 (two mortgage statements that may be one loan moved to a new company, or two loans).**
+  [review26x_diffs.md, df-2] Who: a homeowner with two mortgage statements (Form 1098) that show the same loan start date (box 3),
+  where one of them also shows a 2026 "acquired" date (box 11) and a lower balance (box 2). That happens in two very different
+  cases: (1) one mortgage moved to a new company during the year after a big extra payment - the same debt counted once; and (2) a
+  first mortgage and a home equity line opened the same day, where only the home equity line moved - two debts. The balances
+  can't tell them apart. Example: a 600,000 loan from 2019; 100,000 paid early in February; moved to a new company in May, whose
+  statement shows 497,000. Counted as two loans the debt is 1,097,000 (over the 750,000 limit, so part of the interest looks
+  non-deductible); as one loan it is at most 600,000 and all the interest is deductible. Until you decide, the app adds both
+  balances and asks for the average mortgage balance, with a note naming both lenders that says to count the loan only once if it
+  is the same loan (nothing is decided silently). **Add a Yes/No question "Is this the same loan as <lender>, moved to a new
+  company?" on the Standard or itemized deductions input screen, once for each such extra Form 1098, and use the answer instead
+  of guessing from the balances?** Recommended: yes - one click settles it, and the average-balance question then appears only
+  when the debt really is over the limit. (Changes: one Yes/No per such pair on the Standard or itemized deductions input screen;
+  no tax-return form or statement layout change - Schedule A line 8a just gets the right amount.)
 
 ### 2B. Other parked items
 - **PRE-DEPLOY CHECK (V714, 2026-12-08) - HANDLED (review26k df-1, be bfdcdc8f):** V714.2 adds partial unique indexes (uid, owner_role, tax_year) WHERE dependent_id IS NULL on 9 personal-form tables. The new changeset 714.2a (placed before 714.2) now deletes any older duplicate taxpayer / spouse row (keeps the highest id; child rows cascade) in those 9 tables, so a duplicate no longer stops startup. Optional: count duplicates in prod first (`SELECT uid, owner_role, tax_year, count(*) ... WHERE dependent_id IS NULL GROUP BY 1,2,3 HAVING count(*) > 1`, read-only) to know whether rows will be removed.

@@ -1,3 +1,30 @@
+## 2026-12-10T00:30:00
+Review round 26x diff fixes df-1 to df-7 - be a7b81987 (df-2), 60a29d99 (df-3), 3a1bedb9 (df-4 / df-5), 645805c4 (df-6), 90f4d730
+(df-7, migration V719 - full backend restart needed), c7d45ba2 (tests); ui 63551d1 (df-1), 857782e (df-3), 2576cb6 (df-7). No layout
+change of a tax-return form or statement. One owner question parked: Q-R26x-df-2 (outstanding.md 2A-3).
+- A screen that couldn't load its saved answers (df-1): Save stays off until the screen's own reading works. Before, clicking
+  Compute (which reads the forms in the background) or another screen reading the same form turned Save back on while the screen
+  still showed blank boxes, and Save then wrote the blanks over the saved answers. Opening the screen again (or reloading the page)
+  reads it again. The background reading by Compute no longer switches Save off on a screen that loaded fine either.
+- Two mortgage statements that may be one loan or two (df-2): when two Forms 1098 have the same loan start date and the one with a
+  2026 "acquired" date shows a balance more than 5% lower, the app no longer guesses. Both balances are counted, the average-balance
+  question is asked, and its note names both lenders and says to count the loan only once if it is the same loan moved to a new
+  company. Example: 600,000 loan, 100,000 paid early, moved in May (new statement 497,000): the note appears; with an average
+  balance of 560,000 all 24,000 of interest is deductible. Question Q-R26x-df-2 asks whether to add a Yes/No "same loan?" instead.
+- Tips linked to a renamed business (df-3): renaming a business on Business income (or a farm's crop on Farm income) now moves
+  the tips linked to it on Additional deductions. If a link still names no business, the tips go to the person's only business
+  when there is just one, and a note asks to pick the business again (before: the tips were silently $0). Example: 8,000 of tips
+  linked to "Moreau Salon", business renamed "Moreau Salon LLC": 8,000 deducted plus the note (was 0).
+- Passive partnership losses held back last year (df-4 / df-5): the part of last year's held-back loss allowed this year is now
+  shared with all the partnership's other losses on its Form 8582 row (also on the one combined row), as the Form 8582
+  instructions say. Example: 4,000 held back, 6,000 rental loss this year, 5,000 of the 10,000 allowed: Form 8995 line 3 is (2,000)
+  and the 20% deduction 400 lower than before (20,600, was 21,000).
+- Name check on statements (df-6): a statement name like "GARCIA REYES A" (two last names, then the first initial) fits Ana Garcia
+  Reyes again; "MARGARET A REYES" still does not fit a dependent Ana Reyes.
+- Very long business names (df-7): the saved tip-to-business link no longer fails the Additional deductions save for a business
+  name over 213 characters (the columns are now text, V719); a name over 200 characters is linked by its place in the list so it
+  also fits the 1,000-character limit on a saved answer.
+
 ## 2026-12-09T23:50:00
 Review round 26x security fixes sec-1 and sec-3 - be 07cea1f2 (sec-1), 19fd8e04 (sec-3). No UI change, no migration, no layout change
 of a tax-return form or statement. One owner question parked: Q-R26x-sec-2 (outstanding.md 2A-3 - limits on how often one account

@@ -120,3 +120,30 @@ Correlated by requestId in dev3.log (WARN from BadRequestExceptionMapper and the
 - **e2e to rerun:** `line8-other-incomes.spec.ts`, `employment-form4852-inmate-link.spec.ts`, `optimizer-joint-vs-separate.spec.ts`,
   `mfs-depreciation-home-office-and-optimizer-se.spec.ts`, `multi-return-full-household.spec.ts`, `hoh-split-filing.spec.ts`, plus
   any spec that clicks Compute return (e.g. `line1z-total-wages.spec.ts`); then the dev log should show neither pattern.
+
+## Verification of the UI fixes 34e4b24 / fcd19da / f077446 (2026-12-10)
+
+- Run of 11 specs (line1h-other-earned-income, unsaved-changes-entry-points, header-dialogs, medicaid-waiver-screen,
+  line8-other-incomes, employment-form4852-inmate-link, optimizer-joint-vs-separate, mfs-depreciation-home-office-and-optimizer-se,
+  multi-return-full-household, hoh-split-filing, line1z-total-wages): 134 passed.
+- R26ai-e2e-3 closed by the app fix alone: the two corrective-distribution tests WITHOUT the spec's reload-after-seed
+  (temporary local edit, reverted) passed 10/10 (5 repeats each, no retries); before the fix 7/10 failed. The spec keeps the reload.
+- dev3.log lines written during the run (30,360): 0 "Unsupported personal form id", 0 "No spouse identification on file", 0 5xx.
+
+## R26ai-e2e-5 (APP BUG, low): PUT /api/ui/last-page answers 500 when the row is deleted under it (reset / DELETE racing the save)
+
+- **Seen:** dev4.log (be 611b88a7) once during the review26aj batch (209 passed - the UI ignores the failed remember-the-page
+  call): `REQUEST end method=PUT path=/api/ui/last-page status=500`, logged by `DataValueExceptionMapper` "Persistence error",
+  `jakarta.persistence.OptimisticLockException: Unexpected row count (expected row count 1 but was 0) [update user_ui_state ...
+  where uid=?]`.
+- **Cause:** `C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/UiStateResource.java:68-82` reads the row
+  (`UserUiState.findById(uid)`, line 72), changes it and flushes an UPDATE at commit. If the row is deleted between the read and the
+  commit - by `DELETE /api/user-data/reset` (`UserDataBulkDelete.java:64` deletes `user_ui_state`), by `DELETE /api/ui/last-page`
+  (line 89), or by a second tab's request - the UPDATE touches 0 rows and Hibernate throws. In e2e it is `clearUserData` racing the
+  last-page PUT the app sends on every screen change; a real user can hit it with two tabs (one resetting / forgetting).
+- **Repro:** fire `PUT /api/ui/last-page` and `DELETE /api/user-data/reset` for the same account at the same moment (loop a few
+  times); one PUT comes back 500.
+- **Likely fix:** make the save an upsert - a native `INSERT ... ON CONFLICT (uid) DO UPDATE` - or catch the
+  `OptimisticLockException` / `StaleObjectStateException` in that endpoint and answer 204 (it is a best-effort "remember the page";
+  losing one write is fine, a 500 in the log is not).
+- **FIXED (be 076f745d)** - the save is one `INSERT ... ON CONFLICT (uid) DO UPDATE ... RETURNING` (no read first), so a row deleted under it is re-inserted; a missing taxYear keeps the remembered year; same response shape. UiStateResourceTest (3 new tests).

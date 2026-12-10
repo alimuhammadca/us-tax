@@ -1,3 +1,10 @@
+## 2026-12-10T23:45:00
+- R26ai-e2e-5 (be 076f745d; no migration, no UI change): remembering the page you were last on (the save the app sends on every
+  screen change) no longer fails with a server error when the saved row is removed at the same moment - by a data reset, by
+  "forget my page", or by a second browser tab. Example: one tab resets the data while another moves to the Address screen; before,
+  that save answered 500; now it simply saves the Address screen again. The save is now a single database step, so two first saves
+  at once no longer clash either. Test: UiStateResourceTest. e2e to rerun: start-page.
+
 ## 2026-12-10T23:30:00
 - review26aj UI fixes R26aj-ui-1..4 (be 611b88a7, ui 07b8912, d9d54c7; no migration). Joint-vs-separate comparison
   (Form 1040 tax-return page panel, shown after Compute return when a spouse is on file, and its "Compare filing options"

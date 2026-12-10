@@ -1,3 +1,27 @@
+## 2026-12-10T19:30:00
+- review26ai UI fixes (ui c646f1d, dbb53ae, 0d88ece, 1b0d9ca; UI only, no backend / migration change). R26ai-11 and R26ai-14 need
+  no change (owner kept today's behavior).
+  (R26ai-8) "Leave without saving?": a second Next / sidebar link / person tab / Add another while the question is open or its Save
+  is running gets false and does nothing (UnsavedChangesService.confirmLeave) - only the first caller acts on the answer, so a
+  second Enter on Next during "Saving..." moves one screen, not two. Add another also ignores a second click while the first is
+  asking, saving or adding (one blank entry).
+  (R26ai-9) Typing while a screen is still loading (its load window - side reads, auto-fill - is open): the key / press / paste
+  reads the boxes it is on; a box that then reads differently is remembered with its value from before the user's change. Once the
+  load is over the values are taken as loaded (that box put back), so the edit reads as unsaved (Business income: 10,000 typed into
+  gross receipts while the statements load, then Next -> the dialog asks). Only the boxes the key / press was on are read, so an
+  auto-fill landing elsewhere is not taken for an edit; typed and put back is not a change; a refresh during the load warns too.
+  (R26ai-10) Form W-2G picker (business-income-screen.ts w2gOwnedBy): on a joint return with the spouse's SSN blank, a W-2G with a
+  TIN is the Family Head's ((!!sp && tin === sp), as GamblingBusinessW2g), so W2G_GAMBLING_BUSINESS_PICK_MISSING can be answered.
+  A last-four TIN matching only a dependent holds only when the form's name fits the dependent (ReturnStatementOwners.nameFits;
+  PersonNameMatch.fitsLastFour ported to person-name-match.ts, nicknames included); otherwise it is read as having no TIN.
+  (R26ai-6) Profile settings phone change: enroll the new phone (fresh token) -> PUT /profiles/me -> remove the old phone last
+  (AuthService.enrollNewPhoneFactor / removePhoneFactors, replacing replacePhoneFactor). A failed removal shows "Your new phone is
+  set up. We could not remove the old phone - please try again." with Try again (a failed save likewise, and Try again saves once
+  then removes); the retry is offered again if the dialog is closed and reopened. A session ended by the removal signs out, opens
+  the sign-in page and says the phone change is done. Not changed: sign-in still texts resolver.hints[0].
+  Tests: the related specs 123 pass (unsaved-changes service / dialog / entry points, form-actions, load-failure,
+  business-income-screen, account-dialog, auth.service); npm run build OK (the known bundle-budget warning only). e2e to rerun:
+  the unsaved-changes / Leave without saving? specs, business-income (gambling W-2G picker) and the account / profile phone specs.
 ## 2026-12-10T18:30:00
 - R26ah-fm-7 follow-up (be f0b1dddf; no UI / e2e change, no restart needed beyond the usual dev reload). Form 4547 when the spouse
   makes the election on a joint return: the Family Head's son or daughter (Son / Daughter / Child / adopted son or daughter -

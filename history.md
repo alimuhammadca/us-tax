@@ -1,3 +1,9 @@
+## 2026-12-10T12:30:00
+- Get started, step 1 on the Spouse tab (ui b872502 - no backend change). The "Last year 1040" step now shows whether the spouse
+  uploaded (or skipped) the spouse's own last-year Form 1040, not the Family Head's. Example: the Family Head uploaded last year's
+  return and the spouse did not - on the Spouse tab step 1 no longer shows a tick. Test: UI spec get-started-steps (Spouse tab asks
+  for the spouse's state). e2e to run: get-started.spec.ts.
+
 ## 2026-12-10T12:00:00
 - Three screen fixes found by the e2e re-run (review26ag; ui d809bb5, c132c6e, 60109ca - no backend change).
   (1) "Leave without saving?" is no longer asked on screens that save as you go and have no Save button (Last year 1040,

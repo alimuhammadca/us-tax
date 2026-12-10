@@ -1,3 +1,30 @@
+## 2026-12-10T16:30:00
+- Six tax fixes from review26ah (R26ah-tx-1 to tx-5, tx-9; be 60e365c2, 1ecc6d29, 0aa987ab, 868a2fd6, dae49b13, 88cbddad - no
+  migration, no UI change, no new flag).
+  (1) tx-1: the 529-to-Roth IRA move (Form 1099-Q box 4b) is allowed only up to the Roth IRA limit, which is the smaller of $7,500
+  and the person's taxable compensation (Pub. 590-A). Example: W-2 $2,000, $7,500 moved (earnings $3,000): allowed $2,000, over
+  $5,500, Schedule 1 line 8z $2,200, Form 5329 Part II 10% $220, Part IV line 23 $5,500 and 6% $330. The compensation is now one
+  figure (new IraExcessCompensation) shared by the 529 move and Form 5329 Parts III / IV, and it now includes self-employment
+  earnings less Schedule 1 lines 15 and 16 (it left them out before, so a self-employed person's Roth contribution could get the
+  6%). The 529 note's "is left here" amount uses the same cap.
+  (2) tx-2: after a due-date withdrawal the person's own IRA contribution is counted once (net of the withdrawal). Example: own Roth
+  $2,000, $40,000 moved, $12,000 withdrawn: excess $22,500 and 6% $1,350 (was $24,500 / $1,470).
+  (3) tx-3: the code note for that 6% now cites IRC 529(c)(3)(E) / 4973(f) and Pub. 590-A, not the i5329 tip that belongs to the
+  ABLE part (Part VIII). No user-facing note quoted the tip.
+  (4) tx-4: the allowed 529 move also uses up the traditional-IRA room on Form 5329 line 10 (i5329 line 10: "contributions to
+  traditional IRAs and Roth IRAs"). Example: 2025 traditional excess $2,000 carried, $7,500 allowed move: line 10 0, 6% $120.
+  (5) tx-5: on a joint return the combined 529 test (owner answer Q-R26r-df-2, "for the same child") merges only student rows that
+  match by name. When both Other incomes screens hold the form-level college costs, nothing says it is one child, so each spouse's
+  own test stands. Example: his 529 pays $10,000 for child A, hers $8,000 for child B, each screen with its own costs: $0
+  taxable (was $1,600). One screen with the costs and the other blank still combines (Review26qScenarioSTest S11 first half);
+  the S11 "typed on both screens" check is now the per-person result, $0.
+  (6) tx-9: Form 2441 line 9b is never negative. With no Worksheet A it is 0, not the typed amount (a typed -500 cut line 9c).
+  Tests: Review26ahTaxTest (11), OwnerAnswers1209LoTest.ss4HelperPartialWithdrawalAndOwnContribution re-pinned to 22,500,
+  Review26qScenarioSTest S11; full ./mvnw test 6363 pass.
+  e2e to rerun: owner-approved-fields-w7, qtp-1099q-taxable-earnings-ui, form5329-spouses-carryforward-coverdell,
+  form5329-parts-i-iii-iv-and-rmd-inputs-persistence, form5329-parts-ii-vi-vii-ix-persistence, early-distribution-base-and-ira-prior-excess,
+  form1098-rental-link-and-5329-lines-12-20, batch-135-96-53-68-42, low-medium-g4, line1e-dependent-care, childcare-screen.
+
 ## 2026-12-10T16:00:00
 - UI fixes from review26ah (R26ah-ui-1/2/3/4/5/7/8/9/10/11/12/13 and R26ah-e2e-4972; ui 889f775..dfde281, one commit each - no
   backend change, no migration). "Leave without saving?" (owner rule: never ask when nothing changed):

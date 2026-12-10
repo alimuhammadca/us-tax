@@ -1,3 +1,12 @@
+## 2026-12-10T00:00:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48463506664 on 1c0b3f47 - revision ca-ustax-be--0000726 serving 100%
+  traffic, image ustax-be:1c0b3f4; /q/health/ready UP (migrations V711-V739 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48467205426 on b872502 - live at https://www.taxbeans.com
+  (bundle main-N3F463JY.js).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped).
+- Before the deploy: full backend unit suite 6306 tests pass (9 worktree line-ending failures re-run clean with LF files).
+
 ## 2026-12-10T12:30:00
 - Get started, step 1 on the Spouse tab (ui b872502 - no backend change). The "Last year 1040" step now shows whether the spouse
   uploaded (or skipped) the spouse's own last-year Form 1040, not the Family Head's. Example: the Family Head uploaded last year's

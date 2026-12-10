@@ -1,3 +1,12 @@
+## 2026-12-10T23:55:00
+- R26ai-e2e-6 (ui 184dd01, be 9823a107; migration V741 - backend restart needed): clearing all your data now always wins over the
+  "remember the page you were on" save. Before, if that save was still on its way when the data was cleared, it put the old page
+  back, so the emptied account reopened on its old screen (e.g. Identification instead of Get started). Now the clear (and "forget
+  my page") leaves an empty record with a counter that goes up by one; each save from the app carries the counter it read when it
+  opened, and the server ignores a save carrying an older counter. That app tab then stops sending these saves until it is
+  reloaded. A save sent without a counter (scripts, the e2e api helper) still saves as before. Tests: UiStateResourceTest (6 new),
+  last-page.service.spec (3). e2e to rerun: get-started, start-page.
+
 ## 2026-12-10T23:45:00
 - R26ai-e2e-5 (be 076f745d; no migration, no UI change): remembering the page you were last on (the save the app sends on every
   screen change) no longer fails with a server error when the saved row is removed at the same moment - by a data reset, by

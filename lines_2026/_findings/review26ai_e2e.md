@@ -147,3 +147,24 @@ Correlated by requestId in dev3.log (WARN from BadRequestExceptionMapper and the
   `OptimisticLockException` / `StaleObjectStateException` in that endpoint and answer 204 (it is a best-effort "remember the page";
   losing one write is fine, a 500 in the log is not).
 - **FIXED (be 076f745d)** - the save is one `INSERT ... ON CONFLICT (uid) DO UPDATE ... RETURNING` (no read first), so a row deleted under it is re-inserted; a missing taxYear keeps the remembered year; same response shape. UiStateResourceTest (3 new tests).
+
+## R26ai-e2e-5 fix verified (be 076f745d) + R26ai-e2e-6 (APP, low): the upsert lets a last-page save that races a reset bring the old page back
+
+- **Verified:** dev6.log, start-page + header-dialogs + unsaved-changes-entry-points + get-started: 32 x `PUT /api/ui/last-page
+  status=200`, 0 5xx, 0 SQL errors (the INSERT ... ON CONFLICT ... RETURNING runs on Postgres). 22 passed, 1 flaky.
+- **The flaky one (R26ai-e2e-6):** `C:/us-tax/us-tax-be/e2e/tests/get-started.spec.ts:272` - after `clearUserData` and a reload the
+  app opened **Identification** (the page the previous test left) instead of Get started, so `get-started-steps` was not on the
+  page. dev6.log shows why: `PUT /api/ui/last-page` started 14:21:32.691, `DELETE /api/user-data/reset` ended 14:21:32.797, the PUT
+  ended 14:21:32.806 with 200 - the upsert re-created the `user_ui_state` row the reset had just deleted, with the old page. Before
+  076f745d the same race was the 500 of R26ai-e2e-5 (and the old page was lost, which is what the reset wants). The test passed on
+  retry and 6/6 alone; it is a race, not a spec error.
+- **Real-user exposure:** small - the reset is the "clear my data" path (and e2e); a remember-the-page call in flight at that moment
+  brings the cleared account back to the last screen. Same for `DELETE /api/ui/last-page` racing a PUT.
+- **Likely fix (pick one):** the UI stops sending last-page PUTs once a reset / forget has started (and drops any queued one); or the
+  reset bumps a per-account generation that the last-page PUT carries and the upsert checks (`... ON CONFLICT DO UPDATE ... WHERE
+  generation = :g`, and no insert when the account's generation moved on); or the e2e `clearUserData` helper waits for network idle
+  before calling the reset (spec-side mitigation only).
+- **FIXED (ui 184dd01, be 9823a107, V741):** generation token. The reset and DELETE /api/ui/last-page empty the row and bump
+  `user_ui_state.generation` (no DELETE); GET returns it; the UI PUT carries it and the upsert's DO UPDATE has `WHERE generation = :g`,
+  so a save that raced the reset (or a second tab opened before it) changes nothing, whichever order the row lock gives. A PUT
+  answered `{}` stops that tab's saves until the next load. A PUT without a generation saves unconditionally (API callers).

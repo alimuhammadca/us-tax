@@ -13,6 +13,9 @@
   completely blank still does not - documented). Tests: 2 new backend test classes (8 tests), UI specs (owner-names / runOptimizer
   / panel). e2e to rerun: optimizer-joint-vs-separate, hoh-split-filing, mfs-*, multi-return-full-household.
 
+## 2026-12-10T13:10
+The full server unit suite run on all of today's code found one test failing: the new mark that makes the filing comparison figure a real joint return was not registered with the compute's per-thread clean-up. Registered it (ff2ea0b1), so a nested compute of another return (a dependent's own return, the other spouse's view) is never treated as joint, and the mark is cleared after each request. Full suite: 6446 tests, the one failure fixed and its tests rerun green.
+
 ## 2026-12-10T23:00:00
 - review26aj backend fixes (be aa55e327, 0cdf7125, 40d90f6c, c54418b1; no UI / migration change). Calculation lock and
   background jobs: (1) R26aj-be-1: a slow database no longer frees every account's lock - a statement timeout (or any error the

@@ -1,4 +1,21 @@
 ## 2026-12-10T23:00:00
+- review26aj backend fixes (be aa55e327, 0cdf7125, 40d90f6c, c54418b1; no UI / migration change). Calculation lock and
+  background jobs: (1) R26aj-be-1: a slow database no longer frees every account's lock - a statement timeout (or any error the
+  database itself sent) proves the connection is alive, so it is kept with no check; the idle check is now a SELECT 1 with a
+  2 s query timeout (pgjdbc's isValid killed the connection when the answer came late). (2) R26aj-be-2: a lock attempt that timed
+  out may still have taken the lock, so it is released before the next use - no more "A calculation is already running" on the
+  other server copies for days. (3) R26aj-be-4: such releases are retried every 10 s by the job ticker. (4) R26aj-be-3: a stopping
+  server refuses new calculations and keeps the lock connection open while any calculation (Compute return jobs and the direct
+  ones) still runs, so no second calculation of the same account can start elsewhere meanwhile; an interrupted Compute return
+  stops before the next return. (5) R26aj-be-5: a finished calculation's answer is written on the jobs' own connection with
+  retries, so a busy server no longer shows "Unable to compute tax return." for a return that was computed and saved. (6) R26aj-be-7:
+  a job still running 12 minutes after the click (the page gives up at 10) reads "stopped" on every server copy. Sign-in:
+  (7) R26aj-be-6: an account with a phone but an unverified email must use the text-message sign-in on the profile request too,
+  also within the 20-second cache. (8) R26aj-be-8: comment corrected; the production start-up guard's wiring is now tested.
+  Tests: 20 new unit tests; full unit suite 6438 pass. e2e to rerun: compute-all / compute-job specs (Compute return), sign-in
+  / verify-code specs.
+
+## 2026-12-10T23:00:00
 - review26aj UI fixes R26aj-ui-5..9 (ui 13f374f, 97a49b7, d4569c2, a81d55f; UI only, no backend / migration change).
   Phone change left half-done (R26aj-ui-5): if a phone change stopped after the new phone was added but before the old one was
   removed (page reloaded, signed out), both phones stayed and every sign-in texted the OLD phone. Now the sign-in code goes to the

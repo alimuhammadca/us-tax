@@ -1,3 +1,25 @@
+## 2026-12-11T01:00:00
+- review26ak UI fixes R26ak-ui-1, -3, -5, -6, -7 and owner answers Q-R26ak-ui-2, -4 (ui 5d6b053, 4db3c95, b427467, 7f070e3, 9dbdbd0,
+  3683ed2, 2e3076c; no backend change, no migration).
+  (ui-1) The sign-in code page now shows the last digits of the phone the code was actually sent to. Example: after an unfinished
+  phone change both ***1111 (old) and ***2222 (new) are on the account; the code goes to ***2222 and the page now says ***2222, not
+  ***1111. (ui-3) Profile settings reads the account again before checking for a leftover old phone, so a phone already removed in
+  another browser tab is not offered again, and "phone not found" while removing counts as already removed instead of an endless
+  "could not remove the old phone". (ui-5) If the new phone was set up but the confirmation answer was lost on the way back (network
+  drop), the dialog checks the account again and goes on to finish the change instead of showing "Verification failed" on a code
+  that can no longer be used. (ui-6) The "reopen the page you were on" memory starts over when another user signs in on the same
+  tab, so the second user's first page is remembered even if it matches the first user's. (ui-7) When the spouse's identification
+  cannot be read, screens no longer ask the server again on every open - at most once a minute (Compute return and a save still
+  ask at once), and two reads never run side by side.
+  Owner Q-R26ak-ui-2 ("don't run it automatically"): after Compute return the joint-vs-separate comparison opens on its own only for
+  a married filing jointly or separately return; a head-of-household or single household uses the "Compare filing options" button.
+  Owner Q-R26ak-ui-4 ("keep newest, explain"): Profile settings opened on a half-finished phone change says "You were changing your
+  phone to ***2222. We'll finish that and remove ***1111." with a "Finish phone change" button, instead of an error the user did not
+  just cause. Also an order-dependent unit spec (R26aj-ui-7 note) made stable. Tests: last-page.service.spec,
+  auth-verify-code.component.spec, auth.service.spec, account-dialog.component.spec, owner-names.service.r26ak-ui-7.spec,
+  owner-names.service.r26aj-ui.spec, tax-return.service.optimizer-gate spec; full UI unit suite 1377 pass. e2e to rerun:
+  filing-comparison / optimizer specs, get-started, start-page, account / profile-settings dialog specs.
+
 ## 2026-12-11T00:30:00
 - review26ak backend fixes R26ak-be-2..6 (be 550c9be6, 37c422be, 73c5c9b0, c2d9a88b, 15549f94; ui 448fa8f; no migration).
   (be-2) The joint-vs-separate comparison on the Form 1040 tax-return page now treats "Nonresident / dual-status alien spouse as a

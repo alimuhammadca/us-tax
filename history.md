@@ -11,6 +11,13 @@
   backend suite pass). e2e to rerun: account / profile-settings dialog specs and specs that check name headings after saving
   identification.
 
+## 2026-12-10T17:30
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48645429292 on d5a59451 - revision ca-ustax-be--0000728 serving 100% traffic, image ustax-be:d5a5945; /q/health/ready UP (V741 user_ui_state.generation applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48645435571 on 6652d8d - live at https://www.taxbeans.com (bundle main-B6Q2B6OE.js).
+- Includes the last-page fixes (R26ai-e2e-5/6), review 26ak (owner Q-R26ak-ui-2: comparison runs automatically only for MFJ/MFS; Q-R26ak-ui-4: Profile settings explains an unfinished phone change) and review 26al fixes. Pre-deploy e2e green (39/39, 95/95).
+- Prod Postgres pg-ustax-9u14g: the stop after the deploy was refused by the tool's permission check; left running pending the owner.
+
 ## 2026-12-11T01:00:00
 - review26ak UI fixes R26ak-ui-1, -3, -5, -6, -7 and owner answers Q-R26ak-ui-2, -4 (ui 5d6b053, 4db3c95, b427467, 7f070e3, 9dbdbd0,
   3683ed2, 2e3076c; no backend change, no migration).

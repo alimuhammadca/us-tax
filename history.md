@@ -1,3 +1,32 @@
+## 2026-12-10T18:00:00
+- Owner Q-R26ah-sec-6 ("start, then check back"; be 024bd363, e2e 2d8e34c4, ui 27c5632 - migration V740 compute_job, backend
+  restart needed; no tax screen or form change). Compute return no longer runs the whole household inside one request, so a large
+  household is not cut off by the ingress' 240 s limit.
+  (1) POST /api/tax-return/compute-all checks the click as before (402 license, 400 / 404 returns list, 429 busy - its body now also
+  carries the running job's id, jobId) and answers 202 {jobId, status: "running"} at once. GET /api/tax-return/compute-all/{jobId}
+  answers running / done / failed; when done, result is exactly the former POST body. Another account's job, an unknown one and
+  one past its 10 minutes are 404.
+  (2) The job (ComputeJobs) runs on a bounded managed executor (8 at a time, 64 queued; no context propagated) in a request context
+  of its own - CurrentContext stamped with the caller's uid and tax year, ComputeRequestCache fresh for the job, ComputeState and
+  the slot marker cleared before and after, as ComputeStateFilter does. It holds the account's calculation slot (in-memory + the
+  Postgres advisory lock; new OneComputePerAccount.Slot) from the POST until its outcome is written, released on every path.
+  (3) Replicas: status and result live in Postgres (compute_job; PgComputeJobStore, in UserDataBulkDelete's catalog), so any copy
+  answers a poll. The copy running a job refreshes its heartbeat every 10 s; no heartbeat for 60 s (copy died) or a run over 20
+  minutes reads as failed (503 calculation_lost, "The calculation stopped before it finished. Please choose Compute return
+  again."). Finished rows go 10 minutes after they finish; a new job replaces the account's earlier row; shutdown fails the copy's
+  running jobs at once.
+  (4) UI: the click starts the job, then checks every 2 s, backing off (x1.5) to 5 s, until done or 10 minutes from the start
+  (replaces the 5-minute compute-all timeout; the comparison keeps 5 minutes as COMPARISON_TIMEOUT_MS). The spinner and the
+  "Saving data..." overlay stay on; the result goes through applyComputeAll; a failed job reads as the click's refusal (402 / 429 /
+  calculation_lost message / "Unable to compute tax return."); a check that does not get through (network, 502/503/504) is tried
+  again; signing out or leaving the app stops checking (no message - the job still saves); moving between screens does not.
+  (5) e2e: helpers (computeAllResultOf, isComputeAllJobDone, waitForComputeAllDone; computeAllEntry / householdOfComputeAll take a
+  job status; computeReturnViaUi waits for the finished job) and the 24 specs that waited on the POST compute-all answer now wait
+  for the finished job's check; rule-17 expects the POST's 202. Not run.
+  Tests: ComputeJobsTest (10: lifecycle, uid scope, slot held + released on every path, TTL, one row per account, dead replica,
+  maximum run time, job-thread setup / teardown, shutdown); full ./mvnw test 6385 pass; ui tax-return.service.refigure.spec (+4 poll
+  loop / deadline / failures / stop) with the related specs 65 pass; npm run build OK.
+
 ## 2026-12-10T17:30:00
 - Nine form fixes from review26ah (R26ah-fm-1 to fm-9; be 32296271, 67f15c8f, 8b5f0618, a9111dab, af3b54f7, 2052ea14, c800f4d2,
   08e36bc8, 9f3e2c44; ui 33e15a2, b5a0f09, 55bfa9b, edce67e - no migration, no new field, no tax-return form layout change).

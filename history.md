@@ -1,3 +1,18 @@
+## 2026-12-10T23:30:00
+- review26aj UI fixes R26aj-ui-1..4 (be 611b88a7, ui 07b8912, d9d54c7; no migration). Joint-vs-separate comparison
+  (Form 1040 tax-return page panel, shown after Compute return when a spouse is on file, and its "Compare filing options"
+  button): (1) R26aj-ui-1: the "joint" figure was really the household's own return - for a married couple filing head of
+  household (lived apart) or single the table showed their own tax as the joint tax and recommended on it. Example: head of
+  household tax $4,100, joint tax $3,600, separate returns $5,000 - the table said "Joint $4,100". Now the joint column is the
+  household figured as married filing jointly ($3,600); nothing is saved and the user's own return is not changed. When a joint
+  return is not possible (not married, spouse died before the year, nonresident spouse not treated as a resident, ...) the panel
+  says so in plain words instead of showing a number. Columns now read "Married filing jointly" and "Married filing separately
+  (both returns)". (2) R26aj-ui-2: one failed read of the spouse's identification no longer switches the automatic comparison
+  off for the rest of the session - it is read again next time. (3) R26aj-ui-3: a save landing while that read was out is no
+  longer lost. (4) R26aj-ui-4: separate returns already turned on also count as a spouse on file (a spouse identification saved
+  completely blank still does not - documented). Tests: 2 new backend test classes (8 tests), UI specs (owner-names / runOptimizer
+  / panel). e2e to rerun: optimizer-joint-vs-separate, hoh-split-filing, mfs-*, multi-return-full-household.
+
 ## 2026-12-10T23:00:00
 - review26aj backend fixes (be aa55e327, 0cdf7125, 40d90f6c, c54418b1; no UI / migration change). Calculation lock and
   background jobs: (1) R26aj-be-1: a slow database no longer frees every account's lock - a statement timeout (or any error the

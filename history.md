@@ -1,3 +1,17 @@
+## 2026-12-10T20:00:00
+- review26ai backend fixes (be 0e70748d, 25daaeba, 81a8a1fb, 39aea9dc, f2c556af, 6b141dba; no UI / e2e change). R26ai-5 (owner
+  Q-R26ai-5): VerifiedAccountFilter - GET/PUT /profiles/me skips the text-message sign-in check only while the account has no
+  phone enrolled; a finished account needs firebase.sign_in_second_factor=phone there too (a token already carrying it passes
+  with no lookup). R26ai-7: SecondStepProdGuard - the prod launch mode refuses to start when
+  auth.second-step-sign-in.allow-custom-token is true or auth.require-verified-second-step is false. R26ai-12: a child released on
+  Form 8332 leaves Form 8962 line 2b too (DependentOwnMagi skips that child's own return; HOH 40,000 + released child 18,000 ->
+  line 3 40,000). R26ai-13: the HOH write-in of the released child's name only when that child is the qualifying person (not with
+  a dependent parent, a related dependent over half the year, or a blank lived-with answer). R26ai-15: Schedule A line 17k - a
+  non-educator's typed line 11 expenses don't use up the reductions (600 - 400 = 200, was 600). R26ai-16: the Form 8833 per-person
+  line 5b cap is figured after Form 4972 takes its part (MFJ: line 5b 15,000, was 0). R26ai-17: already fixed by a9111dab /
+  f0b1dddf, no change. Note: production checks by Admin-SDK custom token (history 2026-07-17) now get 403 on every API call; use
+  a real password + text-message sign-in. Tests: full ./mvnw test 6398 pass.
+
 ## 2026-12-10T19:30:00
 - review26ai UI fixes (ui c646f1d, dbb53ae, 0d88ece, 1b0d9ca; UI only, no backend / migration change). R26ai-11 and R26ai-14 need
   no change (owner kept today's behavior).

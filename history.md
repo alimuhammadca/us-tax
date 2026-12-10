@@ -1,3 +1,12 @@
+## 2026-12-11T02:00:00
+- efile-inv-1 (be ee3cbc74; no migration). Form 8815 (Exclusion of Interest From Series EE and I U.S. Savings Bonds Issued After
+  1989) is now saved with the rest of the computed return. Before, its table was never written, so after a reload the Form 8815
+  tax-return preview was blank (example: an exclusion of $1,250 on line 14 showed in the compute result but not after reopening the
+  return). New guard test OutputPersistenceWiringGuardTest fails when any computed form has save/load code that the return save
+  or load never calls, a save/load has no code behind it, or a loaded form is dropped; Form 8815 was the only form it found.
+  Tests: TaxReturnDataServiceTest, OutputPersistenceWiringGuardTest (full backend suite pass). e2e to rerun:
+  line2ab-form8815-fullflow, form8815-sidebar, form8815-parts-and-4952-guide-ui.
+
 ## 2026-12-11T01:30:00
 - review26al fixes R26al-1..4 (ui 9e4907b, 6652d8d; be 8699a3af, d5a59451; no migration).
   (al-1) After a failed read of the identification forms, saving a personal form now reads the names again at once. Example: the

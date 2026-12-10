@@ -1,3 +1,10 @@
+## 2026-12-10T22:00:00
+- R26ai-e2e-4 follow-up (ui f077446; UI only). "Compute return" now runs the joint-vs-separate comparison whenever a spouse
+  identification is on file, whatever the filing status (fcd19da had limited it to married filing jointly / separately, which
+  dropped the automatic comparison for a married head-of-household filer). The check reuses the spouse identification the app
+  already loads for headings (OwnerNamesService.spouseOnFile), so no extra request. Tests: optimizer-gate spec (single with no
+  spouse -> not run; spouse + HOH -> run; spouse + MFJ -> run); full UI unit suite 1333 pass; npm run build OK.
+
 ## 2026-12-10T21:30:00
 - review26ai UI fix R26ai-e2e-4 (ui fcd19da; UI only, no backend / migration change). Two 400s from the e2e dev log, both app
   bugs: (1) Other incomes (taxpayer / spouse) read the Employment answers as "employment-taxpayer" - the sidebar id, refused with

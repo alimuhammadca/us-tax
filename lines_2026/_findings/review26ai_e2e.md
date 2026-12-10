@@ -90,7 +90,7 @@ logged no "the other return could not be refigured". Compute-job batch 353 passe
   save could skip setting the signals when the names did not change - but that does not cover a real name change.
 - **FIXED (ui 34e4b24)** - the snapshot reads a PrimeNG Select / MultiSelect by its chosen value (mirrored onto the host as `data-unsaved-value`), not its label.
 
-## R26ai-e2e-4 (APP BUGS, low; fixed in ui fcd19da): two 400 patterns in the dev log of the e2e run
+## R26ai-e2e-4 (APP BUGS, low; fixed in ui fcd19da + f077446): two 400 patterns in the dev log of the e2e run
 
 Correlated by requestId in dev3.log (WARN from BadRequestExceptionMapper and the RequestLoggingFilter start/end of the same request).
 
@@ -104,15 +104,19 @@ Correlated by requestId in dev3.log (WARN from BadRequestExceptionMapper and the
 - **147 x "No spouse identification on file - save the spouse's identification form before enabling MFS"** - every one is
   `POST /api/tax-return/optimize/joint-vs-separate` (400). Caller: the UI topbar "Compute return" (`app.topbar.ts` ->
   `TaxReturnService.runOptimizer`), which ran the joint-vs-separate comparison after EVERY successful compute, so each
-  Single / HOH / QSS household with no spouse on file got the 400 (the 2026-09-20 backend change had already turned this from a
-  500 into a 400 but left the UI calling). The error was swallowed by the caller but kept in MultiReturnService.errorMessage, which
-  the Form 1040 page's comparison panel (and the persistent-MFS panel) display - a single filer saw "No spouse identification on
-  file ..." on the Form 1040 page. Fix: `runOptimizer` runs only when the household return just computed is married filing jointly
-  or separately (form1040.filingStatus.status). The panel's own "Compare filing options" button (computeAllAndOptimize) still runs
-  it on request, so a married HOH filer (considered unmarried) can still compare by clicking it - narrowest reading.
+  household with no spouse on file got the 400 (the 2026-09-20 backend change had already turned this from a 500 into a 400
+  but left the UI calling). The error was swallowed by the caller but kept in MultiReturnService.errorMessage, which the Form
+  1040 page's comparison panel (and the persistent-MFS panel) display - a single filer saw "No spouse identification on file ..."
+  on the Form 1040 page. First fix (fcd19da) gated on an MFJ/MFS filing status; per the coordinator (a married head-of-household
+  filer, the HOH-split feature, would lose the automatic comparison) it was replaced by f077446: `runOptimizer` runs whenever a
+  spouse identification is on file - the backend's own precondition - whatever the filing status.
+  `OwnerNamesService.spouseOnFile()` reads the spouse identification that service already loads for headings (refreshed after
+  every personal save; no extra request when cached); TaxReturnService reads it through the injector at call time (avoids the
+  OwnerNamesService -> PersonalDataService -> TaxReturnService DI cycle). The panel's own button still runs it on request.
 - **Tests:** `form-other-incomes.inmate-wages.r26ai-e2e-4.spec.ts` (taxpayer/spouse ask employment-income-*, $1,200 shown),
-  `tax-return.service.optimizer-gate.r26ai-e2e-4.spec.ts` (runs for MFJ/MFS, not for Single/HOH/QSS/no return); refigure +
-  topbar specs pass (33/33); npm run build OK. No backend / migration change.
+  `tax-return.service.optimizer-gate.r26ai-e2e-4.spec.ts` (Single with no spouse -> not called; spouse on file + HOH -> called;
+  spouse on file + MFJ -> called; spouseOnFile false for {} / blank answers, true for a saved spouse); full UI unit suite 1333
+  pass; npm run build OK. No backend / migration change.
 - **e2e to rerun:** `line8-other-incomes.spec.ts`, `employment-form4852-inmate-link.spec.ts`, `optimizer-joint-vs-separate.spec.ts`,
   `mfs-depreciation-home-office-and-optimizer-se.spec.ts`, `multi-return-full-household.spec.ts`, `hoh-split-filing.spec.ts`, plus
   any spec that clicks Compute return (e.g. `line1z-total-wages.spec.ts`); then the dev log should show neither pattern.

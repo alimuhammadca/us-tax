@@ -1,3 +1,15 @@
+## 2026-12-10T18:30:00
+- R26ah-fm-7 follow-up (be f0b1dddf; no UI / e2e change, no restart needed beyond the usual dev reload). Form 4547 when the spouse
+  makes the election on a joint return: the Family Head's son or daughter (Son / Daughter / Child / adopted son or daughter -
+  QualifyingChildTiebreaker.CHILD_OF_PARENT) is the couple's own child, so line 4 prints the relationship as entered ("Son" /
+  "Daughter", the same text the Family Head election prints) and the FORM_4547_RELATIONSHIP_TO_SPOUSE note no longer fires for
+  them. The Family Head's stepchild / stepson / stepdaughter still prints "Child". Any other relationship (niece, nephew, grandchild,
+  foster child placed with the Family Head, ...) keeps the note. Narrowest reading of i4547 p. 4 "Enter the child's relationship to
+  you (for example, your ward, son, daughter, brother, sister, grandchild)": only a child who is a child of both spouses on the
+  household's record is taken as the spouse's own; nothing else is inferred. (The spouse elects only on a joint return, so MFS is
+  unchanged.) Tests: Form4547ComputeTest 14 pass (new spouseElectorJointChildPrintsRelationshipWithoutNoteButNieceGetsNote; the
+  earlier spouse-elector test's second child is now a niece); full ./mvnw test 6386 pass.
+
 ## 2026-12-10T18:00:00
 - Owner Q-R26ah-sec-6 ("start, then check back"; be 024bd363, e2e 2d8e34c4, ui 27c5632 - migration V740 compute_job, backend
   restart needed; no tax screen or form change). Compute return no longer runs the whole household inside one request, so a large

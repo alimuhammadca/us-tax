@@ -1,3 +1,15 @@
+## 2026-12-10T12:00:00
+- Three screen fixes found by the e2e re-run (review26ag; ui d809bb5, c132c6e, 60109ca - no backend change).
+  (1) "Leave without saving?" is no longer asked on screens that save as you go and have no Save button (Last year 1040,
+  Prior-year carryovers, Select tax scenarios, Select statements, Your checklist). Example: tick "I sold stocks" on Select tax
+  scenarios, then Next - the next screen opens at once (before, the question came up and its Save could not leave).
+  (2) Income adjustments, Educator expenses: the itemize-only box now reads "Your other educator expenses that count only if the
+  return itemizes deductions ..." and, on the Spouse tab, "Your spouse's other educator expenses ..." - no "you" on the spouse copy.
+  (3) The Get started pages no longer re-read last year's Form 1040 on every key press (two reads per press used to raise the
+  loading overlay that swallowed the next sidebar click); it is read only when the open step or tab changes.
+  Tests: UI specs form-actions-unsaved, get-started-steps, form-income-adjustments. e2e to run: get-started.spec.ts,
+  form-1099q-box7-copy-b.spec.ts, income-adjustments-screen.spec.ts, digital-assets-screen.spec.ts.
+
 ## 2026-12-10T11:30:00
 - County box for Form 4547 (owner Q-R26b-hh-4c; be 832c265e, ui 11a9b26, migration V739 - backend restart needed). The Address
   screen (Family Head, and the spouse's own address) has a new optional "County" box for a U.S. address, and the Dependent screen's

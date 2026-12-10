@@ -1,3 +1,20 @@
+## 2026-12-10T23:00:00
+- review26aj UI fixes R26aj-ui-5..9 (ui 13f374f, 97a49b7, d4569c2, a81d55f; UI only, no backend / migration change).
+  Phone change left half-done (R26aj-ui-5): if a phone change stopped after the new phone was added but before the old one was
+  removed (page reloaded, signed out), both phones stayed and every sign-in texted the OLD phone. Now the sign-in code goes to the
+  newest phone (the one the user confirmed last), and opening Profile settings with two phones finishes the change with the same
+  "Your new phone is set up ... please try again" step: the profile gets the new number if it lacks it, the old phone is removed
+  (after the password and a code to the new phone if Firebase wants a fresh sign-in). Example: old phone ...0100, new ...0199
+  enrolled, removal failed, page reloaded -> sign-in texts ...0199; Profile settings -> Try again removes ...0100. A normal phone
+  change is unchanged (code to the old phone, then to the new one). R26aj-ui-6: a failed token refresh right after the new phone
+  was added now shows Try again instead of "Verification failed". R26aj-ui-7: on the sign-up code page, once the phone is set up a
+  failed profile save is tried once more and then the app opens with a plain note (no longer stuck on a used-up code).
+  R26aj-ui-8: the unsaved-changes check no longer loads the multi-select dropdown (no screen uses one) in the first download.
+  R26aj-ui-9: a dropdown whose value is an object is compared with its fields in a fixed order; a value that cannot be written out
+  is compared by its shown text. Tests: auth.service / account-dialog / auth-verify-code / unsaved-changes specs, 101 pass with
+  guards + sign-up; npm run build OK. e2e to rerun: account / profile-settings phone-change and sign-in specs (if any),
+  unsaved-changes-entry-points, line1h-other-earned-income.
+
 ## 2026-12-10T22:00:00
 - R26ai-e2e-4 follow-up (ui f077446; UI only). "Compute return" now runs the joint-vs-separate comparison whenever a spouse
   identification is on file, whatever the filing status (fcd19da had limited it to married filing jointly / separately, which

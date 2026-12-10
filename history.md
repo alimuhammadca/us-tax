@@ -1,3 +1,12 @@
+## 2026-12-10T20:30:00
+- review26ai UI fix (ui 9efbbc3; UI only, no backend / migration change). R26ai-5 follow-up to be 0e70748d: the sign-up text-
+  message page (auth-verify-code.component.ts verify()) now runs ensureSecondStepToken() right after completePhoneEnrollment(),
+  BEFORE the profile save (PUT /profiles/me), which the server now refuses for an account with a phone enrolled when the token
+  lacks firebase.sign_in_second_factor. A failed refresh is still not fatal. The code sign-in (resolveMfa) path saves no profile.
+  Checked: account dialog (1b0d9ca) - an unchanged phone runs resolveMfa -> ensureSecondStepToken -> PUT; a new phone's
+  enrollNewPhoneFactor forces getIdToken(true) before the PUT; sign-up saves the profile before any phone is enrolled (exempt).
+  Tests: auth-verify-code / account-dialog / auth.service specs 51 pass (pin enroll -> ensureToken -> profile PUT); npm run build OK.
+
 ## 2026-12-10T20:00:00
 - review26ai backend fixes (be 0e70748d, 25daaeba, 81a8a1fb, 39aea9dc, f2c556af, 6b141dba; no UI / e2e change). R26ai-5 (owner
   Q-R26ai-5): VerifiedAccountFilter - GET/PUT /profiles/me skips the text-message sign-in check only while the account has no

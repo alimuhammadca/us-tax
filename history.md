@@ -1,3 +1,23 @@
+## 2026-12-10T15:30:00
+- Three tax fixes from review26ah (R26ah-tx-8, tx-6, tx-7; be 9ae8ad23, 430d68f4, 136f03cc - no migration, no UI change).
+  (1) tx-8: an S corporation loss held back by the stock and debt basis (Form 7203) now carries to next year item by item and
+  person by person. Each item keeps its kind (IRC 1366(d)(2)(A); Form 7203 Part III): a box 12A cash gift comes back as a box 12A
+  gift (Schedule A), box 12H investment interest as Form 4952 interest, and only the box 1 part is the Schedule E "PYA" line and a
+  Form 8995 line 3 loss. The record is kept by EIN plus owner, so a spouse-only S corporation fills the spouse's Suspended passive
+  losses row and matches the spouse's Schedule K-1 (Form 1120-S), and two spouses in one corporation each keep their own amount.
+  Example: 2026 box 12A 10,000 with basis 0 -> 2027 (basis 20,000) a 10,000 charitable gift, not a 10,000 ordinary loss.
+  (2) tx-6 (IRS text over owner answer Q-R26m-sl-1): a child the custodial parent released on Form 8332 is the other parent's
+  dependent (i1040gi 2026, Children of divorced or separated parents; Pub 501). The child is left off the Form 1040 Dependents
+  section, the Form 8962 tax family, the optional sales tax family size and the education credit students, and the child's name is
+  written in on the head of household line when it is blank. Head of household, the EIC and Form 2441 still use the child.
+  (3) tx-7 (IRS text over owner answer Q-R26s-fb-6): with "Let the IRS figure my penalty" ticked, box A or E of Form 2210 Part II
+  still files page 1 of Form 2210 ("If box A or E applies (but not B, C, or D), file only page 1"), line 38 blank. With box B, C or
+  D (Form 2210-F: box A or B) the IRS will not figure it, so the penalty is figured and filed as usual, with a note
+  (FORM_2210_IRS_CANNOT_FIGURE_PENALTY). With no box, no Form 2210 as before.
+  Tests: SCorpBasisCarryCharacterTest, DependentReleasedNotListedTest, Form2210IrsFiguresPageOneTest; full ./mvnw test 6333 pass.
+  e2e to rerun: form2210-underpayment-penalty, form2210f-farmer-fisher, dependent-screen, hoh-split-filing,
+  form8962-premium-tax-credit, ptc-spouse-separate-dependents, k1-1120s-ui-roundtrip, partnership-basis-limit.
+
 ## 2026-12-10T15:00:00
 - Two owner decisions from the security review (review26ah Q-R26ah-sec-4, Q-R26ah-sec-13; be 00b14435, 3585d554 - no UI change,
   no migration).

@@ -1,3 +1,21 @@
+## 2026-12-10T15:00:00
+- Two owner decisions from the security review (review26ah Q-R26ah-sec-4, Q-R26ah-sec-13; be 00b14435, 3585d554 - no UI change,
+  no migration).
+  (1) sec-4 "require both": the server now also checks that THIS sign-in used the text-message code - the Firebase token must say
+  `firebase.sign_in_second_factor = "phone"`. A finished account signed in some other way (by the phone alone, e.g. after a SIM
+  swap, or with an old token from before the phone was added) gets 403 `second_step_sign_in_required`: "Please sign in again with
+  your password and the text-message code." An unfinished account still gets `account_setup_incomplete` first; finishing sign-up
+  (/profiles/me) stays open. Dev and e2e only (`auth.second-step-sign-in.allow-custom-token`, %dev / %test) also accept the e2e
+  shared account's custom-token session; production never does. UI work left: handle the new code (sign out, back to sign-in),
+  and make the account screen change the enrolled second-step phone instead of the primary phone.
+  (2) sec-13 "lock in the database": one calculation at a time per account now holds across server copies. After the in-memory
+  check, the request tries a Postgres advisory lock (pg_try_advisory_lock) keyed on a 64-bit SHA-256 hash of the account; held
+  elsewhere -> the same "A calculation is already running" 429 at once (never waits). One dedicated lock connection per server
+  copy, outside the 10-connection pool; released in finally on every path, and by Postgres if the copy dies. If the lock cannot be
+  checked: 503 "Something went wrong on our side". Example: two tabs on two server copies click Compute return -> one computes,
+  the other gets the 429. Tests: VerifiedAccountFilterTest (+7), OneComputePerAccountTest (+5), PgAdvisoryComputeLockTest (7);
+  full `mvnw test` 6337 pass.
+
 ## 2026-12-10T14:30:00
 - Compute return and account-check fixes from the security and screen reviews (review26ah sec-5 UI, sec-8, -9, -10, -11, ui-6;
   ui 68edffd, 8cdd0e5, 0bb81e4, 7901ef2, b59c491, 98566c2 - no backend change).

@@ -1,3 +1,19 @@
+## 2026-12-10T14:00:00
+- Four server safety fixes from the security review (review26ah sec-1, -2, -3, -7; be 9f32cfdc, a9c90af6, 8834551b, d3d3c938 -
+  no UI change, no migration).
+  (1) An account that has not finished sign-up (no verified email or no phone for the text-message code) is now remembered for
+  20 seconds, so a script looping requests on such an account asks Firebase once per 20 seconds instead of on every request.
+  Lookups of one account are also limited to 6 a minute (over that: "Too many requests", 429). Example: a user who has just
+  added the phone gets in again within about 20 seconds. Finished accounts are still remembered for 10 minutes.
+  (2) The Firebase account lookup now gives up after 5 seconds (to connect and to answer) instead of waiting forever; a timeout
+  gets the usual "Something went wrong on our side" (503), so a slow Firebase can no longer hang the whole server.
+  (3) The finished-sign-up check now runs before the server creates an account's database rows, so a refused account gets no
+  rows. The sign-up requests (GET/PUT /profiles/me) are still exempt and still get their row.
+  (4) "Compute return" (compute-all) computes a return listed twice only once, and refuses a list longer than the household's
+  own returns (or 50) with "Too many returns in one calculation request." (400).
+  Tests: VerifiedAccountFilterTest, FirebaseLookupTimeoutTest, AuthFilterOrderTest, ComputeAllRequestLimitTest; full backend
+  suite 6318 pass.
+
 ## 2026-12-10T00:00:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48463506664 on 1c0b3f47 - revision ca-ustax-be--0000726 serving 100%

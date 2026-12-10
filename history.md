@@ -1,3 +1,18 @@
+## 2026-12-10T17:00:00
+- Owner Q-R26ah-sec-4 ("require both"), UI side (ui e7e2589; server side be 00b14435 - no migration, no new field on a tax
+  screen). Each sign-in must use the password AND the text-message code.
+  (1) When the server refuses a request with 403 second_step_sign_in_required (a sign-in by phone alone, or a session from before
+  the phone was added), the app shows one "Please sign in again" message (password + the code we text you); "Sign in again" signs
+  out and opens the sign-in page. Nothing is sent again; it shares the one-at-a-time state with the account-setup message.
+  (2) Profile settings: every save now asks for the password, then a code texted to the phone the user signs in with (was a code
+  checked as a phone-only sign-in). A new phone number gets its own code and becomes the sign-in phone: it is enrolled as the
+  second step, the old phone step is removed, and a fresh token is fetched before PUT /profiles/me. It no longer changes the
+  account's primary phone (updatePhoneNumber), which left the sign-in codes going to the old number.
+  (3) Sign-in code page: after enrolling the phone or entering the sign-in code, the app checks the token carries
+  sign_in_second_factor = phone and refreshes it once if not, so the first request is not refused.
+  Tests: account-check.interceptor.spec, auth.service.spec, account-dialog.component.spec, auth-verify-code.component.spec (new);
+  52 pass; npm run build OK. Manual check with real Firebase needed (e2e uses custom tokens).
+
 ## 2026-12-10T16:30:00
 - Six tax fixes from review26ah (R26ah-tx-1 to tx-5, tx-9; be 60e365c2, 1ecc6d29, 0aa987ab, 868a2fd6, dae49b13, 88cbddad - no
   migration, no UI change, no new flag).

@@ -1,3 +1,24 @@
+## 2026-12-10T14:30:00
+- Compute return and account-check fixes from the security and screen reviews (review26ah sec-5 UI, sec-8, -9, -10, -11, ui-6;
+  ui 68edffd, 8cdd0e5, 0bb81e4, 7901ef2, b59c491, 98566c2 - no backend change).
+  (1) sec-5: an account that has not finished sign-up (the server's 403 "account_setup_incomplete") now gets one plain message,
+  "Finish setting up your account": verify the email, add the phone for the text-message code, with a "Sign in again" button that
+  takes the user through both steps. "Could not check your account right now - please try again in a minute" shows for a 503, at
+  most once a minute. Nothing is sent again.
+  (2) sec-8: when any return of Compute return fails (not only the last one), the message names it - e.g. "We could not figure
+  your spouse's separate return this time" - and that return's earlier figures are not shown as this click's. A failed household
+  return clears the Form 1040 view until it computes again.
+  (3) sec-9: calculation requests now time out (Compute return and the joint-vs-separate comparison after 5 minutes, the others
+  after 3). The spinner stops, a plain message shows, and later calculations are no longer stuck behind a hung one.
+  (4) sec-10: a double click or a second trigger while computing is ignored - no second comparison, no "nothing to review" answer.
+  (5) sec-11: after "a calculation is already running" (429), a license refusal, or a failed / timed-out compute, the comparison
+  is not run; the topbar shows the reason, and the comparison panel says why nothing was compared.
+  (6) ui-6: Compute return, and its scenario warning's "Go to checklist", first offer Save / Leave / Stay when the open screen
+  has unsaved edits (Save, then compute with what was typed).
+  Tests: UI specs account-check.interceptor, tax-return.service.refigure, calculation-queue.service, app.topbar,
+  optimizer-comparison-panel; all service specs pass (134); build OK. e2e to rerun: the Compute return / optimizer specs
+  (compute-all, optimizer-comparison, mfs/hoh-split compute, scenario-warnings, unsaved-changes entry points).
+
 ## 2026-12-10T14:00:00
 - Four server safety fixes from the security review (review26ah sec-1, -2, -3, -7; be 9f32cfdc, a9c90af6, 8834551b, d3d3c938 -
   no UI change, no migration).

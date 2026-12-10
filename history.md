@@ -1,3 +1,16 @@
+## 2026-12-11T01:30:00
+- review26al fixes R26al-1..4 (ui 9e4907b, 6652d8d; be 8699a3af, d5a59451; no migration).
+  (al-1) After a failed read of the identification forms, saving a personal form now reads the names again at once. Example: the
+  read fails at 0 s, the user saves Spouse identification with first name "Maria" at 10 s - the spouse screens and the sidebar's
+  Form 8606 / 4972 / 8919 labels now say "(Maria)" right away instead of "(spouse)" for the rest of the minute. (al-4) Profile
+  settings: when a phone change fails right after the code, the "You were changing your phone to ***0199. We'll finish that and
+  remove ***0100." text now shows while "Finish phone change" runs, never blank or left over from an earlier change. (al-2)
+  Comment-only correction in the compute lock. (al-3) The clean-user-data skill reports the last-page memory as "forgotten", not
+  among the deleted tables and rows, and works on a database that does not yet have the V741 generation column. Tests:
+  owner-names.service.r26ak-ui-7.spec, account-dialog.component.spec (full UI unit suite 1380 pass), UiStateResourceTest (full
+  backend suite pass). e2e to rerun: account / profile-settings dialog specs and specs that check name headings after saving
+  identification.
+
 ## 2026-12-11T01:00:00
 - review26ak UI fixes R26ak-ui-1, -3, -5, -6, -7 and owner answers Q-R26ak-ui-2, -4 (ui 5d6b053, 4db3c95, b427467, 7f070e3, 9dbdbd0,
   3683ed2, 2e3076c; no backend change, no migration).

@@ -1,3 +1,35 @@
+## 2026-12-10T16:00:00
+- UI fixes from review26ah (R26ah-ui-1/2/3/4/5/7/8/9/10/11/12/13 and R26ah-e2e-4972; ui 889f775..dfde281, one commit each - no
+  backend change, no migration). "Leave without saving?" (owner rule: never ask when nothing changed):
+  (1) ui-1: boxes filled from an uploaded statement count as unsaved (the values are taken just before the upload fills them).
+  (2) ui-2: when the save behind a "saves first" link fails (no connection, server error), the dialog asks instead of leaving and
+  dropping the edits; a save refused by the load lock still opens the link.
+  (4) ui-4: the values are taken only once the screen's whole load is over (own read, side reads, auto-fill); a key press counts as
+  the first touch, so focus taken during the load still works.
+  (5) ui-5: the dialog's Save leaves only after every save its click started has come back (a held save, two saves in a row); any
+  failing keeps the screen.
+  (7) ui-7 (owner Q-R26ah-ui-7): refresh / close / leaving the site with unsaved edits shows the browser's own warning; never when
+  nothing changed.
+  (13) ui-13: the dialog takes the focus (Save), keeps Tab inside it, gives focus back when closed; a second Next while it is open
+  gets the same answer.
+  (e2e-4972) switching Form 4972 participants (Lump-sum distributions) or Fuel tax credit activities is not a change; edits made
+  before the switch stay unsaved, and removing a participant is unsaved until saved.
+  Other screens: (3) ui-3: Business income's Form W-2G picker lists every W-2G the return counts as that person's
+  (ReturnStatementOwners + GamblingBusinessW2g: a form with no winner TIN is the Family Head's), so it and "None of these" show
+  whenever W2G_GAMBLING_BUSINESS_PICK_MISSING can fire; rows say "no winner's TIN on it" / "matched by the winner's name".
+  (8) ui-8: Form 8833 gate on the spouse copy reads "Does your spouse take ..."; the subtitle gives the title "Form 8833
+  (Treaty-Based Return Position Disclosure)". (9) ui-9: Form 4547 notes open with "This dependent" (capital). (10) ui-10: digits
+  only in the Form 1098-VLI "For calendar year" box; the Form 4547 child's ZIP code uses the ZIP format check (5 or 9 digits).
+  (11) ui-11: Child care 2025 values block title drops "(optional, for the exact credit)"; its spouse box reads "Spouse's 2025
+  earned income on the joint 2025 return". (12) ui-12: Get started step 1 check mark set by the newest read only (read counter).
+  Tests: unit specs per item (unsaved-changes service / entry points / dialog, statement-form-upload-unsaved, item-swap-unsaved,
+  business-income-screen, treaty positions, Trump account, 1098-VLI, childcare labels, get-started steps); npm run build ok.
+  e2e to rerun: unsaved-changes-entry-points, form4972-more-than-one-participant, line4972-lump-sum-distribution,
+  fuel-tax-credit-screen, business-income-screen, business-income-save-load, professional-gambler-section165d,
+  form-8833-treaty-positions, form-4547-trump-account, statement-1098-vli, childcare-screen, get-started, prior-year-1040-spouse,
+  w2-document-extraction, statement-upload-2026, employment-help-screen, farm-income-screen, farmland-1062-help,
+  medicaid-waiver-screen.
+
 ## 2026-12-10T15:30:00
 - Three tax fixes from review26ah (R26ah-tx-8, tx-6, tx-7; be 9ae8ad23, 430d68f4, 136f03cc - no migration, no UI change).
   (1) tx-8: an S corporation loss held back by the stock and debt basis (Form 7203) now carries to next year item by item and

@@ -1,3 +1,28 @@
+## 2026-12-10T17:30:00
+- Nine form fixes from review26ah (R26ah-fm-1 to fm-9; be 32296271, 67f15c8f, 8b5f0618, a9111dab, af3b54f7, 2052ea14, c800f4d2,
+  08e36bc8, 9f3e2c44; ui 33e15a2, b5a0f09, 55bfa9b, edce67e - no migration, no new field, no tax-return form layout change).
+  (1) fm-1: no Form 4547 for a child who died in the year (Dependent screen's date of death); note FORM_4547_CHILD_NOT_ELIGIBLE
+  "died on 08/01/2026 - a Trump account can't be opened ...". The Dependent screen shows the same note.
+  (2) fm-6: Form 4547 line 7 (the $1,000 pilot contribution) only for a qualifying-child relationship (i4547 line 7); e.g.
+  "Other household member" - line 6 kept, line 7 blank, FORM_4547_PILOT_NOT_ELIGIBLE. Same note on the Dependent screen.
+  (3) fm-7: when the spouse makes the election, the Family Head's stepchild prints "Child" on line 4; any other relationship prints as
+  entered with a new note FORM_4547_RELATIONSHIP_TO_SPOUSE (Dependent screen). A spouse living at her own address no longer gets the
+  "same as Part I" box from "lived with you"; the child gets the Family Head's address on lines 5a-5f.
+  (4) fm-9: Form4547Compute Javadoc says tax year - 17.
+  (5) fm-2: the Form 8833 "take it off line 5b" amount is capped at that person's own taxable pensions (new per-person line 5b in
+  PensionComputation). MFJ example: taxpayer position 24,000 with no pension entered, spouse 1099-R 30,000 -> line 5b 30,000 (was
+  6,000), note FORM_8833_EXEMPT_PENSION_MORE_THAN_PENSIONS (Tax treaty positions screen).
+  (6) fm-4: the "not an eligible educator" note now points a coach to the itemize-only educator box (Schedule A line 17k).
+  (7) fm-5 (owner Q-R26ah-fm-5): reductions left after line 11 lower the itemize-only amount - 300 / 400 / 500 -> line 11 0, 17k 400.
+  (8) fm-3 (owner Q-R26ah-fm-3): a gambling business on Business income (Schedule C gross receipts) counts in the line 17a limit and
+  ticks the box by itself - receipts 40,000, losses 12,000, question blank -> 17a 10,800, box checked. The Schedule C / E question
+  now asks only for other winnings (label + help); a typed amount on top raises SCHEDULE_A_GAMBLING_BUSINESS_AND_TYPED_WINNINGS.
+  (9) fm-8: the Schedule A line 18 cut now runs before Form 8615 (one-line move). Child 900,000 interest, itemized 100,000: cut
+  5,400, line 15 805,400, Form 8615 lines 4 and 5 805,400 (were 800,000).
+  Tests: Form4547ComputeTest (+4), Form8833ComputeTest (+2), Review26fLineRefsTextTest (+1), ScheduleA2026DraftInstructionsTest
+  (+4), Form8615Line5WorksheetsTest (+1); full ./mvnw test 6318 pass; ui form-dependent-trump-account.spec and
+  form-standard-deductions.component.spec 36 pass; npm run build OK.
+
 ## 2026-12-10T17:00:00
 - Owner Q-R26ah-sec-4 ("require both"), UI side (ui e7e2589; server side be 00b14435 - no migration, no new field on a tax
   screen). Each sign-in must use the password AND the text-message code.

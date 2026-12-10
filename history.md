@@ -1,3 +1,14 @@
+## 2026-12-10T21:30:00
+- review26ai UI fix (ui 34e4b24; UI only, no backend / migration change). R26ai-e2e-3: a screen just saved could ask "Leave
+  without saving?" on Compute return when the names of the people arrived after the save - an owner picker such as "Whose
+  Form 1099-R is this?" changed its shown text from "you" to the person's first name with no change of the choice, and the
+  unsaved-changes check read a dropdown by its shown text. Now every PrimeNG dropdown (Select / MultiSelect) writes its chosen
+  value onto the page (data-unsaved-value, set once for all 100+ screens in unsaved-changes.service.ts) and the check reads that
+  value; the shown text is used only for a dropdown whose value is unknown. Everything else about the check is unchanged.
+  Example: picker shows "you" (value taxpayer) -> names load, shows "E2E" (still taxpayer): not an edit; pick the spouse: an
+  edit. Tests: unsaved-changes service / entry-points / dialog specs 31 pass (new spec fails without the fix); npm run build OK.
+  e2e to rerun: line1h-other-earned-income, unsaved-changes-entry-points.
+
 ## 2026-12-10T21:00:00
 - review26ai compute-job fixes (be 8a538adf, b5d88c7d, 6034d61c, 7fe66b30; no UI / migration change). R26ai-e2e-1 (blocker):
   every compute-all job failed with UnauthorizedException - the job thread (no security identity) called computeAllFor on the

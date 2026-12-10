@@ -1,3 +1,13 @@
+## 2026-12-11T03:00:00
+- owner Q-efile-cols (be d41e3c4d; migration V742 - backend restart needed). Database columns whose name carried a line number
+  that is wrong on the 2026 forms now carry the 2026 line: 125 renames in 11 tables (Form 1040 5, Schedule 1-A 34, Schedule 2 35,
+  Schedule 3 7, Schedule A 4, Schedule R 1, Form 8839 1, Form 8962 4, Other tax items 21, Home energy credits 12, Standard
+  deductions 1). Example: the QBI deduction column was deductions_qbi_13a and is now deductions_qbi_13b (2026 Form 1040 line 13b);
+  Schedule 1-A's tips deduction moved from line13_ to line15_. A value with no 2026 line loses the number (e.g. the 2025 Form 5695
+  solar cost inputs). Tax results do not change; the screens and the computed-return JSON keep their names. Full list:
+  lines_2026/efile/renamed_columns.csv; year-named columns left alone: lines_2026/efile/left_alone_columns.csv.
+  Test: EfileColumns2026LineNamesTest (full backend suite pass).
+
 ## 2026-12-11T02:00:00
 - efile-inv-1 (be ee3cbc74; no migration). Form 8815 (Exclusion of Interest From Series EE and I U.S. Savings Bonds Issued After
   1989) is now saved with the rest of the computed return. Before, its table was never written, so after a reload the Form 8815

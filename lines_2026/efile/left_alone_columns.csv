@@ -1,0 +1,30 @@
+table,column,why left alone,note
+out_form_2441,line14_forfeited_or_carried_to_2025,year in the name (2026 form line 14 says carried forward to 2027),line number right
+out_form_4868,estimated_total_tax_liability_2025,year in the name (TY2026 return),
+out_form_5329,coverdell_line31_excess_for_2025,year in the name (2026 line 31: excess contributions for 2026),line number right
+out_form_5329,able_line50_excess_for_2025,year in the name (2026 line 50: excess contributions for 2026),line number right
+out_form_8839_child,adoption_final_2025_or_earlier,year in the name (TY2026 return),
+out_form_8863_student,student_completed_first_four_years_before_2025_line25,year in the name (TY2026 return),line number right
+pf_adoption_child,adoption_final_2025_or_earlier,year in the name (TY2026 return),
+pf_adoption_child,qualified_expenses_paid_before_2025,year in the name (TY2026 return),
+pf_adoption_child,benefits_2025,year in the name (TY2026 return),
+pf_business_casualty_item,loss_sustained_in_2025,year in the name (TY2026 return),
+pf_childcare_expenses,prior_2024_* (13 columns incl. prior_2024_form2441_line3 / line6),year in the name (the prior year of a TY2026 return is 2025),Form 2441 line numbers right
+pf_education_student,student_completed_first_four_years_before_2025,year in the name (TY2026 return),
+pf_extension_of_time,estimated_total_tax_liability_2025,year in the name (TY2026 return),
+pf_form_8853,ma_msa_hdhp_deductible_jan2025,year in the name (TY2026 return),
+pf_identification,served_in_combat_zone_2025,year in the name (TY2026 return),
+pf_investment_interest_expense,disallowed_investment_interest_from_2024_line2,year in the name (carryforward from 2025 on a TY2026 return),Form 4952 line 2 right
+pf_investment_interest_expense,amt_disallowed_investment_interest_from_2024,year in the name (carryforward from 2025 on a TY2026 return),
+pf_ira_income,repayments_in_2025_of_2025_distributions,year in the name (TY2026 return),
+pf_mortgage_interest_credit,carryforward_2022_from_2024_line16 / carryforward_2023_from_2024_line14 / carryforward_2024_from_2024_line17,year in the name (prior-year Form 8396 of a TY2026 return is 2025),
+pf_other_earned_corrective_entry,received_after_april15_2025,year in the name (TY2026 return),
+pf_other_incomes,repaid_unemployment_overpayment_in_2025 / prior_year_unemployment_repaid_in_2025,year in the name (TY2026 return),
+pf_other_incomes,coverdell_excess_contributions_2025_line31 / able_excess_contributions_2025_line50,year in the name (Form 5329 2026 lines 31 / 50 are for 2026),line numbers right
+pf_savings_credit,distributions_2023 / distributions_2024 / filed_jointly_2023 / filed_jointly_2024 / spouse_distributions_2023 / spouse_distributions_2024,year in the name (2026 Form 8880 testing period is 2023 onward through the 2026 due date - check),
+pf_standard_deductions,state_local_estimated_tax_paid_2025,year in the name (TY2026 return),
+pf_person_schedule_1a,born_before_jan2_1961,year in the name (2026 Schedule 1-A line 42a: born before January 2 1962); trigger shadow table (no entity),
+out_schedule_r,line14_agi_excess / line15_total_adjustments / line17_multiply_by_15pct / line18_tax_liability_limit / line19_elderly_disabled_credit,line number right (each holds that 2026 line) but the descriptive part of the name is from an older layout,not a line-number error
+out_schedule_2,other_iras_5329_line5_2026 / other_iras_5329_line18_2026 / other_amt_se_line11_2026 / other_amt_wages_line17b_2026 / other_line15_total_2026 / other_line17d_total_2026 / other_line19c_total_2026 / other_line20_total_2026,already 2026 line numbers (year suffix correct),
+out_form_5695,line1_carryforward_from_2025 / line4_carryforward_to_2027,already 2026 line numbers,
+pf_form_8990 / out_form_8959 / out_form_8995 / out_form_8995a / out_form_5329 parts X-XI,(all line columns),already on the 2026 renumbered form,

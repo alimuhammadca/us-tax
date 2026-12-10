@@ -5,6 +5,13 @@
   that save answered 500; now it simply saves the Address screen again. The save is now a single database step, so two first saves
   at once no longer clash either. Test: UiStateResourceTest. e2e to rerun: start-page.
 
+## 2026-12-10T14:40
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48625608165 on ff2ea0b1 - revision ca-ustax-be--0000727 serving 100% traffic, image ustax-be:ff2ea0b; /q/health/ready UP (V740 compute_job table applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48625612947 on d9d54c7 - live at https://www.taxbeans.com (bundle main-LC2PXNRR.js).
+- Includes reviews 26ah/26ai/26aj fixes (compute jobs + one-compute-per-account lock, text-message second step required, real joint figure in the filing comparison, phone-change fixes). Not included: 076f745d (last-page upsert), pending its e2e check.
+- Prod Postgres pg-ustax-9u14g: the stop after the deploy was refused by the tool's permission check; it is still running pending the owner.
+
 ## 2026-12-10T23:30:00
 - review26aj UI fixes R26aj-ui-1..4 (be 611b88a7, ui 07b8912, d9d54c7; no migration). Joint-vs-separate comparison
   (Form 1040 tax-return page panel, shown after Compute return when a spouse is on file, and its "Compare filing options"

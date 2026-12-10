@@ -1,3 +1,19 @@
+## 2026-12-11T00:30:00
+- review26ak backend fixes R26ak-be-2..6 (be 550c9be6, 37c422be, 73c5c9b0, c2d9a88b, 15549f94; ui 448fa8f; no migration).
+  (be-2) The joint-vs-separate comparison on the Form 1040 tax-return page now treats "Nonresident / dual-status alien spouse as a
+  U.S. resident" as the joint return it is. Before, such a couple's own joint return was re-figured as plain "married filing
+  jointly" (dropping the box for the choice) and the panel said they "filed as nonresident ...". (be-3) The compute lock's
+  database connection is kept alive by the 10-second background ticker, so after a quiet spell the next Compute return no longer
+  waits up to 15 s while a dropped connection is detected. (be-4) When a server copy starts shutting down it refuses new
+  calculations straight away (a quick "try again"), instead of starting them during the 20 s job drain and cutting them off.
+  (be-5) "Remember the page you were on": a save from a tab opened before the record was removed by hand no longer brings the old
+  page back, and an account without an account row gets no server error; the clean-user-data skill now empties that record (like
+  the app's own reset) instead of deleting it. (be-6) A compute that fails with an unexpected cancellation reads "Unable to
+  compute", not "the server is stopping"; new test that a dependent's own return figured inside the joint comparison is not
+  treated as joint. Tests: OptimizerJointFigureTest, PgAdvisoryComputeLockTest (3), UiStateResourceTest (3), ComputeJobsTest,
+  ComputeStateRegistryTest, optimizer-comparison-panel spec; full backend suite green. e2e to rerun: start-page, get-started
+  (last-page), optimizer-joint-vs-separate, mfs-depreciation-home-office-and-optimizer-se.
+
 ## 2026-12-10T23:55:00
 - R26ai-e2e-6 (ui 184dd01, be 9823a107; migration V741 - backend restart needed): clearing all your data now always wins over the
   "remember the page you were on" save. Before, if that save was still on its way when the data was cleared, it put the old page

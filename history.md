@@ -1,3 +1,20 @@
+## 2026-12-10T21:00:00
+- review26ai compute-job fixes (be 8a538adf, b5d88c7d, 6034d61c, 7fe66b30; no UI / migration change). R26ai-e2e-1 (blocker):
+  every compute-all job failed with UnauthorizedException - the job thread (no security identity) called computeAllFor on the
+  @Authenticated TaxReturnResource, whose security interceptor ran again. computeAllFor / computeHousehold / computeOne moved to
+  the new TaxReturnComputeRunner (@ApplicationScoped, no security annotation); the resource still checks the uid on the request
+  thread. TaxReturnRunnerNoSecurityTest fails when the runner or any bean it reaches through @Inject carries a security
+  annotation. R26ai-e2e-2: SeparateReturnRefigure / OtherSeparateReturnTax read fields of the injected TaxReturnComputeService
+  (a CDI client proxy - fields always null), so the Q-R26ac-df-3 refigure of the other separate return never ran; helpers now
+  call personalData() / currentContext() / requestCache() (also CommunityProperty, Section179Limit, ScheduleAComputations).
+  FieldReadOnBeanGuardTest scans src/main/java for a field read on any normal-scoped bean variable. R26ai-1: heartbeat and
+  clean-up run on a dedicated connection (DedicatedSession, outside the pool of 10); a replica never marks a job it still runs
+  lost; a late success replaces a calculation_lost row. R26ai-2: the advisory-lock session is dropped only on a real connection
+  failure (08xxx / isValid false), checked with a 2 s isValid after 30 s idle; a timed-out unlock is retried before the next use.
+  R26ai-3: on shutdown the jobs drain first (refuse new, wait compute.jobs.shutdown-drain-seconds=20, interrupt, mark lost), the
+  lock session closes last (ShutdownEvent @Priority 4000 < 5000). R26ai-4: a new job keeps the account's 5 newest rows (a dead
+  running row is marked lost); the rest go by TTL. Tests: full ./mvnw test 6418 pass; package OK.
+
 ## 2026-12-10T20:30:00
 - review26ai UI fix (ui 9efbbc3; UI only, no backend / migration change). R26ai-5 follow-up to be 0e70748d: the sign-up text-
   message page (auth-verify-code.component.ts verify()) now runs ensureSecondStepToken() right after completePhoneEnrollment(),

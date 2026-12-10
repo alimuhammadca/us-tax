@@ -1,4 +1,14 @@
 ## 2026-12-10T21:30:00
+- review26ai UI fix R26ai-e2e-4 (ui fcd19da; UI only, no backend / migration change). Two 400s from the e2e dev log, both app
+  bugs: (1) Other incomes (taxpayer / spouse) read the Employment answers as "employment-taxpayer" - the sidebar id, refused with
+  "Unsupported personal form id" (30 times) - so the Schedule 1 line 8u warning about wages while incarcerated already on the
+  Employment screen never showed; it now reads employment-income-taxpayer / -spouse. (2) "Compute return" ran the joint-vs-
+  separate comparison after every compute; for a household with no spouse it answered "No spouse identification on file" (147
+  times) and the Form 1040 page showed that as an error to single filers. It now runs after a compute only for a married filing
+  jointly / separately return; the comparison panel's button still runs it on request. Tests: two new specs + refigure / topbar
+  specs 33 pass; npm run build OK.
+
+## 2026-12-10T21:30:00
 - review26ai UI fix (ui 34e4b24; UI only, no backend / migration change). R26ai-e2e-3: a screen just saved could ask "Leave
   without saving?" on Compute return when the names of the people arrived after the save - an owner picker such as "Whose
   Form 1099-R is this?" changed its shown text from "you" to the person's first name with no change of the choice, and the

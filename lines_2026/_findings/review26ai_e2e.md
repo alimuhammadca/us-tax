@@ -1,0 +1,118 @@
+# review26ai - e2e repair after the compute-all job change (Q-R26ah-sec-6)
+
+Run on 2026-12-10 against be 2d8e34c4 (+ f0b1dddf Form 4547 follow-up) and ui 27c5632, backend fully restarted (V740 ran,
+started clean, no ComputeJobsProducer / advisory-lock errors at startup).
+
+## R26ai-e2e-1 (APP BUG, open, BLOCKER): every "Compute return" job fails at once - UnauthorizedException on the job thread
+
+- **Symptom:** POST `/api/tax-return/compute-all` answers 202 {jobId}; 3 ms later dev log shows
+  `WARN com.ustax.microservices.ComputeJobs "compute job failed actor=..."` with `io.quarkus.security.UnauthorizedException`
+  (frames: `AuthenticatedCheck.doApply` <- `TaxReturnResource_Subclass.computeAllFor` <- `TaxReturnResource.lambda$computeAll$2`
+  (line 204) <- `ComputeJobs.runJob` (line 155)). GET `/compute-all/{jobId}` then answers 200 `{status: "failed", httpStatus: 500}`,
+  so the UI never gets a computed return. Every spec that clicks Compute return (or reads the done job) times out waiting for the
+  GET whose job is done (e.g. `line9-total-income.spec.ts:41`, 90 s).
+- **Cause:** `C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/TaxReturnResource.java:26` puts `@Authenticated` on the
+  whole class. The job's lambda (line 204) calls `computeAllFor` (line 265, package-private) on `this`, which is the ArC
+  intercepted subclass, so the security interceptor runs again - but on the job thread. The executor in
+  `C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/ComputeJobsProducer.java:49-54` propagates `ThreadContext.NONE`, and
+  `ArcJobScope.begin` (line 75-87) only activates a fresh request context and stamps `CurrentContext` uid / tax year; it does not
+  associate a SecurityIdentity. In that fresh request context the identity is anonymous -> `UnauthorizedException`. The same
+  applies to the self-calls `computeHousehold` (276) and `computeOne` inside `computeAllFor`, which are package-private and
+  intercepted too. Unit tests (`ComputeJobsTest` etc.) build the objects without CDI, so they cannot see it.
+- **Repro:** any account; Compute return on any household (or POST `/api/tax-return/compute-all` `{}` with a valid token, then
+  GET `/api/tax-return/compute-all/{jobId}`): status `failed`, error 500; dev log as above.
+- **Likely fix (pick one):**
+  1. Move the job body out of the `@Authenticated` resource: put `computeAllFor` / `computeHousehold` / `computeOne` in an
+     `@ApplicationScoped` bean with no security annotation (the uid is already checked on the request thread in `computeAll`,
+     line 197-199), and call that bean from the lambda; or
+  2. In `ArcJobScope.begin`, after activating the request context, associate the caller's identity on the job thread
+     (`Arc.container().instance(CurrentIdentityAssociation.class).get().setIdentity(identity)` with the SecurityIdentity captured
+     on the request thread and passed through `ComputeJobs.start`) - this also keeps any `FirebaseIdentityUtil.requireUid(identity)`
+     downstream working; or
+  3. Mark the three job-side methods `@PermitAll` (method-level overrides the class `@Authenticated`) - smallest change, but
+     leaves any other `@Authenticated` bean reached from the job (e.g. a call into `OptimizerResource` / `TaxReturnV2Resource`)
+     still failing; check with a `@QuarkusIntegrationTest`-style e2e (one compute) after the fix.
+- **Spec:** no change needed.
+
+## R26ai-e2e-2 (APP BUG, open): "the other return could not be refigured" on every separate-return compute - NPE through the CDI proxy
+
+- **Symptom:** dev log, 9 times during the probe run (hoh-split-filing, mfs-depreciation-home-office-and-optimizer-se,
+  ptc-spouse-separate-dependents, optimizer specs - all of them still pass, because the failure is caught and logged):
+  `WARN SeparateReturnRefigure "separate returns: the other return could not be refigured"` with
+  `NullPointerException: Cannot invoke "PersonalDataService.getPersonalForms(String)" because "svc.personalDataService" is null`
+  (frames `SeparateReturnRefigure.refigureOther:60` <- `TaxReturnResource.computeOne:390` <- `computeForReturn:355`).
+- **Cause:** `TaxReturnResource.computeOne` (`C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/TaxReturnResource.java:390`)
+  passes its injected `taxReturnComputeService` - an `@ApplicationScoped` bean, so the injected object is ArC's client proxy - to
+  the static `SeparateReturnRefigure.refigureOther`, which reads the bean's FIELDS:
+  `C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/SeparateReturnRefigure.java:60` (`svc.personalDataService`) and `:64`
+  (`svc.currentContext`). Fields of a client proxy are never injected (only method calls are delegated), so they are null. Same
+  pattern in `C:/us-tax/us-tax-be/src/main/java/com/ustax/microservices/OtherSeparateReturnTax.java:40-42` (`seed`:
+  `svc.requestCache == null` -> silently returns, so the first return's tax is never seeded for the other). Added by e79ed66b /
+  dc464ec0 (owner Q-R26ac-df-3, 2026-12-09); the unit tests construct the service directly, so they never see a proxy.
+- **Effect:** owner Q-R26ac-df-3 does not work at all in the running app: when joint estimated tax payments are divided by tax
+  (MFS / HOH split, no agreed share), computing one spouse's separate return never refigures and saves the other's, so the other
+  return keeps a stale estimated-payment share (Form 1040 line 26) until it is computed itself.
+- **Repro:** MFS household with Estimated tax payments "paid jointly" and no share; POST `/api/tax-return/compute/{spouse return id}`
+  (or Compute return once R26ai-e2e-1 is fixed); dev log shows the NPE; the other return's line 26 is unchanged. (The NPE fires for
+  every separate-return compute, before the `dividedByTax` check.)
+- **Likely fix:** do not read fields off the proxy - give `TaxReturnComputeService` small accessor methods
+  (`personalForms(uid)`, `taxYear()`, `requestCache()`) and call those, or pass `PersonalDataService` / `CurrentContext` /
+  `ComputeRequestCache` from `TaxReturnResource`'s own injections. Add a test that goes through CDI (or at least asserts the
+  "could not be refigured" warning is absent in an e2e MFS compute with joint estimates).
+
+## Rerun after the fixes (be 6b141dba / 7fe66b30, ui 9efbbc3) - R26ai-e2e-1 and -2 verified fixed
+
+Smoke: POST /compute-all 202 -> GET /compute-all/{jobId} done with the result; separate-return computes (POST /compute/{id})
+logged no "the other return could not be refigured". Compute-job batch 353 passed + 2 flaky; tax batch 123 passed; rerun list
+51 passed. The 2 flaky were R26ai-e2e-3 below (spec fixed).
+
+## R26ai-e2e-3 (APP WEAKNESS, low; the spec was fixed): a saved screen reads "Leave without saving?" when the owner names arrive after the save
+
+- **Seen in:** `C:/us-tax/us-tax-be/e2e/tests/line1h-other-earned-income.spec.ts` "Corrective distributions (current year)" and
+  "Code 8 corrective with blank box 2a" - 7 of 10 repeats failed: after the owner pick + Save (status "Saved"), Compute return
+  got "Leave without saving?" and the test timed out waiting for the compute-all GET.
+- **Mechanism (probed in the page through `ng.getComponent(app-topbar).unsaved`):** the values taken right after the save read
+  `label=you` for the "Whose Form 1099-R is this?" picker; ~0.5 s later the picker reads `label=E2E` and `isDirty()` is true. The
+  options are `{ label: ownerNames.taxpayerLabel() }`
+  (`C:/us-tax/us-tax-ui/src/app/forms/form-other-earned-income.component.ts:300-303`); `taxpayerLabel` falls back to "you" until
+  the names load (`C:/us-tax/us-tax-ui/src/app/service/owner-names.service.ts:49`), and the service reloads the names after ANY
+  personal save (the `personalData.updated` effect, lines 30-42). The unsaved-changes snapshot reads a PrimeNG select by its shown
+  label (`unsaved-changes.service.ts`, `VALUE_NODES` `.p-select-label`), so a relabel with no change of value counts as an edit.
+- **Why the spec hit it:** `seedRequiredDob` writes the first name by API, outside the app, so the app's name cache said "you"
+  until the screen's own Save refreshed it. Spec fix: `openOtherEarnedIncomeForm` reloads the app after seeding (commit below).
+- **Real-user exposure (small):** any time the cached first name is out of date when a screen with an owner picker is saved
+  (name changed on another device / tab, the Last year 1040 import filling Identification, a slow first name load), the save itself
+  refreshes the names and the just-saved screen asks "Leave without saving?". Same for every screen whose p-select labels come
+  from `OwnerNamesService` (grep `taxpayerLabel()`: 100+ screens).
+- **Likely fix:** have the snapshot read a p-select by its VALUE, not its label (e.g. a `data-value` attribute bound to the
+  model, or read the hidden native value PrimeNG keeps), so relabeling is never a change; or, narrower, when the names change and
+  a screen was clean just before, re-take its values (`untouch` when not dirty). Cheapest guard: the owner-names reload after a
+  save could skip setting the signals when the names did not change - but that does not cover a real name change.
+- **FIXED (ui 34e4b24)** - the snapshot reads a PrimeNG Select / MultiSelect by its chosen value (mirrored onto the host as `data-unsaved-value`), not its label.
+
+## R26ai-e2e-4 (APP BUGS, low; fixed in ui fcd19da): two 400 patterns in the dev log of the e2e run
+
+Correlated by requestId in dev3.log (WARN from BadRequestExceptionMapper and the RequestLoggingFilter start/end of the same request).
+
+- **30 x "Bad request: Unsupported personal form id."** - every one is `GET /api/personal/employment-taxpayer` (400). Caller: the UI
+  Other incomes screens (`form-other-incomes-taxpayer.component.ts` / `-spouse`, `loadInmateWages`) read
+  `this.link('employment')` = `employment-taxpayer` / `employment-spouse` - the sidebar ids. The Employment screen saves
+  `employment-income-taxpayer` / `employment-income-spouse` (both in PersonalResource's allow-list). The 400 was swallowed, so
+  `inmateWagesOnEmployment` stayed 0 and the warning "$X of wages while incarcerated is already on the Employment screen" on
+  Schedule 1 line 8u never showed. Fix: read `link('employment-income')`. Not an e2e spec issue - any spec opening Other incomes
+  triggered it.
+- **147 x "No spouse identification on file - save the spouse's identification form before enabling MFS"** - every one is
+  `POST /api/tax-return/optimize/joint-vs-separate` (400). Caller: the UI topbar "Compute return" (`app.topbar.ts` ->
+  `TaxReturnService.runOptimizer`), which ran the joint-vs-separate comparison after EVERY successful compute, so each
+  Single / HOH / QSS household with no spouse on file got the 400 (the 2026-09-20 backend change had already turned this from a
+  500 into a 400 but left the UI calling). The error was swallowed by the caller but kept in MultiReturnService.errorMessage, which
+  the Form 1040 page's comparison panel (and the persistent-MFS panel) display - a single filer saw "No spouse identification on
+  file ..." on the Form 1040 page. Fix: `runOptimizer` runs only when the household return just computed is married filing jointly
+  or separately (form1040.filingStatus.status). The panel's own "Compare filing options" button (computeAllAndOptimize) still runs
+  it on request, so a married HOH filer (considered unmarried) can still compare by clicking it - narrowest reading.
+- **Tests:** `form-other-incomes.inmate-wages.r26ai-e2e-4.spec.ts` (taxpayer/spouse ask employment-income-*, $1,200 shown),
+  `tax-return.service.optimizer-gate.r26ai-e2e-4.spec.ts` (runs for MFJ/MFS, not for Single/HOH/QSS/no return); refigure +
+  topbar specs pass (33/33); npm run build OK. No backend / migration change.
+- **e2e to rerun:** `line8-other-incomes.spec.ts`, `employment-form4852-inmate-link.spec.ts`, `optimizer-joint-vs-separate.spec.ts`,
+  `mfs-depreciation-home-office-and-optimizer-se.spec.ts`, `multi-return-full-household.spec.ts`, `hoh-split-filing.spec.ts`, plus
+  any spec that clicks Compute return (e.g. `line1z-total-wages.spec.ts`); then the dev log should show neither pattern.

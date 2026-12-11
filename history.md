@@ -1,3 +1,10 @@
+## 2026-12-11T16:20:00Z
+- Production switch for debugging aids (owner 2026-12-11; ui 7d59f24; not deployed). The production build hides "Show all fields" on
+  every tax return preview: utils/debug-aids.ts applyDebugAids() runs at startup (AppComponent) and, when environment.production,
+  marks the page and adds one rule hiding `.debug-btn` - the class all 44 definitions of the button carry (the shared
+  pure-pdf-preview component and the 43 hand-built previews; checked by script). The development build keeps the button; no
+  preview layout changed. A new preview's button must keep the class `debug-btn`. Tests: debug-aids.spec (4).
+
 ## 2026-12-11T16:00:00Z
 - Tax Return section: only the forms in this return (owner 2026-12-11; be 93446803, ui ed5ea05; not deployed). Every computed return
   now carries `formsInReturn`: the sidebar ids of the forms that are part of it, in the order Form 1040, schedules, other forms by

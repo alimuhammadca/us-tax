@@ -281,6 +281,33 @@ the remaining items keep their numbers.
 35. **A partly taxable recovery is not split between Schedule 1 line 1 and line 8z** - **DONE 2026-11-26**: Pub. 525's allocation
     (RecoveryAllocation) for a state refund with a Form 1098 box 4 refund. (hist L2382)
 
+**Found 2026-12-11 while writing the forms-in-this-return list (Q-forms-2; ReturnFormList.java).** Each is a form the IRS wants filed
+that the engine does not build (so the Tax Return list and the combined PDF cannot show it), or a preview fault. None fixed yet; (a)-(d)
+were found by reading the compute code, not by running a return - reproduce each with a return before fixing.
+
+F2-a. **Form 8582 is not built for a passive business or farm loss with no rental.** A passive Schedule C or Schedule F loss with no
+    rental and no passive Schedule K-1 is limited correctly (PassiveBusinessLimit), but `form8582` stays empty - the form that shows
+    the limit is missing from the return. Example: a $10,000 loss from a business the filer does not materially take part in, no other
+    passive income: the loss is suspended, no Form 8582. Only trace today: AttachedForms.carryovers kind `passiveActivityLoss`.
+F2-b. **Form 6198 is built only when the at-risk limit cuts a loss.** The IRS also wants it when a loss activity has amounts not at
+    risk and the loss still fits. Example: a $5,000 rental loss, $20,000 at risk, part of the investment a nonrecourse loan: loss allowed
+    in full, no Form 6198. Nothing on the computed return marks this case.
+F2-c. **Form 8959 is missing in one wage case.** One W-2 with Medicare wages over $200,000, joint filers under the $250,000 threshold,
+    no excess withholding: no `form8959`, though the employer withheld Additional Medicare Tax that is claimed on the form (rare; check
+    against i8959 "Who must file" before fixing).
+F2-d. **Form 8958 is missing on a separate return in a community property state when nothing was split.** It is built only when an
+    allocation exists; i8958 asks for it with every such separate return. Not every producer of the allocation list was traced.
+F2-e. **Form 4684 shows a blank copy beside every Form 4797.** The marker `form4684` is built for any non-zero Schedule 1 line 4
+    (TaxReturnComputeService ~35456), so the list shows Form 4684 for a filer with only a Form 4797 gain. A clean rule needs the marker
+    limited to a real casualty or theft (the computed `form4684s` list, or an uploaded Form 4684 statement).
+F2-f. **Form 2210 box E is not carried onto the no-penalty object.** The form says to file page 1 when box E applies (joint this year,
+    separate last year or the reverse) even with no penalty; the NO_PENALTY branch never copies box E, so the form is never listed.
+F2-g. **Form 1116 preview shows copies 0-3 only.** The shell template renders four Form 1116 copies; up to seven income categories can
+    be built (passive, general, section 951A, foreign branch, treaty resourced, lump sum, section 901(j)).
+F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606, 4972, 2555 and Schedule SE are now listed on a
+    dependent's own return (they were dropped before); whether each preview shows the dependent's figures there was not opened and
+    looked at.
+
 ### 1D. Tests to add
 
 48. **Unreliable e2e tests** - **DONE 2026-11-27**, see Part 4.
@@ -1430,7 +1457,7 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
 - **Q-efile-2 (rename columns whose line number is wrong for 2026?).** **ANSWERED 2026-12-10: yes - rename to the 2026 line numbers (no data copy; the app is not in production); tax results unchanged.** [lines_2026/efile/db_inventory.md] Example: out_form_1040.deductions_qbi_13a holds the QBI deduction, which is line 13b on the 2026 Form 1040.
 
 - **Q-forms-1 (Tax Return list: which reading for six forms).** OPEN 2026-12-11. The list now shows only the forms in the return. For these the rule used is the WIDER one (the form is listed), awaiting the owner: (a) Form 2210 - listed whenever a penalty is figured or a Part II box is ticked; the IRS wants it attached only when a box applies. (b) Form 2210-F - same question (boxes A / B only?). (c) Form 5074 - listed for any Guam / Northern Mariana Islands income; the IRS requires it only at AGI of $50,000 or more with $5,000 or more from the territory. (d) Form 4868 - listed when the user fills it, though it is filed separately and is not part of the return. (e) Form 6251 - listed whenever the engine builds it, which includes returns with no AMT. (f) Form 8844 - the zones ended in 2025; a 2026 copy can still appear from a Schedule K-1 credit. Example: a filer with a $40 underpayment penalty and no box ticked sees Form 2210 in the list today. [us-tax-be ReturnFormList.java]
-- **Q-forms-2 (forms the engine never builds though the IRS wants them filed - found while writing the list).** OPEN 2026-12-11, defects in the computation, not in the list: (a) Form 8582 is not produced for a passive Schedule C or Schedule F loss with no rental and no passive K-1 (the loss is limited, the form is missing). (b) Form 6198 is produced only when the at-risk limit cut a loss, not when amounts are not at risk but the loss still fits. (c) Form 8959 is missing for one W-2 over $200,000 under the joint threshold with no excess withholding. (d) Form 8958 is missing on a separate return in a community property state when nothing was split. (e) Form 4684 shows a blank copy beside every Form 4797 (marker built for any Schedule 1 line 4). (f) Form 2210 box E is not carried onto the no-penalty object. (g) The shell template renders Form 1116 copies 0-3 only; up to 7 categories can exist. Not checked: how each preview behaves on a dependent's own tab for the per-person forms now listed there (Forms 8606, 4972, 2555, Schedule SE). [scratch research: 5 batches, 122 rows]
+- **Q-forms-2 (forms the engine never builds though the IRS wants them filed).** MOVED 2026-12-11 to section 1C, items F2-a to F2-h - they are defects to fix, not owner decisions.
 - **Q-legal-1 (Privacy Policy and Terms: facts only the owner knows).** OPEN 2026-12-11. The pages at /privacy and /terms were written by the assistant, not by a lawyer. Before real customers rely on them: (a) the legal name and state of the company behind TaxBeans (the Terms now say "the state where TaxBeans is established"); (b) a contact email or postal address (the pages now point only to Support inside the app, which a visitor without an account cannot reach); (c) the price and the refund rule (the Terms say only that the price is shown before paying); (d) whether to promise anything about accuracy (TurboTax and H&R Block pay penalties caused by their calculation errors; the Terms now promise nothing); (e) arbitration or courts for disputes (none chosen); (f) a lawyer's review, including IRC section 7216 and the FTC Safeguards Rule. Example: a visitor in California asks who holds their data - today the page cannot name the company. [us-tax-ui/src/app/legal/legal-content.ts]
 - **Q-ux-1 (UI/UX review: owner's direction).** **ANSWERED 2026-12-10:** analysis only for now, no implementation. Laptop only (no phone layout). The navigation model may change. Brand and colours may change; the name stays (domain). Main customer undecided - design for ordinary filers who do not know tax language or form numbers. Statement screens and tax return forms keep their layout. Production: the Tax Return section shows only the forms that are part of this return, in the order Form 1040, schedules, other forms; "Show all fields" is a debugging aid and is hidden; add one action that zips and downloads all return forms. Also to be thought through (not built yet): the online filing flow, how input issues are shown, and the interface to correct or override them. [ux-research/review-2026-12/]
 

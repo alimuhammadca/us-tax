@@ -1,0 +1,160 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Warning Rewrites Review</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a reading column for the summary, then one card per warning with before and after side by side (stacked on a phone). */
+:root {
+  --bg: #f8fafc; --surface: #ffffff; --line: #e2e8f0; --line-strong: #cbd5e1;
+  --fg: #0f172a; --muted: #475569; --faint: #64748b;
+  --accent: #3538cd; --accent-tint: #eef2ff;
+  --ok: #166534; --ok-tint: #dcfce7; --warn: #92400e; --warn-tint: #fef3c7; --stop: #b91c1c; --stop-tint: #fee2e2; --quiet-tint: #f1f5f9;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1120; --surface: #111a2e; --line: #23304a; --line-strong: #334766;
+  --fg: #e8edf6; --muted: #a9b6cb; --faint: #8794ab;
+  --accent: #a5b4fc; --accent-tint: #1e2548;
+  --ok: #86efac; --ok-tint: #0f2f1e; --warn: #fcd34d; --warn-tint: #3a2a0b; --stop: #fca5a5; --stop-tint: #3b1414; --quiet-tint: #18233a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1120; --surface: #111a2e; --line: #23304a; --line-strong: #334766;
+  --fg: #e8edf6; --muted: #a9b6cb; --faint: #8794ab;
+  --accent: #a5b4fc; --accent-tint: #1e2548;
+  --ok: #86efac; --ok-tint: #0f2f1e; --warn: #fcd34d; --warn-tint: #3a2a0b; --stop: #fca5a5; --stop-tint: #3b1414; --quiet-tint: #18233a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h2 { margin: 0; font-size: 18px; font-weight: 600; }
+p { margin: 0; }
+.lede { font-size: 16px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 24px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; }
+.stat b { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+section.block { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.rules { max-width: 760px; display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.rules li { padding-left: 16px; position: relative; color: var(--muted); }
+.rules li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.rules b { color: var(--fg); font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 12px; z-index: 5; border-bottom: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.chip:focus-visible, #q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#q { font: inherit; font-size: 14px; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); min-width: 0; flex: 1 1 200px; max-width: 320px; }
+.count { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.list { display: flex; flex-direction: column; gap: 12px; }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13px; color: var(--faint); }
+.meta .screen { color: var(--fg); font-weight: 600; font-size: 14px; }
+.meta code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tag.rewrite { background: var(--ok-tint); color: var(--ok); }
+.tag.keep { background: var(--quiet-tint); color: var(--muted); }
+.tag.unsure { background: var(--warn-tint); color: var(--warn); }
+.tag.blocking { background: var(--stop-tint); color: var(--stop); }
+.tag.note { background: var(--quiet-tint); color: var(--muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.side { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.side .cap { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); display: flex; justify-content: space-between; gap: 8px; }
+.side .cap span { font-weight: 400; text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.side p { overflow-wrap: anywhere; }
+.side.before p { color: var(--muted); }
+.side.after p { font-weight: 500; }
+.var { background: var(--accent-tint); color: var(--accent); border-radius: 4px; padding: 0 3px; font-size: 0.92em; white-space: nowrap; }
+.why { font-size: 13px; color: var(--muted); }
+.why b { color: var(--warn); font-weight: 600; }
+.empty { padding: 24px; text-align: center; color: var(--faint); }
+.foot { margin-top: 32px; max-width: 760px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 720px) { h1 { font-size: 24px; } .pair { grid-template-columns: 1fr; } }
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">TaxBeans · proposal for review · December 11, 2026</div>
+    <h1>Warnings in plain words: before and after</h1>
+    <p class="lede">The app can show about 1,130 warnings, and 666 of them speak in line and box numbers. This is the first batch: the warnings a typical filer is most likely to meet, each with a proposed plain-language wording. Nothing in the app has changed. Mark any you want worded differently; the rest go in once you approve. The rewrites are clearer but not shorter: saying what a line means takes more words than its number.</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="block">
+    <h2>The rules behind the rewrites</h2>
+    <ul class="rules">
+      <li><b>Plain words first, the line or box after.</b> "The dependent care benefits your employer paid (Form W-2, box 10)" instead of "box 10". Where the number adds nothing, it is dropped.</li>
+      <li><b>What is wrong, then what to do.</b> One short sentence for the problem, then the step and the screen, named as the sidebar names it.</li>
+      <li><b>The tax meaning does not change.</b> Same condition, amounts, limits and instruction. A "Check" note under a rewrite says what the drafter was not sure of, added, or left out.</li>
+      <li><b>Highlighted words in braces</b> such as <span class="var">{amount}</span> are filled in by the app when the warning is shown.</li>
+      <li><b>Already automatic:</b> a form's title is added at its first mention, and bracketed IRS citations move to a reference line under the message.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>The warnings</h2>
+    <div class="controls">
+      <div class="chips" id="verdictChips" role="group" aria-label="Kind"></div>
+      <div class="chips" id="blockChips" role="group" aria-label="Blocking"></div>
+      <div class="chips" id="noteChips" role="group" aria-label="Check notes"></div>
+      <input id="q" type="search" placeholder="Search text, screen or code" aria-label="Search warnings">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>No warnings match.</div>
+  </section>
+
+  <div class="foot">
+    <h2>What approving this starts</h2>
+    <p>Each approved wording replaces the message in the backend, together with any test that checks its text. The other 448 warnings with line and box references follow in further batches, in the same form.</p>
+    <p>Not part of this: warnings that do not mention a line or box, and how long warnings are overall.</p>
+  </div>
+</div>
+<script>
+const ROWS = __DATA__;
+const STATS = __STATS__;
+const VERDICTS = { rewrite: 'Reworded', unsure: 'Not sure', keep: 'No change' };
+const state = { verdict: 'All', block: 'All', noted: 'All', q: '' };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const vars = (s) => esc(s).replace(/\{[A-Za-z][A-Za-z0-9_ ]*\}/g, (m) => `<span class="var">${m}</span>`);
+
+document.getElementById('stats').innerHTML = [
+  [STATS.total, 'warnings in this batch'],
+  [STATS.rewrite, 'reworded'],
+  [ROWS.filter((r) => r.note).length, 'carry a note for you to check'],
+  [STATS.keep, 'already plain, no change'],
+  [STATS.before_median + ' → ' + STATS.after_median, 'typical length in characters, before → after'],
+].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+function chips(id, values, key, label) {
+  const box = document.getElementById(id);
+  box.innerHTML = values.map((v) => `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${state[key] === v}">${esc(label(v))}</button>`).join('');
+  box.onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; state[key] = b.dataset.v; chips(id, values, key, label); render(); };
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  const shown = ROWS.filter((r) => (state.verdict === 'All' || r.verdict === state.verdict)
+    && (state.block === 'All' || (state.block === 'blocking') === r.blocking)
+    && (state.noted === 'All' || !!r.note)
+    && (!q || (r.before + ' ' + r.after + ' ' + r.screen + ' ' + r.code).toLowerCase().includes(q)));
+  document.getElementById('list').innerHTML = shown.slice(0, 400).map((r) => {
+    const same = r.verdict === 'keep';
+    return `<article class="item">
+      <div class="meta"><span class="screen">${esc(r.screen || 'Screen not named')}</span>
+        <span class="tag ${r.blocking ? 'blocking' : 'note'}">${r.blocking ? 'Stops the return' : 'Note'}</span>
+        <span class="tag ${r.verdict}">${VERDICTS[r.verdict]}</span><code>${esc(r.code.replace(/^"|"$/g, ''))}</code></div>
+      <div class="pair">
+        <div class="side before"><div class="cap">Before <span>${r.before.length} characters</span></div><p>${vars(r.before)}</p></div>
+        <div class="side after"><div class="cap">${same ? 'Proposed: no change' : 'Proposed'} <span>${same ? '' : r.after.length + ' characters'}</span></div><p>${same ? '' : vars(r.after)}</p></div>
+      </div>
+      ${r.what_changed || r.note ? `<div class="why">${esc(r.what_changed)}${r.note ? ` <b>Check:</b> ${esc(r.note)}` : ''}</div>` : ''}
+    </article>`;
+  }).join('');
+  document.getElementById('empty').hidden = shown.length > 0;
+  document.getElementById('count').textContent = `${shown.length} of ${ROWS.length}`;
+}
+chips('verdictChips', ['All', 'rewrite', 'unsure', 'keep'], 'verdict', (v) => v === 'All' ? 'All' : VERDICTS[v]);
+chips('noteChips', ['All', 'note'], 'noted', (v) => v === 'All' ? 'With or without a check note' : 'Has a check note');
+chips('blockChips', ['All', 'blocking', 'note'], 'block', (v) => v === 'All' ? 'Blocking and notes' : v === 'blocking' ? 'Stops the return' : 'Notes');
+document.getElementById('q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+render();
+</script>

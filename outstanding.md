@@ -343,6 +343,12 @@ N-4. **Warnings: length and tax language** (2026-12-11: form titles at first men
     (BlockingFlagMessagesTest, be 8a360863). Still to do: a short first line (what is wrong, what to do) with the reason and the
     IRS reference behind a "Why?" link, and plain wording first with the form and line as a secondary reference - a before-and-
     after list for the owner before rewriting.
+N-6. **Word rules (history 2026-12-11) still to apply in the backend**: messages say "taxpayer", "figured", "computed"; a few
+    e2e pins quote a UI label inside a backend message (line6abcd-social-security-benefits.spec.ts:1048). Then a guard test for
+    banned words in labels, and required marks for screens that treat no field as required today (decide per screen).
+N-7. **Warnings, remaining 448 with line / box references** - same before-and-after form as the first 207; plus the two fragments
+    (GamblingWinningsScheduleCOrE.describe, Form2441WorksheetA) and the unverified items the drafters found (Form 4797 line 28a vs
+    26a; "$17,670" typed in; the childcare message that contradicts itself; "above line 9" with no form).
 N-5. **Three wordings for the spouse's "About you" screen** (about 20 mentions: "the spouse's About you screen", 'the "About you"
     screen on the spouse's tab', "About you (spouse)"); and the sidebar itself says "About you" on the Spouse tab. Pick one.
 N-2. **Full e2e regression not run on the 2026-12-11 changes** (sidebar names, forms-in-this-return list, Download all forms,

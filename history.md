@@ -1,3 +1,32 @@
+## 2026-12-11T23:45:00Z
+- Warnings in plain words, first batch (owner-approved 2026-12-11; be bd6b6102; not deployed). 207 of the 666 messages that spoke
+  in line and box numbers (list: ux-research/review-2026-12/warnings/warnings.json, page claude.ai/artifact/C9B7Vv9dBrCQiTJszw6oEb)
+  now say the thing first and give the form and line after it, with the next step and the sidebar screen name:
+  Line1WageComputations 35, ten deduction / education / HSA / capital-gain files 60, TaxReturnComputeService 112. Messages that
+  printed "taxpayer / spouse" from a code value read "you / your spouse" (a local next to the message; codes and form ids
+  untouched). 10 "keep" and 1 "unsure" left. Typical length went UP (348 -> 393 characters). Two messages keep "on the ...
+  screen" phrasing for the non-overrideable lint. Not done: the fragments built in GamblingWinningsScheduleCOrE.describe() and
+  Form2441WorksheetA still say line numbers; other messages outside the batch still print Taxpayer / Spouse; the remaining 448
+  messages. Unverified items the drafters found (NOT changed): Form 4797 "line 28a" vs the code's 26a; "$17,670" typed into an
+  adoption message; a childcare message contradicting itself; "above line 9" with no form named. Tests: backend suite 6,498 -
+  2 failures fixed (a stale pin; a ';' in a message that cut FlagFormLinksDriftTest's scan), then the message lints rerun.
+- One word per idea, UI (owner 2026-12-11 "accepted ... go ahead"; ui ac738a1 + 69088b4, e2e in be 589aa2cb + e9c1e053; not deployed).
+  Rules: (1) the reader is "you / your", the spouse "your spouse"; "Family Head" only as the tab name or to point at that
+  person from another tab; "taxpayer" / "filer" never shown (IRS terms excepted). (2) In sentences the app "works out"
+  amounts - not computes / figures / calculates / refigures; the "Compute return" button and sentences naming it keep the label.
+  (3) Removal words by what the button does: Clear = one section's fields; Clear all = the whole screen (the shared bottom-bar
+  button, was "Reset" - owner: "relabel Reset to Clear all"); Remove = one row of a list; Delete = gone for good (a
+  dependent, a statement, the uploaded prior-year return). (4) Add-a-row buttons read "Add" + the thing, no article, no
+  "another". (5) One mark for a required field: <span class="required" aria-hidden="true">*</span> after the label and
+  <p class="required-legend"> once under the heading (global styles in styles.scss); only fields a screen already treats as
+  required are marked. Done by five agents on file groups: about 620 "work out", 110 Add labels, 160 required marks on ~52
+  screens, 45 person fixes; 202 UI files. Agent choices: "Compute anyway" -> "Continue anyway"; dialog heading "Work out
+  your return first"; statements "Add another" -> "Add statement". Left: links "Add a Form 1099-..." (they open a statement
+  screen); confirmation sentences; tax return previews and statement forms. The warning title step also covers "Schedule 1-A,
+  Part IV" and "Forms W-2". Tests: UI suite 1,458 pass; e2e 50 changed specs 181 pass, then 14 for Clear all.
+  NOT done: the same word rules in backend messages; a guard test for banned words; required marks on screens that treat no
+  field as required today (the requirements list covers only Personal screens).
+
 ## 2026-12-11T21:45:00Z
 - Warnings as shown: form titles and a reference line (owner 2026-12-11 "try to fix 84% name a form and 58% a line or box"; ui
   1fb3b97; not deployed). Where a warning of the return is displayed (the compute dialogs in app.topbar, Your checklist),

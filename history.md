@@ -1,3 +1,18 @@
+## 2026-12-11T16:25:00Z
+- Download all forms (owner 2026-12-11; ui 5500913, e2e in be 21dc9f73; not deployed). The Tax Return section's first row,
+  "Download all forms (PDF)", makes ONE PDF (Tax-Return-2026.pdf, new tab) of the forms that are part of the open tab's return, in
+  the return's order (Form 1040, schedules, other forms) - the backend's formsInReturn list, the same in the development build's
+  all-forms view; never the debugging list. How: ShellComponent.downloadAllReturnForms opens each form in turn behind a progress
+  cover ("Form 1040 (1 of 2)"), clicks its own Save as PDF while a collection is running (utils/pdf-collect.ts: openPdfTab /
+  showPdf / closePdfTab / printTaxForm hand over instead of opening a tab or printing), and utils/return-pdf.ts joins the PDFs
+  (boxes drawn into the pages). The screen that was open comes back. A form that fails (no template, export error, never loads -
+  30 s) is listed in a message and the others still go in; before a compute it says to compute first. Unsaved edits get the
+  Save / Leave / Stay question first. A new preview needs nothing extra as long as its button reads "Save as PDF" and its export
+  ends in showPdf. Tests: return-pdf.spec (9) + shell (3); UI suite 1,432 pass; e2e tax-return-forms-in-return 4/4 (the file has
+  exactly Form 1040's pages then Schedule B's; read back: 3 pages with 50,000 and 2,000 on them).
+  Not done: a zip of separate files (needs a library); the return's continuation statements other than those a form's own Save
+  as PDF already appends.
+
 ## 2026-12-11T16:20:00Z
 - Production switch for debugging aids (owner 2026-12-11; ui 7d59f24; not deployed). The production build hides "Show all fields" on
   every tax return preview: utils/debug-aids.ts applyDebugAids() runs at startup (AppComponent) and, when environment.production,

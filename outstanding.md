@@ -332,12 +332,19 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
 45. **Refund and amount owed screen lacks OnPush change detection** - **DONE 2026-11-26**: OnPush added (the screen already read the
     return through signals and called markForCheck after every async step); unit 8/8, e2e 20/20, build. UI b1e8c14.
 
-N-1. **Messages and help text still use the old screen names (sidebar names, stage 2).** The sidebar was renamed on 2026-12-11
+N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,
     code comments included). Fix: every user-visible mention takes the screen's name from the table (the backend needs its own
     copy or sends the form id and lets the UI name it); tests that pin a message text change with it. Example: a blocking message
     says "enter it on the Other incomes screen" while the sidebar now says "Other income".
+N-4. **Warnings: length and tax language.** About 1,130 distinct warnings, a typical one about three lines; 84% name a form and
+    58% a line or box (review counts from before 2026-12-11 - recount first). Every blocking message now gives a next step
+    (BlockingFlagMessagesTest, be 8a360863). Still to do: a short first line (what is wrong, what to do) with the reason and the
+    IRS reference behind a "Why?" link, and plain wording first with the form and line as a secondary reference - a before-and-
+    after list for the owner before rewriting.
+N-5. **Three wordings for the spouse's "About you" screen** (about 20 mentions: "the spouse's About you screen", 'the "About you"
+    screen on the spouse's tab', "About you (spouse)"); and the sidebar itself says "About you" on the Spouse tab. Pick one.
 N-2. **Full e2e regression not run on the 2026-12-11 changes** (sidebar names, forms-in-this-return list, Download all forms,
     Privacy / Terms, bell count). Only the related specs were run. Run it before the next deploy.
 N-3. **Order of the renamed sections.** Incomes, Deductions, Applications and Personal are alphabetical on the new names (Personal

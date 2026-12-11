@@ -1,0 +1,640 @@
+<title>TaxBeans Shell Concept</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a report with drawn screens. Reading column for text; each concept picture is a wireframe of a laptop
+   window built from the same tokens, followed by a numbered key. Pictures scroll sideways on narrow screens. */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --ink: #16222e; --muted: #51616f; --rule: #d5dde3; --faint: #e9eef2;
+  --accent: #0f5f8c; --accent-soft: #e3eff6;
+  --high: #a4311f; --high-soft: #f8e7e3; --med: #7a5a00; --med-soft: #f6eecf; --ok: #1d6b46; --ok-soft: #e2f1e9;
+  --paper: #fbfbf7; --paper-ink: #3a444d;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46; --faint: #212d38;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --med: #e6c869; --med-soft: #33290f; --ok: #86d1a8; --ok-soft: #173326;
+  --paper: #232d36; --paper-ink: #c3ced6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46; --faint: #212d38;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --med: #e6c869; --med-soft: #33290f; --ok: #86d1a8; --ok-soft: #173326;
+  --paper: #232d36; --paper-ink: #c3ced6; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 72px; }
+.page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 44px; }
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex;
+  flex-direction: column; gap: 5px; font-size: 14px; }
+nav.index a { color: var(--muted); text-decoration: none; padding: 2px 0; }
+nav.index a:hover, nav.index a:focus-visible { color: var(--accent); }
+nav.index .t { font-family: var(--display); font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+main { min-width: 0; display: flex; flex-direction: column; gap: 52px; }
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: 38px; line-height: 1.12; font-weight: 700; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 25px; line-height: 1.2; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 16px; font-weight: 700; margin: 0; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 19px; line-height: 1.5; }
+ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 76ch; }
+b { font-weight: 600; }
+.num { font-family: var(--mono); font-size: .93em; font-variant-numeric: tabular-nums; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 15px; color: var(--muted); max-width: 76ch; }
+.note b { color: var(--ink); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.k { font-weight: 600; white-space: nowrap; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+
+/* ---------- pictures ---------- */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figcaption { font-size: 14px; color: var(--muted); }
+figcaption b { color: var(--ink); }
+.scroll { overflow-x: auto; padding-bottom: 4px; }
+.shot { min-width: 820px; border: 1px solid var(--muted); border-radius: 9px; background: var(--surface); overflow: hidden;
+  font-size: 11.5px; line-height: 1.35; color: var(--ink); }
+.chrome { display: flex; gap: 5px; align-items: center; padding: 6px 10px; background: var(--faint); border-bottom: 1px solid var(--rule); }
+.chrome i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
+.chrome span { margin-left: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.top { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--rule); }
+.logo { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .01em; }
+.grow { flex: 1 1 auto; }
+.body { display: grid; grid-template-columns: 190px minmax(0, 1fr); min-height: 330px; }
+.body.r3 { grid-template-columns: 190px minmax(0, 1fr) 180px; }
+.body.wide { grid-template-columns: 230px minmax(0, 1fr); }
+.rail { border-right: 1px solid var(--rule); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+.rail .h { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); padding: 8px 8px 3px; }
+.it { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 5px; }
+.it.on { background: var(--accent-soft); font-weight: 600; }
+.it.sub { padding-left: 24px; color: var(--muted); }
+.it .c { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.st { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); flex: 0 0 auto; }
+.st.done { background: var(--ok); border-color: var(--ok); }
+.st.part { background: linear-gradient(90deg, var(--med) 50%, transparent 50%); border-color: var(--med); }
+.st.warn { background: var(--high); border-color: var(--high); }
+.main { background: var(--bg); padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.col { max-width: 520px; display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.card.hl { border-color: var(--accent); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.ttl { font-family: var(--display); font-weight: 600; font-size: 15px; }
+.sm { font-size: 10.5px; color: var(--muted); }
+.big { font-family: var(--display); font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+.btn { display: inline-block; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--muted); background: var(--surface); font-weight: 600; white-space: nowrap; }
+.btn.pri { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.btn.gh { border-color: transparent; color: var(--accent); }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); white-space: nowrap; }
+.chip.on { background: var(--accent); color: var(--surface); border-color: var(--accent); font-weight: 600; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; font-weight: 600; }
+.chip.hi { background: var(--high-soft); color: var(--high); border-color: transparent; font-weight: 600; }
+.chip.md { background: var(--med-soft); color: var(--med); border-color: transparent; font-weight: 600; }
+.fld { height: 22px; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); display: inline-block; }
+.w1 { width: 70px; } .w2 { width: 120px; } .w3 { width: 220px; }
+.seg { display: inline-flex; border: 1px solid var(--muted); border-radius: 5px; overflow: hidden; }
+.seg span { padding: 3px 12px; } .seg span + span { border-left: 1px solid var(--muted); } .seg .y { background: var(--accent); color: var(--surface); font-weight: 600; }
+.ln { height: 6px; border-radius: 3px; background: var(--rule); }
+.bar { height: 6px; border-radius: 3px; background: var(--faint); overflow: hidden; } .bar i { display: block; height: 6px; background: var(--ok); }
+.foot { display: flex; gap: 8px; align-items: center; padding: 8px 18px; border-top: 1px solid var(--rule); background: var(--surface); }
+.side { border-left: 1px solid var(--rule); padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.paper { background: var(--paper); color: var(--paper-ink); border: 1px solid var(--rule); padding: 12px 14px; display: flex; flex-direction: column; gap: 7px; }
+.paper .hd { font-weight: 700; font-size: 12px; border-bottom: 1.5px solid var(--paper-ink); padding-bottom: 4px; }
+.paper .bx { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; } .paper .bx i { height: 20px; border: 1px solid var(--paper-ink); opacity: .55; }
+.n { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--high); color: var(--surface);
+  font-family: var(--mono); font-size: 10px; font-weight: 500; flex: 0 0 auto; }
+.n.g { background: var(--accent); }
+ol.key { font-size: 15px; gap: 6px; }
+.old .rail { gap: 0; } .old .it { padding: 3px 8px; color: var(--muted); }
+.map { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.map .colm { display: flex; flex-direction: column; gap: 8px; }
+.map .arrow { align-self: center; text-align: center; font-size: 22px; color: var(--muted); }
+.box { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; font-size: 14.5px; display: flex; flex-direction: column; gap: 2px; }
+.box .cnt { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.box.new { border-color: var(--accent); }
+.widths { display: flex; flex-direction: column; gap: 12px; }
+.wrow { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 13px; }
+.wbar { display: flex; height: 30px; border: 1px solid var(--muted); border-radius: 4px; overflow: hidden; font-size: 11px; }
+.wbar span { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.wbar .a { background: var(--faint); } .wbar .b { background: var(--accent-soft); color: var(--accent); font-weight: 600; } .wbar .c { background: var(--surface); color: var(--muted); } .wbar .d { background: var(--ok-soft); color: var(--ok); }
+@media (max-width: 880px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav.index { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; } nav.index .t { width: 100%; }
+  h1 { font-size: 30px; }
+  .map { grid-template-columns: minmax(0, 1fr); } .map .arrow { transform: rotate(90deg); }
+}
+</style>
+
+<div class="page">
+<nav class="index" aria-label="Sections">
+  <span class="t">Contents</span>
+  <a href="#jobs">What the shell must do</a>
+  <a href="#today">Today</a>
+  <a href="#structure">New structure</a>
+  <a href="#frame">The frame</a>
+  <a href="#home">Home</a>
+  <a href="#form">Working on a form</a>
+  <a href="#people">People</a>
+  <a href="#documents">Documents</a>
+  <a href="#review">Review</a>
+  <a href="#return">Your return</a>
+  <a href="#finish">Finish</a>
+  <a href="#behaviour">Shared behaviour</a>
+  <a href="#widths">Laptop widths</a>
+  <a href="#rules">Shell rules</a>
+  <a href="#order">Order of work</a>
+  <a href="#decisions">Decisions</a>
+</nav>
+
+<main>
+<section>
+  <span class="eyebrow">Application template · analysis and recommendation · 11 December 2026</span>
+  <h1>TaxBeans shell concept</h1>
+  <p class="lede">The shell is everything around a form: how you move, who you are working on, what is left, what is wrong, and what your result is. Today it answers only the first of those, with a list of about 250 links. This is a proposal for one that answers all five.</p>
+  <p>The pictures are wireframes. They show structure and wording, not final colours or type; brand and colours are still open. Statement screens and tax return forms keep their layout and appear as grey "paper" blocks. Nothing in the application was changed.</p>
+</section>
+
+<section id="jobs">
+  <h2>What the shell must do</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Job</th><th>Today</th><th>Proposed</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Where am I, what is left</td><td>One checklist screen, step 5 of set-up. No marks in the sidebar.</td><td>Home shows progress for the whole household; every stage and form carries a status mark.</td></tr>
+      <tr><td class="k">What applies to me</td><td>Every form is listed for everyone, A to Z.</td><td>The list is built from "What happened in 2026?" and the documents on file. Everything else is one search away.</td></tr>
+      <tr><td class="k">Who am I working on</td><td>A tab row with "Delete selected" beside "Add dependent". Married status creates no spouse.</td><td>"Who is on this return" owns the people. A person switch sits in each form's header.</td></tr>
+      <tr><td class="k">What is my result</td><td>Lines on Form 1040, and one sentence on the ninth screen under Applications.</td><td>A result chip in the top bar on every screen, and a result card on Home, each saying whether it is up to date.</td></tr>
+      <tr><td class="k">What is wrong</td><td>A numbered block of text after pressing Compute return.</td><td>A Review stage with levels, a count in the navigation, and a Fix link that lands on the field.</td></tr>
+      <tr><td class="k">How do I move on</td><td>Prev / Next on 11 screens; Save only elsewhere.</td><td>Back and Continue on every form, following the user's own list and ending at Review.</td></tr>
+      <tr><td class="k">How do I finish</td><td>Nothing. The forms are previews.</td><td>"Your return" lists the forms in the return with one download; "Finish" explains how to file.</td></tr>
+      <tr><td class="k">Help and trust</td><td>1,349 help icons; support hidden in the profile menu; dead Privacy and Terms links.</td><td>One Help entry in the top bar with search, a help panel beside the form, and working legal links in the footer.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="today">
+  <h2>Today</h2>
+  <figure>
+    <div class="scroll"><div class="shot old">
+      <div class="chrome"><i></i><i></i><i></i><span>www.taxbeans.com/app · every screen has this one address</span></div>
+      <div class="body wide">
+        <div class="rail">
+          <div class="it"><b>Get started</b><span class="c">5</span></div>
+          <div class="it"><b>Personal</b><span class="c">6</span></div>
+          <div class="it"><b>Statements</b><span class="c">51</span></div>
+          <div class="it"><b>Incomes</b> <span class="n">1</span><span class="c">37</span></div>
+          <div class="it"><b>Deductions</b><span class="c">33</span></div>
+          <div class="it"><b>Applications</b><span class="c">9</span></div>
+          <div class="it on"><b>Tax Return</b> <span class="n">2</span><span class="c">113</span></div>
+          <div class="it sub">Form 172</div><div class="it sub">Form 461</div><div class="it sub">Form 982</div>
+          <div class="it sub" style="color:var(--ink);font-weight:600">Form 1040</div>
+          <div class="it sub">Form 1040-NR</div><div class="it sub">Form 1040-SR</div><div class="it sub">Form 1062</div>
+          <div class="it sub">… 106 more</div>
+          <div class="it" style="margin-top:8px;color:var(--ink)"><b>Profile &amp; preferences</b> <span class="n">3</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-width:0">
+          <div class="top"><span class="ttl">Tax Return</span> <span class="n">4</span><span class="grow"></span><span class="chip">2026 ▾</span><span class="btn pri">Compute return</span> <span class="n">5</span><span class="chip">🔔 10</span> <span class="n">6</span><span class="chip">Ali</span></div>
+          <div class="main" style="flex:1">
+            <div class="row"><span class="chip on">Family Head</span><span class="chip">Spouse</span><span class="grow"></span><span class="btn">+ Add dependent</span><span class="btn" style="color:var(--high)">Delete selected</span> <span class="n">7</span></div>
+            <div class="card"><div class="row"><span class="grow"></span><span class="btn">Save as PDF</span><span class="btn" style="background:var(--med-soft)">Show all fields</span> <span class="n">8</span></div>
+              <div class="paper"><div class="hd">Form 1040 · U.S. Individual Income Tax Return</div><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ln" style="width:70%"></div><div class="ln" style="width:55%"></div></div>
+            </div>
+            <div class="sm" style="text-align:center">Tax Year 2026 | Built Dec 10, 2026 09:01 PM <span class="n">9</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>The shell as it is.</b> Drawn from the 1440-wide captures; item counts are the measured ones.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Sections sorted A to Z.</b> Employment is 11th of 37 in Incomes; 13 items there are not income. A one-W-2 filer needs about 12 of the 254 items.</li>
+    <li><b>Tax Return is open by default</b> with 113 forms as bare numbers; Form 1040 is fourth.</li>
+    <li><b>Two bottom buttons do nothing</b>, and are the darkest items in the sidebar.</li>
+    <li><b>The big title is the section name</b>, not the screen the user is on.</li>
+    <li><b>Compute return</b> finishes with no message, no number and no next step.</li>
+    <li><b>The bell always shows 10</b> and opens invented messages.</li>
+    <li><b>Delete sits beside Add</b> and does not say what it deletes.</li>
+    <li><b>A debugging button</b> on all 113 return forms.</li>
+    <li><b>A build date</b> in the footer of every screen. Privacy and Terms links exist only on sign-in, and go nowhere.</li>
+  </ol>
+  <p>Also not visible in a picture: the sidebar is <span class="num">320 px</span> wide and runs to about 13 windows when open; there is one web address for the whole app, so the browser's Back button and bookmarks do not work; and the whole page is blurred under "Saving data..." during every request.</p>
+</section>
+
+<section id="structure">
+  <h2>New structure</h2>
+  <p>Seven sections sorted by alphabet become six stages in the order people work. The count beside each proposed stage is what a single filer with one W-2 would see.</p>
+  <div class="map">
+    <div class="colm">
+      <div class="box"><b>Get started</b><span class="cnt">5 steps · upload, carryovers, scenarios, statements, checklist</span></div>
+      <div class="box"><b>Personal</b><span class="cnt">6 · Address, Digital assets, Filing status, Identification…</span></div>
+      <div class="box"><b>Statements</b><span class="cnt">51 types by form number</span></div>
+      <div class="box"><b>Incomes</b><span class="cnt">37 · includes 13 that are not income</span></div>
+      <div class="box"><b>Deductions</b><span class="cnt">33 · credits and deductions mixed</span></div>
+      <div class="box"><b>Applications</b><span class="cnt">9 · refund screen is last</span></div>
+      <div class="box"><b>Tax Return</b><span class="cnt">113 · every possible form</span></div>
+    </div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="colm">
+      <div class="box new"><b>Home</b><span class="cnt">result, what is left, things to fix</span></div>
+      <div class="box new"><b>1 · About you</b><span class="cnt">3 · who is on the return, your details, what happened in 2026</span></div>
+      <div class="box new"><b>2 · Your documents</b><span class="cnt">1 · your W-2 · upload or type, plain names</span></div>
+      <div class="box new"><b>3 · Income</b><span class="cnt">1 · Your job · only topics that apply</span></div>
+      <div class="box new"><b>4 · Deductions and credits</b><span class="cnt">1 · Standard or itemized · business forms in their own group</span></div>
+      <div class="box new"><b>5 · Payments and refund</b><span class="cnt">1 · how you get your refund or pay</span></div>
+      <div class="box new"><b>6 · Review and finish</b><span class="cnt">review, your return (2 forms), how to file</span></div>
+    </div>
+  </div>
+  <ul>
+    <li><b>The list is tailored.</b> "What happened in 2026?" (today's scenario picker, shortened) and the documents on file decide which topics appear. "Show all topics" and search always reach the rest, and a Fix link can open a hidden form.</li>
+    <li><b>Topics for a business, a farm, a rental and foreign income</b> each form their own group inside Income or Deductions and credits, shown only when that situation exists.</li>
+    <li><b>Carryovers from last year</b> leave the opening steps and become one conditional question.</li>
+    <li><b>The spouse and dependents are not separate copies of the menu.</b> The list is for the household; forms that are filled per person carry a person switch.</li>
+  </ul>
+</section>
+
+<section id="frame">
+  <h2>The frame</h2>
+  <p>One frame for every signed-in screen: a top bar, a stage rail, a reading column, an optional side panel, and an action bar.</p>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="chrome"><i></i><i></i><i></i><span>taxbeans.com/2026/income/your-job · each screen has its own address</span></div>
+      <div class="top"><span class="logo">TaxBeans</span> <span class="n g">1</span><span class="chip">2026 return</span><span class="grow"></span>
+        <span class="chip ok">Estimated refund $1,240 · up to date</span> <span class="n g">2</span><span class="btn gh">Find a topic</span> <span class="n g">3</span><span class="btn gh">Help</span><span class="chip">Ali ▾</span></div>
+      <div class="body r3">
+        <div class="rail">
+          <div class="it"><span class="st done"></span>Home</div>
+          <div class="h">Your 2026 return <span class="n g">4</span></div>
+          <div class="it"><span class="st done"></span>About you<span class="c">3 of 3</span></div>
+          <div class="it"><span class="st done"></span>Your documents<span class="c">1 of 1</span></div>
+          <div class="it on"><span class="st part"></span>Income<span class="c">0 of 1</span></div>
+          <div class="it sub" style="color:var(--ink)"><span class="st part"></span>Your job</div>
+          <div class="it sub">+ Add an income topic</div>
+          <div class="it"><span class="st"></span>Deductions and credits</div>
+          <div class="it"><span class="st"></span>Payments and refund</div>
+          <div class="it"><span class="st warn"></span>Review<span class="c">2 to fix</span></div>
+          <div class="it"><span class="st"></span>Your return</div>
+          <div class="grow"></div>
+          <div class="it sm">Show all topics</div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-width:0">
+          <div class="main" style="flex:1">
+            <div class="col">
+              <div class="sm">Income › Your job <span class="n g">5</span></div>
+              <div class="ttl">Your job</div>
+              <div class="card"><div class="ln" style="width:60%"></div><div class="row"><span class="fld w2"></span><span class="fld w1"></span></div><div class="ln" style="width:45%"></div><div class="seg"><span class="y">Yes</span><span>No</span></div></div>
+              <div class="card"><div class="ln" style="width:50%"></div><div class="ln" style="width:35%"></div></div>
+            </div>
+          </div>
+          <div class="foot"><span class="btn">Back</span><span class="sm">Saved 2:14 PM</span> <span class="n g">6</span><span class="grow"></span><span class="btn">Save</span><span class="btn pri">Save and continue</span></div>
+        </div>
+        <div class="side"><b>Help with this screen</b> <span class="n g">7</span><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="sm" style="margin-top:6px">From your W-2</div><div class="ln" style="width:70%"></div></div>
+      </div>
+      <div class="foot" style="justify-content:center"><span class="sm">Privacy · Terms · Security · Contact support <span class="n g">8</span></span></div>
+    </div></div>
+    <figcaption><b>The proposed frame.</b> The same on every input form, statement and return form.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Brand and tax year.</b> The year is plain text while only one year exists; it becomes a switch when there are two.</li>
+    <li><b>Result chip.</b> The estimated refund or amount owed, on every screen. It reads "out of date" when answers changed since the last calculation, and clicking it recalculates. This replaces the Compute return button.</li>
+    <li><b>Find a topic.</b> Search by plain words ("student loan", "sold my house") or by form number, across topics, documents and return forms.</li>
+    <li><b>Stage rail.</b> Six stages in working order, each with a status mark and a count. Only the open stage shows its topics. About <span class="num">240 px</span> wide; collapsible to icons; the state is remembered.</li>
+    <li><b>Breadcrumb and title.</b> The title is the screen's plain name. The form number, if any, sits second and smaller.</li>
+    <li><b>Action bar.</b> Back, Save, Save and continue, in the same place on every form, with a quiet "Saved" time instead of a page-wide overlay.</li>
+    <li><b>Side panel.</b> Help for the current screen, and where a value came from. It opens on request and is closed by default below 1440 wide.</li>
+    <li><b>Footer.</b> Working legal, security and support links. No build date.</li>
+  </ol>
+</section>
+
+<section id="home">
+  <h2>Home</h2>
+  <p>Today's "Your checklist" already works out most of this. It becomes the first screen after sign-in, for the whole household.</p>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="top"><span class="logo">TaxBeans</span><span class="chip">2026 return</span><span class="grow"></span><span class="chip md">Estimated refund $1,240 · out of date</span><span class="btn gh">Find a topic</span><span class="btn gh">Help</span><span class="chip">Ali ▾</span></div>
+      <div class="body">
+        <div class="rail">
+          <div class="it on"><span class="st part"></span>Home</div>
+          <div class="h">Your 2026 return</div>
+          <div class="it"><span class="st done"></span>About you</div><div class="it"><span class="st done"></span>Your documents</div>
+          <div class="it"><span class="st part"></span>Income</div><div class="it"><span class="st"></span>Deductions and credits</div>
+          <div class="it"><span class="st"></span>Payments and refund</div><div class="it"><span class="st warn"></span>Review<span class="c">2 to fix</span></div><div class="it"><span class="st"></span>Your return</div>
+        </div>
+        <div class="main">
+          <div class="ttl">Welcome back, Ali</div>
+          <div class="grid2">
+            <div class="card hl"><span class="sm">Your estimated refund <span class="n g">1</span></span><span class="big">$1,240</span><span class="sm">You changed answers since this was worked out.</span><div class="row"><span class="btn pri">Update my result</span><span class="btn gh">How we got this</span></div></div>
+            <div class="card"><span class="sm">Next step <span class="n g">2</span></span><b>Tell us about your job</b><span class="sm">About 3 minutes. We filled in what your W-2 shows.</span><div class="row"><span class="btn pri">Continue</span></div></div>
+          </div>
+          <div class="card"><div class="row"><b>What is left</b> <span class="n g">3</span><span class="grow"></span><span class="sm">4 of 7 done</span></div><div class="bar"><i style="width:57%"></i></div>
+            <div class="grid3">
+              <div class="row"><span class="st done"></span>About you</div><div class="row"><span class="st done"></span>Your documents</div><div class="row"><span class="st part"></span>Income</div>
+              <div class="row"><span class="st"></span>Deductions and credits</div><div class="row"><span class="st"></span>Payments and refund</div><div class="row"><span class="st"></span>Review and finish</div>
+            </div></div>
+          <div class="grid2">
+            <div class="card"><div class="row"><b>Things to fix</b> <span class="n g">4</span><span class="chip hi">2 must fix</span><span class="chip md">1 to check</span></div>
+              <div class="row"><span class="st warn"></span>Your date of birth is missing<span class="grow"></span><span class="btn gh">Fix</span></div>
+              <div class="row"><span class="st warn"></span>Choose how to get your refund<span class="grow"></span><span class="btn gh">Fix</span></div></div>
+            <div class="card"><div class="row"><b>On this return</b> <span class="n g">5</span></div><div class="row"><span class="chip">Ali · you</span><span class="chip">+ Add spouse</span><span class="chip">+ Add a child or dependent</span></div><span class="sm">Filing as: Single</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>Home.</b> The result, the next step, what is left, what is wrong, and who is on the return.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Result card.</b> Shown from the first calculation, in plain words, with "How we got this" opening a short summary: income, deductions, tax, credits, payments.</li>
+    <li><b>Next step.</b> One button that always goes to the first unfinished thing, so a new user never has to choose from a list.</li>
+    <li><b>What is left.</b> One line per stage for the whole household.</li>
+    <li><b>Things to fix.</b> The live list from the last calculation, by level, each with a Fix link.</li>
+    <li><b>On this return.</b> People and filing status, with the adds here and nowhere else.</li>
+  </ol>
+</section>
+
+<section id="form">
+  <h2>Working on a form</h2>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="top"><span class="logo">TaxBeans</span><span class="chip">2026 return</span><span class="grow"></span><span class="chip ok">Estimated refund $1,240 · up to date</span><span class="btn gh">Find a topic</span><span class="btn gh">Help</span><span class="chip">Ali ▾</span></div>
+      <div class="body r3">
+        <div class="rail">
+          <div class="it"><span class="st done"></span>Home</div><div class="h">Your 2026 return</div>
+          <div class="it"><span class="st done"></span>About you</div><div class="it"><span class="st done"></span>Your documents</div>
+          <div class="it on"><span class="st part"></span>Income<span class="c">1 of 3</span></div>
+          <div class="it sub" style="color:var(--ink);font-weight:600"><span class="st part"></span>Your job</div>
+          <div class="it sub"><span class="st done"></span>Bank interest</div><div class="it sub"><span class="st"></span>Retirement money</div>
+          <div class="it"><span class="st"></span>Deductions and credits</div><div class="it"><span class="st"></span>Payments and refund</div><div class="it"><span class="st"></span>Review</div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-width:0">
+          <div class="main" style="flex:1">
+            <div class="col">
+              <div class="sm">Income › Your job</div>
+              <div class="row"><span class="ttl">Your job</span> <span class="n g">1</span><span class="grow"></span><span class="seg"><span class="y">Ali</span><span>Sam</span></span> <span class="n g">2</span></div>
+              <div class="sm">Pay from an employer in 2026. Most of this comes from your W-2. <span class="n g">3</span></div>
+              <div class="card"><div class="row"><b>From your documents</b> <span class="n g">4</span><span class="grow"></span><span class="btn gh">Change</span></div>
+                <div class="row"><span>Acme Corp · W-2</span><span class="grow"></span><span class="num">$48,200 pay · $5,310 tax withheld</span></div></div>
+              <div class="card"><b>Tips</b><span>Did you get tips that are not on your W-2?</span><div class="seg"><span>Yes</span><span class="y">No</span></div></div>
+              <div class="card"><b>Paid for work at home for a family</b><span>Did a household pay you as a nanny, carer or cleaner?</span><div class="seg"><span class="y">Yes</span><span>No</span></div>
+                <div class="row" style="margin-top:4px"><span style="width:150px">How much were you paid?</span><span class="fld w2"></span> <span class="n g">5</span></div></div>
+              <div class="card" style="border-style:dashed"><div class="row"><span>Less common situations</span><span class="sm">prison wages · bankruptcy · pay you have not received yet</span><span class="grow"></span><span class="btn gh">Open</span> <span class="n g">6</span></div></div>
+              <div class="card" style="background:var(--ok-soft);border-color:transparent"><div class="row"><b>Counted so far</b><span class="grow"></span><span class="num">$48,200 of pay</span> <span class="n g">7</span></div></div>
+            </div>
+          </div>
+          <div class="foot"><span class="btn">Back</span><span class="sm">Saved 2:14 PM</span><span class="grow"></span><span class="sm">Next: Bank interest</span><span class="btn">Save</span><span class="btn pri">Save and continue</span> <span class="n g">8</span></div>
+        </div>
+        <div class="side"><b>On this page</b> <span class="n g">9</span><div class="row"><span class="st done"></span>From your documents</div><div class="row"><span class="st done"></span>Tips</div><div class="row"><span class="st part"></span>Work at home for a family</div><div class="row"><span class="st"></span>Less common</div>
+          <b style="margin-top:8px">Help</b><div class="ln"></div><div class="ln" style="width:75%"></div></div>
+      </div>
+    </div></div>
+    <figcaption><b>One template for every input form.</b> The parts the shell supplies; what goes inside each section is covered in the form-by-form review.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Plain title.</b> "Your job", not "Employment income". The rail uses the same words.</li>
+    <li><b>Person switch.</b> Shown only when the form is filled per person and more than one person can have it. It replaces the tab row and the separate spouse copies.</li>
+    <li><b>One purpose line.</b> What this is for and where the answers come from.</li>
+    <li><b>What the app already knows.</b> Read from documents, with the source named and one Change link. The user is never asked whether a document was entered.</li>
+    <li><b>Gradual reveal.</b> A section's follow-up questions appear only after its own Yes. Fields are as wide as their content.</li>
+    <li><b>Less common situations.</b> One closed row at the end that names what is inside.</li>
+    <li><b>Result line.</b> What this form adds to the return.</li>
+    <li><b>Action bar.</b> Says where Continue goes. It follows the user's own list and never dead-ends.</li>
+    <li><b>On this page.</b> Section list with status for long forms; it stays in view while scrolling.</li>
+  </ol>
+</section>
+
+<section id="people">
+  <h2>People on the return</h2>
+  <p>Today nobody owns this. Choosing "Married filing jointly" or ticking "I have children" creates no one; the only route is small toolbar buttons, and Delete sits beside Add.</p>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="main" style="padding:18px">
+        <div class="col" style="max-width:640px">
+          <div class="sm">About you › Who is on this return</div><div class="ttl">Who is on this return</div>
+          <div class="card"><div class="row"><span class="st done"></span><b>Ali Tester</b><span class="chip">You</span><span class="grow"></span><span class="btn gh">Edit details</span></div></div>
+          <div class="card"><div class="row"><span class="st part"></span><b>Sam Tester</b><span class="chip">Spouse</span><span class="sm">Date of birth still needed</span><span class="grow"></span><span class="btn gh">Edit details</span><span class="btn gh" style="color:var(--high)">Remove…</span> <span class="n g">1</span></div></div>
+          <div class="card"><div class="row"><span class="st done"></span><b>Mia Tester</b><span class="chip">Child · 9</span><span class="sm">Counts for the child tax credit</span> <span class="n g">2</span><span class="grow"></span><span class="btn gh">Edit details</span><span class="btn gh" style="color:var(--high)">Remove…</span></div></div>
+          <div class="row"><span class="btn">+ Add spouse</span><span class="btn">+ Add a child or dependent</span></div>
+          <div class="card hl"><div class="row"><b>How you are filing</b> <span class="n g">3</span><span class="grow"></span><span class="btn gh">Change</span></div><span>Married, filing one return together. This is usually the lower tax for you.</span><span class="sm">Based on: married on December 31, 2026 · lived together · both US residents</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>One place for people and filing status.</b></figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Remove is on the person's own row</b>, opens a confirmation that names the person and what will be deleted, and is never next to Add.</li>
+    <li><b>The verdict is on the row.</b> What this person means for the return, in plain words, instead of at the bottom of a 56-question form.</li>
+    <li><b>Filing status is worked out from facts</b> and shown as a suggestion the user can change. Adding a spouse here is what makes a joint return possible.</li>
+  </ol>
+</section>
+
+<section id="documents">
+  <h2>Your documents</h2>
+  <p>The statement form itself does not change. What changes is how a document is found and what sits around it.</p>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="body">
+        <div class="rail">
+          <div class="it"><span class="st done"></span>Home</div><div class="h">Your 2026 return</div><div class="it"><span class="st done"></span>About you</div>
+          <div class="it on"><span class="st part"></span>Your documents<span class="c">2 of 3</span></div>
+          <div class="it sub" style="color:var(--ink);font-weight:600"><span class="st done"></span>W-2 · Acme Corp</div>
+          <div class="it sub"><span class="st done"></span>1099-INT · First Bank</div><div class="it sub"><span class="st part"></span>1098 · Home loan</div><div class="it sub">+ Add a document</div>
+          <div class="it"><span class="st"></span>Income</div>
+        </div>
+        <div style="display:flex;flex-direction:column;min-width:0">
+          <div class="main" style="flex:1">
+            <div class="sm">Your documents › W-2 from Acme Corp</div>
+            <div class="row"><span class="ttl">Pay from your job</span><span class="sm">Form W-2 · Wage and Tax Statement</span> <span class="n g">1</span><span class="grow"></span><span class="chip">For: Ali</span> <span class="n g">2</span></div>
+            <div class="row"><span class="btn">Upload a photo or PDF</span><span class="sm">We read 14 boxes. 2 need a look.</span> <span class="n g">3</span><span class="grow"></span><span class="btn gh">Add another W-2</span><span class="btn gh" style="color:var(--high)">Remove…</span></div>
+            <div class="paper"><div class="hd">Form W-2 · layout unchanged</div><div class="bx"><i></i><i></i><i style="border-color:var(--med);opacity:1"></i><i></i><i></i><i></i><i></i><i style="border-color:var(--med);opacity:1"></i></div><div class="ln" style="width:60%"></div></div>
+          </div>
+          <div class="foot"><span class="btn">Back</span><span class="sm">Saved 2:14 PM</span><span class="grow"></span><span class="sm">Next: 1099-INT · First Bank</span><span class="btn">Save</span><span class="btn pri">Save and continue</span> <span class="n g">4</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>The wrapper around a statement.</b> The grey block is the existing form.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Plain name first, form number second.</b> The rail names each copy by who sent it, not "#1, #2".</li>
+    <li><b>Whose document it is</b> is on the page, and can be changed.</li>
+    <li><b>Upload result.</b> How many boxes were read and which ones to check, marked on the form.</li>
+    <li><b>The same action bar</b> as input forms. Today statements have their own toolbar that wraps to three rows.</li>
+  </ol>
+  <p>"Add a document" opens a picker with search, a "most common" group, plain descriptions and a small picture of each form, instead of 51 form numbers in three columns.</p>
+</section>
+
+<section id="review">
+  <h2>Review</h2>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="main" style="padding:18px">
+        <div class="col" style="max-width:680px">
+          <div class="ttl">Review your return</div>
+          <div class="row"><span class="chip hi">2 must fix</span><span class="chip md">1 fix or confirm</span><span class="chip">3 to check</span><span class="chip">4 good to know</span> <span class="n g">1</span><span class="grow"></span><span class="sm">Checked just now</span></div>
+          <div class="card"><div class="row"><span class="st warn"></span><b>Your date of birth is missing</b><span class="grow"></span><span class="btn pri">Fix</span> <span class="n g">2</span></div><span class="sm">About you · Ali. We need it to work out your standard deduction.</span></div>
+          <div class="card"><div class="row"><span class="st part"></span><b>Tax withheld on your W-2 looks high</b><span class="grow"></span><span class="btn">Fix</span><span class="btn gh">It is correct</span> <span class="n g">3</span></div><span class="sm">Your documents · W-2 from Acme Corp. Box 2 is more than half of box 1. Check the photo against what was typed.</span></div>
+          <div class="card" style="opacity:.75"><div class="row"><span class="st done"></span><span>You confirmed: no health insurance from the Marketplace</span><span class="grow"></span><span class="btn gh">Undo</span> <span class="n g">4</span></div></div>
+          <div class="row"><span class="grow"></span><span class="btn pri">Next: See your return</span> <span class="n g">5</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>Review.</b> Replaces the numbered text dialog shown after Compute return.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Four levels</b>, visible at a glance: must fix, fix or confirm, check, good to know.</li>
+    <li><b>Fix lands on the field</b>, highlighted, with the explanation beside it. A "Back to review" bar brings the user back, and the item clears without a manual recalculation.</li>
+    <li><b>Confirming is per item</b>, with a record. Today one click overrides everything at once.</li>
+    <li><b>Confirmed items stay listed</b> and can be undone.</li>
+    <li><b>The way forward opens</b> when nothing is left under "must fix".</li>
+  </ol>
+  <p>The count in the rail and the list on Home are the same data. Issues also show as a mark on the stage and topic they belong to.</p>
+</section>
+
+<section id="return">
+  <h2>Your return</h2>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="body wide">
+        <div class="rail">
+          <div class="h">Forms in your return <span class="n g">1</span></div>
+          <div class="it on">Form 1040<span class="c">2 pages</span></div>
+          <div class="it sub">U.S. Individual Income Tax Return</div>
+          <div class="it">Schedule 1</div><div class="it sub">Additional income and adjustments</div>
+          <div class="it">Schedule B</div><div class="it sub">Interest and dividends</div>
+          <div class="it">Form 8812</div><div class="it sub">Credits for children</div>
+          <div class="grow"></div><div class="it sm">Worksheets we kept (3)</div>
+        </div>
+        <div class="main">
+          <div class="row"><span class="ttl">Your 2026 return</span><span class="grow"></span><span class="btn pri">Download all (PDF)</span> <span class="n g">2</span><span class="btn">Separate files (zip)</span></div>
+          <div class="card hl"><div class="row"><span class="sm">Refund</span><span class="big" style="font-size:18px">$1,240</span><span class="grow"></span><span class="sm">Income $48,200 · Deductions $16,100 · Tax $3,610 · Paid $4,850</span> <span class="n g">3</span></div></div>
+          <div class="row"><b>Form 1040</b><span class="sm">U.S. Individual Income Tax Return</span> <span class="n g">4</span><span class="grow"></span><span class="btn">Download this form</span></div>
+          <div class="paper"><div class="hd">Form 1040 · layout unchanged</div><div class="bx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div><div class="row"><span class="sm">Click an amount to see where it came from</span> <span class="n g">5</span></div></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>Your return.</b> The grey block is the existing form preview.</figcaption>
+  </figure>
+  <ol class="key">
+    <li><b>Only the forms in this return</b>, Form 1040 first, then schedules, then other forms by number, each with its title. The 113-row list is gone.</li>
+    <li><b>One download.</b> A combined PDF is the main action, in the IRS attachment order; a zip of separate files sits beside it.</li>
+    <li><b>A plain summary</b> above the forms.</li>
+    <li><b>One header for every form</b>: number, title, one download. "Show all fields" is not shown in production.</li>
+    <li><b>Trace an amount</b> back to the form or document it came from. This is the one thing no online competitor offers.</li>
+  </ol>
+</section>
+
+<section id="finish">
+  <h2>Finish</h2>
+  <p>The last step tells the user how to file. Until online filing exists it is a print-and-mail guide; later the same step becomes sign and send.</p>
+  <figure>
+    <div class="scroll"><div class="shot">
+      <div class="main" style="padding:18px">
+        <div class="col" style="max-width:680px">
+          <div class="ttl">File your return</div>
+          <div class="card"><div class="row"><span class="n g">1</span><b>Print your return</b><span class="grow"></span><span class="btn pri">Download to print</span></div><span class="sm">4 forms, 7 pages, in the order the IRS wants them.</span></div>
+          <div class="card"><div class="row"><span class="n g">2</span><b>Sign and date page 2 of Form 1040</b></div><span class="sm">Both of you sign a joint return.</span></div>
+          <div class="card"><div class="row"><span class="n g">3</span><b>Attach your W-2</b></div><span class="sm">Copy B from Acme Corp goes on the front of Form 1040.</span></div>
+          <div class="card"><div class="row"><span class="n g">4</span><b>Mail it by April 15, 2027</b></div><span class="sm">The address for your state is shown here.</span></div>
+          <div class="card"><div class="row"><span class="n g">5</span><b>Keep a copy</b><span class="grow"></span><span class="btn">Mark as filed</span></div><span class="sm">We keep the version you filed, so later changes do not alter it.</span></div>
+        </div>
+      </div>
+    </div></div>
+    <figcaption><b>Finish, print-and-mail version.</b> The numbered steps here are the user's own steps.</figcaption>
+  </figure>
+  <p class="note"><b>Open point:</b> whether printed forms that TaxBeans draws meet the IRS rules for substitute forms has not been checked, and some 2026 templates may still be IRS drafts. That audit comes before this step can be offered.</p>
+</section>
+
+<section id="behaviour">
+  <h2>Shared behaviour</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Behaviour</th><th>Today</th><th>Proposed</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Saving</td><td>A banner inside each screen; the page is blocked during the request.</td><td>A quiet "Saved" time in the action bar. Only the button being pressed shows it is busy.</td></tr>
+      <tr><td class="k">Calculating</td><td>A button the user must remember to press; the page is blurred under "Saving data...".</td><td>Runs after a save when the user pauses, or on clicking the result chip. The chip shows "Updating…"; the page stays usable.</td></tr>
+      <tr><td class="k">Unsaved changes</td><td>A dialog with three equal choices.</td><td>Keep the dialog; make "Save and leave" the main choice.</td></tr>
+      <tr><td class="k">Addresses</td><td>One address for the whole app.</td><td>An address per screen, so Back, bookmarks and "open in new tab" work, and a Fix link can point at a field.</td></tr>
+      <tr><td class="k">Idle sign-out</td><td>After one hour, without warning.</td><td>A warning with a countdown and "Stay signed in"; work is saved first.</td></tr>
+      <tr><td class="k">Something failed</td><td>Mostly clear; start-up failures are silent.</td><td>One pattern everywhere: what could not load, and "Try again".</td></tr>
+      <tr><td class="k">Messages</td><td>A bell fixed at 10 with invented messages.</td><td>Hidden until real messages exist.</td></tr>
+      <tr><td class="k">Paying</td><td>A paywall on the first calculation, before any result, with no price.</td><td>The price is stated up front; payment is asked at Finish, after the user has seen the return.</td></tr>
+      <tr><td class="k">Empty states</td><td>"Select a form from the explorer".</td><td>Home is the default; an empty stage says what to add and why.</td></tr>
+      <tr><td class="k">Keyboard and screen readers</td><td>No page heading, no skip link, about 130 links before the content.</td><td>One heading per screen, a skip link, the current item announced, focus moved to the title on navigation.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="widths">
+  <h2>Laptop widths</h2>
+  <p>The frame is designed for laptops only. The content column has a fixed maximum, so a form looks the same on every screen and nothing stretches.</p>
+  <div class="widths" role="img" aria-label="How the frame divides the window at 1366, 1440 and 1920 pixels wide">
+    <div class="wrow"><span class="num">1366</span><div class="wbar"><span class="a" style="width:17.6%">Rail 240</span><span class="b" style="width:61.5%">Content, up to 840</span><span class="c" style="width:20.9%">margin</span></div></div>
+    <div class="wrow"><span class="num">1440</span><div class="wbar"><span class="a" style="width:16.7%">Rail 240</span><span class="b" style="width:58.3%">Content 840</span><span class="d" style="width:20.8%">Side panel 300</span><span class="c" style="width:4.2%"></span></div></div>
+    <div class="wrow"><span class="num">1920</span><div class="wbar"><span class="c" style="width:7%"></span><span class="a" style="width:12.5%">Rail 240</span><span class="b" style="width:43.8%">Content 840</span><span class="d" style="width:15.6%">Side panel 300</span><span class="c" style="width:21.1%">margin</span></div></div>
+  </div>
+  <ul>
+    <li>Today the sidebar is <span class="num">320 px</span>, because of long labels such as "Alternative fuel vehicle refueling credit (Form 8911)". Short plain names allow <span class="num">240</span>.</li>
+    <li>Today nothing has a maximum width: at 1920 one text box is <span class="num">1,473 px</span> wide.</li>
+    <li>Statements and return forms may use a wider column than input forms, since the IRS layouts are about <span class="num">816 px</span> wide themselves.</li>
+    <li>The first answerable question should sit within the first window at 1366 × 768. Today it often starts more than a third of the way down.</li>
+    <li>Below about 1100 wide the app says it is built for a laptop, as it does now.</li>
+  </ul>
+</section>
+
+<section id="rules">
+  <h2>Shell rules</h2>
+  <p>These sit beside the 26 rules for input forms, so every screen can be checked against the same list.</p>
+  <ol>
+    <li>One frame for every signed-in screen: top bar, stage rail, content column, optional side panel, action bar, footer.</li>
+    <li>Every screen has its own address and one title, which is its plain name.</li>
+    <li>The navigation lists only what applies to this household, in working order. Nothing is sorted by alphabet.</li>
+    <li>Every stage and topic shows one of four states: not started, in progress, done, needs attention.</li>
+    <li>The result is visible on every screen and always says whether it is up to date.</li>
+    <li>There is always a next step, and Continue never dead-ends.</li>
+    <li>People are added, changed and removed in one place. Remove is never beside Add.</li>
+    <li>Problems appear at the field, on the topic, in the rail and in Review, from one source.</li>
+    <li>Names are plain words. A form number comes second, and is never a name on its own.</li>
+    <li>Nothing a customer sees is a placeholder or a debugging aid.</li>
+    <li>Saving and calculating never block the whole page.</li>
+    <li>Shared values for colour, type, spacing and buttons; no screen carries private styles for shell parts.</li>
+    <li>Help, support and the legal pages are reachable from every screen.</li>
+  </ol>
+</section>
+
+<section id="order">
+  <h2>Order of work</h2>
+  <p>This is a suggested order, not a schedule. Nothing has been built.</p>
+  <ol>
+    <li><b>Two enabling jobs.</b> An address per screen, and a status value for every form (today only six forms know "complete"; about 95 know only "started"). Every step below depends on these.</li>
+    <li><b>Home and the result.</b> Promote the checklist to Home for the household; add the result card and the result chip. No input form changes.</li>
+    <li><b>The rail.</b> Six stages, a real order, status marks, a tailored list from the scenario answers, "Show all topics" and search. Return forms limited to those in the return.</li>
+    <li><b>Movement.</b> Back and Continue on every form, along the user's own list, with the shared action bar on statements too.</li>
+    <li><b>People.</b> "Who is on this return", the person switch, and filing status from facts.</li>
+    <li><b>Review.</b> Levels, per-item confirm, and Fix landing on the field.</li>
+    <li><b>Your return and Finish.</b> The forms list, the combined download, and the print-and-mail guide.</li>
+  </ol>
+  <p class="note"><b>What makes this cheaper than it looks:</b> the scenario picker already maps more than 100 situations to forms; the checklist already works out most statuses; about 950 problem codes already link to a form; and 106 forms already use the shared action bar. <b>What makes it costly:</b> the shell is one 2,860-line component with a single route; the menu is six hard-coded lists; spouse forms are separate copies; and the automated tests find forms through today's sidebar.</p>
+</section>
+
+<section id="decisions">
+  <h2>Decisions for the owner</h2>
+  <ol>
+    <li><b>Stage names.</b> Are "About you, Your documents, Income, Deductions and credits, Payments and refund, Review and finish" the right six?</li>
+    <li><b>Compute return.</b> Replace the button with a result chip that updates after saves, or keep an explicit button?</li>
+    <li><b>Tailoring.</b> Hide topics that do not apply by default, with "Show all topics" as the escape? A missed answer in "What happened in 2026?" would hide a form the user needs until they search for it.</li>
+    <li><b>Spouse and dependents.</b> One household menu with a person switch on each form, instead of a copy of the menu per person?</li>
+    <li><b>Side panel.</b> Help beside the form, or keep help in a pop-up?</li>
+    <li><b>Payment moment.</b> At Finish, after the user has seen the return, with the price stated up front?</li>
+    <li><b>Download.</b> Combined PDF as the main action, with the zip beside it?</li>
+  </ol>
+</section>
+
+<footer>
+  Based on the shell and journey review (54 findings), the visual pass on the shell (41 findings), the review of issues and overrides, the filing-flow analysis, and the form-by-form review of 103 input forms. Figures for today come from source code and from captures at 1366, 1440 and 1920 wide on a test account with one W-2. The proposed screens have not been tested with users.
+</footer>
+</main>
+</div>

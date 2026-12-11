@@ -1,3 +1,13 @@
+## 2026-12-11T16:55:00Z
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48824963359 on 21dc9f73 - revision ca-ustax-be--0000730 serving 100%
+  traffic, image ustax-be:21dc9f7; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 48826992199 on 5500913 - live at https://www.taxbeans.com
+  (bundle main-46R4VSYP.js; /privacy 200).
+- In this deploy: Privacy Policy / Terms pages and the bell's real count; the Tax Return section lists only the forms in the return
+  (formsInReturn); "Show all fields" hidden in production; Download all forms (combined PDF).
+- Prod Postgres pg-ustax-9u14g was NOT stopped after the deploy (the stop command was blocked in the session); state Ready - the owner stops it.
+
 ## 2026-12-11T16:25:00Z
 - Download all forms (owner 2026-12-11; ui 5500913, e2e in be 21dc9f73; not deployed). The Tax Return section's first row,
   "Download all forms (PDF)", makes ONE PDF (Tax-Return-2026.pdf, new tab) of the forms that are part of the open tab's return, in

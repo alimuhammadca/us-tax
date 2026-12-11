@@ -338,7 +338,7 @@ N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text sti
     code comments included). Fix: every user-visible mention takes the screen's name from the table (the backend needs its own
     copy or sends the form id and lets the UI name it); tests that pin a message text change with it. Example: a blocking message
     says "enter it on the Other incomes screen" while the sidebar now says "Other income".
-N-4. **Warnings: length and tax language.** About 1,130 distinct warnings, a typical one about three lines; 84% name a form and
+N-4. **Warnings: length and tax language** (2026-12-11: form titles at first mention and a citation reference line are now added where warnings are shown - a form with no title 70% -> 2%; line / box references 56% and length are NOT fixed). About 1,130 distinct warnings, a typical one about three lines; 84% name a form and
     58% a line or box (review counts from before 2026-12-11 - recount first). Every blocking message now gives a next step
     (BlockingFlagMessagesTest, be 8a360863). Still to do: a short first line (what is wrong, what to do) with the reason and the
     IRS reference behind a "Why?" link, and plain wording first with the form and line as a secondary reference - a before-and-

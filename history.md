@@ -1,3 +1,16 @@
+## 2026-12-11T21:45:00Z
+- Warnings as shown: form titles and a reference line (owner 2026-12-11 "try to fix 84% name a form and 58% a line or box"; ui
+  1fb3b97; not deployed). Where a warning of the return is displayed (the compute dialogs in app.topbar, Your checklist),
+  utils/warning-text.ts now (1) adds the form's title at its first mention - "Form 8606 (Nondeductible IRAs)" - from the Tax
+  Return titles table, the statement catalogue and ten other IRS forms, unless the message already explains the form; (2) moves
+  a bracketed citation (Instructions for ..., IRC ..., Pub. ..., Regulations ...) out of the sentence to a "Reference:" line
+  under it. The messages' wording and tax content are untouched, so no backend message or test changed. Measured on the 1,134
+  messages in the source: a form named with no title at first mention 70% -> 2%; a reference line on 37%; messages naming a
+  line or box 59% -> 56% (unchanged in substance); median length 290 -> 302 (titles add more than citations remove).
+  NOT fixed: line and box references inside the sentence, and length - both need each message reworded (outstanding 1E N-4).
+  The statement catalogue moved from statement-selection.service.ts to data/statement-forms.ts. Tests: warning-text.spec (14);
+  UI suite 1,457 pass; e2e get-started + checklist-flag-links 9/9.
+
 ## 2026-12-11T21:00:00Z
 - Sidebar names, stage 2 - screen names in text (owner 2026-12-11; be aef53ec7, ui b73563a; not deployed). Messages, help text,
   notes, links, "Back to ..." labels and every input screen's own heading now use the 2026-12-11 sidebar names: backend 826

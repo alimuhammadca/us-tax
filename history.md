@@ -1,3 +1,15 @@
+## 2026-12-11T15:20:00Z
+- Trust basics (owner 2026-12-11; ui 89c7bbf, e2e in be a51ee37d; not deployed). (1) Privacy Policy and Terms and Conditions are real public
+  pages at /privacy and /terms (src/app/legal: legal-content.ts holds the text, legal-page.component.ts shows it), linked from the
+  sign-up "I agree" tick (now names both documents) and the sign-in/sign-up footer, opening in a new tab. Structure follows the
+  TurboTax (Intuit) privacy statement and terms, which were read; H&R Block's site refused automated reading (fragments only). The
+  text states only what the app does today: Firebase sign-in, Microsoft Azure hosting and document reading, no advertising or
+  analytics scripts, no electronic filing (print and mail). (2) The topbar bell shows the number of the user's messages
+  (UserMessagesService: GET /api/messages at sign-in, follows deletes; no number when there are none; 99+ above 99); the fixed 10 and
+  the ten sample messages are removed, with the test-only window hook that switched them off.
+  Tests: 67 unit (user-messages.service, messages-dialog, app.topbar, legal-page, auth-legal-links); e2e header-dialogs, legal-pages,
+  auth 18/18. Prod Postgres stopped at the owner's request after the d41e3c4d deploy (state Stopped).
+
 ## 2026-12-11T14:50:00Z
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48803623884 on d41e3c4d - revision ca-ustax-be--0000729 serving 100%

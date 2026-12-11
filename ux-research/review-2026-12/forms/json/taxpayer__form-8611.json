@@ -1,0 +1,384 @@
+{
+ "tab": "taxpayer",
+ "form_id": "form-8611",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Low-income housing credit recapture (Form 8611)",
+ "component_file": "us-tax-ui/src/app/forms/form-form-8611.component.ts:39 (template 39-231; help data/lihc-recapture-help.ts)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": "One household form on the family head's tab; when married each building asks 'Whose is it?' (You / Your spouse / Both of you). No file under screens/spouse/."
+ },
+ "purpose_plain": "For owners of low-income rental housing who claimed a special tax credit in past years and must now pay part of it back.",
+ "who_needs_it": "Investors in low-income housing buildings, almost always through a partnership that sends a Schedule K-1. Very rare.",
+ "today": {
+  "summary": "A gate ('Must you pay back (recapture) part of a low-income housing credit claimed in earlier years?') under a 55-word purpose. Yes opens one card per building: address, building identification number, date placed in service, a Form 8609 election question, tax-exempt bond details (issuer, date, issue, CUSIP), and only then 'Does this recapture come to you on a Schedule K-1 ...?', which decides everything that follows (4 amounts on Yes; credits, percentages, qualified-basis figures and a per-year 'Line 2 Worksheet' on No). Most labels are Form 8611 or Form 8609-A line names. A result line 'Recapture tax (line 14): $0.' closes each building. Two buildings, K-1 path: 2,123 px.",
+  "sections": [
+   {
+    "title": "Low-income housing credit recapture",
+    "gate": "always",
+    "questions": 1,
+    "remark": "No required mark; jargon '(recapture)'."
+   },
+   {
+    "title": "Building N",
+    "gate": "gate = Yes",
+    "questions": 14,
+    "remark": "K-1 path seen: 10 fields + 4 amounts. Direct-owner path (from code, not seen) adds about 12 fields and a worksheet per year with 6 columns."
+   }
+  ],
+  "counts": {
+   "sections": 3,
+   "questions_default": 1,
+   "questions_all_open": 29,
+   "help_icons": 31,
+   "notes": 3,
+   "words_all_open": 350,
+   "height_default_px": 856,
+   "height_expanded_px": 2123,
+   "first_question_y_px": 366
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 1,
+  "sections": 3,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Compact; K-1 amounts fall into two columns under a three-column block; result line is small grey text.",
+  "language": "Almost every label is a form line: 'Credit recapture percentage (line 4)', 'Unused accelerated amount, if any (line 9)', 'Line 14 step 1 decimal (e) - 0 if line 14 does not apply', 'Form 8609-A line 10 (a)'.",
+  "sections": "One card per building with a result is right; the two paths are not visually separated.",
+  "flow": "The deciding question (K-1 or own building) comes after ten detail fields.",
+  "speed": "A K-1 investor needs four numbers but must first fill ten building and bond fields.",
+  "relevance": "Listed in every household's Incomes list although perhaps one filer in many thousands needs it (estimate).",
+  "consistency": "Shared look; no required mark on the gate; under Incomes though it is a tax."
+ },
+ "findings": [
+  {
+   "area": "layout",
+   "issue": "The white page card is 1,057 px wide and the form inside it 993 px, with no maximum width; a Yes/No question's help icon sits at the far right edge, up to 940 px away from the question it explains.",
+   "evidence": "data/metrics (card.w 1057, formView.w 993, maxWidth none); tiles/forms/incomes_1/form-8611.expanded.t1.png, t2.png",
+   "recommendation": "Put the content in one reading column of about 800 px and place the help icon directly after the label text.",
+   "standard": "S2, S14",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "Text and amount boxes are pale grey fills with no border (298 px wide whatever goes in them), while dropdowns and the date button have a 1 px border and white fill - two kits on one screen. Yes/No is a pair of small radio buttons.",
+   "evidence": "data/metrics (control borderWidth 0px); tiles/forms/incomes_1/form-8611.expanded.t1.png, t2.png",
+   "recommendation": "Use one box style (1 px border, white, 40 px) for text, amount, select and date; size money boxes to about 160 px; make Yes/No the two-button choice.",
+   "standard": "S15, S16, S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "Reset and Save sit at the very end of the page (not sticky); on the long state the user must scroll to the bottom to save, and nothing shows where they are. 'Reset' (wipes the whole screen) is the same size as Save and sits where 'Back' would be expected.",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png, t2.png; form-actions bar",
+   "recommendation": "Sticky footer with Back / Save / Save and continue; move 'Reset this screen' into a quiet overflow action with its confirmation.",
+   "standard": "S4, S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Low-income housing credit recapture (Form 8611)' is a two-line item in every user's Incomes list.",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png (sidebar y 430-470)",
+   "recommendation": "Remove from the default list; open it from a Schedule K-1 that reports recapture, from last year's return, or from 'Other / less common situations' search.",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "'Does this recapture come to you on a Schedule K-1 from a partnership, S corporation, estate or trust?' is the 10th question in the building card, after address, BIN, date, election and four bond fields.",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png (y 945)",
+   "recommendation": "Ask it first, at form level; pre-answer Yes when a Schedule K-1 on file carries the recapture code.",
+   "standard": "S11, S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Labels a non-expert cannot act on: 'Must you pay back (recapture) part of a low-income housing credit ...?', 'Did you elect on Form 8609 (line 10a) to start the credit period the year after it was placed in service?', 'Unused accelerated amount, if any (line 9)', 'Did the decrease put the qualified basis below the minimum set-aside (the 20-50, 40-60 or average income test)?', worksheet columns 'Form 8609-A line 10 (a)', 'Line 14 step 1 decimal (e) - 0 if line 14 does not apply'.",
+   "evidence": "us-tax-ui/src/app/forms/form-form-8611.component.ts:99, 126, 159, 357-362",
+   "recommendation": "For the K-1 path say where on the K-1 each number is; for owners keep the form's own terms (they copy from Forms 8609 / 8609-A) but add 'copy from ...' wording and put line numbers in muted text.",
+   "standard": "S14, S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "On the K-1 path the four amounts sit in two columns ('Recapture amount on the Schedule K-1 (line 8)' wraps to two lines and pushes its box lower than its neighbour) under three-column rows above.",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png (y 1007-1152)",
+   "recommendation": "Single column of amounts with right-aligned 160 px boxes.",
+   "standard": "S15, S2",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Result is a grey 13 px sentence: 'Recapture tax (line 14): $0.' with a help icon; with missing inputs it appends instructions ('enter line 4 or the date placed in service to figure it').",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png (y 1193); us-tax-ui/src/app/forms/form-form-8611.component.ts:168-170",
+   "recommendation": "A clear result row: 'Tax to pay back for this building: $X', and a list of what is still needed.",
+   "standard": "S13, S24",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "The 'Line 2 Worksheet' is a fourth level: building card > sub-heading > per-year block with a Remove button > six boxes (from code, not seen).",
+   "evidence": "us-tax-ui/src/app/forms/form-form-8611.component.ts:134-155",
+   "recommendation": "A small table (one row per year) instead of stacked blocks.",
+   "standard": "S10, S12",
+   "severity": "Low",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "Date boxes show 'YYYY-MM-DD'; text placeholders are full examples ('e.g. 12 Elm St, Akron OH 44302', 'e.g. OH-25-00012') - these at least say 'e.g.'.",
+   "evidence": "tiles/forms/incomes_1/form-8611.expanded.t1.png (y 625)",
+   "recommendation": "MM/DD/YYYY; keep the 'e.g.' style and use it on sibling forms.",
+   "standard": "S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Under Incomes, but the result is an added tax; the title carries the household label 'E2E' or 'E2E and spouse'.",
+   "evidence": "tiles/forms/incomes_1/form-8611.default.t1.png",
+   "recommendation": "Move to a taxes / rare situations group.",
+   "standard": "S1",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Must you pay back (recapture) part of a low-income housing credit claimed in earlier years?",
+   "proposed": "Do you have to pay back part of a low-income housing tax credit from earlier years? (Usually you learn this from a Schedule K-1 or from the building's records.)",
+   "why": "Plain, with where the user would know it from."
+  },
+  {
+   "current": "Does this recapture come to you on a Schedule K-1 from a partnership, S corporation, estate or trust?",
+   "proposed": "How do you know about it? On a Schedule K-1 / I own the building myself",
+   "why": "A choice, asked first."
+  },
+  {
+   "current": "Recapture amount on the Schedule K-1 (line 8)",
+   "proposed": "Amount to pay back shown on your Schedule K-1",
+   "why": "Line number to muted text."
+  },
+  {
+   "current": "Unused accelerated amount, if any (line 9)",
+   "proposed": "Part of that amount from credits you never used (optional)",
+   "why": "Check wording against the form."
+  },
+  {
+   "current": "Interest on the recapture (line 11)",
+   "proposed": "Interest on the amount paid back",
+   "why": "Plain."
+  },
+  {
+   "current": "Credits for this building you could not use in earlier years",
+   "proposed": "Credits from this building that you have not been able to use yet",
+   "why": "Plain."
+  },
+  {
+   "current": "Building identification number (BIN)",
+   "proposed": "Building identification number (BIN) - on Form 8609 or the Schedule K-1 statement",
+   "why": "Says where to find it."
+  },
+  {
+   "current": "Did you elect on Form 8609 (line 10a) to start the credit period the year after it was placed in service?",
+   "proposed": "Did the credit period start the year after the building opened? (Form 8609, line 10a)",
+   "why": "Shorter."
+  },
+  {
+   "current": "Credit recapture percentage (line 4)",
+   "proposed": "Percentage to pay back (leave blank - we look it up from the date the building opened)",
+   "why": "Uses the app's lookup."
+  },
+  {
+   "current": "Line 14 step 1 decimal (e) - 0 if line 14 does not apply",
+   "proposed": "Form 8609-A line 14, step 1 decimal (enter 0 if line 14 was not used)",
+   "why": "Consistent with the other column names."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "If part of the low-income housing credit you claimed in earlier years must be paid back in 2026 - because a building's qualified basis went down or it was sold or disposed of - enter each building here. Each one is reported on its own Form 8611 (Recapture of Low-Income Housing Credit), and the tax is added to your return.",
+   "action": "shorten",
+   "proposed": "Only if you must pay back part of a low-income housing credit from earlier years. Most people who need this were told on a Schedule K-1."
+  },
+  {
+   "current": "One worksheet for each earlier year in which line 7 of Form 8609-A was completed, from that year's Form 8609-A.",
+   "action": "keep",
+   "proposed": "Add one row for each earlier year where Form 8609-A line 7 was filled in; copy the numbers from that year's form."
+  },
+  {
+   "current": "Help for the gate (180 words)",
+   "action": "shorten",
+   "proposed": "Under 80 words: what recapture is, who gets it (owners and investors of low-income housing), where the number comes from."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Low-income housing credit to pay back",
+  "page_title": "Paying back a low-income housing credit",
+  "one_line_purpose": "For owners and investors of low-income housing who must return part of an earlier credit (Form 8611)."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Does this apply?",
+   "shown_when": "Form reachable only from a trigger or the rare-situations list",
+   "questions": [
+    "Do you have to pay back part of a low-income housing tax credit from earlier years?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 2,
+   "section": "How you know",
+   "shown_when": "Step 1 = Yes; per building",
+   "questions": [
+    "How do you know about it? On a Schedule K-1 / I own the building myself",
+    "Whose is it? (married only)"
+   ],
+   "notes": "Pre-answered from a Schedule K-1 on file."
+  },
+  {
+   "step": 3,
+   "section": "From your Schedule K-1",
+   "shown_when": "K-1 chosen",
+   "questions": [
+    "Amount to pay back shown on your Schedule K-1",
+    "Interest on the amount paid back",
+    "Credits from this building you have not been able to use yet (optional)",
+    "Part of the amount from credits never used (optional)"
+   ],
+   "notes": "Result: 'Tax to pay back: $X'."
+  },
+  {
+   "step": 4,
+   "section": "Your own building",
+   "shown_when": "Own building chosen",
+   "questions": [
+    "Credits claimed in earlier years; of those, from additions",
+    "Did you sell or give up the building without the steps that avoid paying back? / Did the low-income share fall below the minimum?",
+    "Qualified basis at the end of 2025 and of 2026; additions after the first year",
+    "Percentage to pay back (looked up)",
+    "Earlier-year table from Forms 8609-A",
+    "Interest; unused credits"
+   ],
+   "notes": "Owners copy from Forms 8609 and 8609-A - keep the forms' terms here."
+  },
+  {
+   "step": 5,
+   "section": "Building details the form needs",
+   "shown_when": "After step 3 or 4",
+   "questions": [
+    "Address of the building",
+    "Building identification number (BIN)",
+    "Date the building opened (placed in service)",
+    "Did the credit period start the year after it opened?",
+    "Financed with tax-exempt bonds? - issuer, date, name of issue, CUSIP"
+   ],
+   "notes": "Identity last, numbers first."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "The form in the sidebar",
+   "hide_when": "No Schedule K-1 with a housing-credit recapture code, no Form 8611 or 8586 history, not opened from rare situations",
+   "fact_source": "Statements: Schedule K-1 (1065 box 20, 1120-S box 17 - codes to confirm); prior-year return"
+  },
+  {
+   "what": "'Whose is it?'",
+   "hide_when": "Not married (already applied)",
+   "fact_source": "Filing status"
+  },
+  {
+   "what": "Owner-path fields",
+   "hide_when": "Schedule K-1 chosen (already applied)",
+   "fact_source": "fromK1 on this form"
+  },
+  {
+   "what": "Bond fields",
+   "hide_when": "Not bond-financed (already applied)",
+   "fact_source": "taxExemptBonds on this form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Recapture amount",
+   "also_asked_on": "Schedule K-1 statement entry (if the K-1 screen captures the code - not checked)",
+   "recommended_owner": "Schedule K-1; shown read-only here"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "K-1 or own building",
+   "from": "Schedule K-1 on file with the recapture code",
+   "how_shown": "Pre-answered sentence"
+  },
+  {
+   "field": "Recapture amount",
+   "from": "Schedule K-1 box amount",
+   "how_shown": "Read-only with source"
+  },
+  {
+   "field": "Building address, BIN, dates, bonds",
+   "from": "Last year's Form 8611 / low-income housing credit entries",
+   "how_shown": "Offered per building"
+  },
+  {
+   "field": "Percentage to pay back",
+   "from": "Date placed in service (already looked up)",
+   "how_shown": "Shown as a fact, not a placeholder"
+  }
+ ],
+ "speed": {
+  "typical_user": "A limited partner with one Schedule K-1 showing recapture (estimate).",
+  "today": "1 gate, 3 text fields, 1 date, 2-3 Yes/No, up to 4 bond fields, then 2-4 amounts: about 9 typed fields, 4 clicks.",
+  "after": "1 gate, 1 choice, 2 amounts, then 3 building details: about 5 typed fields, 2 clicks (estimate).",
+  "biggest_saving": "Removing the form from everyone else's list; K-1 question first."
+ },
+ "placement": "move out of Incomes to a rare-situations / other taxes group, hidden unless triggered.",
+ "quick_wins": [
+  "Move the Schedule K-1 question to the top of the building card.",
+  "Reword the gate; put line numbers in muted text.",
+  "Make the result line prominent."
+ ],
+ "bigger_changes": [
+  "Trigger-only visibility.",
+  "Prefill from Schedule K-1.",
+  "Worksheet years as a table."
+ ],
+ "open_questions_for_owner": [
+  "May rare recapture forms (8611, 8828) leave the default sidebar and be reached from a 'less common situations' list or search?"
+ ],
+ "possible_defects": [
+  "Result sentence mixes a result with to-do text ('enter line 4 or the date placed in service to figure it') - form-form-8611.component.ts around line 300-305.",
+  "Gate has no required mark although an unanswered gate is reported at save."
+ ],
+ "standard_suggestions": [
+  "Rule for expert-only forms copied from another IRS form: keep the source form's terms, say 'copy from Form X line Y', and do not attempt plain rewrites of defined terms.",
+  "Rule: trigger-only forms - a form with no general audience is listed only when a statement or prior-year fact calls for it."
+ ],
+ "tax_wording_cautions": [
+  "'Unused accelerated amount' (line 9) and 'qualified basis' are defined terms; the plain versions offered are approximate and must be checked against the Form 8611 instructions.",
+  "Which Schedule K-1 codes carry the recapture differs by entity type - confirm before using them as a trigger.",
+  "Form 8611 identity lines (address, BIN, date, bonds) are required on the form even on the K-1 path; reordering must not drop them."
+ ],
+ "not_checked": [
+  "Direct-owner path, Line 2 Worksheet, line 6 note, married 'Whose is it?' - from code, not seen (capture used the K-1 path, unmarried).",
+  "yamls/8611-lihc-recapture.yaml not compared; help read for the gate only.",
+  "Whether the Schedule K-1 screens capture the recapture code."
+ ]
+}

@@ -1,0 +1,420 @@
+{
+ "tab": "taxpayer",
+ "form_id": "extension-of-time-taxpayer",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Extension of time",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-extension-of-time.component.ts:61",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "extension-of-time-spouse",
+  "differences": "Same component. Joint return: one box 'Your spouse's extension payment' with 'Amount your spouse paid' and 'Confirmation or check number' and a pointer to the family head's screen. Separate returns: the spouse's own full set under spouse-prefixed keys. From code; spouse screenshot not opened."
+ },
+ "purpose_plain": "For people who asked the IRS for extra time to file: records any payment made with that request, and helps work out what to pay if you still need to ask.",
+ "who_needs_it": "Filers who got, or want, the automatic six-month extension. Occasional (estimate: about 1 in 10). For the return itself only the amount paid with the extension matters.",
+ "today": {
+  "summary": "Opens well: a two-sentence intro and one question, 'Do you want more time to file the 2026 return?'. Yes shows an amber line ('This app doesn't send anything to the IRS: file Form 4868 or make the extension payment with the IRS by <date>.') and three more boxes: 'Due date' (three Yes/No about living abroad, a disaster and a fiscal year), 'How you will get the extension' (one pick list) and 'Tax and payment' (total tax, total payments, a computed balance, amount paying, how, date, confirmation number). A grey line offers the last computed figures with two 'Use' links.",
+  "sections": [
+   {
+    "title": "Request the extension",
+    "gate": "always",
+    "questions": 1,
+    "remark": "The gate. Its Clear button clears the whole screen."
+   },
+   {
+    "title": "Due date",
+    "gate": "gate = Yes",
+    "questions": 5,
+    "remark": "3 Yes/No (abroad on April 15, disaster, fiscal year) + 2 dates for a fiscal year. All rare."
+   },
+   {
+    "title": "How you will get the extension",
+    "gate": "gate = Yes",
+    "questions": 1,
+    "remark": "A box for one select whose label 'Way to get the extension' repeats the title."
+   },
+   {
+    "title": "Tax and payment",
+    "gate": "gate = Yes",
+    "questions": 6,
+    "remark": "2 amounts with '(line 4)', '(line 5)', read-only 'Balance due (line 6)', amount paying '(line 7)', method select (7 options), then date and confirmation number."
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 1,
+   "questions_all_open": 12,
+   "help_icons": 11,
+   "notes": 5,
+   "words_all_open": 230,
+   "height_default_px": 856,
+   "height_expanded_px": 1437,
+   "first_question_y_px": 346
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 3,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Good first window; in the open state two box skins sit side by side and a one-select box wastes 135 px.",
+  "language": "Form 4868 line numbers in four labels; '(line 8 checked)'; 'fiscal year'; the key fact is an amber one-liner.",
+  "sections": "A box for one select; rare date questions placed before the common money questions.",
+  "flow": "Mixes two different jobs - 'I already extended and paid' and 'help me extend now' - behind one question worded for the second.",
+  "speed": "Figures the app already has need two 'Use' clicks; method / date / confirmation number are asked of everyone who pays.",
+  "relevance": "One gate, as the standard asks; but three rare questions are open for everyone who says Yes.",
+  "consistency": "Shared frame; select vs text box mismatch; amber text used for a plain fact."
+ },
+ "findings": [
+  {
+   "area": "flow",
+   "issue": "One question, 'Do you want more time to file the 2026 return?', serves two different people: someone who already filed Form 4868 in April and must record the payment, and someone deciding now. The first group has to answer that they 'want' time and then fill a Form 4868 worksheet (way to get it, total tax estimate, payment method) that no longer matters to them.",
+   "evidence": "screens/applications/extension-of-time-taxpayer.default.png; component :93-94",
+   "recommendation": "First ask which case: 'No extension' / 'I already asked for one' / 'I still need to ask'. 'Already asked' needs only the amount paid (and date).",
+   "standard": "S5,S11,S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "other",
+   "issue": "The most important fact on the page - nothing is sent to the IRS - is a small amber sentence under the radio: 'This app doesn't send anything to the IRS: file Form 4868 or make the extension payment with the IRS by June 15, 2027.' There is no link to IRS Direct Pay or Free File and no 'open Form 4868 to print' action on this screen (a Form 4868 preview exists under Tax Return).",
+   "evidence": "screens/applications/extension-of-time-taxpayer.expanded.png tile t0 (y about 446); component :95-96; findings/filing_flow_and_missing.md:57",
+   "recommendation": "A 'What to do next' panel with numbered steps, the deadline in bold, the IRS payment link and a button to open the filled Form 4868.",
+   "standard": "S13,S21,S24",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Due date' opens for everyone with three rare questions: 'Will you be living and working outside the United States and Puerto Rico on April 15, 2027 (or on military duty there)?', 'Was your filing deadline postponed because of a state or federally declared disaster?', 'Is the tax year a fiscal year (ending on a date other than December 31)?'. A fiscal year is almost unknown for individuals.",
+   "evidence": "screens/applications/extension-of-time-taxpayer.expanded.png tile t0 (y 533-910); component :99-120",
+   "recommendation": "Move all three to 'Less common situations' at the end; pre-answer 'abroad' from Address (foreign address) or Foreign income and show it as a fact with 'change'.",
+   "standard": "S6,S7,S8,S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "'How you will get the extension' is a bordered box with a Clear button for a single pick list labelled 'Way to get the extension'.",
+   "evidence": "screens/applications/extension-of-time-taxpayer.expanded.png tile t0 (y 960-1097); component :122-135",
+   "recommendation": "Fold into the 'what to do next' step as three plain choices; no box of its own.",
+   "standard": "S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Labels carry Form 4868 line numbers: 'Total 2026 tax (line 4)', 'Total 2026 payments (line 5)', 'Balance due (line 6)', 'Amount paying with the extension (line 7)'. The deadline note says 'Due June 15, 2027 without asking; Form 4868 filed by then (line 8 checked) extends filing to October 15.'",
+   "evidence": "component :142-144, :154, :298",
+   "recommendation": "'Your best estimate of your total 2026 tax', 'Tax already paid for 2026', 'Still to pay', 'How much are you paying with the extension?'. Line numbers in help.",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "The app knows the tax and payments so far, but shows them as a sentence with two links: 'From the last computed return: total tax (Form 1040 line 24a) $116.00 Use; payments (line 33 without Schedule 3 line 10) $78.00 Use'. The boxes stay empty and 'Balance due' shows '-'.",
+   "evidence": "screens/applications/extension-of-time-taxpayer.expanded.png tile t0 (y 1210-1275); component :147-152",
+   "recommendation": "Fill both boxes from the return so far, marked 'from your return so far - change', so the balance shows at once.",
+   "standard": "S9,S13,S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "speed",
+   "issue": "Anyone paying must also pick 'How it is paid' from seven options (including 'EFTPS' and 'Digital wallet (Click to Pay, PayPal, Venmo)'), a payment date and a 'Confirmation or check number'. Only the amount reaches the return (Schedule 3 line 10 / Form 1040 payments) as far as the screen shows.",
+   "evidence": "component :30-38, :154-166",
+   "recommendation": "Mark method, date and confirmation number '(optional, for your records)' or drop them if the calculation does not use them.",
+   "standard": "S18,S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Selects are white, bordered, 39 px, radius 6 and 621 or 298 px wide; money boxes next to them are grey, borderless, 41 px, radius 8. Date boxes add a bordered calendar button to a grey box with placeholder 'YYYY-MM-DD'.",
+   "evidence": "screens/applications/extension-of-time-taxpayer.expanded.png tile t0 (y 1040-1350); metrics controlHeights 41 x5 / 39 x2",
+   "recommendation": "One field skin; MM/DD/YYYY.",
+   "standard": "S15,S16",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "other",
+   "issue": "The Clear button of the first box ('Request the extension') clears every answer on the screen (clearAll), not just that box. Answering No also clears everything, after a confirm ('Answer No? The extension answers on this screen will be cleared.').",
+   "evidence": "component :91, :398-406, :416",
+   "recommendation": "Remove Clear from the gate box; keep the confirm on No and offer undo.",
+   "standard": "S10,S24",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The intro leads with a form number: 'Form 4868 gives you until October 15, 2027 to file the 2026 return - but not more time to pay.'",
+   "evidence": "data/extension-of-time-help.ts:31-34",
+   "recommendation": "'You can get until October 15, 2027 to file - but any tax is still due April 15, 2027.'",
+   "standard": "S1,S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Warnings appear as amber sentences below the fields: 'The payment is $X less than the balance due. Interest runs on the unpaid tax from April 15, 2027, and a late payment penalty applies unless at least 90% of the total tax is paid by then.' Useful content, but no positive state ('This covers the balance').",
+   "evidence": "component :169-172 (from code, not seen)",
+   "recommendation": "Keep the content; add a result line for both cases.",
+   "standard": "S13,S23",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The disaster question has no follow-up and no visible effect on the dates shown (the deadline line only reacts to the abroad answer).",
+   "evidence": "component :107-109, :293-300",
+   "recommendation": "Either show what changes ('your Form 4868 will have the disaster box ticked') or move to 'less common' with that explanation.",
+   "standard": "S13",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Extension of time",
+   "proposed": "More time to file (extension)",
+   "why": "Says what it gives."
+  },
+  {
+   "current": "Do you want more time to file the 2026 return?",
+   "proposed": "Did you ask the IRS for more time to file your 2026 return - or do you need to?",
+   "why": "Covers both cases; three answers."
+  },
+  {
+   "current": "Will you be living and working outside the United States and Puerto Rico on April 15, 2027 (or on military duty there)?",
+   "proposed": "On April 15, 2027, will you be living and working outside the U.S. and Puerto Rico (or serving there in the military)?",
+   "why": "Date first; same meaning."
+  },
+  {
+   "current": "Is the tax year a fiscal year (ending on a date other than December 31)?",
+   "proposed": "Does your tax year end on a date other than December 31? (very unusual)",
+   "why": "Plain; signals rarity."
+  },
+  {
+   "current": "Way to get the extension",
+   "proposed": "How will you ask for it?",
+   "why": "Plain."
+  },
+  {
+   "current": "Pay electronically and say it is for an extension (no Form 4868 to file)",
+   "proposed": "Pay online and mark the payment 'extension' - no form needed",
+   "why": "Shorter."
+  },
+  {
+   "current": "Total 2026 tax (line 4)",
+   "proposed": "Your best estimate of your total 2026 tax",
+   "why": "It is an estimate; no line number."
+  },
+  {
+   "current": "Total 2026 payments (line 5)",
+   "proposed": "Tax already paid for 2026 (taken out of pay + payments you sent)",
+   "why": "Explains 'payments'."
+  },
+  {
+   "current": "Balance due (line 6)",
+   "proposed": "Still to pay",
+   "why": "Plain."
+  },
+  {
+   "current": "Amount paying with the extension (line 7)",
+   "proposed": "How much are you paying with the extension?",
+   "why": "Question."
+  },
+  {
+   "current": "How it is paid",
+   "proposed": "How did you pay? (optional)",
+   "why": "Optional record."
+  },
+  {
+   "current": "Confirmation or check number",
+   "proposed": "Confirmation or check number (optional)",
+   "why": "Optional."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Form 4868 gives you until October 15, 2027 to file the 2026 return - but not more time to pay. Saving here doesn't send anything to the IRS: file Form 4868 or make an extension payment with the IRS by April 15, 2027.",
+   "action": "shorten",
+   "proposed": "An extension gives you until October 15, 2027 to file. Tax is still due April 15, 2027. TaxBeans does not send the request - you do (steps below)."
+  },
+  {
+   "current": "This app doesn't send anything to the IRS: file Form 4868 or make the extension payment with the IRS by June 15, 2027.",
+   "action": "merge",
+   "proposed": "Part of the 'What to do next' panel."
+  },
+  {
+   "current": "Due June 15, 2027 without asking; Form 4868 filed by then (line 8 checked) extends filing to October 15. Interest on tax not paid by April 15 still runs.",
+   "action": "shorten",
+   "proposed": "Because you are abroad you have until June 15, 2027 without asking. Ask by then to get until October 15. Interest still starts April 15."
+  },
+  {
+   "current": "From the last computed return: total tax (Form 1040 line 24a) $116.00 Use; payments (line 33 without Schedule 3 line 10) $78.00 Use",
+   "action": "merge",
+   "proposed": "Fill the boxes; note under them: 'From your return so far - change if you expect more income.'"
+  },
+  {
+   "current": "A fiscal year Form 4868 must be filed on paper.",
+   "action": "keep",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "More time to file (extension)",
+  "page_title": "More time to file",
+  "one_line_purpose": "Tell us about an extension you asked for, or get help asking for one. Tax is still due April 15, 2027."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Extension?",
+   "shown_when": "always",
+   "questions": [
+    "Did you ask the IRS for more time to file your 2026 return? No / Yes, I already asked / Not yet - I need to"
+   ],
+   "notes": "One question in the first window. 'No' ends the screen."
+  },
+  {
+   "step": 2,
+   "section": "What you paid (already asked)",
+   "shown_when": "step 1 = already asked",
+   "questions": [
+    "How much did you pay with the extension request? ($, 0 if nothing)",
+    "Date paid (optional)",
+    "Which form? Form 4868 (most people) / Form 2350 (waiting to qualify for the foreign income exclusion)"
+   ],
+   "notes": "This is all the return needs. The Form 2350 amount comes here from 'Other payments / credits'."
+  },
+  {
+   "step": 3,
+   "section": "Work out what to pay (need to ask)",
+   "shown_when": "step 1 = not yet",
+   "questions": [
+    "Your best estimate of your total 2026 tax - filled from the return so far",
+    "Tax already paid for 2026 - filled",
+    "Still to pay - shown",
+    "How much will you pay with the extension?"
+   ],
+   "notes": "Result line: 'This covers the balance' or 'You will owe interest on $X from April 15'."
+  },
+  {
+   "step": 4,
+   "section": "What to do next (need to ask)",
+   "shown_when": "step 1 = not yet",
+   "questions": [
+    "How will you ask for it? Pay online and mark it 'extension' / E-file Form 4868 / Mail Form 4868"
+   ],
+   "notes": "Panel with the deadline, IRS link, and 'Open your Form 4868'. After the user has done it, a button 'I've done this' moves them to step 2."
+  },
+  {
+   "step": 5,
+   "section": "Less common situations",
+   "shown_when": "collapsed, after steps 2-4",
+   "questions": [
+    "Living and working abroad on April 15, 2027? (pre-answered from Address / Foreign income)",
+    "Deadline postponed by a declared disaster?",
+    "Tax year ends on a date other than December 31? -> begin / end dates"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Due-date questions",
+   "hide_when": "Default; show the abroad one only when Address is foreign or Foreign income is in use",
+   "fact_source": "address-taxpayer (foreign address), foreign-earned-income-taxpayer"
+  },
+  {
+   "what": "Worksheet (tax, payments, method)",
+   "hide_when": "User says the extension was already requested",
+   "fact_source": "this form"
+  },
+  {
+   "what": "Spouse copy on a joint return",
+   "hide_when": "Nothing paid separately by the spouse - fold 'my spouse paid separately' into the family head's screen",
+   "fact_source": "Filing status"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Living abroad on the due date",
+   "also_asked_on": "Address (foreign address), Foreign income (tax home abroad)",
+   "recommended_owner": "Address / Foreign income; shown here as a fact"
+  },
+  {
+   "question": "Extension payment",
+   "also_asked_on": "Other payments / credits ('Amount paid with Form 2350')",
+   "recommended_owner": "This screen for both forms"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Total 2026 tax",
+   "from": "Last computed return (Form 1040 total tax)",
+   "how_shown": "Filled, 'from your return so far - change'"
+  },
+  {
+   "field": "Tax already paid",
+   "from": "Last computed return (payments without the extension payment)",
+   "how_shown": "Filled, same marking"
+  },
+  {
+   "field": "Abroad on April 15",
+   "from": "Address / Foreign income",
+   "how_shown": "Fact with 'change'"
+  }
+ ],
+ "speed": {
+  "typical_user": "Someone who filed Form 4868 in April with a $500 payment and is now finishing the return",
+  "today": "Estimate: 1 click Yes, read the amber line, skip 3 due-date questions, 1 select, 2 'Use' clicks, type 1 amount, 1 select, 1 date, 1 confirmation number - about 8 actions, 2 screens of scrolling.",
+  "after": "Estimate: 1 click, 1 amount typed, Save.",
+  "biggest_saving": "Separating 'already asked' from 'need to ask'."
+ },
+ "placement": "move to 'Payments and refund'; when the user still needs to ask, it belongs to the finishing / filing steps (see filing_flow_and_missing.md), not in a list called Applications.",
+ "quick_wins": [
+  "Fill tax and payments from the computed return.",
+  "Move the three due-date questions to 'less common'.",
+  "Remove line numbers from labels.",
+  "Mark method / date / confirmation as optional.",
+  "Drop the Clear button on the gate box."
+ ],
+ "bigger_changes": [
+  "Three-way first question and two paths.",
+  "A 'what to do next' panel with links and the printable Form 4868.",
+  "Take the Form 2350 payment in here."
+ ],
+ "open_questions_for_owner": [
+  "Does the calculation use payment method, payment date or confirmation number? If not, may they become optional or go?",
+  "May the Form 2350 payment move here from 'Other payments / credits'?",
+  "Should the app link to IRS Direct Pay / Free File for the extension itself?"
+ ],
+ "possible_defects": [
+  "The 'Clear' button on 'Request the extension' clears the whole screen (clearAll) - wider than it looks.",
+  "The disaster answer has no visible effect on any date shown on the screen."
+ ],
+ "standard_suggestions": [
+  "A pattern for 'things you must do outside the app': a next-steps panel with deadline, link and a done tick.",
+  "A rule that values the app can compute are filled in, not offered as 'Use' links."
+ ],
+ "tax_wording_cautions": [
+  "Out of the country: the 2-month automatic extension is for those living AND with main place of work outside the U.S. and Puerto Rico, or in military service outside them, on the due date - keep both conditions.",
+  "An extension to file is not an extension to pay; interest runs from April 15 even for those abroad (the screen already says this).",
+  "Form 2350 is a different extension (to meet the foreign-income tests); if merged here, keep its name visible.",
+  "Due dates must come from tax-year.ts (weekend / holiday rule)."
+ ],
+ "not_checked": [
+  "Whether the backend reads payment method / date / confirmation number.",
+  "Help texts read only for the disaster item.",
+  "Underpayment and mismatch warnings not captured (from code).",
+  "words_all_open is an estimate; the '1 in 10' share is my estimate."
+ ]
+}

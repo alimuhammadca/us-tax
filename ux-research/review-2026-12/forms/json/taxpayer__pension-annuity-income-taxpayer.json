@@ -1,0 +1,630 @@
+{
+ "tab": "taxpayer",
+ "form_id": "pension-annuity-income-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Pension withdrawals",
+ "component_file": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts:138",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "pension-annuity-income-spouse",
+  "differences": "A separate 2,824-line file that has drifted: gate reads 'Did your spouse receive any pension or annuity payments this year?' (head: 'during 2026'), a different intro sentence, totals labelled 'Line 5b - projected taxable contribution' and 'Final amount on Form 1040 is the taxpayer + spouse combined total' (uses the word 'taxpayer'). Same 17 steps. Should be one component."
+ },
+ "purpose_plain": "Tell us about money you received from a pension, 401(k), 403(b) or annuity in 2026 so we can work out how much of it is taxed.",
+ "who_needs_it": "Retirees and anyone who took money out of a workplace plan - common (about 1 return in 5). Most need nothing beyond their Form 1099-R; the cost-basis, General Rule, safety-officer and penalty parts are rare.",
+ "today": {
+  "summary": "A former step-by-step wizard laid out as one page: each old step is its own boxed section with a Clear button, revealed in a fixed order. After Yes the user passes, in turn, 'Your pension statements', 'Railroad Retirement statements', 'Disability payments before retirement age', 'Rollovers', 'Taxable amount not determined', 'Special notes on your pension income', 'Less common situations' (three long tick boxes), 'Early pension withdrawals' and, at 73+, 'Required minimum distribution'. Almost every section carries a pale-grey paragraph above its question, so the page is about 1,900 words. Fully open it is 16 boxes and 5,842 px (7.2 windows). Two red 'required' banners appear the moment Yes is clicked on rollovers / special notes.",
+  "sections": [
+   {
+    "title": "Pension withdrawals",
+    "gate": "always",
+    "questions": 1,
+    "remark": "gate, with an intro paragraph that repeats the page subtitle"
+   },
+   {
+    "title": "Your pension statements",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "asks 'Did you receive a pension statement ...?' even though the app counts Forms 1099-R on file; Yes shows an amber 'Upload your pension statement under Statements (link above)'"
+   },
+   {
+    "title": "Railroad Retirement statements",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "shown to every pension user"
+   },
+   {
+    "title": "Disability payments before retirement age",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "same topic as Other earned income section 1"
+   },
+   {
+    "title": "Confirm your wages entry",
+    "gate": "disability = Yes",
+    "questions": 1,
+    "remark": "'Yes, confirmed / Not yet' - a confirmation, not data"
+   },
+   {
+    "title": "Rollovers",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": ""
+   },
+   {
+    "title": "Taxable amount not determined",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "readable from Form 1099-R box 2b"
+   },
+   {
+    "title": "Rollover amounts",
+    "gate": "rollover = Yes",
+    "questions": 3,
+    "remark": "appears two sections below its own Yes; red banner at once"
+   },
+   {
+    "title": "Special notes on your pension income",
+    "gate": "gate Yes",
+    "questions": 3,
+    "remark": "write-in text for line 5c; 'Most people answer No'"
+   },
+   {
+    "title": "Less common situations",
+    "gate": "gate Yes",
+    "questions": 3,
+    "remark": "three tick boxes of 30-40 words each"
+   },
+   {
+    "title": "Health insurance paid from your pension",
+    "gate": "tick box 1",
+    "questions": 3,
+    "remark": "retired public safety officer; duplicated on Other earned income"
+   },
+   {
+    "title": "When your pension started",
+    "gate": "tick box 2",
+    "questions": 4,
+    "remark": "one/more-than-one pensions; per-pension cards with up to 17 fields"
+   },
+   {
+    "title": "Your cost basis in the pension",
+    "gate": "tick box 2, one pension",
+    "questions": 3,
+    "remark": ""
+   },
+   {
+    "title": "General Rule (older or nonqualified annuities)",
+    "gate": "tick box 3",
+    "questions": 10,
+    "remark": "actuarial inputs"
+   },
+   {
+    "title": "Early pension withdrawals",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "asked whatever the person's age"
+   },
+   {
+    "title": "Early withdrawal penalty",
+    "gate": "early = Yes",
+    "questions": 7,
+    "remark": "'Exception number (01-24, or 99 if more than one) or a brief reason'"
+   },
+   {
+    "title": "Required minimum distribution",
+    "gate": "age 73+ or an inherited-plan Form 1099-R",
+    "questions": 6,
+    "remark": "from code, not seen (test person born 1990)"
+   }
+  ],
+  "counts": {
+   "sections": 16,
+   "questions_default": 1,
+   "questions_all_open": 37,
+   "help_icons": 31,
+   "notes": 19,
+   "words_all_open": 1900,
+   "height_default_px": 856,
+   "height_expanded_px": 5842,
+   "first_question_y_px": 423
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 3,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "Sixteen full-width boxes each holding one Yes/No; hints sit between label and box so boxes in a row do not line up; one radio row overlaps the next column; first question at 423 px under two intro paragraphs.",
+  "language": "Friendlier than most screens (explains rollovers, cost basis) but wordy - 19 notes, 4,749 characters - and it still shows 'Line 5c', 'exclusion ratio', 'General Rule', 'Exception number (01-24 ...)' and 'Was you a public-safety employee'.",
+  "sections": "One question per card (S10 forbids); the follow-up 'Rollover amounts' is separated from 'Rollovers' by an unrelated card; cost-basis topics spread over 3-4 cards.",
+  "flow": "Wizard order kept: statement housekeeping and rare disability/railroad questions first; the penalty question, which the Form 1099-R code and the date of birth usually answer, last.",
+  "speed": "A retiree with one fully taxable Form 1099-R must answer 8 Yes/No questions and read ~700 words to say nothing new.",
+  "relevance": "Railroad, disability-before-retirement, special notes and early-withdrawal questions go to everyone; the app has the Form 1099-R codes, box 2b and the date of birth.",
+  "consistency": "Hand-built: own totals bar, 'upload-warning', 'preview-banner-blocker', native date inputs showing 'yyyy-mm-dd', black hint text in one field, a separate drifted spouse file."
+ },
+ "findings": [
+  {
+   "area": "sections",
+   "issue": "Sixteen boxed sections, nine of which hold exactly one Yes/No and a Clear button ('Rollovers', 'Taxable amount not determined', 'Disability payments before retirement age', 'Confirm your wages entry', 'Early pension withdrawals' ...).",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png (16 cards, gaps 48 px); data/metrics sections[]",
+   "recommendation": "Regroup into 4 sections: Your statements / Rollovers and after-tax money / Early withdrawal or missed minimum / Less common. One-question cards become plain questions.",
+   "standard": "S10",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Did you receive a pension statement from any retirement plan that is not an IRA?' and 'Did you receive a Railroad Retirement Board annuity statement?' are asked although the same card lists the uploaded Forms 1099-R with payer and amount; answering Yes with none on file only produces 'Upload your pension statement under Statements (link above); it is read from there.'",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=600-1190; us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts upload-check-1099r / upload-check-rrb",
+   "recommendation": "Replace both cards with one 'Your statements' list (what is on file, 'Add a Form 1099-R', 'Add a Form RRB-1099-R'). No question. Railroad line only as a link.",
+   "standard": "S5 S8 S9",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Did any of your pension payments come from a disability plan before you reached your employer's minimum retirement age?' goes to every pension user; Form 1099-R box 7 code 3 already tells the app, and Other earned income asks the same per statement.",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=1275-1400; other-earned-income section 1",
+   "recommendation": "Ask only when a Form 1099-R has code 3, in one place (see ask_once). Drop the 'Confirm your wages entry' card: the app moves the amount itself.",
+   "standard": "S7 S8",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "'Rollover amounts' opens two cards below the 'Rollovers' Yes (after 'Taxable amount not determined'), and immediately shows a red banner: 'Rollover amount is required. Without a dollar amount, the rollover disclosure on Line 5c is unsupported and the IRS will flag the apparent unaccounted-for portion.'",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=1700-2400",
+   "recommendation": "Put the amount directly under the Yes; show the required message only on Save or on leaving the box empty; reword to 'Enter how much you rolled over.'",
+   "standard": "S11 S23 S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Rollover total, Roth part and 'After-tax contributions you already paid tax on (total from all statements)' are typed although Form 1099-R code G/H, box 2a = 0 and box 5 carry them; the note itself says 'Your uploaded statements show N direct rollover(s)'.",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts rollover-amounts; codeGCount getter :1953",
+   "recommendation": "Fill from the statements and show 'From your Form 1099-R (Fidelity): $40,000 rolled over - change'. Ask only for a 60-day rollover the statement cannot show.",
+   "standard": "S9 S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "'Special notes on your pension income': 'Has your tax professional or a specific IRS instruction told you to add a special note next to your pension income?' with fields 'Note text' and 'Amount associated with this note (if any)', and a second red banner 'Either note text or an amount is required.'",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=2530-2900",
+   "recommendation": "Move into 'Less common' as 'A special word must be printed next to line 5c'; a self-filer has no tax professional.",
+   "standard": "S6 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Less common situations' options are 30-40 word first-person paragraphs: 'Pension started before July 1986 (older calculation method) - My pension began before mid-1986 and uses an older IRS-approved method - not the cost-basis method above - to determine the tax-free portion of each payment.' The section it opens says the General Rule covers pensions 'that began before November 19, 1996' and commercial annuities - the two dates disagree.",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=2950-3250 and y=4385-4500",
+   "recommendation": "Short option + one-line hint: 'I paid into this pension with money that was already taxed' / 'I am a retired police officer, firefighter or emergency responder and my pension pays my health insurance' / 'It is an annuity I bought myself, or a pension that started before November 19, 1996'. Make the date consistent.",
+   "standard": "S20 S21",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "In 'General Rule' the radio row 'Monthly / Quarterly / Twice a year / Once a year' does not fit its 304 px column: 'Twice a year' wraps to three lines and 'Once' is drawn on top of the next column's label 'Amount guaranteed to a beneficiary or the estate (refund feature), if any'. The survivor radios in 'When your pension started' wrap to 'No - single life' on three lines.",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=4760-4830 and y=4170-4240 (tile pension...expanded.03 / .02)",
+   "recommendation": "Give choice rows the full column, or use a select; never put a 3-4 option radio row in a one-third column.",
+   "standard": "S15 S17",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Field hints sit between the label and the box ('Enter the number of MONTHS this year the payments were for - 12 for a full year ...'), so three boxes in one row start at three different heights; one hint is black 13 px text while its neighbours are grey.",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=1920-2110 and y=4200-4350; data/metrics notes cls 'small' rgb(0,0,0)",
+   "recommendation": "Hint under the box, max two lines, one colour; longer text to help.",
+   "standard": "S19 S21 S22",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Section intros are rgb(148,163,184) on white (about 2.6:1) - eleven paragraphs; date fields are native browser inputs showing 'yyyy-mm-dd' (the standard is MM/DD/YYYY and the shared date control exists).",
+   "evidence": "data/metrics notes[] colors; screens/incomes/pension-annuity-income-taxpayer.expanded.png y=4230",
+   "recommendation": "Use the shared date control; darken notes.",
+   "standard": "S22 S15 S16",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Early pension withdrawals' asks every user whether payments came before age 59 1/2; the date of birth is on Identification and the code is in Form 1099-R box 7 (the app already counts code-1 statements).",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts early-distribution; earlyDistributionNoExceptionCount",
+   "recommendation": "Skip for anyone 59 1/2 or older for the whole year with no code 1/J/S statement; otherwise state what the statement shows and ask only for an exception.",
+   "standard": "S5 S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Penalty exceptions are entered as 'Exception number (01-24, or 99 if more than one) or a brief reason' with follow-ups keyed to numbers ('half the account (exception 22) the account minus $1,000 (exception 23) or 10% of the account (exception 24)').",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts:1300-1345",
+   "recommendation": "A plain list: 'I left that job in or after the year I turned 55', 'I am permanently disabled', 'Birth or adoption of a child' ...; the app stores the number.",
+   "standard": "S14 S20 S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "defect",
+   "issue": "Grammar: 'Was you a public-safety employee or private-sector firefighter?'",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts (exception01PublicSafety label)",
+   "recommendation": "'Were you a public-safety employee or a private-sector firefighter?'",
+   "standard": "S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Running totals bar ('Line 5a - gross distributed', 'Your subtractions', 'Line 5b - projected taxable', 'Line 5c disclosures projected') is the right idea but speaks in line numbers and did not show in the capture (no statements).",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts:150-190 (from code, not seen)",
+   "recommendation": "Keep as 'From your statements: $X received, $Y taxed so far'.",
+   "standard": "S13 S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Asks 'Your age when your first payment was due' next to the date (filled from the date of birth but editable), and the starting date twice (Simplified Method card and General Rule card bind the same field).",
+   "evidence": "us-tax-ui/src/app/forms/form-pension-annuity-income-taxpayer.component.ts simplified-method-dates / general-rule",
+   "recommendation": "Show the age as a worked-out fact; ask the date once.",
+   "standard": "S8 S26",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Blocking conditions are shown as red banners inside the form at the first click, and 'Until the gross amount, the cost, the payments and the age are filled in, this pension is counted as fully taxable.' is amber.",
+   "evidence": "screens/incomes/pension-annuity-income-taxpayer.expanded.png y=1790, 2780",
+   "recommendation": "One message style; show on Save / blur, in the after-save list.",
+   "standard": "S23 S24",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Did you receive any pension or annuity payments during 2026?",
+   "proposed": "Did you get money from a pension, 401(k), 403(b) or annuity in 2026? (Not an IRA.)",
+   "why": "Names the plans people recognise."
+  },
+  {
+   "current": "Did any of your pension statements leave the taxable amount blank?",
+   "proposed": "(remove - read Form 1099-R box 2a / 2b)",
+   "why": "The app has the statement."
+  },
+  {
+   "current": "Did you roll over any pension or annuity distribution into another retirement account or IRA?",
+   "proposed": "Did you move any of this money into another retirement plan or an IRA?",
+   "why": "Plain."
+  },
+  {
+   "current": "Total amount you rolled over from all plans",
+   "proposed": "How much did you move in total?",
+   "why": ""
+  },
+  {
+   "current": "Part of that rollover that went into a Roth IRA or Roth account",
+   "proposed": "How much of it went into a Roth IRA or Roth 401(k)?",
+   "why": ""
+  },
+  {
+   "current": "After-tax contributions you already paid tax on (total from all statements)",
+   "proposed": "Your own after-tax contributions (Form 1099-R box 5), all statements added",
+   "why": "Tells where to find it."
+  },
+  {
+   "current": "Has your tax professional or a specific IRS instruction told you to add a special note next to your pension income?",
+   "proposed": "Do IRS instructions tell you to print a special word next to your pension amount?",
+   "why": "Self-filers."
+  },
+  {
+   "current": "Number of months this year your pension payments were for",
+   "proposed": "How many months of 2026 did the payments cover? (12 for a full year)",
+   "why": "Hint folded in."
+  },
+  {
+   "current": "Total tax-free amounts already recovered from this plan in prior years",
+   "proposed": "Tax-free amounts you received from this pension before 2026 (0 if 2026 is the first year)",
+   "why": ""
+  },
+  {
+   "current": "Pre-computed tax-free ratio (optional)",
+   "proposed": "Tax-free share, if the plan already told you (optional)",
+   "why": "'Exclusion ratio' is jargon."
+  },
+  {
+   "current": "Amount NOT subject to the additional tax (exempt portion)",
+   "proposed": "How much of the early withdrawal does the exception cover?",
+   "why": ""
+  },
+  {
+   "current": "Exception number (01-24, or 99 if more than one) or a brief reason",
+   "proposed": "Why does the 10% extra tax not apply? (list)",
+   "why": "Codes belong to the program."
+  },
+  {
+   "current": "Did you correct the RMD shortfall within the two-year correction window? Yes (10% applies) / No (25% applies)",
+   "proposed": "Have you since taken out the missing amount (within two years)?",
+   "why": "Spell out RMD; rates to help."
+  },
+  {
+   "current": "Was you a public-safety employee or private-sector firefighter?",
+   "proposed": "Were you a public-safety employee or a private-sector firefighter?",
+   "why": "Grammar."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about pension and annuity payments you received in 2026: from employer plans, 401(k) and 403(b) plans, annuity contracts and railroad retirement (not IRAs). We use them with your Forms 1099-R and RRB-1099-R to figure how much is taxable, and whether Form 5329 ...",
+   "action": "shorten",
+   "proposed": "Money you received in 2026 from a pension, 401(k), 403(b) or annuity (not an IRA). Most of it comes straight from your Form 1099-R."
+  },
+  {
+   "current": "Pension and annuity income includes payments from employer retirement plans, 401(k) and 403(b) withdrawals, and annuity contracts. Self-employment retirement income is handled separately.",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "Pension and annuity payers send an annual statement each January showing the total payments made and how much of that amount was taxable. This statement covers employer pension plans, 401(k) and 403(b) withdrawals ...",
+   "action": "cut",
+   "proposed": "(the statements list replaces it)"
+  },
+  {
+   "current": "A rollover moves retirement funds directly from one plan to another - for example, a pension into an IRA, or a 401(k) into a new employer's plan. Rolled-over amounts are not taxable - except a rollover into a Roth IRA ...",
+   "action": "shorten",
+   "proposed": "Money you moved into another plan or an IRA is not taxed - unless it went into a Roth account."
+  },
+  {
+   "current": "Rollover amount is required. Without a dollar amount, the rollover disclosure on Line 5c is unsupported and the IRS will flag the apparent unaccounted-for portion. Enter the actual amount rolled over below, or go back and answer No ...",
+   "action": "shorten",
+   "proposed": "Enter how much you moved, or change the answer above to No."
+  },
+  {
+   "current": "Your cost basis is the total after-tax money you contributed to this plan over the years - the amount you already paid tax on. Each year, a portion of your pension payments equal to your cost basis divided by the expected payment count ...",
+   "action": "move to help",
+   "proposed": "You get back your own already-taxed contributions tax-free, a little each year."
+  },
+  {
+   "current": "You indicated your pension or annuity uses the General Rule (IRS Pub. 939), where the tax-free portion of each payment is the ratio of your after-tax cost to the total you expect to receive ...",
+   "action": "move to help",
+   "proposed": ""
+  },
+  {
+   "current": "Pension and annuity payments are generally expected to begin after age 59 1/2. Receiving payments earlier triggers a 10% early withdrawal penalty on the taxable amount - in addition to regular income tax - unless a qualifying exception applies.",
+   "action": "shorten",
+   "proposed": "Money taken before age 59 1/2 usually costs an extra 10% unless an exception applies."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Pensions, 401(k) and annuities",
+  "page_title": "Pensions, 401(k) and annuities",
+  "one_line_purpose": "Money you took out of a workplace retirement plan or an annuity in 2026."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Your statements",
+   "shown_when": "always",
+   "questions": [
+    "(no Form 1099-R on file) Did you get money from a pension, 401(k), 403(b) or annuity in 2026?",
+    "List of Forms 1099-R / RRB-1099-R on file: payer, amount received, taxable amount, what the code means in words",
+    "Add a Form 1099-R - Add a Railroad Retirement statement"
+   ],
+   "notes": "With a statement on file the gate is skipped: 'We found 2 statements'. Running line: 'Received $X - taxable so far $Y'."
+  },
+  {
+   "step": 2,
+   "section": "Did you move any of it?",
+   "shown_when": "a statement exists",
+   "questions": [
+    "(statement shows a direct rollover) 'Fidelity shows $40,000 moved to another plan - correct? / change'",
+    "(otherwise) Did you put any of this money into another plan or IRA within 60 days? -> How much? -> How much of it went into a Roth account? -> (if > 0) Roth IRA or a Roth account in the same plan?"
+   ],
+   "notes": "Amount directly under its Yes."
+  },
+  {
+   "step": 3,
+   "section": "Your own after-tax contributions",
+   "shown_when": "a Form 1099-R has box 2b 'taxable amount not determined' ticked, or box 2a blank, or box 5/9b > 0",
+   "questions": [
+    "For each such statement, a card 'Pension - <payer>': date the first payment was due; (age shown from date of birth); does it continue to a survivor?; your total after-tax contributions; months paid in 2026; tax-free amounts received before 2026"
+   ],
+   "notes": "Simplified Method by default; 'It is an annuity I bought myself or it started before Nov 19, 1996' switches the card to the General Rule fields."
+  },
+  {
+   "step": 4,
+   "section": "Taken before age 59 1/2",
+   "shown_when": "person under 59 1/2 at any time in 2026 AND a statement has code 1 (or J/S)",
+   "questions": [
+    "'$X was taken early. An extra 10% applies unless one of these is true:' (plain list of exceptions, None of these)",
+    "(exception chosen) How much does it cover?",
+    "(exception-specific follow-ups: year you left the job; number of children; account balance)",
+    "Any part a qualified disaster distribution?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 5,
+   "section": "Minimum yearly withdrawal",
+   "shown_when": "age 73+ or a code 4 (inherited) statement",
+   "questions": [
+    "Did you take at least the required minimum in 2026? (Yes / No / Not sure - work it out)",
+    "(No) How much less? - Have you since taken it out? - Amount you ask the IRS to waive",
+    "(work it out) Plan balance on December 31, 2025; still working there?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Less common situations (closed)",
+   "shown_when": "user opens; saved data reopens",
+   "questions": [
+    "I am a retired police officer, firefighter or emergency responder and my pension pays my health insurance -> premiums paid, which statement",
+    "A Form 1099-R with code 3 was disability pay before my plan's retirement age (only when a code 3 statement exists; owner: this form)",
+    "A special word must be printed next to the pension line -> text, amount",
+    "Lump sum and the person was born before 1936 -> link to the lump-sum form"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Statement questions ('Did you receive a pension statement ...', railroad)",
+   "hide_when": "always (replace with the list)",
+   "fact_source": "Statements: Forms 1099-R / RRB-1099-R on file (pensionRows, rrb1099RCount already loaded)"
+  },
+  {
+   "what": "Disability-before-retirement question and 'Confirm your wages entry'",
+   "hide_when": "no Form 1099-R with box 7 code 3",
+   "fact_source": "Form 1099-R distribution code (other-earned-income already detects these)"
+  },
+  {
+   "what": "'Taxable amount not determined' question",
+   "hide_when": "always",
+   "fact_source": "Form 1099-R box 2b / blank box 2a (imported1099RNonIraTaxableAmountNotDeterminedCount)"
+  },
+  {
+   "what": "Early withdrawal section",
+   "hide_when": "person 59 1/2 or older all year and no code 1/J/S statement",
+   "fact_source": "Identification date of birth (ownerDateOfBirth already loaded) + Form 1099-R codes"
+  },
+  {
+   "what": "Required minimum distribution",
+   "hide_when": "under 73 and no code 4 statement",
+   "fact_source": "already implemented (rmdOrSummary)"
+  },
+  {
+   "what": "Rollover section",
+   "hide_when": "no statement on file; pre-answered when code G/H",
+   "fact_source": "Form 1099-R code (codeGCount)"
+  },
+  {
+   "what": "Public safety officer card",
+   "hide_when": "until chosen in Less common",
+   "fact_source": "user"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Disability pension before minimum retirement age",
+   "also_asked_on": "Other earned income (per Form 1099-R: 'Were you younger than the plan's minimum retirement age when these payments were made?')",
+   "recommended_owner": "One place - per statement, on this form (or on the Form 1099-R itself); the other shows the result"
+  },
+  {
+   "question": "Retired public safety officer health-insurance premiums ($3,000)",
+   "also_asked_on": "Other earned income ('Insurance premiums paid from the pension - retired public safety officer')",
+   "recommended_owner": "Pensions form; Other earned income should only read it"
+  },
+  {
+   "question": "Early-withdrawal exception and required-minimum shortfall",
+   "also_asked_on": "IRA income form (same Form 5329 parts for IRAs)",
+   "recommended_owner": "Keep per account type, but one shared wording and exception list"
+  },
+  {
+   "question": "Lump-sum treatment",
+   "also_asked_on": "Lump-sum distributions form; 'Special notes' card mentions it",
+   "recommended_owner": "Lump-sum form; link only"
+  },
+  {
+   "question": "Rollover into a Roth IRA",
+   "also_asked_on": "IRA income (conversions) / Roth contribution limit",
+   "recommended_owner": "Pensions form; IRA form reads it (already 'does not count toward the income limit' note)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Gate",
+   "from": "a Form 1099-R (non-IRA) or RRB-1099-R on file",
+   "how_shown": "'We found N statements' - no question"
+  },
+  {
+   "field": "Rollover amount",
+   "from": "Form 1099-R code G / H amounts (box 1)",
+   "how_shown": "Read-only with payer name and 'change'"
+  },
+  {
+   "field": "After-tax contributions",
+   "from": "Form 1099-R box 5 (year) / box 9b (total)",
+   "how_shown": "Shown per statement"
+  },
+  {
+   "field": "Age at first payment",
+   "from": "date of birth + first payment date (already computed)",
+   "how_shown": "Plain text 'You were 64'"
+  },
+  {
+   "field": "Early amount",
+   "from": "Form 1099-R code 1 statements",
+   "how_shown": "'$X was taken early'"
+  },
+  {
+   "field": "Survivor's date of birth",
+   "from": "spouse's Identification when the survivor is the spouse",
+   "how_shown": "not asked"
+  }
+ ],
+ "speed": {
+  "typical_user": "Retiree with one Form 1099-R, code 7, box 2a filled",
+  "today": "Estimate: 8 Yes/No clicks (gate, 2 statement questions, disability, rollover, taxable-not-determined, special notes, early withdrawal), 0 numbers, ~3 windows scrolled, ~700 words read",
+  "after": "Estimate: 0-1 clicks (confirm the list), 1 window",
+  "biggest_saving": "Reading the Form 1099-R instead of asking about it."
+ },
+ "placement": "stay in Incomes, renamed; merge the spouse file into the same component; take over the disability-pension and safety-officer questions from Other earned income.",
+ "quick_wins": [
+  "Put 'Rollover amounts' directly under the rollover Yes.",
+  "Do not show the two red 'required' banners until Save or blur.",
+  "Fix the overlapping 'Once a year' radio row and the wrapping survivor radios.",
+  "Fix 'Was you ...'.",
+  "Make the 1986 / 1996 dates agree.",
+  "Hints under the box, in one colour; darken section intros."
+ ],
+ "bigger_changes": [
+  "Replace the statement questions with a statements list and derive rollover / not-determined / early / disability from box 7 and box 2b.",
+  "Regroup 16 cards into 5 sections with a closed 'Less common'.",
+  "Penalty exceptions as a plain list.",
+  "One component for both spouses."
+ ],
+ "open_questions_for_owner": [
+  "May the form skip its gate entirely when a Form 1099-R is on file?",
+  "Should the disability-before-retirement decision be asked on the Form 1099-R statement screen (one question per statement) instead of on two input forms?",
+  "Is 'Special notes on your pension income' needed for self-filers at all?"
+ ],
+ "possible_defects": [
+  "Radio row overlap in General Rule ('Once' drawn over the neighbouring label) - screens/incomes/pension-annuity-income-taxpayer.expanded.png y=4790.",
+  "'Less common situations' option says 'began before mid-1986' / 'July 1986' while the section it opens says 'before November 19, 1996' (Simplified Method cut-off is Nov 18, 1996; July 1, 1986 is a different rule) - wording conflict that can send a user down the wrong method.",
+  "Grammar 'Was you a public-safety employee'.",
+  "Spouse copy says 'taxpayer + spouse combined total' and 'this year' where the head copy says '2026'.",
+  "Yes/No radios touch the next label ('Yes No' directly above 'Note text') - no gap, screens/incomes/pension-annuity-income-taxpayer.expanded.png y=2700."
+ ],
+ "standard_suggestions": [
+  "State where a field hint goes (under the control) so rows of fields align.",
+  "A rule for 'statement list' blocks: what is on file, source named, add link - replacing 'did you receive a statement' questions.",
+  "A rule that blocking conditions are never shown as banners inside a section before the user has had a chance to answer."
+ ],
+ "tax_wording_cautions": [
+  "'Not an IRA' must stay in the gate: IRA distributions go to lines 4a/4b.",
+  "A direct rollover to a Roth is taxable; the Roth split question must survive any simplification.",
+  "Simplified Method applies to qualified plans with a starting date after Nov 18, 1996 (and some July 1986 - Nov 1996 cases by choice); wording of the method switch needs an IRS-text check (Pub. 575 / 939).",
+  "Early-distribution age test is 59 1/2 on the date of each distribution, not at year end - the hide rule must use 'under 59 1/2 at any time in 2026' plus the statement code.",
+  "Public safety officer exclusion limit ($3,000) and plan conditions must stay as the Form 1040 instructions state."
+ ],
+ "not_checked": [
+  "Required minimum distribution section, per-pension cards (more than one), early-withdrawal follow-ups and the totals bar: from code, not seen.",
+  "Help modal texts (PENSION_SCREEN_HELP) not read.",
+  "Spouse file compared by diff of the template only.",
+  "Live behaviour of Clear on each card not tested.",
+  "words_all_open is an estimate (captured characters / 6)."
+ ]
+}

@@ -1,0 +1,605 @@
+{
+ "tab": "taxpayer",
+ "form_id": "filing-status",
+ "sidebar_section": "Personal",
+ "sidebar_label": "Filing status",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-filing-status-taxpayer.component.ts:88 (template 92-460; MFS panel components/persistent-mfs-toggle-panel.component.ts:33; shell.component.ts:435, sidebar item :961; person tabs shell.component.ts:351-405, 2446-2499)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "filing-status-spouse (form-filing-status-spouse.component.ts)",
+  "differences": "On a joint return the spouse screen is an empty stop: a grey box 'The spouse's filing status only applies when the Family Head files separately (Married filing separately or Head of household). Set the Family Head's filing status first.' with Prev / Save / Next (screens/spouse/filing-status-spouse.default.png). When the household files separately it asks 'Spouse's filing status *' (Married filing separately / Head of household), 'Did the spouse pay more than half the cost of keeping up their own home for 2026? *' and a qualifying person's name. It speaks about 'the spouse' and 'the Family Head' in the third person."
+ },
+ "purpose_plain": "Decide how you file: single, married filing together, married filing separately, or as head of a household - this sets your tax rates and standard deduction.",
+ "who_needs_it": "Everyone - common. The follow-up questions matter only to married people filing separately, heads of household, widowed filers and registered domestic partners (occasional to rare).",
+ "today": {
+  "summary": "A white card titled 'Filing status', a rule, a two-line note, then a bordered box also titled 'Filing status' with a 'Clear' link, holding one 943 px wide dropdown labelled 'Filing status *' ('Select filing status'). The six choices are IRS terms, the sixth being 'Married filing jointly (nonresident spouse treated as resident)'. Depending on the choice, up to 26 more boxes appear in the same box with no sub-headings (from code, not seen: the expanded capture is identical to the default because no status was picked). Below the Prev / Save / Next bar sits a second grey panel shown to everyone: 'File as married filing separately (MFS)?' with four lines of text and a green button 'Generate separate returns for both spouses'. The page does not mention the spouse: choosing a married status does not add one, and 'Add spouse' is a small button in the top-right bar.",
+  "sections": [
+   {
+    "title": "Filing status (single section)",
+    "gate": "always",
+    "questions": 1,
+    "remark": "Dropdown of 6 IRS terms. Title appears three times within 220 px (page h3, section h4, field label)."
+   },
+   {
+    "title": "(MFS) Spouse's full name / Spouse's SSN or ITIN",
+    "gate": "status = Married filing separately",
+    "questions": 2,
+    "remark": "Re-asks what the spouse's Identification screen holds."
+   },
+   {
+    "title": "(Single / HOH) Were you married for 2026?",
+    "gate": "status = Single or Head of household",
+    "questions": 1,
+    "remark": "Three long radio answers; answering 'Yes: married' under Single produces an error telling the user to pick another status."
+   },
+   {
+    "title": "(Married HOH) nonresident alien spouse; when you lived in the same home; legal separation",
+    "gate": "HOH + married; MFS; 'part of the year' answer",
+    "questions": 3,
+    "remark": "Four-option stacked radio; conflict errors inline."
+   },
+   {
+    "title": "(MFS) Community property state + five percentage boxes",
+    "gate": "status = MFS; then answer Yes",
+    "questions": 6,
+    "remark": "Pre-answered from the addresses with a hint. Percent boxes are plain number inputs with labels up to 118 characters."
+   },
+   {
+    "title": "(QSS) Date your spouse died",
+    "gate": "status = Qualifying surviving spouse",
+    "questions": 1,
+    "remark": "Warning if the year is not 2024 or 2025."
+   },
+   {
+    "title": "(Single / HOH, unmarried) Registered domestic partner block",
+    "gate": "address in NV, WA or CA or no address yet; then Yes",
+    "questions": 10,
+    "remark": "Partner name, SSN, two percentages, five money amounts - a Form 8958 worksheet inside the filing status screen."
+   },
+   {
+    "title": "(HOH / QSS) qualifying child's name; paid more than half the cost of the home",
+    "gate": "status = HOH or QSS",
+    "questions": 2,
+    "remark": "Label copied from the paper form: 'If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent'."
+   },
+   {
+    "title": "(6th option) Name of spouse (Alien / dual-status spouse as a U.S. resident only)",
+    "gate": "status = MFJ (nonresident spouse treated as resident)",
+    "questions": 1,
+    "remark": ""
+   },
+   {
+    "title": "File as married filing separately (MFS)? (panel below the action bar)",
+    "gate": "always, for everyone",
+    "questions": 1,
+    "remark": "Green action button; creates two separate returns. Shown to single users with no spouse."
+   }
+  ],
+  "counts": {
+   "sections": 2,
+   "questions_default": 1,
+   "questions_all_open": 27,
+   "help_icons": 27,
+   "notes": 12,
+   "words_all_open": 650,
+   "height_default_px": 856,
+   "height_expanded_px": 856,
+   "first_question_y_px": 340
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 3,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "One 943 px dropdown in a box in a card; title three times; the only question starts at 340 px although nothing useful is above it. A second panel hangs below the action bar. Width is 'none' (993 px content) against the 760-860 px standard.",
+  "language": "Options are the IRS's own terms with no explanation in view; later labels are paper-form text ('If you checked the HOH or QSS box...', 'Alien / dual-status spouse as a U.S. resident only'), abbreviations (MFS, HOH, QSS, AGI) and 'Family Head'. The living-arrangement and marital answers are well written.",
+  "sections": "Everything - status, marriage facts, community property, a domestic-partner worksheet, head-of-household tests - is in one untitled run inside one section. The MFS panel is outside the form and after the buttons.",
+  "flow": "The order is upside down: the user must pick the legal conclusion (filing status) first, then is asked the facts (were you married, did you live together) that decide it, and is told off when they conflict. The spouse is never created or linked here.",
+  "speed": "For a single person: one dropdown plus one radio - fast. For a married couple the screen is fast too but leaves the real work (adding the spouse) undiscovered. MFS users type the spouse's name and SSN twice.",
+  "relevance": "Gating by status is thorough (good) and the community-property answer is pre-filled from the address (good, with the source shown). The MFS panel and its green button are shown to people with no spouse.",
+  "consistency": "Card-in-card with a Clear link for a single dropdown (S10); stacked native radios, plain number inputs for percentages and money (S15, S17); green button used nowhere else; this form has a 920 px max width in its styles while Identification/Address have none."
+ },
+ "findings": [
+  {
+   "area": "flow",
+   "issue": "The screen asks for the answer before the facts: a dropdown 'Filing status *' with six legal terms comes first; only after choosing 'Single' does the app ask 'Were you married for 2026? *', and a married user then reads the error 'Married people can't file as single. Choose married filing jointly or married filing separately...'.",
+   "evidence": "screens/personal/filing-status.default.png; template lines 109-170; maritalConflict getter",
+   "recommendation": "Ask the facts first (marital situation on December 31, then at most two follow-ups) and let the app propose the filing status with a one-line reason; the user confirms or picks another allowed status.",
+   "standard": "S5, S11",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "other",
+   "issue": "PERSON TABS - spouse: choosing 'Married filing jointly' does nothing about the spouse. A spouse exists only if the user notices the outline button 'Add spouse' at the top right of the content area, which creates an unnamed 'Spouse' tab and jumps to the spouse's Identification. Nothing on this screen says so; the first sign is likely a message at compute time or on the checklist (exact message not checked).",
+   "evidence": "shell.component.ts:381-390 (button), 2446-2450 (addSpouse just pins a tab); filing-status template has no spouse link for MFJ; screens/shell/person-tabs.spouse-added.png",
+   "recommendation": "When a married status is chosen, show the next step in place: 'Now add your spouse's details' (button) or, if they exist, 'Your spouse: Maria Tester - change'. Create the spouse from this answer, not from a toolbar button.",
+   "standard": "S8, S24",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "other",
+   "issue": "PERSON TABS - dependents: 'Add dependent' (same top-right bar) opens 'Dependent (new)', a 2,100 px form with about 56 possible questions, and collapses the sidebar to a single 'Personal > Dependent' entry. The person appears as a tab only after a successful save; until then there is no tab for the draft. Head-of-household eligibility on this screen depends on a dependent, but the only pointer is inside a warning: 'claim them on the Dependents form, or enter their name above'.",
+   "evidence": "tiles/forms/start_personal/draft__dependent.default.t1.png; shell.component.ts:2452-2460; template line 436",
+   "recommendation": "Add a household step ('Who is on your return?') listing You, Spouse and children/dependents with 'Add' rows; adding a child starts with four basics (name, date of birth, relationship, months lived with you) and saves at once. Link to it from the head-of-household questions ('Your qualifying person: Emma - change').",
+   "standard": "S5, S6, S12",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "other",
+   "issue": "PERSON TABS - removing and naming: the red 'Delete selected' button sits next to the two Add buttons and acts on whichever tab is active (disabled on the first tab). Its dialog is titled 'Remove?' and says 'Remove the spouse? This clears the spouse profile data.' The first tab is called 'Family Head' until a first name is saved; the inactive tabs are plain text with no outline ('E2E   Spouse'), so they do not look clickable. Clicking a tab always jumps to that person's Identification.",
+   "evidence": "screens/shell/dialog.delete-spouse-confirm.png; screens/shell/person-tabs.spouse-added.png; shell.component.ts:395-403, 2465-2499, 2518-2524; personal.md PE-8; shell_journey SH-20/21",
+   "recommendation": "Put 'Remove <name> from this return' on the person's own details screen, with a dialog that lists what is deleted (details, documents, answers) and offers undo. Tabs: visible tab shapes, the person's name plus role ('Maria (spouse)'), and stay on the same screen when switching person where a copy exists.",
+   "standard": "S12, S20, S24",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "The panel 'File as married filing separately (MFS)?' with the green button 'Generate separate returns for both spouses' is shown to every user, including single people with no spouse (comment in code: 'hosted unconditionally so users without a spouse see an informative backend error'). It sits below Prev / Save / Next, so it reads as an afterthought and competes with the dropdown option 'Married filing separately'.",
+   "evidence": "screenshot (panel at y=562-766); template lines 453-458; panel component",
+   "recommendation": "Show a 'compare filing together vs separately' offer only to married users, as a link beside the status choice; remove the second way of choosing the same thing.",
+   "standard": "S7, S10",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Panel text is insider language: 'MFS produces two separate returns...', 'income-driven student-loan repayment plans favor lower individual AGI', 'it figures the joint return and both separate returns', 'The head's return and the spouse's return each appear in your Tax Return picker, alongside the household's original primary return.'",
+   "evidence": "persistent-mfs-toggle-panel.component.ts:36-78",
+   "recommendation": "Plain: 'Most couples pay less filing together. Want us to work out both ways and show the difference?' One button: 'Compare both ways'.",
+   "standard": "S20, S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "defect",
+   "issue": "The sixth dropdown option 'Married filing jointly (nonresident spouse treated as resident)' is not a filing status; it is a choice made by a couple filing jointly. Its follow-up label is 'Name of spouse (Alien / dual-status spouse as a U.S. resident only)'.",
+   "evidence": "utils/form-utils.ts:3-4; template lines 440-446",
+   "recommendation": "Keep five statuses. Ask 'Is your spouse a nonresident of the U.S. for tax purposes?' as a follow-up for married filers, and take the spouse's name from the spouse's details.",
+   "standard": "S8, S14",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "Married filing separately asks 'Spouse's full name (Married filing separately only)' and 'Spouse's SSN or ITIN (Married filing separately only)' although the spouse tab's Identification holds first name, last name and SSN; the domestic-partner block asks the partner's name and SSN; the QSS date of death duplicates the spouse Identification's date of death and the screen then reports a conflict between the two ('Correct one of them').",
+   "evidence": "template lines 128-149, 292-305, 328-361; spouseDeathConflict getter",
+   "recommendation": "Show the spouse's name and SSN read-only from the spouse's details with a 'change' link; ask the date of death in one place only.",
+   "standard": "S8",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "sections",
+   "issue": "Up to 26 follow-up boxes appear in the one section with no sub-headings: marriage facts, community property percentages, a ten-field registered-domestic-partner income worksheet, head-of-household tests.",
+   "evidence": "template lines 128-446; personal.md PE-23",
+   "recommendation": "Three titled sub-groups revealed in turn: 'Your marriage in 2026', 'Your home and the people in it' (head of household / surviving spouse), 'Community property' (own section, MFS or domestic partners only, amounts moved to a separate screen named for it).",
+   "standard": "S6, S10",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Paper-form and abbreviation leaks: 'If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent'; 'Share of the wages, unemployment compensation and state income tax refunds that is community income (%) - usually 100'; warning text 'claim them on the Dependents form'; 'This will be checked again when the tax return is generated'.",
+   "evidence": "template lines 251, 402, 436",
+   "recommendation": "Rewrite as questions: 'Is the child who makes you head of household someone you are not claiming as a dependent? What is their name?'; 'How much of your wages is shared (community) income? Usually 100%'.",
+   "standard": "S14, S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Title 'Filing status' three times (h3 at y=125, section h4 at y=280, label at y=379); a 'Clear' link for a single dropdown; the dropdown is 943 px wide for values of at most 61 characters; first control at y=340 px after 215 px of title, rule and note.",
+   "evidence": "data/metrics/filing-status.default.json headings and controls; screenshot",
+   "recommendation": "One title; no inner box; show the choices as five visible option rows with a one-line meaning each (no dropdown), in the reading column.",
+   "standard": "S1, S2, S10, S15",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Controls differ from the standard and from siblings: stacked native radios with long labels; Yes/No as small radios; percentages and money as bare number inputs without % or $ (spinner arrows); SSN masked with an eye icon (good).",
+   "evidence": "template lines 161-167, 254, 367",
+   "recommendation": "Segmented Yes/No; option-row list for 3-4 answer questions; percent boxes 96 px with %; money 160 px with $.",
+   "standard": "S15, S16, S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "Conflicts are detected well (single vs married, spouse died, head of household while living together) but are shown as red errors after the choice, and each tells the user to go back and pick a different status from the dropdown. Missing answers are named on save ('Saved. Some required fields are not completed yet: Married for the year').",
+   "evidence": "maritalConflict, hohLivedTogetherError, spouseDeathConflict; utils/saved-status.ts",
+   "recommendation": "With facts-first order most conflicts cannot occur. Where the user overrides the suggestion, explain in one sentence why a status is not available and offer the valid ones as buttons.",
+   "standard": "S23",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "speed",
+   "issue": "The note says 'if more than one applies, pick the one that gives you the lowest tax' - the user is asked to do the comparison the app can do (it already has 'Compare filing options' on the Form 1040 preview).",
+   "evidence": "template line 98; panel text",
+   "recommendation": "State the usual best choice for the facts given ('Married couples usually pay less filing together') and offer the comparison as one click.",
+   "standard": "S26",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Help icons are <i> elements with role=button and tabindex but no keyboard handler (click only); required marker is an asterisk inside the label; the green panel button is the only green primary in the app.",
+   "evidence": "template line 112",
+   "recommendation": "Real buttons for help; 'required' conveyed in text; one primary colour.",
+   "standard": "S18, S25",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The registered-domestic-partner question appears for any unmarried user whose address is not yet filled in ('Asked because your address isn't filled in yet.').",
+   "evidence": "showRdpQuestion / rdpHint getters",
+   "recommendation": "Ask it only when the saved address is in Nevada, Washington or California; make sure the address comes before this screen in every path.",
+   "standard": "S7, S11",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Filing status * (dropdown: Single / Married filing jointly / Married filing separately / Head of household / Qualifying surviving spouse / Married filing jointly (nonresident spouse treated as resident))",
+   "proposed": "On December 31, 2026, were you: Married / Not married (single, divorced or legally separated) / Widowed (your spouse died in 2026, 2025 or 2024)?",
+   "why": "A fact the user knows; the app derives the status."
+  },
+  {
+   "current": "Were you married for 2026? *  - No: never married, divorced, legally separated under a final decree of divorce or separate maintenance, or widowed before 2026 / Yes: married on December 31, 2026 (even if you lived apart or have a written separation agreement) / My spouse died during 2026",
+   "proposed": "Same three answers, as the first question of the screen, each on its own row with the detail in smaller text beneath",
+   "why": "Asked once, first."
+  },
+  {
+   "current": "In 2026, when did you and your spouse live in the same home? *",
+   "proposed": "keep",
+   "why": "Clear; keep the four answers."
+  },
+  {
+   "current": "Are you legally separated under a written separation agreement or a decree of separate maintenance, and did you live in different households at the end of 2026?",
+   "proposed": "Do you have a written separation agreement or a court order of separate maintenance, and were you living apart on December 31, 2026?",
+   "why": "Shorter; 'court order' explains 'decree'."
+  },
+  {
+   "current": "Spouse's full name (Married filing separately only) / Spouse's SSN or ITIN (Married filing separately only)",
+   "proposed": "(read-only) Your spouse: <name>, SSN ending 1234 - change",
+   "why": "Already held on the spouse's details."
+  },
+  {
+   "current": "Do you and your spouse live in a community property state (AZ, CA, ID, LA, NV, NM, TX, WA, WI)?",
+   "proposed": "Is your permanent home in Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington or Wisconsin?",
+   "why": "Spell the states; 'community property state' goes to help."
+  },
+  {
+   "current": "Share of the wages, unemployment compensation and state income tax refunds that is community income (%) - usually 100",
+   "proposed": "How much of your wages is shared with your spouse under state law? (usually 100%)",
+   "why": "Short question; scope detail in help."
+  },
+  {
+   "current": "If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent",
+   "proposed": "Name of the child who lives with you but is not your dependent (only if that child is why you qualify)",
+   "why": "Not written for the paper form."
+  },
+  {
+   "current": "Did you pay more than half the cost of keeping up your home for 2026? *",
+   "proposed": "Did you pay more than half the cost of running your home in 2026 (rent or mortgage, utilities, food, repairs)?",
+   "why": "Examples make it answerable."
+  },
+  {
+   "current": "Name of spouse (Alien / dual-status spouse as a U.S. resident only)",
+   "proposed": "(remove - use the spouse's name from their details)",
+   "why": "Duplicate; label is IRS shorthand."
+  },
+  {
+   "current": "File as married filing separately (MFS)? / Generate separate returns for both spouses",
+   "proposed": "Not sure whether to file together or separately? / Compare both ways",
+   "why": "Plain; no abbreviation."
+  },
+  {
+   "current": "Are you a registered domestic partner living in Nevada, Washington or California?",
+   "proposed": "keep",
+   "why": "Clear."
+  },
+  {
+   "current": "Delete selected (person bar)",
+   "proposed": "Remove <name> from this return",
+   "why": "Says what and who."
+  },
+  {
+   "current": "Family Head (tab)",
+   "proposed": "You (until a first name is saved, then the first name)",
+   "why": "Not a term anyone uses."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Choose the filing status that applies to you on December 31, 2026. It sets your tax rates and your standard deduction, so if more than one applies, pick the one that gives you the lowest tax.",
+   "action": "shorten",
+   "proposed": "Your filing status depends on whether you were married on December 31, 2026 and who lived with you. Answer two or three questions and we'll suggest it."
+  },
+  {
+   "current": "MFS produces two separate returns - one for each spouse - instead of one joint return. It's the right choice when one spouse has large itemized deductions, when income-driven student-loan repayment plans favor lower individual AGI...",
+   "action": "move to help",
+   "proposed": "On screen: 'Most couples pay less filing together. We can work out both ways for you.' The reasons for filing separately go to help."
+  },
+  {
+   "current": "Head of household requires that you paid more than half the cost of keeping up your home and that a qualifying person lived with you more than half the year (claim them on the Dependents form, or enter their name above). If these aren't met you should file Married filing separately. This will be checked again when the tax return is generated.",
+   "action": "shorten",
+   "proposed": "To file as head of household you must pay more than half the cost of your home, and a child or relative must have lived with you for more than half the year. Add that person under 'People on your return'."
+  },
+  {
+   "current": "Time apart only for work, school, medical care or military service counts as living together.",
+   "action": "keep",
+   "proposed": "Time apart only for work, school, medical care or military service still counts as living together."
+  },
+  {
+   "current": "Help: Filing status (368 words)",
+   "action": "shorten",
+   "proposed": "A five-row table: status - who it is for - one example. Under 120 words; link 'More detail' for the rest."
+  },
+  {
+   "current": "Help: Married for 2026 (212 words); Paid more than half the cost of keeping up your home (247 words)",
+   "action": "shorten",
+   "proposed": "What counts, what does not, one example each - under 80 words."
+  },
+  {
+   "current": "Answered from your address in New York, which is not a community property state. Change it if your permanent legal home (domicile) is in one of the states listed.",
+   "action": "keep",
+   "proposed": "Answered from your address (New York). Change it if your permanent home is in one of these states."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Marital and filing status",
+  "page_title": "Your filing status",
+  "one_line_purpose": "A few facts about your marriage and household decide how you file."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Were you married?",
+   "shown_when": "always (pre-selected suggestion shown if last year's return was uploaded: 'Last year you filed as married filing jointly - still right?')",
+   "questions": [
+    "On December 31, 2026, were you: Married / Not married (never married, divorced, or legally separated by court order) / Widowed - my spouse died in 2026 / Widowed - my spouse died in 2024 or 2025"
+   ],
+   "notes": "Four option rows, none pre-selected, in the reading column. First control inside the first window."
+  },
+  {
+   "step": 2,
+   "section": "Your spouse",
+   "shown_when": "Married, or spouse died in 2026",
+   "questions": [
+    "(read-only or button) Your spouse: <name> - change / Add your spouse's details",
+    "Do you want to file one return together (most couples) or separate returns? - Together / Separately / Compare both ways for me"
+   ],
+   "notes": "Creates the spouse person. 'Compare' replaces the grey MFS panel. Suggestion line: 'Filing together usually costs less.'"
+  },
+  {
+   "step": 3,
+   "section": "Living apart",
+   "shown_when": "Married and (Separately chosen, or user says they did not live with the spouse)",
+   "questions": [
+    "In 2026, when did you and your spouse live in the same home? (4 options)",
+    "(only for 'part of the year') Do you have a written separation agreement or court order, and were you living apart on December 31, 2026?",
+    "(only if lived apart July-December) Was your spouse a nonresident of the U.S. for tax purposes at any time in 2026?"
+   ],
+   "notes": "Decides whether head of household is open to a married person."
+  },
+  {
+   "step": 4,
+   "section": "Your home and who lives in it",
+   "shown_when": "Not married, widowed 2024/2025, or married living apart for the last six months",
+   "questions": [
+    "Did a child or relative you support live with you for more than half of 2026? - shows the dependents already added, with 'Add a child or other dependent'",
+    "Did you pay more than half the cost of running your home in 2026?",
+    "(only if the qualifying child is not a dependent) Name of that child",
+    "(widowed 2024/2025) Date your spouse died - read-only if already on the spouse's details"
+   ],
+   "notes": "Leads to Head of household or Qualifying surviving spouse."
+  },
+  {
+   "step": 5,
+   "section": "Your filing status",
+   "shown_when": "enough answered",
+   "questions": [
+    "(result) You can file as: Head of household - because you are not married, you pay more than half the cost of your home and Emma lives with you. [Use this]  Other status you may use: Single"
+   ],
+   "notes": "S13 result line. User can override among statuses the facts allow; disallowed ones are listed with the reason."
+  },
+  {
+   "step": 6,
+   "section": "Community property",
+   "shown_when": "Filing separately (or registered domestic partner) AND permanent home in AZ, CA, ID, LA, NV, NM, TX, WA or WI",
+   "questions": [
+    "Is your permanent home in one of these states? (pre-answered from the address, source shown)",
+    "How much of each kind of income is shared? wages (usually 100%), interest and dividends, your pension, your spouse's pension, partnership and S corporation income"
+   ],
+   "notes": "Own section with a title; percent boxes 96 px with %. Partner income amounts for registered domestic partners move to their own screen ('Your partner's shared income')."
+  },
+  {
+   "step": 7,
+   "section": "Other / less common situations",
+   "shown_when": "closed disclosure at the end",
+   "questions": [
+    "My spouse is a nonresident of the U.S. and we choose to treat them as a resident so we can file together",
+    "I am a registered domestic partner in Nevada, Washington or California"
+   ],
+   "notes": "Never open by default; the RDP line appears only for those three states."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Grey 'File as married filing separately (MFS)?' panel and its green button",
+   "hide_when": "User is not married / no spouse on the return",
+   "fact_source": "marriedForYear / filingStatus on this form; shell.showSpouseTab()"
+  },
+  {
+   "what": "Spouse name and SSN boxes (MFS), alien spouse name, partner name",
+   "hide_when": "Spouse details exist - show read-only",
+   "fact_source": "identification-spouse form (PersonalDataService.getSpouseIdentificationForm)"
+  },
+  {
+   "what": "Date your spouse died (QSS)",
+   "hide_when": "Spouse date of death already saved",
+   "fact_source": "identification-spouse spouseDateOfDeath (already loaded by loadSpouseDeathDate)"
+  },
+  {
+   "what": "Community property question and percentages",
+   "hide_when": "Both addresses are outside the nine states (show one line 'Not a community property state - from your address')",
+   "fact_source": "address-taxpayer / address-spouse state (already read by loadAddressStates)"
+  },
+  {
+   "what": "Registered domestic partner question",
+   "hide_when": "Address saved and not in NV, WA or CA; or user is married",
+   "fact_source": "address-taxpayer state; marriedForYear"
+  },
+  {
+   "what": "Head-of-household questions",
+   "hide_when": "Married and lived with spouse during the last six months of the year",
+   "fact_source": "livingArrangement answer"
+  },
+  {
+   "what": "Qualifying child's name box",
+   "hide_when": "A dependent who lived with the user more than half the year exists",
+   "fact_source": "dependents list (months lived with you)"
+  },
+  {
+   "what": "Spouse tab's Filing status screen",
+   "hide_when": "Household files jointly (today it is an empty stop)",
+   "fact_source": "filing-status filingStatus"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Are you married?",
+   "also_asked_on": "Tax scenarios card 'I'm married'; 'Add spouse' button; last-year upload",
+   "recommended_owner": "This screen (step 1)"
+  },
+  {
+   "question": "Spouse's name and SSN",
+   "also_asked_on": "Spouse tab Identification; MFS boxes here; alien spouse name here",
+   "recommended_owner": "Spouse's details"
+  },
+  {
+   "question": "Date the spouse died",
+   "also_asked_on": "Spouse Identification 'date of death'",
+   "recommended_owner": "Spouse's details (or here when there is no spouse person), never both"
+  },
+  {
+   "question": "Nonresident spouse",
+   "also_asked_on": "Tax scenarios 'My spouse is not a U.S. citizen or resident'; spouse Identification citizenship question; 6th dropdown option",
+   "recommended_owner": "Spouse's details, used here"
+  },
+  {
+   "question": "Main home / state",
+   "also_asked_on": "Address",
+   "recommended_owner": "Address (already reused here - keep)"
+  },
+  {
+   "question": "Paid more than half the cost of the home",
+   "also_asked_on": "Spouse filing status copy; Earned income credit and Dependent screens ask related residency facts",
+   "recommended_owner": "This screen"
+  },
+  {
+   "question": "File separately",
+   "also_asked_on": "Dropdown option and the MFS panel button on the same page",
+   "recommended_owner": "One choice in step 2"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Marital situation and filing status",
+   "from": "Uploaded 2025 Form 1040 filing status",
+   "how_shown": "'Last year: married filing jointly. Still right for December 31, 2026?' - not pre-selected silently"
+  },
+  {
+   "field": "Spouse name / SSN",
+   "from": "Spouse's details or uploaded return",
+   "how_shown": "Read-only line with 'change'"
+  },
+  {
+   "field": "Community property answer",
+   "from": "Address state(s) - already done",
+   "how_shown": "'Answered from your address (Texas)'"
+  },
+  {
+   "field": "Qualifying person",
+   "from": "Dependents list with months lived with you",
+   "how_shown": "'Emma (daughter, lived with you 12 months)'"
+  },
+  {
+   "field": "Suggested status",
+   "from": "The answers on this screen",
+   "how_shown": "Result line with the reason"
+  }
+ ],
+ "speed": {
+  "typical_user": "Married couple filing together",
+  "today": "1 dropdown pick + Save (2 clicks) here, then must discover 'Add spouse' (1 click) and type 5 required spouse fields on another tab; reads 6 terms and a 4-line panel (estimate)",
+  "after": "1 click 'Married', 1 click 'Together', then the spouse's details open directly (pre-filled from last year's return when uploaded)",
+  "biggest_saving": "Linking the married answer to creating the spouse removes the hunt for 'Add spouse' and the compute-time error; facts-first removes wrong picks and their error loops."
+ },
+ "placement": "stay in Personal but move it to second position (after your own details, before address is not required) and rename 'Marital and filing status'; absorb the household step (add spouse / dependents) that no form owns today",
+ "quick_wins": [
+  "Hide the MFS panel for users without a spouse and move it above the action bar.",
+  "Remove the duplicate titles and the 'Clear' link; show the five statuses as option rows with a one-line meaning.",
+  "After a married status is saved, show 'Add your spouse's details' as a button on this screen.",
+  "Show spouse name/SSN read-only when the spouse's details exist.",
+  "Rewrite the paper-form labels (HOH/QSS box, Alien / dual-status).",
+  "Rename 'Delete selected' and its dialog; name the person.",
+  "Ask the domestic-partner question only for NV, WA, CA addresses."
+ ],
+ "bigger_changes": [
+  "Facts-first interview with a suggested status and reason.",
+  "A household step that creates spouse and dependents (replaces the Add buttons).",
+  "Community property and domestic-partner amounts as their own conditional screen.",
+  "Built-in 'together vs separately' comparison replacing the MFS panel."
+ ],
+ "open_questions_for_owner": [
+  "May the app suggest the filing status from facts (user confirms), instead of asking for the status first?",
+  "Should a married answer create the spouse person automatically and open their details next?",
+  "Where should adding dependents live in the redesigned flow - a household step in Get started, or inside this screen?",
+  "Is the 'nonresident spouse treated as resident' election to stay as a sixth status or become a follow-up question?",
+  "When a spouse is removed, should the spouse's income screens and documents be deleted too (today only four profile fields are cleared, from code)?"
+ ],
+ "possible_defects": [
+  "Removing the spouse saves blanks for first name, last name, SSN and date of birth only (shell.component.ts:2472); the spouse's other screens and statements appear to remain stored - verify they do not leak into a later joint return.",
+  "A failed dependent delete is only logged to the console (shell.component.ts:2494-2498); the user sees nothing.",
+  "The empty 'Spouse' tab is remembered in the browser's local storage (ui.spouseTabPinned); on another computer it is gone until spouse data exists.",
+  "MFS panel is shown to users with no spouse by design and returns a backend error when pressed.",
+  "Help icons are focusable but have no keyboard activation (click handler only).",
+  "The expanded capture equals the default capture, so none of the 26 conditional boxes were captured - their layout is unverified."
+ ],
+ "standard_suggestions": [
+  "Add a rule: when a decision follows from facts, ask the facts and show the decision as a result with its reason (never ask the user for the legal category first).",
+  "Add a rule for people on the return: one household list is the only place to add or remove a person; removal lists what is deleted.",
+  "Add a rule for 3-5 answer questions: visible option rows with a one-line meaning; dropdowns only for long lists (state, country).",
+  "Add to S10: no panels after the action bar."
+ ],
+ "tax_wording_cautions": [
+  "Marital status is determined on December 31; a spouse who died during 2026 means married for the whole year (joint or separate return) - keep that option distinct from widowed in 2024/2025 (qualifying surviving spouse, which also needs a dependent child and the home-cost test).",
+  "'Not married' must include legally separated under a decree of divorce or separate maintenance; a written separation agreement alone does not make a person unmarried.",
+  "Head of household for a married person requires living apart for the last six months AND a qualifying child (not any relative) AND paying more than half the home cost; plain wording in step 4 must not loosen these tests.",
+  "Suggesting 'filing together usually costs less' must stay a suggestion; some situations (liability for the spouse's tax, income-driven loan plans) favour separate returns.",
+  "Community property 'permanent home' means domicile, not mailing address; keep the word in help.",
+  "The nonresident-spouse election requires a signed statement attached to the return the first year it is made - if it becomes a follow-up question, say so."
+ ],
+ "not_checked": [
+  "All conditional branches (MFS, HOH, QSS, RDP, community property, nonresident election): from code, not seen - the expanded screenshot shows no status chosen.",
+  "Behaviour of 'Generate separate returns for both spouses' and the enabled state.",
+  "The full Dependent form (dependent batch) - only the first tile of the new-dependent capture was viewed.",
+  "Filing status YAML (yamls/filing-status.yaml) was not compared line by line.",
+  "The 26-box count is taken from personal.md PE-23 and the template; not measured."
+ ]
+}

@@ -1,0 +1,652 @@
+{
+ "tab": "taxpayer",
+ "form_id": "ira-income-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "IRA income",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-ira-income-taxpayer.component.ts:63",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "ira-income-spouse",
+  "differences": "A separate 2,412-line component (form-ira-income-spouse.component.ts) - a hand-made copy with 'your spouse' wording, about 120 lines shorter in template; any change must be made twice and the two can drift (the 'Most people answer No ... two or more' note differs already). Expanded spouse capture is 4,442 px vs 5,012 px."
+ },
+ "purpose_plain": "Tell us about money you took out of an IRA this year, so we tax only the part that is really taxable.",
+ "who_needs_it": "People who took money out of a traditional or Roth IRA, moved it (rollover, Roth conversion), or have after-tax IRA savings to track. Occasional overall; common for retirees. Most of them need only the statement and four 'No' answers.",
+ "today": {
+  "summary": "One gate, \"Did you receive money from an IRA this year? *\". Yes opens seven or more cards: the Form 1099-R list, 'What happened with your IRA money?' (4 questions), 'IRA tax basis and conversions' (3 questions plus a 'less common' link), two calculation cards, 'Early-distribution additional tax (Form 5329, Additional Taxes on Qualified Plans)' and 'Multiple exceptions'. Money and date boxes run the full 943 px width, Yes/No are 13 px browser radios, and warnings, blue 'Most people' boxes and 16 px black paragraphs sit between questions. All-open the page is 5,012 px (6.2 screens) with about 1,200 words visible and 3,000 in the template.",
+  "sections": [
+   {
+    "title": "IRA distributions",
+    "gate": "always",
+    "questions": 1,
+    "remark": "Gate. Not answered from statements even when a Form 1099-R for an IRA is on file."
+   },
+   {
+    "title": "Your Form 1099-R statements",
+    "gate": "gate = Yes",
+    "questions": 2,
+    "remark": "Count pill (red when 0), totals table, two confirm questions ('entered at least one', 'entered every')."
+   },
+   {
+    "title": "What happened with your IRA money?",
+    "gate": "gate = Yes",
+    "questions": 4,
+    "remark": "Rollover, charity, HSA, 'other special IRA notation'; up to 17 follow-ups."
+   },
+   {
+    "title": "IRA tax basis and conversions",
+    "gate": "gate answered Yes or No",
+    "questions": 3,
+    "remark": "Stays open on No, with no reason given. Holds the 'less common situations' toggle (about 20 more fields incl. repayments grid and inherited IRA rows)."
+   },
+   {
+    "title": "Traditional IRA basis calculation",
+    "gate": "nondeductible = Yes or conversion = Yes",
+    "questions": 7,
+    "remark": "Collapsible; 'Where to find these numbers' with an example."
+   },
+   {
+    "title": "Roth IRA distribution details",
+    "gate": "took money from a Roth = Yes",
+    "questions": 5,
+    "remark": "Plus a repeat list of conversions (year, amount, taxable part)."
+   },
+   {
+    "title": "Early-distribution additional tax (Form 5329 ...)",
+    "gate": "gate = Yes (any age)",
+    "questions": 1,
+    "remark": "Asks for an 'Exception number (01-24, or 99 if more than one) or a brief reason'."
+   },
+   {
+    "title": "Multiple exceptions",
+    "gate": "gate = Yes",
+    "questions": 1,
+    "remark": "Asks the user to count their own Yes answers and to confirm a 'breakout statement' is prepared."
+   },
+   {
+    "title": "Required minimum distribution",
+    "gate": "age 73+ (from date of birth)",
+    "questions": 5,
+    "remark": "From code, not seen."
+   },
+   {
+    "title": "Trump account excess contributions (Form 5329 Part X)",
+    "gate": "trumpApplies() (from code, not seen)",
+    "questions": 3,
+    "remark": "Labels end in '(line 57)', '(line 59)'."
+   }
+  ],
+  "counts": {
+   "sections": 8,
+   "questions_default": 1,
+   "questions_all_open": 41,
+   "help_icons": 37,
+   "notes": 12,
+   "words_all_open": 1240,
+   "height_default_px": 856,
+   "height_expanded_px": 5012,
+   "first_question_y_px": 405
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 1
+ },
+ "score_reasons": {
+  "layout": "Full-width 943 px boxes for every amount and date, no gap between a Yes/No row and the next question, notes in three visual styles, 6 screens of cards.",
+  "language": "Good plain questions ('Did you roll over any IRA money ...?') next to 'IRC §72(t)', 'special IRA notation', 'Exception number (01-24, or 99 ...)', 'breakout statement'; 18 notes over 40 words.",
+  "sections": "Cards mix intake with paperwork ('Multiple exceptions'); the 'less common' toggle lives in one card but reveals fields in three; a card stays open after No.",
+  "flow": "Statement first is right; but penalty and 'multiple exceptions' cards come after calculations, the RMD card is last, and two confirm questions precede the real ones.",
+  "speed": "The simple case costs 1 gate + 2 confirmations + 7 'No' clicks + 1 more 'No' = 11 clicks for facts the statement mostly shows; nothing is defaulted from distribution codes.",
+  "relevance": "Uses date of birth for age 70 1/2 and age 73 (good) but shows the early-withdrawal card at any age, shows Roth and conversion questions when the codes already tell, and keeps the basis card after No.",
+  "consistency": "Hand-built: 13 px browser radios, native date pickers (yyyy-mm-dd), full-width boxes, green 'Remove' with a bin, full-width green 'Add a conversion' bar, own banners - none match the shared kit or the standard; spouse is a forked file."
+ },
+ "findings": [
+  {
+   "area": "speed",
+   "issue": "A person with one Form 1099-R and a plain withdrawal must click: gate Yes; 'Have you entered at least one Form 1099-R for an IRA?' Yes; 'Have you entered every Form 1099-R ...?' Yes; four 'No' in 'What happened'; three 'No' in 'IRA tax basis'; 'No' in 'Multiple exceptions' - 11 clicks, no typing.",
+   "evidence": "ira-income-taxpayer.expanded tiles 01-04; component :63-1458",
+   "recommendation": "When a Form 1099-R for an IRA is on file, open with what it says and one question: 'Was all of it a normal withdrawal that you kept?' Yes = done. Everything else opens from 'No, something else happened'.",
+   "standard": "S5,S6,S26",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Have you entered at least one Form 1099-R for an IRA? *' is asked although the screen itself shows 'Forms 1099-R for an IRA: 0' (or the count) one line above; answering Yes with none on file produces the amber box 'No Form 1099-R for an IRA with your SSN is entered.'",
+   "evidence": "tile 01; component :43-45, :77-86",
+   "recommendation": "Drop the first question (the app knows). Keep only 'Is that all of them?' and only when at least one is on file; with none, show one button 'Add a Form 1099-R'.",
+   "standard": "S5,S8,S9",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "Card 'Multiple exceptions' asks 'Do more than one of the IRA exceptions (rollover, charitable gift, HSA transfer, or basis) apply on this return?' then 'Is the only combination the IRA basis situation plus exactly one other exception?' and 'Have you prepared the required statement ...?' - the user is asked to count their own answers above; a red box says computing 'will be blocked'.",
+   "evidence": "tile 04; component :444-472",
+   "recommendation": "Derive the count from the answers on this page. If a statement is really required, show one line at the end: 'Because two of these apply, the IRS wants a short statement of the amounts - we will prepare it from your answers.'",
+   "standard": "S8,S10,S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "'Does your return require any other special IRA notation?' / 'What text should appear on the return?' (placeholder 'Word or code from the IRS instruction') / 'Amount associated with this notation'.",
+   "evidence": "tile 02; component :196-205",
+   "recommendation": "Replace with named rare cases under 'less common' (for example 'A retired public safety officer paying insurance premiums') or remove; no ordinary user can answer a free-text 'notation' question.",
+   "standard": "S6,S14,S20",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Early-withdrawal card: title 'Early-distribution additional tax (Form 5329, Additional Taxes on Qualified Plans)', note '... the IRS generally adds a 10% additional tax under IRC §72(t) unless a qualifying exception applies. Answer below only if this affects your return.', then 'Exception number (01-24, or 99 if more than one) or a brief reason'.",
+   "evidence": "tile 04; component :418-435",
+   "recommendation": "Title 'Money taken out before age 59 1/2'. Ask 'Was the withdrawal for one of these reasons?' with the reasons as a plain list (first home, medical bills, disability, birth or adoption, ...); the number is stored for the user.",
+   "standard": "S14,S20,S21",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "The early-withdrawal card is shown to every person who answers Yes to the gate, including a 75-year-old; the app already uses the date of birth for the age 70 1/2 warning and the age-73 card.",
+   "evidence": "component :416 (inside gate only) vs :473 rmdApplies(); tile 04",
+   "recommendation": "Show it only when the person was under 59 1/2 at some point in the year, or a Form 1099-R shows an early code (1, J, S).",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'IRA tax basis and conversions' stays on screen after answering No to 'Did you receive money from an IRA this year?', with no explanation; its third question is 'Did you take money out of a Roth IRA this year?'.",
+   "evidence": "component :206; findings/incomes.md",
+   "recommendation": "On No, close the form with one optional line: 'Did you put after-tax money into a traditional IRA or convert to a Roth this year? Tell us'. Never ask about taking money out after the user said they took none.",
+   "standard": "S6,S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Every amount box and date box is 943 px (or 919 px indented) wide, one per row: 'How much did you roll over?' takes the same width as a sentence.",
+   "evidence": "tile 01-03; metrics control_widths 943x14 | 919x9",
+   "recommendation": "160 px money and date boxes in a reading column of about 800 px.",
+   "standard": "S2,S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "There is no space between a Yes/No row and the next question: 'Yes  No' is directly followed by 'Have you entered every Form 1099-R ...' 4 px below; sub-questions are indented 24 px with no other cue.",
+   "evidence": "tile 01-02, 04",
+   "recommendation": "20-24 px between questions; group follow-ups under the question that opened them with a light left rule.",
+   "standard": "S19",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Yes/No are 13 px blue browser radios with 'Yes' and 'No' 4 px apart; dates are native pickers showing 'yyyy-mm-dd'; 'Remove' is green text with a bin; 'Add a conversion' is a 943 px green-outlined bar.",
+   "evidence": "tile 01, 03; findings/visual_incomes.md:43-52",
+   "recommendation": "Rebuild on the shared kit: segmented Yes/No, MM/DD/YYYY date control used on the list-driven screens, standard Add / Remove.",
+   "standard": "S12,S15,S16,S17",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "layout",
+   "issue": "Explanations appear in three looks: grey 15 px under the card title, 16 px black paragraphs between a label and its radios ('A distribution from an ongoing SEP or SIMPLE IRA is not a qualified charitable distribution ...', 'Only one can be excluded in a lifetime ...', 'One row per conversion ...'), and blue / amber / red boxes.",
+   "evidence": "tile 02-03",
+   "recommendation": "One note style, at most two lines, placed after the control; move the rest to help.",
+   "standard": "S21,S22",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Red box on answering Yes to the charity question when under 70 1/2: 'You may not be eligible for this charitable-transfer exclusion. ... If the IRS rejects the exclusion, the full amount becomes taxable. Either change this answer to No, update your date of birth on the Identification form if it's wrong, or confirm with your tax advisor ...' (60+ words).",
+   "evidence": "tile 01-02; component :124-128",
+   "recommendation": "Do not ask the charity question when the date of birth shows the person is under 70 1/2 all year; if asked, say 'You must be 70 1/2 or older for this. Our record of your birth date is <date> - change'.",
+   "standard": "S7,S8,S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "The 'less common situations' link sits at the bottom of 'IRA tax basis and conversions' but also reveals fields in the rollover, charity and Roth cards above and below it; a second kind of expander ('Where to find these numbers') and collapsible card arrows exist on the same page.",
+   "evidence": "component :109, :150, :153, :163, :233, :413; tile 02-03",
+   "recommendation": "One 'Other / less common situations' block at the end of the form, as a list of named situations each opening its own questions.",
+   "standard": "S6,S10",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "Rollover, Roth conversion, early withdrawal, death, charity and Roth withdrawals are largely visible in Form 1099-R box 7 codes (G, 2, 1, 4, Q, J, T) and the IRA box, yet all are asked as blank Yes/No.",
+   "evidence": "component :2110 reads codes only for T; tile 01-02",
+   "recommendation": "Pre-answer from codes with the source shown ('Your Form 1099-R from Fidelity is coded as a direct rollover - is that right?').",
+   "standard": "S5,S9,S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Running-totals strip uses 'Line 4a — gross distributed', 'Your exception subtractions', 'Line 4b — projected taxable', 'Basis applied: 37.5% tax-free'.",
+   "evidence": "component :5-18 (from code, not seen: no statement in the test account)",
+   "recommendation": "'Taken out of your IRAs: $X', 'Not taxed (rolled over, given to charity, moved to an HSA): $Y', 'Taxable so far: $Z'.",
+   "standard": "S13,S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Three 'over the limit' red boxes and the 'breakout statement' red box state consequences in tax terms ('taxable on line 4b', 'Form 1040 instructions, line 4, Exception 3').",
+   "evidence": "component :141-143, :175-177, :470-472",
+   "recommendation": "Say the amount and the effect in dollars: 'Only $111,000 can be given tax-free; $4,000 will be taxed.'",
+   "standard": "S21,S23",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Trump account excess contributions (Form 5329 Part X)' with labels 'Excess contributions for 2026 (over $5,000, not counting exempt contributions) (line 57)'.",
+   "evidence": "component :503-515 (from code, not seen)",
+   "recommendation": "Move out of 'IRA income' (it is not an IRA withdrawal) to the children's savings / Income adjustments area; drop line numbers from labels.",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Radios are bare inputs with 'Yes'/'No' text 4 px away (13 px target); help icons are 37 extra tab stops; red is the only signal on the 'Forms 1099-R for an IRA: 0' pill.",
+   "evidence": "tile 01; findings/visual_incomes.md:199",
+   "recommendation": "Larger hit areas (segmented control), neutral colour for a zero count, icons out of tab order.",
+   "standard": "S17,S22,S25",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "The spouse form is a second 2,412-line file; wording has already drifted (taxpayer: 'Most people who took a simple withdrawal answer No'; spouse: 'whose spouse took a simple withdrawal').",
+   "evidence": "form-ira-income-spouse.component.ts; diff of visible strings",
+   "recommendation": "One component with person wording, as the list-driven forms do.",
+   "standard": "S1",
+   "severity": "Medium",
+   "effort": "L"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Did you receive money from an IRA this year? *",
+   "proposed": "Did you take money out of an IRA in 2026 - or move it to another account or a Roth IRA?",
+   "why": "'Receive' misses rollovers and conversions; name the year."
+  },
+  {
+   "current": "Have you entered every Form 1099-R you received for an IRA? *",
+   "proposed": "Is that all the Forms 1099-R you got for IRAs?",
+   "why": "Shorter; shown under the list."
+  },
+  {
+   "current": "Did you roll over any IRA money to another IRA or retirement account?",
+   "proposed": "Did you put any of this money back into an IRA or retirement plan within 60 days (a rollover)?",
+   "why": "Says what a rollover is."
+  },
+  {
+   "current": "Did you transfer money directly from your IRA to a charity this year?",
+   "proposed": "Did your IRA send money straight to a charity?",
+   "why": "Shorter; 'this year' is implied."
+  },
+  {
+   "current": "Does your return require any other special IRA notation?",
+   "proposed": "(remove - replace with named situations)",
+   "why": "Cannot be answered."
+  },
+  {
+   "current": "Total nondeductible IRA contributions carried over from all prior years (your IRA basis)",
+   "proposed": "After-tax money you had put into traditional IRAs before 2026 (last year's Form 8606, line 14)",
+   "why": "Plain first, where to find it second."
+  },
+  {
+   "current": "Total value of all your traditional, SEP, and SIMPLE IRAs on December 31",
+   "proposed": "What all your traditional, SEP and SIMPLE IRAs were worth on December 31, 2026",
+   "why": "Year named."
+  },
+  {
+   "current": "Total amount you took out of your Roth IRA that was not a fully qualified distribution",
+   "proposed": "How much did you take out of Roth IRAs before age 59 1/2 or before the account was 5 years old?",
+   "why": "'Qualified distribution' explained by its two tests."
+  },
+  {
+   "current": "Your basis in regular Roth IRA contributions: direct contributions over the years, minus contributions already withdrawn (not counting conversions or rollovers)",
+   "proposed": "Total you have ever put into Roth IRAs yourself, minus what you already took back",
+   "why": "34 words to 17; exclusions go to help."
+  },
+  {
+   "current": "Does an exception to the 10% additional tax apply?",
+   "proposed": "Was the early withdrawal for a reason that avoids the 10% penalty?",
+   "why": "'Penalty' is the word people use; help says the IRS calls it an additional tax."
+  },
+  {
+   "current": "Exception number (01-24, or 99 if more than one) or a brief reason",
+   "proposed": "What was the reason? (pick from the list)",
+   "why": "No code lookup."
+  },
+  {
+   "current": "Amount NOT subject to the additional tax (exempt portion)",
+   "proposed": "How much of the withdrawal was for that reason?",
+   "why": "Plain."
+  },
+  {
+   "current": "Multiple exceptions",
+   "proposed": "(remove the section)",
+   "why": "Work it out from the answers."
+  },
+  {
+   "current": "If less than the minimum was taken: was the missed amount taken out within the correction window?  Yes (10%) / No (25%)",
+   "proposed": "If you took out less than the required amount: have you since taken out the rest?",
+   "why": "Rates go to the result line."
+  },
+  {
+   "current": "Early-distribution additional tax (Form 5329, Additional Taxes on Qualified Plans)",
+   "proposed": "Money taken out before age 59 1/2",
+   "why": "Title in plain words; form in help."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about money you took out of an IRA (individual retirement account) in 2026. We use it with your Forms 1099-R (Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc.) to figure how much of it is taxable, and whether Form 8606 ...",
+   "action": "shorten",
+   "proposed": "Money you took out of an IRA in 2026. Your Form 1099-R gives the amount; a few questions tell us how much is taxed."
+  },
+  {
+   "current": "Each IRA custodian sends a Form 1099-R (Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc.). Enter each one you received under Statements; its boxes are read from there.",
+   "action": "shorten",
+   "proposed": "Your IRA company sends a Form 1099-R. Add each one - we read the amounts from it."
+  },
+  {
+   "current": "Most people who took a simple withdrawal answer No to all four questions below. Say Yes only if you rolled IRA money to another retirement account, sent it directly to a charity, transferred it to an HSA, or had another special situation.",
+   "action": "cut",
+   "proposed": "Replaced by the single question 'Was all of it a normal withdrawal that you kept?'."
+  },
+  {
+   "current": "Heads-up: one of your Forms 1099-R has \"taxable amount not determined\" checked (box 2b), and you haven't declared any after-tax IRA basis below. Without a basis declaration, the application will treat the full distribution as taxable on Line 4b ...",
+   "action": "shorten",
+   "proposed": "Your Form 1099-R does not say how much is taxable. Unless you tell us about after-tax contributions below, we will tax all of it."
+  },
+  {
+   "current": "If you took an IRA distribution before age 59½, the IRS generally adds a 10% additional tax under IRC §72(t) unless a qualifying exception applies. Answer below only if this affects your return.",
+   "action": "shorten",
+   "proposed": "Money taken out before age 59 1/2 usually has a 10% penalty, unless it was for one of the reasons below."
+  },
+  {
+   "current": "Most people answer No to the question below — Yes only if you answered Yes to two or more of the questions in \"What happened with your IRA money?\" ... OR you also have an IRA-basis situation in addition to one of those.",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "Because you have after-tax money in a traditional IRA or converted to a Roth, the IRS requires extra paperwork to figure the taxable portion. We'll prepare and attach that paperwork to your return automatically — we just need the numbers below.",
+   "action": "keep",
+   "proposed": "Because some of your IRA money was already taxed, we need three numbers to work out the tax-free part."
+  },
+  {
+   "current": "Where to find these numbers (expander with Maria / James examples)",
+   "action": "move to help",
+   "proposed": "Good content; move each line to the help of its own field so it is next to the box."
+  },
+  {
+   "current": "You may not be eligible for this charitable-transfer exclusion. Direct IRA-to-charity transfers are allowed only when the IRA owner is at least age 70½ on the distribution date. ...",
+   "action": "shorten",
+   "proposed": "You must be 70 1/2 or older for this. We have your birth date as <date> - change."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "IRA withdrawals",
+  "page_title": "Money from your IRA",
+  "one_line_purpose": "What you took out of or moved between IRAs in 2026, so only the taxable part is taxed."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Your IRA statements",
+   "shown_when": "always; the gate is skipped when a Form 1099-R for an IRA is on file",
+   "questions": [
+    "(no statement on file) Did you take money out of an IRA in 2026, or move it to another account or a Roth IRA?",
+    "List of Forms 1099-R with payer, amount taken out, taxable amount shown, tax withheld, and what its code says in words",
+    "Is that all of them?  /  Add a Form 1099-R"
+   ],
+   "notes": "Running line: Taken out $X - Taxable so far $Z."
+  },
+  {
+   "step": 2,
+   "section": "What did you do with the money?",
+   "shown_when": "at least one statement or gate = Yes",
+   "questions": [
+    "Was all of it a normal withdrawal that you kept? (Yes ends the common path)",
+    "If No - tick what happened: put some back into an IRA or plan within 60 days; moved it to a Roth IRA (conversion); my IRA sent money straight to a charity (only if 70 1/2+); moved it once into a health savings account; took money out of a Roth IRA"
+   ],
+   "notes": "Ticks pre-set from Form 1099-R codes, with the source shown."
+  },
+  {
+   "step": 3,
+   "section": "Details for each thing ticked",
+   "shown_when": "per tick",
+   "questions": [
+    "Rollover: how much; date you got the money",
+    "Charity: how much; date (only in the year you turn 70 1/2); was any from a SEP or SIMPLE IRA your employer still pays into?",
+    "Health savings account: how much; have you ever done this before?",
+    "Roth conversion: amount converted",
+    "Roth withdrawal: how much before 59 1/2 or before 5 years; total you ever put in minus taken back; total converted and still there; conversions in the last 5 years (rows)"
+   ],
+   "notes": "Each amount 160 px; limits shown as dollar effects."
+  },
+  {
+   "step": 4,
+   "section": "After-tax money in your traditional IRAs",
+   "shown_when": "conversion ticked, or 'Did you ever put money into a traditional IRA without deducting it?' = Yes, or last year's return had a Form 8606",
+   "questions": [
+    "After-tax money put in before 2026 (prefilled from last year)",
+    "After-tax money put in for 2026 (from Income adjustments, read-only)",
+    "What all your traditional, SEP and SIMPLE IRAs were worth on December 31, 2026"
+   ],
+   "notes": "Help per field carries the 'where to find it' text."
+  },
+  {
+   "step": 5,
+   "section": "Money taken out before age 59 1/2",
+   "shown_when": "under 59 1/2 during 2026 (date of birth) or an early code on a statement",
+   "questions": [
+    "Was it for one of these reasons? (plain list)",
+    "How much was for that reason?",
+    "follow-ups for birth/adoption count and account balance where the reason needs them"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Required yearly withdrawal",
+   "shown_when": "age 73 or older in 2026",
+   "questions": [
+    "What your traditional IRAs were worth on December 31, 2025",
+    "If you took out less than required: have you since taken out the rest?"
+   ],
+   "notes": "First-year delay and much-younger-spouse questions only when age / filing status make them possible."
+  },
+  {
+   "step": 7,
+   "section": "Other / less common situations",
+   "shown_when": "closed disclosure at the end",
+   "questions": [
+    "A contribution was returned to you or switched between traditional and Roth",
+    "IRA divided in a divorce",
+    "You inherited an IRA",
+    "Disaster, birth/adoption, emergency, domestic abuse or terminal illness withdrawals you repaid",
+    "One-time gift from an IRA to a charitable annuity or trust",
+    "Rollover into a 401(k) or finished in 2027"
+   ],
+   "notes": "Each opens its own short set of questions. The 'statement' the IRS wants for combined cases is prepared by the app, not asked about."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Gate question",
+   "hide_when": "A Form 1099-R with the IRA box ticked is on file for this person",
+   "fact_source": "statements (ira1099RCount already computed)"
+  },
+  {
+   "what": "'Have you entered at least one Form 1099-R for an IRA?'",
+   "hide_when": "Always (the count is known)",
+   "fact_source": "ira1099RCount"
+  },
+  {
+   "what": "Charity (QCD) question and its follow-ups",
+   "hide_when": "Person is under 70 1/2 for all of 2026",
+   "fact_source": "Identification date of birth (seventyHalfDate already computed)"
+  },
+  {
+   "what": "Early-withdrawal section",
+   "hide_when": "Person was 59 1/2 or older on January 1, 2026 and no statement has an early code",
+   "fact_source": "Identification date of birth; Form 1099-R box 7"
+  },
+  {
+   "what": "Required minimum distribution",
+   "hide_when": "Under 73 (already hidden)",
+   "fact_source": "rmdApplies()"
+  },
+  {
+   "what": "'IRA tax basis and conversions' after gate = No",
+   "hide_when": "Gate = No and no Form 5498 / last-year Form 8606 basis on file",
+   "fact_source": "prior-year return, Form 5498 statements"
+  },
+  {
+   "what": "Roth IRA questions",
+   "hide_when": "No Form 1099-R with a Roth code (J, Q, T) and the user did not tick Roth",
+   "fact_source": "Form 1099-R box 7"
+  },
+  {
+   "what": "'Is the spouse the sole beneficiary ... more than 10 years younger?'",
+   "hide_when": "Not married, or spouse's date of birth is within 10 years",
+   "fact_source": "Filing status; identification-spouse"
+  },
+  {
+   "what": "'Multiple exceptions' section",
+   "hide_when": "Always - derive from answers",
+   "fact_source": "this form"
+  },
+  {
+   "what": "Trump account section",
+   "hide_when": "Move off this form",
+   "fact_source": ""
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Nondeductible traditional IRA contributions made this year",
+   "also_asked_on": "Income adjustments (IRA deduction: what was contributed and what was deducted)",
+   "recommended_owner": "Income adjustments; shown read-only here"
+  },
+  {
+   "question": "Did you transfer money from your IRA to fund an HSA / how much",
+   "also_asked_on": "HSA (Form 8889) funding distribution",
+   "recommended_owner": "This form (it starts from the Form 1099-R); HSA shows it read-only"
+  },
+  {
+   "question": "Taxable part of a charity transfer 'already included with your charitable gifts on the Deductions screen?'",
+   "also_asked_on": "Standard or itemized deductions (gifts to charity)",
+   "recommended_owner": "Deductions; here only the amount"
+  },
+  {
+   "question": "Date of birth checks (70 1/2, 73, 59 1/2)",
+   "also_asked_on": "Identification",
+   "recommended_owner": "Identification - already read; never ask age here"
+  },
+  {
+   "question": "Qualified disaster distributions / repayments",
+   "also_asked_on": "Pension withdrawals asks the same family of questions",
+   "recommended_owner": "One shared 'disaster withdrawals' block"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Rollover / conversion / early / Roth ticks",
+   "from": "Form 1099-R box 7 codes and the IRA box",
+   "how_shown": "Tick pre-set with 'from your Form 1099-R, <payer>'"
+  },
+  {
+   "field": "After-tax money put in before 2026 (basis)",
+   "from": "Last year's Form 8606 line 14 when the return was done here; the 'Last year 1040' upload",
+   "how_shown": "Amount with source and 'change'"
+  },
+  {
+   "field": "Value of traditional IRAs on December 31",
+   "from": "Form 5498 box 5 statements when entered",
+   "how_shown": "Sum with the statements named"
+  },
+  {
+   "field": "Roth conversions in the last five years",
+   "from": "Earlier years' IRA income forms in the app",
+   "how_shown": "Rows already listed"
+  },
+  {
+   "field": "Value on December 31, 2025 for the required withdrawal",
+   "from": "Last year's Form 5498 / last year's entry",
+   "how_shown": "Amount with source"
+  }
+ ],
+ "speed": {
+  "typical_user": "A retiree with one Form 1099-R, code 7, who kept the money (estimate: the large majority of users of this form)",
+  "today": "11 clicks (1 gate, 2 confirmations, 8 'No'), 0 typed, about 3 screens scrolled past 4 cards and 2 blue 'Most people' boxes (estimate)",
+  "after": "2 clicks ('Is that all of them?' Yes, 'normal withdrawal that you kept?' Yes), 0 typed, 1 screen (estimate)",
+  "biggest_saving": "Reading the statement's code instead of asking seven 'No' questions, and deleting the 'Multiple exceptions' card."
+ },
+ "placement": "stay in Incomes; consider one 'Retirement money' item with Pension withdrawals (both start from Form 1099-R and share rollover / early-withdrawal / disaster questions). Move the Trump account block to another form.",
+ "quick_wins": [
+  "Remove 'Have you entered at least one Form 1099-R for an IRA?'.",
+  "Hide the early-withdrawal card for people 59 1/2 or older all year.",
+  "Do not show 'IRA tax basis and conversions' after a No without saying why.",
+  "Rename the two card titles that carry form names.",
+  "Neutral (not red) pill for a zero statement count.",
+  "Add space between a Yes/No row and the next question."
+ ],
+ "bigger_changes": [
+  "Statement-first flow with one 'normal withdrawal?' question and code-based pre-answers.",
+  "Rebuild on the shared kit and merge taxpayer / spouse into one component.",
+  "Delete 'Multiple exceptions' and 'special IRA notation' as questions; derive them.",
+  "One 'less common' block at the end.",
+  "Combine with Pension withdrawals under 'Retirement money'."
+ ],
+ "open_questions_for_owner": [
+  "May the app pre-answer rollover / conversion / early withdrawal from Form 1099-R codes and ask the user only to confirm?",
+  "The 'breakout statement' for several exceptions: can the app generate it from the amounts entered, so the user is never asked whether they 'prepared' one?",
+  "Should IRA income and Pension withdrawals become one screen driven by each Form 1099-R?"
+ ],
+ "possible_defects": [
+  "'IRA tax basis and conversions' asks 'Did you take money out of a Roth IRA this year?' after the user answered No to 'Did you receive money from an IRA this year?' (component :206, :228) - contradictory path; the Roth details card needs the gate = Yes (:356), so a Yes there shows nothing.",
+  "Label and its grey gloss run together as one 2-line label of about 220 characters ('... without taking a tax deduction for it? (the IRS calls this ...)') - metrics longest_label.",
+  "With the gate = Yes and no statement, answering Yes to 'entered at least one' gives a warning but the form still projects nothing; the user can save an impossible state.",
+  "Spouse copy is a fork: text differences already exist (see spouse_copy)."
+ ],
+ "standard_suggestions": [
+  "Add a rule: 'statement-first forms' open with the statements on file and what they say in words, not with a gate (extends S5/S9).",
+  "Add: never ask the user whether they prepared an attachment the app can produce.",
+  "Add a single pattern for running totals (S13) so IRA, Interest and Other earned income look the same.",
+  "Add: one component per form for both spouses."
+ ],
+ "tax_wording_cautions": [
+  "'Penalty' for the 10% additional tax is the common word but the IRS term is 'additional tax'; keep the IRS term in help and on the result.",
+  "A 60-day rollover and a direct trustee-to-trustee transfer are different (the one-per-12-months limit applies to the first); the rewritten rollover question must not merge them.",
+  "'Normal withdrawal that you kept' must not hide basis: a person with after-tax contributions also 'kept' the money. The basis question must still be reachable (last-year Form 8606 or one extra question).",
+  "QCD age test is on the date of the transfer, not year-end; hiding the question for 'under 70 1/2 all year' is safe, the rest needs the date.",
+  "The list of early-withdrawal reasons must match the current Form 5329 exception list for 2026."
+ ],
+ "not_checked": [
+  "Running-totals strip, statements table, RMD and Trump sections: from code, not seen (the test account has no Form 1099-R and is under 73).",
+  "Help texts in data/ira-income-help.ts were not read one by one.",
+  "The 'less common situations' block was not expanded in the capture; read from code.",
+  "yamls/4abc-ira-income-taxpayer.yaml not compared field by field.",
+  "Spouse copy compared by a diff of visible strings only.",
+  "Keyboard and screen-reader behaviour not tested live."
+ ]
+}

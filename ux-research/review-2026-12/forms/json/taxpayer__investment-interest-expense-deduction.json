@@ -1,0 +1,149 @@
+{
+ "tab": "taxpayer",
+ "form_id": "investment-interest-expense-deduction",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Investment interest (Form 4952)",
+ "component_file": "us-tax-ui/src/app/forms/form-interest-expense.component.ts:55 (template 55-182, field lists 275-300; help in data/investment-interest-help.ts)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "investment-interest-expense-deduction-spouse",
+  "differences": "Same component with 'your spouse' wording ('Did your spouse pay interest on money borrowed for investments in 2026...', 'Your spouse's statements show...'). On a joint return the two copies are merged into the one Form 4952, so a couple with a joint brokerage margin loan must decide on which tab to type it - and can type it on both."
+ },
+ "purpose_plain": "If you borrowed money to invest (for example a margin loan from your broker) and paid interest on it, tell us the interest and your investment income so we can work out how much you can deduct.",
+ "who_needs_it": "Investors who paid margin or other investment-loan interest and who itemize deductions, or who carry unused investment interest from last year - occasional to rare for ordinary filers.",
+ "today": {
+  "summary": "A three-line intro explains the limit and ends 'It counts only if you itemize.' One boxed question opens the form: 'Did you pay interest on money borrowed for investments in 2026, or have investment interest carried over from 2025?' (first question y=366). Yes opens four more full-width boxes at once - 'Interest' (3 amounts), 'Investment income' (5 amounts), 'Qualified dividends and capital gain' (an election asked as 'Do you want to include...?') and 'Where the deduction goes' (three yes/no about royalties, a non-passive business and at-risk activities). All open it is 2,145 px (2.7 screens) with 19 controls and 19 help icons. Section notes are in very pale grey; two 'None entered yet' notes are in oversized body text; three boxes use the placeholder to carry real information ('Same as carried over', 'Figured from Schedule D').",
+  "sections": [
+   {"title": "Investment interest", "gate": "always", "questions": 1, "remark": "One yes/no in a card with Clear (S10). A double question (paid this year OR carried over)."},
+   {"title": "Interest", "gate": "gate = Yes", "questions": 3, "remark": "Third box is the alternative-minimum-tax carryover that 'most people leave blank' (help) but everyone sees."},
+   {"title": "Investment income", "gate": "gate = Yes", "questions": 5, "remark": "Form 4952 lines 4a, 4b, 4d, 4e, 5 under IRS wording; blanks are filled from statements at compute, said only in a long grey paragraph and in placeholders."},
+   {"title": "Qualified dividends and capital gain", "gate": "gate = Yes", "questions": 2, "remark": "A tax election with a real cost, asked with no figures to decide by."},
+   {"title": "Where the deduction goes", "gate": "gate = Yes", "questions": 8, "remark": "Three rare splits, always shown; each opens an amount and (two of them) a pick list of properties or businesses."}
+  ],
+  "counts": {"sections": 5, "questions_default": 1, "questions_all_open": 19, "help_icons": 19, "notes": 6, "words_all_open": 329, "height_default_px": 856, "height_expanded_px": 2145, "first_question_y_px": 366}
+ },
+ "scores": {"layout": 3, "language": 2, "sections": 3, "flow": 3, "speed": 3, "relevance": 2, "consistency": 3},
+ "score_reasons": {
+  "layout": "Tidy three-column grid, but full-width boxes (S2), 298 px money boxes (S15), labels of one and two lines side by side push the boxes out of line ('Investment interest paid or accrued in 2026' vs the two-line 'Disallowed investment interest from 2025 (Form 4952 line 7)'), pale grey section notes, oversized 'None entered yet' notes, no sticky Save.",
+  "language": "Field labels are the IRS line captions: 'Gross income from property held for investment', 'Net capital gain part of that gain', 'Disallowed investment interest from 2025 (Form 4952 line 7)', 'Is any of it for a trade or business that isn't a passive activity?', 'an activity you aren't at risk in'. The election is phrased as a wish. The section title 'Where the deduction goes' describes plumbing.",
+  "sections": "Four sections follow the paper form and are a fair grouping, but the title of the gate card repeats the page title, and common and rare items carry equal weight.",
+  "flow": "Follows the paper order (interest, income, election, split), which suits someone copying from last year's Form 4952 but not a first-time user: the result is never shown, and the election is asked before the user can know whether it helps.",
+  "speed": "A typical margin-loan investor types one number (the interest); everything else can stay blank because statements fill it. The screen does not make that clear, so users will fill five income boxes by hand.",
+  "relevance": "Three rare 'where it goes' questions and the AMT box are shown to everyone; the royalties and business questions show even when the person has no royalty property or business (the pick list then says 'None entered yet'). Nothing reacts to the user taking the standard deduction.",
+  "consistency": "Shared frame, Clear buttons and save-partial like its siblings. Differences: information in placeholders, 'section-instructions' paler than notes elsewhere, pointer-note unstyled, plain-text screen names where sibling forms use links ('add it on Rental & royalty income')."
+ },
+ "findings": [
+  {"area": "speed", "issue": "The 'Investment income' section shows five empty boxes. The fact that blanks are filled from the user's Forms 1099-INT and 1099-DIV is told only in a 90-word grey paragraph ('If you leave the first two boxes blank, these amounts are used, with the changes from the Dividend income screen (dividends with no statement added; another person's share and dividends that aren't qualified taken out, as on Form 1040 lines 3a and 3b)...') and in placeholders like 'From your statements: 1,234.00'.", "evidence": "form-interest-expense.component.ts:92-102, 357-361; expanded.t1.png y=866-1020", "recommendation": "Show the statement-derived income as read-only lines with their source ('Interest and dividends from your statements: $1,234 - change') and ask only for what statements cannot know (other investment income, investment expenses).", "standard": "S9, S26, S21", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "The election is asked as 'Do you want to include qualified dividends or net capital gain in investment income?' followed by 'Amount to include'. Saying Yes moves that income from the low capital-gain rates to ordinary rates; the screen gives no figure to decide with.", "evidence": "form-interest-expense.component.ts:109-118; expanded.t1.png y=1100-1280", "recommendation": "Ask it only when interest exceeds investment income (otherwise it cannot help). Show the trade-off in numbers ('$800 of your interest cannot be deducted this year. You may deduct it now by having $800 of your dividends taxed at your normal rate instead of the lower rate. Otherwise it carries to next year.') with a suggested amount.", "standard": "S6, S13, S20", "severity": "High", "effort": "L"},
+  {"area": "relevance", "issue": "'Where the deduction goes' always shows three yes/no questions: 'Is any of the deductible interest for royalties?', 'Is any of it for a trade or business that isn't a passive activity?', 'Is any of it for an activity you aren't at risk in?'. For the usual margin-loan investor all three are No. With no royalty property or business entered, a Yes shows 'None entered yet - add it on Rental & royalty income, or enter the part there yourself.'", "evidence": "form-interest-expense.component.ts:119-142; expanded.t2.png y=117-835", "recommendation": "Put the three under one closed 'Less common: the loan was for royalties or a business' disclosure. Offer the royalties question only when a royalty property exists and the business one only when a business or farm exists.", "standard": "S6, S7", "severity": "Medium", "effort": "S"},
+  {"area": "relevance", "issue": "'Disallowed for the alternative minimum tax from 2025' is the third box of the first section. Its own help starts 'Most people leave this blank.'", "evidence": "form-interest-expense.component.ts:279; help amtDisallowedInvestmentInterestFrom2024", "recommendation": "Move it into the less-common disclosure.", "standard": "S6, S11", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "Labels are IRS captions: 'Investment interest paid or accrued in 2026', 'Disallowed investment interest from 2025 (Form 4952 line 7)', 'Gross income from property held for investment', 'Qualified dividends included above', 'Net gain from selling investment property', 'Net capital gain part of that gain', 'Investment expenses'.", "evidence": "form-interest-expense.component.ts:275-287; expanded.t1.png", "recommendation": "Plain questions with the IRS caption in muted text after them - see label rewrites.", "standard": "S14, S20", "severity": "Medium", "effort": "S"},
+  {"area": "prefill", "issue": "The gate asks '...or have investment interest carried over from 2025?' and the box 'Disallowed investment interest from 2025 (Form 4952 line 7)' is empty, although help says last year's line 7 'is brought in for you when this box is blank' if the 2025 return was done here. The user cannot see whether that happened or what amount.", "evidence": "help disallowedInvestmentInterestExpenseFrom2024Line2; no display of the imported amount in the template", "recommendation": "Show the carried amount as a fact ('Carried over from your 2025 return: $420 - change'); when it exists, skip the gate and open the form.", "standard": "S5, S9", "severity": "Medium", "effort": "M"},
+  {"area": "other", "issue": "No result. After Save the user sees 'Saved' or 'Saved. Still to answer: the gross investment income'. How much is deductible this year and how much carries to 2027 appears only on the Form 4952 preview after computing.", "evidence": "form-interest-expense.component.ts:410-411", "recommendation": "A result line: 'Deductible this year: $x - Carried to next year: $y', marked as an estimate until the return is computed. Add 'This only lowers your tax if you itemize - you are currently taking the standard deduction' when that is so.", "standard": "S13, S24", "severity": "Medium", "effort": "M"},
+  {"area": "relevance", "issue": "The intro ends 'It counts only if you itemize.' but nothing on the page reacts to the user's choice on Standard or itemized deductions.", "evidence": "data/investment-interest-help.ts investmentInterestSubtitle; no read of standard-deductions in ngOnInit (:301-321)", "recommendation": "Read the choice and say which case applies. Keep the form usable for standard-deduction filers, because the unused interest still carries forward.", "standard": "S5, S8", "severity": "Medium", "effort": "S"},
+  {"area": "accessibility", "issue": "Section notes ('Investment interest on a Schedule K-1 you entered is added for you; leave it out here.') are pale grey on white and look disabled; real information sits in placeholders ('Same as carried over', 'Figured from Schedule D', 'From your statements: ...') which vanish on typing and are not read as values.", "evidence": "expanded.t1.png y=590, 837, 671, 999", "recommendation": "Notes at normal text contrast; move placeholder information to a line under the field.", "standard": "S22, S21", "severity": "Medium", "effort": "S"},
+  {"area": "defect", "issue": "'None entered yet - add it on Rental & royalty income, or enter the part there yourself.' renders in body-size dark text, larger than every label, and the screen name is plain text, not a link.", "evidence": "expanded.t2.png y=345-410 and 583-645; styles :166-173 define no pointer-note; template :139-140", "recommendation": "Shared note style and a real link that saves first, as on sibling forms.", "standard": "S19, S8", "severity": "Low", "effort": "S"},
+  {"area": "layout", "issue": "In the 'Interest' row a one-line label sits beside two two-line labels, so the first box is 17 px higher than its neighbours; same in 'Investment income'.", "evidence": "expanded.t1.png y=619-690 and 866-940", "recommendation": "One question per line in a single reading column (these are few fields), or bottom-align boxes in a row.", "standard": "S2, S19", "severity": "Low", "effort": "S"},
+  {"area": "consistency", "issue": "On a joint return there is one Form 4952 but two input screens (family head and spouse) that are added together; a joint margin account can be entered on either or both.", "evidence": "component comment :44-49 ('merged on a joint return')", "recommendation": "One household screen on a joint return; separate copies only for separate returns.", "standard": "S8", "severity": "Medium", "effort": "L"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you pay interest on money borrowed for investments in 2026, or have investment interest carried over from 2025?", "proposed": "Did you pay interest in 2026 on money you borrowed to invest - for example a margin loan from your broker?", "why": "One fact; the carryover half is known from last year's return or asked separately."},
+  {"current": "Investment interest paid or accrued in 2026", "proposed": "Interest you paid in 2026 on money borrowed to invest", "why": "Plain; 'accrued' goes to help."},
+  {"current": "Disallowed investment interest from 2025 (Form 4952 line 7)", "proposed": "Investment interest you could not deduct last year (your 2025 Form 4952, line 7)", "why": "Says what it is, then where to find it."},
+  {"current": "Disallowed for the alternative minimum tax from 2025", "proposed": "Same carryover, as figured for the alternative minimum tax (leave blank unless your 2025 return had a second Form 4952)", "why": "Tells most people to skip it."},
+  {"current": "Gross income from property held for investment", "proposed": "Interest, dividends and other income from your investments (before expenses)", "why": "Plain words for line 4a."},
+  {"current": "Qualified dividends included above", "proposed": "Of that, dividends taxed at the lower rate (Form 1099-DIV box 1b)", "why": "Tells where the number is."},
+  {"current": "Net gain from selling investment property", "proposed": "Profit from selling investments in 2026 (after losses)", "why": "Plain."},
+  {"current": "Net capital gain part of that gain", "proposed": "Of that profit, the long-term part (we work this out if you leave it blank)", "why": "States the default that today hides in a placeholder."},
+  {"current": "Investment expenses", "proposed": "Costs of earning that income that you can still deduct (most people: 0)", "why": "Most such costs are no longer deductible; avoids wrong entries. Check wording against the instructions."},
+  {"current": "Do you want to include qualified dividends or net capital gain in investment income?", "proposed": "Do you want to deduct more interest this year by having some of your dividends or long-term gains taxed at your normal rate?", "why": "States the trade."},
+  {"current": "Amount to include", "proposed": "How much of your dividends and gains to tax at the normal rate", "why": "Says what the number does."},
+  {"current": "Is any of it for a trade or business that isn't a passive activity?", "proposed": "Was part of the loan used for a business you actively run?", "why": "Plain; the legal phrase goes to help."},
+  {"current": "Is any of it for an activity you aren't at risk in?", "proposed": "Was part of the loan used for an activity where you cannot lose your own money (see help)?", "why": "'At risk' needs a hint."},
+  {"current": "Where the deduction goes", "proposed": "Loan used for royalties or a business (less common)", "why": "Describes the situation, not the routing."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Interest on money borrowed to buy or hold investments (a margin loan, for example) can be deducted only up to the net income the investments produce; the rest carries forward to later years. If you paid investment interest in 2026, or have some carried over from an earlier year, this screen figures the deduction. It counts only if you itemize.", "action": "shorten", "proposed": "Interest on money you borrowed to invest can be deducted, up to what your investments earned. Anything left over is saved for next year."},
+  {"current": "Investment interest on a Schedule K-1 you entered is added for you; leave it out here.", "action": "keep", "proposed": "Do not include interest shown on a Schedule K-1 - we add that for you. (Show only when a K-1 is on file.)"},
+  {"current": "Investment income and expenses on a Schedule K-1 you entered are added for you.", "action": "merge", "proposed": "Merge with the note above; show only when a K-1 is on file."},
+  {"current": "Your statements show $x of taxable interest (Forms 1099-INT boxes 1 and 3) and $y of ordinary dividends, $z of them qualified (Forms 1099-DIV boxes 1a and 1b). If you leave the first two boxes blank, these amounts are used, with the changes from the Dividend income screen (dividends with no statement added; another person's...", "action": "shorten", "proposed": "From your statements: interest $x, dividends $y ($z at the lower rate). We use these unless you change them. Change them only if some of this income was earned by a business."},
+  {"current": "The deduction goes on Schedule A (Itemized Deductions) line 9, except the parts below.", "action": "move to help", "proposed": ""},
+  {"current": "None entered yet - add it on Rental & royalty income, or enter the part there yourself.", "action": "shorten", "proposed": "No royalty property entered yet - add it on Rental and royalty income (link)."},
+  {"current": "Help 'Investment interest' (about 170 words incl. Temporary Regulations section 1.163-8T)", "action": "shorten", "proposed": "Answer Yes if you paid interest on a loan used to buy or keep investments - most often a broker's margin loan (the interest is on your year-end brokerage statement). Home mortgage, car and credit-card interest do not count. Example: $900 margin interest, $1,500 dividends - all $900 is deductible if you itemize."}
+ ],
+ "proposed_name": {"sidebar": "Interest on money borrowed to invest", "page_title": "Interest on money borrowed to invest  (Form 4952, small)", "one_line_purpose": "Margin-loan or other investment-loan interest you paid - deductible up to what your investments earned."},
+ "proposed_structure": [
+  {"step": 1, "section": "Opening question (no card)", "shown_when": "No carryover is known from a 2025 return prepared here and no Schedule K-1 investment interest is on file; otherwise skipped with a line stating what is known.", "questions": ["Did you pay interest in 2026 on money you borrowed to invest - for example a margin loan from your broker? (Yes / No)", "If No: Do you have investment interest left over from an earlier year that you could not deduct? (Yes / No) - asked only when no 2025 return is on file here"], "notes": "If the user takes the standard deduction: one line - 'This will not lower your 2026 tax unless you itemize, but unused interest is saved for next year.'"},
+  {"step": 2, "section": "Interest", "shown_when": "step 1 = Yes (either question) or known carryover", "questions": ["Interest you paid in 2026 on money borrowed to invest", "Investment interest you could not deduct last year (shown as a fact with 'change' when carried from the 2025 return here; otherwise an input with 'your 2025 Form 4952, line 7')"], "notes": "K-1 note only when a K-1 exists."},
+  {"step": 3, "section": "What your investments earned", "shown_when": "after step 2", "questions": ["Interest and dividends from your statements: $x (read-only, 'change' opens the two boxes)", "Any other investment income not on a statement? (amount, optional)", "Profit from selling investments in 2026 (from Capital gain/loss when present, read-only with 'change')", "Costs of earning that income that you can still deduct (optional, most people 0)"], "notes": "Without statements on file the two boxes are plain inputs."},
+  {"step": 4, "section": "Result", "shown_when": "interest and income known", "questions": [], "notes": "'Deductible this year: $x. Carried to next year: $y.'"},
+  {"step": 5, "section": "Deduct more this year? (the election)", "shown_when": "carried-to-next-year amount is more than 0 and the user has qualified dividends or long-term gains", "questions": ["Do you want to deduct more interest this year by having some of your dividends or long-term gains taxed at your normal rate? (Yes / No)", "How much? (suggested: the smaller of the leftover interest and the dividends/gains)"], "notes": "Show the consequence in dollars when the return has been computed; otherwise a plain sentence. Default unanswered."},
+  {"step": 6, "section": "Less common situations (closed disclosure)", "shown_when": "always available after step 2; individual items by rule", "questions": ["Was part of the loan used for royalties? - how much / which royalty property (only when a royalty property exists)", "Was part of the loan used for a business you actively run? - how much / which business or farm (only when one exists)", "Was part of the loan used for an activity where you cannot lose your own money? - how much", "Carryover as figured for the alternative minimum tax (only if your 2025 return had a second Form 4952)"], "notes": ""}
+ ],
+ "hide_rules": [
+  {"what": "Opening question", "hide_when": "a carryover came in from the 2025 return prepared here, or a Schedule K-1 shows investment interest", "fact_source": "prior-year carryforward bridge (help says line 7 'is brought in'); Schedule K-1 statements (1065 box 13 code H, 1120-S box 12 code H)"},
+  {"what": "The two K-1 notes", "hide_when": "no Schedule K-1 on file", "fact_source": "Statements: schedule K-1 entries"},
+  {"what": "Royalties question", "hide_when": "no royalty property entered", "fact_source": "Rental & royalty income (loadActivityNames rental list, already read)"},
+  {"what": "Business question", "hide_when": "no business or farm entered", "fact_source": "Business income / Farm income (loadActivityNames, already read)"},
+  {"what": "The election section", "hide_when": "interest does not exceed net investment income, or there are no qualified dividends or long-term gains", "fact_source": "this form's amounts plus Forms 1099-DIV and Capital gain/loss; exact only after compute"},
+  {"what": "AMT carryover box", "hide_when": "by default (inside less common)", "fact_source": "n/a - only users who filed a second Form 4952 know they need it"},
+  {"what": "Spouse copy", "hide_when": "joint return (use one household screen)", "fact_source": "Filing status"}
+ ],
+ "ask_once": [
+  {"question": "Interest and ordinary dividends, qualified dividends", "also_asked_on": "Forms 1099-INT / 1099-DIV statements; Interest income; Dividend income", "recommended_owner": "The statements and the Interest / Dividend income screens; shown read-only here"},
+  {"question": "Net gain from selling investment property / net capital gain", "also_asked_on": "Capital gain/loss (Schedule D)", "recommended_owner": "Capital gain/loss; read-only here with 'change' for the rare case that some gain is not investment property"},
+  {"question": "Carryover from 2025", "also_asked_on": "Prior-year carryovers screen in Get started (verify whether Form 4952 line 7 is listed there)", "recommended_owner": "One place - the prior-year screen or the bridge - displayed here"},
+  {"question": "Whether the user itemizes", "also_asked_on": "Standard or itemized deductions", "recommended_owner": "Standard or itemized deductions"}
+ ],
+ "prefill": [
+  {"field": "Gross investment income and qualified dividends", "from": "Forms 1099-INT boxes 1 and 3, 1099-DIV boxes 1a and 1b (already used at compute when blank)", "how_shown": "Read-only lines naming the source, with 'change'"},
+  {"field": "Net gain / net capital gain", "from": "Capital gain/loss and Schedule D (already 'Figured from Schedule D' for one box)", "how_shown": "Read-only line"},
+  {"field": "Carryover from 2025", "from": "2025 return's Form 4952 line 7 when prepared here", "how_shown": "'Carried over from your 2025 return: $x - change'"},
+  {"field": "Investment interest paid", "from": "Not on a standard IRS statement (margin interest is on the broker's year-end summary); no prefill possible", "how_shown": "Help says where to find it"}
+ ],
+ "speed": {"typical_user": "An investor with a broker margin loan, Forms 1099-DIV and 1099-INT on file, no carryover, itemizing", "today": "Estimate: 1 gate click, 1 amount typed, then up to 5 income boxes the user may feel obliged to fill (0-5 typed), 4 yes/no clicks (election + three splits) - about 5 clicks, 1-6 typed fields, 2.7 screens", "after": "Estimate: 1 gate click, 1 amount typed, read the result - 1 click, 1 typed field, under 1 screen", "biggest_saving": "Showing statement-derived income as facts and folding the three split questions and the AMT box into a closed 'less common' block."},
+ "placement": "stay in Deductions but list it under the itemized-deductions group (it is part of Schedule A) and only suggest it when the user has brokerage statements or a carryover; on a joint return merge the two copies into one.",
+ "quick_wins": [
+  "Rewrite the labels in plain words; drop '(Form 4952 line 7)' to muted text.",
+  "Move the AMT box and the three split questions into a closed 'less common' block.",
+  "Hide the K-1 notes when there is no K-1; give section notes normal contrast.",
+  "Style the 'None entered yet' note and make the screen name a link.",
+  "Replace placeholder information with a line under the field."
+ ],
+ "bigger_changes": [
+  "Statement-derived income shown as read-only facts with 'change'.",
+  "A result line (deductible now / carried forward), and the election offered only when it can help, with numbers.",
+  "Carryover shown from the prior-year return; gate skipped when the app already knows.",
+  "One household screen on a joint return."
+ ],
+ "open_questions_for_owner": [
+  "The election (tax some dividends at the normal rate to deduct more interest now): should the app suggest an amount, or only explain? Example: $800 interest left over; electing $800 gives an $800 deduction now but taxes $800 of dividends at 22% instead of 15%.",
+  "May the gain and dividend boxes become read-only lines fed by the statements and Capital gain/loss, editable only through 'change'?"
+ ],
+ "possible_defects": [
+  "pointer-note is unstyled in this component: 'None entered yet...' renders larger than labels (seen, expanded.t2.png).",
+  "The 'None entered yet' note names screens in plain text with no link, and says 'or enter the part there yourself' - unclear what the user should do (seen).",
+  "Internal key names still carry 2024 ('disallowedInvestmentInterestExpenseFrom2024Line2', 'amtDisallowedInvestmentInterestFrom2024') while labels say 2025 - names only.",
+  "The gate card's Clear clears only the gate answer (clear(sc0, [gate])) while the other answers stay in memory until Save normalises them - from code, behaviour not verified."
+ ],
+ "standard_suggestions": [
+  "Placeholders never carry information the user needs; defaults are stated in a line under the field.",
+  "A rule for elections: only offered when they can change the result, always with the consequence stated.",
+  "A statement-derived total must name its source and be read-only until 'change' (S9) - add the wording pattern 'From your statements: $x - change'."
+ ],
+ "tax_wording_cautions": [
+  "Line 4a is gross income from property held for investment and includes qualified dividends before line 4b removes them; a plain label must not suggest entering dividends net of qualified ones.",
+  "Line 4d / 4e: 'net gain' and 'net capital gain' from investment property are not always the Schedule D totals (business or personal-use property gains are excluded); keep a 'change' path.",
+  "'Investment expenses' (line 5): most miscellaneous investment expenses are not deductible in 2026; my 'most people: 0' hint must be checked against the 2026 Form 4952 instructions before use.",
+  "The election on line 4g is the taxpayer's choice and must be made by the due date; the app may suggest but not decide. An amount on line 4g also changes which tax worksheet is used.",
+  "A standard-deduction filer may still want Form 4952 to establish the carryforward; do not hide the form for them.",
+  "'An activity where you cannot lose your own money' is a loose paraphrase of the at-risk rules; keep the IRS term in help."
+ ],
+ "not_checked": [
+  "The statement paragraph with real amounts (the capture account had no Forms 1099-INT / 1099-DIV): from code, not seen.",
+  "Whether the Prior-year carryovers screen also asks for Form 4952 line 7 (grep found no mention; not verified further).",
+  "Help popups not opened; help text read in part.",
+  "yamls/4952-investment-interest-expense-deduction.yaml not compared.",
+  "Word count is an estimate from 1,841 measured characters."
+ ]
+}

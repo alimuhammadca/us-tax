@@ -1,0 +1,590 @@
+{
+ "tab": "dependent",
+ "form_id": "dependent (new, unsaved)",
+ "sidebar_section": "Personal (dependent tab)",
+ "sidebar_label": "Add dependent (button in the person-tab bar; the sidebar shows only 'Dependent')",
+ "component_file": "us-tax-ui/src/app/forms/form-dependent.component.ts:66 (template 66-437; reveal rules 506-604)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "Tells the app who the dependent is and how they lived with you, so it can work out whether you can claim them and which credit they bring.",
+ "who_needs_it": "Anyone with a child or other person they support - common. First use is always through the 'Add dependent' button.",
+ "today": {
+  "summary": "'Add dependent' in the tab bar opens the same component as the saved Dependent form with an empty record (form-dependent; not a family-head copy - nothing is specific to the draft except the title 'Dependent (new)' and the words 'this dependent' in every label). No tab is highlighted and no tab exists for the new person; the sidebar shrinks to 'Personal > Dependent'. The page shows six cards and 18 questions at once, 1,960 px tall, ending in a 'Credit' card that lists seven missing answers and a 'Reset' / 'Save' bar. The red 'Delete selected' button is live although nothing has been saved.",
+  "sections": [
+   {
+    "title": "Name, number and relationship",
+    "gate": "always",
+    "questions": 9,
+    "remark": "3 names, SSN, date of birth, relationship, then 3 citizenship / SSN-card questions"
+   },
+   {
+    "title": "Where this dependent lived",
+    "gate": "always",
+    "questions": 3,
+    "remark": "months, date of death, lived in the U.S. more than half"
+   },
+   {
+    "title": "Qualifying child",
+    "gate": "always",
+    "questions": 4,
+    "remark": "disabled, blind, student (shown because age is unknown), own support"
+   },
+   {
+    "title": "Another person who can claim this dependent",
+    "gate": "always; 3 follow-ups after Yes",
+    "questions": 1,
+    "remark": "single Yes/No in a card with Clear"
+   },
+   {
+    "title": "Marriage",
+    "gate": "always; 1 follow-up after Yes",
+    "questions": 1,
+    "remark": "single Yes/No in a card with Clear"
+   },
+   {
+    "title": "Credit",
+    "gate": "always",
+    "questions": 0,
+    "remark": "no control; a sentence listing 7 missing answers"
+   }
+  ],
+  "counts": {
+   "sections": 6,
+   "questions_default": 18,
+   "questions_all_open": 21,
+   "help_icons": 18,
+   "notes": 2,
+   "words_all_open": 340,
+   "height_default_px": 1960,
+   "height_expanded_px": 2194,
+   "first_question_y_px": 400
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Full-width 1,057 px card, 298 px boxes for an SSN and a 0-12 number, help icons at the far right; first box is above the fold (about y=400).",
+  "language": "'this dependent' five times in the intro and in every label; IRS test names as section titles; two near-identical citizenship questions.",
+  "sections": "Six cards, two of them a single Yes/No with a Clear pill, one with no control at all.",
+  "flow": "Relationship and date of birth - the two facts that decide everything - are 5th and 6th; the outcome is at the very bottom; no Back/Next, no tab for the new person.",
+  "speed": "18 questions shown, about 13 answers needed for an ordinary child where 7-8 would do (estimate).",
+  "relevance": "Nothing is hidden on a new record: marriage, blindness, student, SSN card and own support are asked for a newborn.",
+  "consistency": "Shared look and shared date control; differs from the family-head Personal forms in buttons (Reset / Save, no Prev / Next) and has no active tab."
+ },
+ "findings": [
+  {
+   "area": "flow",
+   "issue": "While a dependent is being added there is no tab for them: 'E2E' and 'Spouse' are plain text, nothing is selected, and 'Add dependent' is drawn pressed. The only sign of where the user is is the title 'Dependent (new)'. There is no Cancel.",
+   "evidence": "draft__dependent.default.png top bar (y=97); findings/visual_personal.md 'Dependent (new, draft)'",
+   "recommendation": "Show a temporary tab 'New dependent' (selected) with Cancel in the footer; the tab takes the first name as it is typed.",
+   "standard": "S1 S4",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "defect",
+   "issue": "'Delete selected' (red) is enabled on the unsaved draft, where nothing is selected and nothing exists to delete.",
+   "evidence": "draft__dependent.default.png x=1258-1400 y=97",
+   "recommendation": "Disable or hide it until the dependent has been saved; on the draft offer 'Cancel' instead.",
+   "standard": "S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Before a name is typed every sentence says 'this dependent': the intro reads 'Who this dependent is and how this dependent lived with you in 2026. The answers decide whether this dependent is your dependent and which credit this dependent gives you'. Two labels wrap to two lines only because of it ('Months this dependent lived with you in 2026', 'Date of death, if this dependent died in 2026'), which drops their boxes 17 px below the row.",
+   "evidence": "draft__dependent.default.png y=270-290 and y=824-840; us-tax-ui/src/app/forms/form-dependent.component.ts:511-522",
+   "recommendation": "Show only the identity card until a first name exists; write the intro without the pronoun ('Tell us about the person you support').",
+   "standard": "S20 S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "Nothing leads to this screen except the small 'Add dependent' button in the tab bar: Filing status, the scenario picker ('children under 17') and the checklist do not open it (earlier finding, personal.md:480).",
+   "evidence": "findings/personal.md:480-481",
+   "recommendation": "Offer 'Add a child or other dependent' where the need is discovered (scenario picker, checklist, Filing status when head of household is chosen).",
+   "standard": "S5",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "Saving partial work is allowed and an empty record is not created - good - but the user is not told beforehand what the minimum is (name, SSN, relationship per the component comment), and date of birth, which every rule needs, is not marked required.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent.component.ts:56-58 comment; labels :81,91,100,117",
+   "recommendation": "Mark the must-haves the same way; on Save list what is still needed with links.",
+   "standard": "S18 S23",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "reveal",
+   "issue": "A new dependent opens with 18 questions in 6 boxes, 1,960 px (2.4 windows) before anything is typed. A parent adding a 6-year-old meets 'Was this dependent married at the end of 2026?', 'Did this dependent provide over half of their own support for 2026?', 'Is this dependent blind?', 'Was this dependent a full-time student during some part of 5 months of 2026?' and 'Does this dependent's Social Security card say \"Not valid for employment\"?'.",
+   "evidence": "screens/dependent/draft__dependent.default.png; data/metrics/draft__dependent.default.json (questions 18, mainScrollHeight 1960)",
+   "recommendation": "Open with the identity card only; reveal 'living with you' and citizenship next; show student / disabled / marriage only for the ages where they can change the result; put rare cases in one closed 'Less common situations' block.",
+   "standard": "S5 S6 S7 S11",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "relevance",
+   "issue": "The student question is shown on the blank form (age unknown) and disappears once a date of birth under 19 is typed; marriage, blindness, the 'Not valid for employment' card and the 'qualified alien' question never go away, whatever the age.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent.component.ts:533-539 (showStudent, showOwnSupport); the Marriage section :258-271 has no condition",
+   "recommendation": "Ask date of birth first, then decide what to show. Until the date of birth is known show nothing below the identity card.",
+   "standard": "S7 S11",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Two questions 62 px apart read almost the same: 'Was <name> a U.S. citizen, U.S. national or U.S. resident alien in 2026?' (three options) and 'Is <name> a U.S. citizen, U.S. national or qualified alien?' (Yes/No). A non-expert cannot tell why both are asked or what a 'qualified alien' is.",
+   "evidence": "dependent__dependent.expanded.png y=515-606; us-tax-ui/src/app/forms/form-dependent.component.ts:131-135 (the second is for the dependent's own return)",
+   "recommendation": "One citizenship question with plain options; ask the 'qualified alien' follow-up only when the app prepares this dependent's own return and the first answer does not already settle it.",
+   "standard": "S7 S8 S20",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "sections",
+   "issue": "Eight to eleven cards in a row ('Name, number and relationship', 'Where X lived', 'Qualifying child', 'Qualifying relative', 'Another person who can claim X', 'Marriage', 'Which return claims X', 'Credit', 'Trump account (Form 4547)', 'X's own tax return', '2025 figures for X's underpayment penalty (Form 2210)'). Three hold a single Yes/No with its own Clear pill; 'Qualifying child' / 'Qualifying relative' are IRS test names, not things a parent knows about.",
+   "evidence": "dependent__dependent.default.png; metrics sections: Marriage 1 field 138 px, Another person 1 field 138 px, Trump account 1 field 138 px",
+   "recommendation": "Three cards for the common path (Who / Living with you / Citizenship), a result line, then one 'Less common situations' disclosure. Rename test-named sections to what they ask.",
+   "standard": "S10 S6",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "The form runs full width: card 1,057 px, three 298 px columns, single Yes/No questions on a 943 px line with the help icon at the far right edge (up to 900 px from a short label such as 'Is Sample blind?'). The SSN box (298 px) and the 'Months' box (298 px for a number 0-12) are as wide as a name.",
+   "evidence": "metrics card.w 1057, controlWidths 298 x6 / 258 x2; screenshot",
+   "recommendation": "Cap the reading column at 760-860 px; size boxes by content (SSN 160, date 160, months 96); put the help icon right after the label.",
+   "standard": "S2 S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "First box starts at about y=400 on screen (title 197, rule, two-line intro, section title 352) - inside the first window, but only the identity card fits and nothing tells the user how long the form is.",
+   "evidence": "screenshot; metrics first control y 340.5 + about 59 px shell offset",
+   "recommendation": "Keep the first card above the fold and show a short section list or 'Step 1 of 3' so the length is visible.",
+   "standard": "S3 S4",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "The outcome is hard to read. The 'Credit' card has no control and shows one sentence listing what is missing, joined by semicolons ('still to answer: the name; the social security number; the relationship; the date of birth; whether this dependent was a U.S. citizen, national or resident alien; the months this dependent lived with you; whether this dependent provided over half of their own support'). It sits about 1,700 px down the page, after Marriage.",
+   "evidence": "draft__dependent.default.png tile 2; us-tax-ui/src/app/forms/form-dependent.component.ts:598-604 creditLine",
+   "recommendation": "Show the result as one boxed line directly under the facts that decide it, in plain words ('Sample is your dependent - child tax credit'), with missing items as a short list of links that jump to the field.",
+   "standard": "S13 S23 S24",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "A blocking message is the smallest text on the page and is repeated: under Marriage (red 12.8 px) 'A married person who files a joint return ... can't be claimed as a dependent. This application doesn't support this case.', again in the Credit card in dark text, and a third line 'This application doesn't prepare a return for a married dependent.' floating between the last card and the buttons.",
+   "evidence": "dependent__dependent.expanded.png tile 2 y=497, 665, 964",
+   "recommendation": "One message, once, in a boxed style with an icon next to the answer that causes it; say what the user can do ('Remove this dependent' / 'Change the answer').",
+   "standard": "S23",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Labels lean on tax terms and form numbers: 'qualifying child of another person', 'multiple support agreement (Form 2120)', 'release the claim to X to you (Form 8332, or the pages of a 1985-2008 decree or agreement)', 'gross income', 'adjusted gross income, if known', 'Make the Trump account election for X (Form 4547)?'.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent.component.ts:153,159,207,222,236,289",
+   "recommendation": "Plain question first, form number in muted text after it or in help (see label rewrites).",
+   "standard": "S14 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Date boxes show 'YYYY-MM-DD'; the SSN placeholder is '###-##-####' here and '123-45-6789' on Own children; required is marked with ' *' on first name, last name, SSN and relationship while date of birth - needed for every rule - has none.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent.component.ts:81,91,100,117; form-dependent-own-children.component.ts:89",
+   "recommendation": "Dates as MM/DD/YYYY; one SSN placeholder; mark required one way and include date of birth.",
+   "standard": "S15 S18",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Help icons are <i> elements with role=button and tabindex=0 but react to click only (no key handler in the template), so a keyboard user can focus them and nothing happens. 18-22 of them sit in the tab order between the fields.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent.component.ts:82 '(click)=\"openHelp(...)\"' with no (keydown); metrics help.iconCount 18-22",
+   "recommendation": "Make help a real button or add key handling; cut the number of icons.",
+   "standard": "S25",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "The buttons are 'Reset' and 'Save' only - no Back/Next and nothing after Save that says where to go (the family-head Personal forms have Prev / Save / Next). The bar is at the bottom of a 2,000+ px page, not sticky.",
+   "evidence": "screenshot tile 2 (Reset x=376, Save x=1259); shell.component.ts:2757-2758 setPersonalOrder(['dependent'])",
+   "recommendation": "Sticky footer: Back / Save / Save and continue; after the first save offer 'Add another dependent' and a short 'next for <name>' list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "other",
+   "issue": "Facts asked here are asked again on other screens of the dependent's tab: joint return (Child's int. & dividends > Eligibility 'Does X file a joint return for 2026?'), who the child lived with (Child's int. > 'Did X live with you for most of 2026 (you are the custodial parent)?').",
+   "evidence": "form-child-interest-dividends.component.ts:118,127",
+   "recommendation": "This form owns the dependent's facts; other forms show them read-only with 'from About <name> - change'.",
+   "standard": "S8",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Dependent (new) / Dependent (Sample)",
+   "proposed": "Add a dependent / About Sample",
+   "why": "The title should say what the page does; brackets are a program habit."
+  },
+  {
+   "current": "Name, number and relationship",
+   "proposed": "Who is this person?",
+   "why": "Section titles as plain questions."
+  },
+  {
+   "current": "Was X a U.S. citizen, U.S. national or U.S. resident alien in 2026? + Is X a U.S. citizen, U.S. national or qualified alien?",
+   "proposed": "In 2026, X was: a U.S. citizen or national / a U.S. resident alien / a resident of Canada or Mexico / none of these",
+   "why": "One question, no repeated wording."
+  },
+  {
+   "current": "Months X lived with you in 2026",
+   "proposed": "Did X live with you all of 2026? (Yes / No; months only if No)",
+   "why": "Most children: one click instead of typing 12."
+  },
+  {
+   "current": "Did X live with you in the United States for more than half of 2026?",
+   "proposed": "Was your home in the United States for more than half of 2026?",
+   "why": "Shorter; the 'lived with you' part is already answered."
+  },
+  {
+   "current": "Did X provide over half of their own support for 2026?",
+   "proposed": "Did X pay for more than half of their own living costs in 2026?",
+   "why": "'Support' is a tax word."
+  },
+  {
+   "current": "Was X a full-time student during some part of 5 months of 2026?",
+   "proposed": "Was X a full-time student in at least 5 months of 2026?",
+   "why": "Easier to parse; same rule."
+  },
+  {
+   "current": "Is X also the qualifying child of another person (other than your spouse on a joint return)?",
+   "proposed": "Could someone else also claim X as their child? (not your spouse if you file together)",
+   "why": "'Qualifying child' is the name of a test."
+  },
+  {
+   "current": "Did the other parent release the claim to X to you (Form 8332, or the pages of a 1985-2008 decree or agreement)?",
+   "proposed": "Did X's other parent sign a form letting you claim X? (Form 8332, or a 1985-2008 divorce decree)",
+   "why": "Plain first, form second."
+  },
+  {
+   "current": "Do you claim X under a multiple support agreement (Form 2120)?",
+   "proposed": "Do you claim X under a written agreement with others who also support X? (Form 2120)",
+   "why": "Explains the term."
+  },
+  {
+   "current": "X's gross income for 2026",
+   "proposed": "X's total income in 2026, before any deductions",
+   "why": "'Gross income' needs explaining."
+  },
+  {
+   "current": "That person's 2026 adjusted gross income, if known",
+   "proposed": "That person's 2026 income (adjusted gross income, Form 1040 line 11a), if you know it",
+   "why": "Says where the number is."
+  },
+  {
+   "current": "Does X file a joint return for 2026, other than only to get back tax withheld or estimated tax paid?",
+   "proposed": "Does X file a joint tax return with a spouse for 2026 - for any reason other than getting a refund of tax already paid?",
+   "why": "Long negative clause rewritten."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Who this dependent is and how this dependent lived with you in 2026. The answers decide whether this dependent is your dependent and which credit this dependent gives you - the child tax credit or the credit for other dependents.",
+   "action": "shorten",
+   "proposed": "Tell us about the person you support. We work out whether you can claim them and which credit you get."
+  },
+  {
+   "current": "Worked out from the answers above once they are complete - still to answer: the name; the social security number; the relationship; ...",
+   "action": "merge",
+   "proposed": "Result line: 'Still needed to work this out:' + a short linked list; hidden on an untouched form."
+  },
+  {
+   "current": "A married person who files a joint return (other than only to get back tax withheld or estimated tax paid) can't be claimed as a dependent. This application doesn't support this case.",
+   "action": "shorten",
+   "proposed": "X files a joint return, so X can't be claimed as your dependent. Remove X, or change the answer if X files only to get a refund."
+  },
+  {
+   "current": "This application doesn't prepare a return for a married dependent.",
+   "action": "move to help",
+   "proposed": "Show only on the 'X's own tax return' screen, in the information box style."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "(no sidebar item) - a tab 'New dependent' while adding",
+  "page_title": "Add a dependent",
+  "one_line_purpose": "Tell us about a child or other person you support, so we can work out the credits they bring."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Who is this person?",
+   "shown_when": "always",
+   "questions": [
+    "First name",
+    "Middle initial (optional)",
+    "Last name",
+    "How is <name> related to you? (pick list)",
+    "Date of birth (MM/DD/YYYY)",
+    "Social Security number (or ITIN / ATIN) - masked, with show/hide"
+   ],
+   "notes": "One card, 3 short rows in a 760-860 px column. As soon as the first name is typed every later label uses it. Age is shown beside the date of birth ('age 9 at the end of 2026') because age drives everything below."
+  },
+  {
+   "step": 2,
+   "section": "Living with you in 2026",
+   "shown_when": "after step 1 has a relationship and a date of birth",
+   "questions": [
+    "Did <name> live with you all of 2026? (Yes / No) - time away at school, on vacation or in hospital still counts",
+    "If No: How many months did <name> live with you? (0-12)",
+    "Was your home in the United States for more than half of 2026? (Yes / No)",
+    "If lived with you under 7 months and <name> is your child: Did the other parent sign Form 8332 to let you claim <name>? (Yes / No)",
+    "If lived with you 7+ months and <name> is your child: Did you sign Form 8332 to let the other parent claim <name>? (Yes / No)"
+   ],
+   "notes": "A child born in 2026 gets the 'born this year counts as all year' sentence automatically. '<name> died in 2026' is a small link under this card that opens the date-of-death box - not a permanent field."
+  },
+  {
+   "step": 3,
+   "section": "Citizenship",
+   "shown_when": "always, after step 2",
+   "questions": [
+    "In 2026, <name> was: a U.S. citizen or U.S. national / a U.S. resident alien / a resident of Canada or Mexico / none of these"
+   ],
+   "notes": "One question instead of two near-identical ones. The 'qualified alien' Yes/No and the 'Not valid for employment' card question appear only when they can matter (see hide rules)."
+  },
+  {
+   "step": 4,
+   "section": "A few more facts about <name>",
+   "shown_when": "only the lines that apply to this age and relationship",
+   "questions": [
+    "Age 19-23 only: Was <name> a full-time student in at least 5 months of 2026?",
+    "Age 19 or older only: Was <name> permanently and totally disabled in 2026?",
+    "Did <name> pay for more than half of their own living costs in 2026? (for a young child with no income statements: shown as 'We assumed No - change')"
+   ],
+   "notes": "For a typical child under 17 this step shows one line or nothing."
+  },
+  {
+   "step": 5,
+   "section": "Result",
+   "shown_when": "as soon as steps 1-3 are complete; updates live",
+   "questions": [
+    "(no question) '<name> is your dependent and gives you the child tax credit.' / '... the credit for other dependents.' / '<name> can't be claimed because ...' / 'Still needed: date of birth, relationship'"
+   ],
+   "notes": "One boxed result line with an icon, shown once (S13). Replaces today's 'Credit' card and the three repeated red sentences."
+  },
+  {
+   "step": 6,
+   "section": "If <name> is not your qualifying child (relative test)",
+   "shown_when": "only when step 5 says the child test fails",
+   "questions": [
+    "Did you pay for more than half of <name>'s living costs in 2026?",
+    "If No: Do you claim <name> under a written agreement with others who also support them (Form 2120)?",
+    "<name>'s total income in 2026 (money)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 7,
+   "section": "Less common situations",
+   "shown_when": "one closed disclosure at the end; each line opens its own follow-ups",
+   "questions": [
+    "Could someone else also claim <name> as their child (not your spouse on a joint return)? -> Is that person <name>'s parent? -> Does that parent claim <name> for 2026? -> That person's 2026 adjusted gross income, if you know it",
+    "Age 16+ only: Was <name> married at the end of 2026? -> Does <name> file a joint return for more than a refund of tax paid?",
+    "<name> died in 2026 -> date of death",
+    "Married filing separately only: Which return claims <name>? (yours / your spouse's)",
+    "Own-return only: Is <name> blind? / Is <name> a U.S. citizen, national or qualified alien? / Does <name>'s Social Security card say 'Not valid for employment'?"
+   ],
+   "notes": "Open by default only when a saved answer inside is Yes."
+  },
+  {
+   "step": 8,
+   "section": "Next for <name> (separate screens, not this form)",
+   "shown_when": "after the first save",
+   "questions": [
+    "Link card: 'Open a Trump account for <name>' (only under 18) -> its own screen",
+    "Link card: 'Does <name> need their own tax return?' -> its own screen with the Prepare / Stop choice and the 2025 figures",
+    "Link card: 'Report <name>'s interest and dividends on your return' (only under 19, or under 24 and a student)"
+   ],
+   "notes": "After Save the tab for <name> appears and the footer offers 'Save and add another dependent'."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "'Was <name> a full-time student...'",
+   "hide_when": "age under 19 or 24+, or disabled = Yes (already done: showStudent)",
+   "fact_source": "date of birth on this form (form-dependent.component.ts:533)"
+  },
+  {
+   "what": "'Was <name> permanently and totally disabled...'",
+   "hide_when": "age under 19 (the answer cannot change the child test)",
+   "fact_source": "date of birth on this form"
+  },
+  {
+   "what": "'Is <name> blind?'",
+   "hide_when": "the app is not preparing <name>'s own return",
+   "fact_source": "MultiReturnService.returns() has no dependent_own row for this id (form-dependent.component.ts:506 ownReturnOn)"
+  },
+  {
+   "what": "'Is <name> a U.S. citizen, U.S. national or qualified alien?'",
+   "hide_when": "no own return; or the citizenship answer already settles it",
+   "fact_source": "ownReturnOn + the citizenship answer above it (the code already treats it as needed only when ownReturnOn, :813)"
+  },
+  {
+   "what": "'Does <name>'s Social Security card say Not valid for employment?'",
+   "hide_when": "the number typed is an ITIN/ATIN, or citizenship = U.S. citizen or national",
+   "fact_source": "the SSN box and citizenship answer on this form"
+  },
+  {
+   "what": "Marriage section",
+   "hide_when": "age under 16 at year end (kept reachable under 'Less common situations')",
+   "fact_source": "date of birth on this form"
+  },
+  {
+   "what": "'Another person who can claim' follow-ups",
+   "hide_when": "first answer is not Yes (already done)",
+   "fact_source": "this form"
+  },
+  {
+   "what": "'Which return claims <name>'",
+   "hide_when": "not married filing separately (already done: showClaimedByMfs)",
+   "fact_source": "Filing status form"
+  },
+  {
+   "what": "Trump account section",
+   "hide_when": "age 18+ (already done) - and move it off this form",
+   "fact_source": "date of birth"
+  },
+  {
+   "what": "'Credit' box missing-answers list",
+   "hide_when": "the form is new and nothing is typed",
+   "fact_source": "form state"
+  },
+  {
+   "what": "'Delete selected' in the tab bar",
+   "hide_when": "the dependent has never been saved (draft)",
+   "fact_source": "selectedPerson.dependentId is undefined (shell.component.ts:1440)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Does X file a joint return for 2026?",
+   "also_asked_on": "child-interest-dividends (Eligibility)",
+   "recommended_owner": "Dependent form; Child's interest shows it read-only"
+  },
+  {
+   "question": "Did X live with you for most of 2026 / months lived with you",
+   "also_asked_on": "child-interest-dividends ('Which parent can elect')",
+   "recommended_owner": "Dependent form (7 or more months answers it)"
+  },
+  {
+   "question": "Was X a full-time student?",
+   "also_asked_on": "kiddie-income-dependent and child-interest-dividends already read it from this record (good)",
+   "recommended_owner": "Dependent form"
+  },
+  {
+   "question": "Citizenship - asked twice on this same form in two wordings",
+   "also_asked_on": "this form (:131 and :134)",
+   "recommended_owner": "one question"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Last name",
+   "from": "the family head's last name on Identification",
+   "how_shown": "pre-filled when the relationship is son / daughter, editable, marked 'same as yours - change'"
+  },
+  {
+   "field": "The dependents themselves",
+   "from": "last year's return (prior-year 1040 upload / last year's data in the app)",
+   "how_shown": "'Bring in last year's dependents: Sample (daughter, born 2017)' with a tick each"
+  },
+  {
+   "field": "Months lived with you",
+   "from": "date of birth in 2026",
+   "how_shown": "'Born in 2026 - counts as all year' shown, 12 filled"
+  },
+  {
+   "field": "Trump account address",
+   "from": "Address form",
+   "how_shown": "'Same as your home address' default with 'change'"
+  },
+  {
+   "field": "2025 figures for X's own return",
+   "from": "X's 2025 return if it was prepared here",
+   "how_shown": "shown as 'from X's 2025 return'"
+  }
+ ],
+ "speed": {
+  "typical_user": "A parent adding a 9-year-old daughter who lived with them all year (estimate).",
+  "today": "About 13 answers (estimate): 2-3 typed names, SSN, date of birth, relationship pick, months typed '12', and 8-9 Yes/No or option clicks (citizenship twice, SSN card, lived in the U.S., disabled, blind, own support, another person, marriage); about 2.4 windows of scrolling; then scroll back to read the Credit line.",
+  "after": "7-8 answers (estimate): names, SSN, date of birth, relationship, 'lived with you all year - Yes', 'home in the U.S. - Yes', citizenship in one click; result visible without scrolling; under 1.5 windows.",
+  "biggest_saving": "Not asking marriage, blindness, student, disability, SSN card and own support for a young child, and one citizenship question instead of two."
+ },
+ "placement": "stay as the entry to a dependent's tab, but reach it from more places (scenario picker, checklist) and give the draft its own visible tab - today it is reachable only from a small tab-bar button.",
+ "quick_wins": [
+  "Disable 'Delete selected' on the unsaved draft.",
+  "Hide the 'Credit' missing-answers sentence until something is typed.",
+  "Intro without 'this dependent'.",
+  "Move relationship and date of birth up to the first row after the names.",
+  "Mark date of birth as needed, like name / SSN / relationship."
+ ],
+ "bigger_changes": [
+  "Stepwise reveal driven by date of birth and relationship (see proposed structure).",
+  "A visible tab and Cancel for the person being added.",
+  "'Bring in last year's dependents' on the first visit.",
+  "After Save: 'Save and add another' and a short 'what's next for <name>' list."
+ ],
+ "open_questions_for_owner": [
+  "Should adding a dependent start from the scenario picker / checklist as well as the tab bar?",
+  "Is it acceptable to assume 'did not pay for more than half of own support' for a young child and show it as changeable, or must it always be asked?",
+  "When last year's return is in the app, should its dependents be offered for one-click re-use?"
+ ],
+ "possible_defects": [
+  "'Delete selected' is active on an unsaved draft (seen in the screenshot; what it does when pressed was not tested).",
+  "Help icons are focusable (tabindex=0, role=button) but have no keyboard handler in the template - Enter / Space do nothing (from code, not tested live)."
+ ],
+ "standard_suggestions": [
+  "A rule for person-adding flows: while a person is being added there is a visible tab or breadcrumb for them and a Cancel action; destructive tab-bar actions are disabled until the person exists.",
+  "The 'result line' pattern (S13) needs a defined look: boxed, icon, one sentence, optional 'still needed' links - this form, Standard/itemized and several credits need the same thing.",
+  "Age-driven relevance deserves its own S-rule: once a date of birth is known, questions that cannot apply at that age are never shown.",
+  "Wording rule for dependent tabs: 'you' is always the signed-in parent; the dependent is always called by first name."
+ ],
+ "tax_wording_cautions": [
+  "Merging the two citizenship questions: 'U.S. resident alien' (dependent test) and 'qualified alien' (the own-return question) are different legal categories - the merged options must still let the calculation answer both; check the IRS wording before merging.",
+  "Hiding 'permanently and totally disabled' for a child under 19 is safe for the dependent test, but check that nothing else reads it (credit for the elderly or disabled, earned income credit, dependent care) before hiding.",
+  "'Paid for more than half of their own living costs' must keep the IRS meaning of 'support' (food, housing, clothing, education, medical...); keep the full list in help.",
+  "Assuming 'No' for own support for a young child is a default, not a fact: it must be shown and changeable (S18), or simply asked.",
+  "Marriage hidden under 16: marriage under 16 is possible in rare cases - keep it reachable in 'Less common situations' rather than removing it.",
+  "'Did X live with you all of 2026?' must keep the temporary-absence and born/died-in-year rules of the residency test in help."
+ ],
+ "not_checked": [
+  "What 'Delete selected' does on the draft; what happens on leaving the draft with typed data (shell mayLeave) - from code only.",
+  "1366 and 1920 widths were checked from metrics only (heights 1,960 / 1,926 px), not viewed.",
+  "Help texts were sampled, not read in full (data/dependent-help.ts, about 22 KB).",
+  "yamls/identification-dependent.yaml was only skimmed."
+ ]
+}

@@ -1,0 +1,364 @@
+<title>TaxBeans Input Forms Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a reference tool - form list on the left (search, section filter, score), one form's record on the right.
+   Stacks to one column on narrow screens. Scores drawn as five-cell meters, like the boxes on a tax form. */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --ink: #16222e; --muted: #51616f; --rule: #d5dde3;
+  --accent: #0f5f8c; --accent-soft: #e3eff6;
+  --high: #a4311f; --high-soft: #f8e7e3; --med: #7a5a00; --med-soft: #f6eecf; --ok: #1d6b46; --ok-soft: #e2f1e9;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --med: #e6c869; --med-soft: #33290f; --ok: #86d1a8; --ok-soft: #173326;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --med: #e6c869; --med-soft: #33290f; --ok: #86d1a8; --ok-soft: #173326;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15.5px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 64px; }
+.app { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; }
+aside { min-width: 0; display: flex; flex-direction: column; gap: 12px; position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 16px); align-self: start; max-height: calc(100vh - 32px); }
+.brand { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; }
+.brand small { display: block; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.toplinks { display: flex; gap: 6px; flex-wrap: wrap; }
+.toplinks a, .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; font-family: var(--body); }
+.toplinks a.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+input.search { width: 100%; box-sizing: border-box; height: 38px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--surface); color: var(--ink); padding: 0 12px; font: inherit; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.sortrow { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.sortrow select { font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--rule);
+  border-radius: 6px; height: 28px; }
+.list { overflow-y: auto; display: flex; flex-direction: column; border-top: 1px solid var(--rule); min-height: 120px; }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 9px 4px; text-decoration: none;
+  color: var(--ink); border-bottom: 1px solid var(--rule); }
+.list a.on { background: var(--accent-soft); }
+.list .nm { font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
+.list .sub { grid-column: 1; font-size: 12.5px; color: var(--muted); }
+.list .tot { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; align-self: center; grid-row: 1 / span 2; grid-column: 2; }
+.list .tot.low { color: var(--high); } .list .tot.mid { color: var(--med); } .list .tot.good { color: var(--ok); }
+main { min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+h1 { font-family: var(--display); font-size: 32px; line-height: 1.15; font-weight: 700; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 21px; line-height: 1.2; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 15.5px; font-weight: 700; margin: 0; }
+p { margin: 0; max-width: 78ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 18px; line-height: 1.5; }
+.kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 6px 16px; font-size: 15px; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.scores { display: grid; grid-template-columns: 110px 96px minmax(0, 1fr); gap: 8px 14px; align-items: start; font-size: 14.5px; }
+.meter { display: flex; gap: 3px; padding-top: 4px; }
+.meter i { width: 15px; height: 12px; border: 1px solid var(--rule); background: var(--surface); }
+.meter i.f1 { background: var(--high); border-color: var(--high); }
+.meter i.f2 { background: var(--med); border-color: var(--med); }
+.meter i.f3 { background: var(--ok); border-color: var(--ok); }
+.scores .why { color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+th { font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.was { color: var(--muted); } td.now { font-weight: 500; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.High { background: var(--high-soft); color: var(--high); }
+.pill.Medium { background: var(--med-soft); color: var(--med); }
+.pill.Low { background: var(--ok-soft); color: var(--ok); }
+.pill.tag { background: var(--accent-soft); color: var(--accent); }
+.finding { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.finding .head { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.finding .ev { font-size: 13px; color: var(--muted); font-family: var(--mono); overflow-wrap: anywhere; }
+.finding .rec b { font-weight: 600; }
+.steps { display: flex; flex-direction: column; gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px;
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 10px; }
+.step .no { font-family: var(--mono); color: var(--accent); font-weight: 500; grid-row: 1 / span 4; }
+.step .when { font-size: 13.5px; color: var(--muted); }
+.step ul { margin: 6px 0 0; }
+.step .nt { font-size: 13.5px; color: var(--muted); font-style: italic; }
+ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-size: 13.5px; color: var(--muted);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 10px; font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); font-weight: 500; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+pre.std { white-space: pre-wrap; font-family: var(--body); font-size: 15px; margin: 0; max-width: 82ch; }
+.bars { display: flex; flex-direction: column; gap: 8px; max-width: 620px; }
+.bar-row { display: grid; grid-template-columns: 130px minmax(0, 1fr) 40px; gap: 12px; align-items: center; font-size: 14px; }
+.bar-track { background: var(--accent-soft); height: 12px; border-radius: 2px; }
+.bar-fill { background: var(--accent); height: 12px; border-radius: 2px; }
+.bar-row .v { font-family: var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; font-size: 14.5px; color: var(--muted); }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.chip { appearance: none; }
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  aside { position: static; max-height: none; }
+  .list { max-height: 300px; }
+  .kv { grid-template-columns: minmax(0, 1fr); gap: 0 0; } .kv dt { margin-top: 8px; font-size: 13px; }
+  .scores { grid-template-columns: 96px 96px; } .scores .why { grid-column: 1 / -1; margin-bottom: 6px; }
+  h1 { font-size: 26px; }
+}
+</style>
+
+<div class="app">
+  <aside>
+    <div class="brand">TaxBeans input forms review<small>Tax year 2026 · analysis only</small></div>
+    <div class="toplinks">
+      <a href="#overview" id="lnk-overview">Overview</a>
+      <a href="#standard" id="lnk-standard">The standard</a>
+    </div>
+    <input class="search" id="q" type="search" placeholder="Find a form" aria-label="Find a form">
+    <div class="chips" id="chips"></div>
+    <div class="sortrow"><label for="sort">Sort</label>
+      <select id="sort"><option value="section">By section</option><option value="low">Lowest score first</option><option value="long">Longest first</option><option value="name">By name</option></select>
+      <span id="count"></span>
+    </div>
+    <nav class="list" id="list" aria-label="Forms"></nav>
+  </aside>
+  <main id="main"><p class="eyebrow">Loading the review…</p></main>
+</div>
+
+<script>
+(function () {
+  var IDX = null, cache = {}, state = { q: '', sec: 'All', sort: 'section' };
+  var main = document.getElementById('main'), list = document.getElementById('list');
+  var DIM_LABEL = { layout: 'Layout', language: 'Language', sections: 'Sections', flow: 'Flow', speed: 'Input speed', relevance: 'Relevance', consistency: 'Consistency' };
+  var AREA_LABEL = { layout: 'Layout', language: 'Language', sections: 'Sections', flow: 'Flow', speed: 'Input speed', reveal: 'Gradual reveal',
+    relevance: 'Relevance', consistency: 'Consistency', validation: 'Errors and validation', prefill: 'Filling in for the user',
+    accessibility: 'Accessibility', defect: 'Possible defect', other: 'Other' };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = str(text); return e; }
+  function str(v) {
+    if (v === null || v === undefined) return '';
+    if (Array.isArray(v)) return v.map(str).join('; ');
+    if (typeof v === 'object') return Object.keys(v).map(function (k) { return k + ': ' + str(v[k]); }).join('; ');
+    return String(v);
+  }
+  function arr(v) { if (v === null || v === undefined || v === '') return []; return Array.isArray(v) ? v : [v]; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function sect(title) { var s = el('section'); s.appendChild(el('h2', '', title)); return s; }
+  function meter(n) { var m = el('span', 'meter'); m.setAttribute('role', 'img'); m.setAttribute('aria-label', n + ' of 5');
+    for (var i = 1; i <= 5; i++) { var c = el('i'); if (i <= n) c.className = n <= 2 ? 'f1' : (n === 3 ? 'f2' : 'f3'); m.appendChild(c); } return m; }
+  function totClass(t) { return t <= 17 ? 'low' : (t <= 24 ? 'mid' : 'good'); }
+  function table(heads, rows, classes) {
+    var w = el('div', 'tablewrap'), t = el('table'), th = el('thead'), tr = el('tr');
+    heads.forEach(function (h, i) { var c = el('th', classes && classes[i] === 'n' ? 'n' : '', h); tr.appendChild(c); });
+    th.appendChild(tr); t.appendChild(th); var tb = el('tbody');
+    rows.forEach(function (r) { var row = el('tr'); r.forEach(function (c, i) { row.appendChild(el('td', classes ? classes[i] : '', c)); }); tb.appendChild(row); });
+    t.appendChild(tb); w.appendChild(t); return w;
+  }
+  function bullets(items) { var u = el('ul'); arr(items).forEach(function (x) { if (str(x)) u.appendChild(el('li', '', x)); }); return u; }
+  function listSection(title, items) { items = arr(items).filter(function (x) { return str(x); }); if (!items.length) return null; return add(sect(title), bullets(items)); }
+
+  function visible() {
+    var q = state.q.toLowerCase();
+    var rows = IDX.forms.filter(function (f) {
+      if (state.sec !== 'All' && f.section !== state.sec) return false;
+      if (!q) return true;
+      return (f.label + ' ' + f.proposed + ' ' + f.form_id + ' ' + f.purpose).toLowerCase().indexOf(q) >= 0;
+    });
+    if (state.sort === 'low') rows = rows.slice().sort(function (a, b) { return a.total - b.total; });
+    else if (state.sort === 'long') rows = rows.slice().sort(function (a, b) { return b.height - a.height; });
+    else if (state.sort === 'name') rows = rows.slice().sort(function (a, b) { return a.label.localeCompare(b.label); });
+    return rows;
+  }
+  function renderList() {
+    var rows = visible(), cur = (location.hash || '').slice(1);
+    list.textContent = '';
+    rows.forEach(function (f) {
+      var a = el('a'); a.href = '#' + f.key; if (f.key === cur) a.className = 'on';
+      add(a, el('span', 'nm', f.label), el('span', 'tot ' + totClass(f.total), f.total + '/35'),
+        el('span', 'sub', f.section + (f.proposed && f.proposed !== f.label ? ' · proposed: ' + f.proposed : '')));
+      list.appendChild(a);
+    });
+    document.getElementById('count').textContent = rows.length + ' of ' + IDX.forms.length;
+  }
+  function renderChips() {
+    var box = document.getElementById('chips'); box.textContent = '';
+    ['All'].concat(IDX.sections.filter(function (s) { return IDX.forms.some(function (f) { return f.section === s; }); })).forEach(function (s) {
+      var b = el('button', 'chip' + (state.sec === s ? ' on' : ''), s); b.type = 'button';
+      b.addEventListener('click', function () { state.sec = s; renderChips(); renderList(); });
+      box.appendChild(b);
+    });
+  }
+
+  function overview() {
+    var S = IDX.summary || {}, F = IDX.forms;
+    main.textContent = '';
+    var head = el('section');
+    add(head, el('span', 'eyebrow', 'Form-by-form analysis · ' + (S.date || 'December 2026')),
+      el('h1', '', 'User input forms: analysis and recommendations'),
+      el('p', 'lede', S.lede || ''));
+    var st = el('div', 'stats');
+    function stat(n, label) { var sp = el('span'); sp.appendChild(el('b', '', n)); sp.appendChild(document.createTextNode(' ' + label)); st.appendChild(sp); }
+    var nf = F.reduce(function (a, f) { return a + f.findings; }, 0);
+    stat(F.length, 'forms'); stat(nf, 'findings'); stat((IDX.severities || {}).High || 0, 'high');
+    stat((IDX.totals || {}).label_rewrites || 0, 'label rewrites'); stat((IDX.totals || {}).hide_rules || 0, 'hide rules');
+    stat((IDX.totals || {}).ask_once || 0, 'repeated questions'); stat((IDX.totals || {}).prefill || 0, 'fill-in opportunities');
+    head.appendChild(st);
+    arr(S.intro).forEach(function (p) { head.appendChild(el('p', '', p)); });
+    main.appendChild(head);
+
+    var sc = sect('Average score by area');
+    sc.appendChild(el('p', '', 'Each form was scored 1 (poor) to 5 (good) against the standard in seven areas.'));
+    var bars = el('div', 'bars');
+    IDX.dims.forEach(function (d) {
+      var avg = F.reduce(function (a, f) { return a + (f.scores[d] || 0); }, 0) / Math.max(1, F.length);
+      var row = el('div', 'bar-row'), tr = el('div', 'bar-track'), fl = el('div', 'bar-fill'); fl.style.width = (avg / 5 * 100) + '%'; tr.appendChild(fl);
+      add(row, el('span', '', DIM_LABEL[d]), tr, el('span', 'v', avg.toFixed(1))); bars.appendChild(row);
+    });
+    sc.appendChild(bars); main.appendChild(sc);
+
+    arr(S.sections).forEach(function (b) {
+      var s = sect(b.title); arr(b.paragraphs).forEach(function (p) { s.appendChild(el('p', '', p)); });
+      if (arr(b.bullets).length) s.appendChild(bullets(b.bullets));
+      main.appendChild(s);
+    });
+
+    var sec = sect('By section');
+    var rows = IDX.sections.map(function (name) {
+      var fs = F.filter(function (f) { return f.section === name; }); if (!fs.length) return null;
+      var avg = fs.reduce(function (a, f) { return a + f.total; }, 0) / fs.length;
+      return [name, fs.length, avg.toFixed(1) + ' / 35', fs.reduce(function (a, f) { return a + f.findings; }, 0), fs.reduce(function (a, f) { return a + f.high; }, 0)];
+    }).filter(Boolean);
+    sec.appendChild(table(['Section', 'Forms', 'Average score', 'Findings', 'High'], rows, ['', 'n', 'n', 'n', 'n']));
+    main.appendChild(sec);
+
+    var low = sect('Forms furthest from the standard');
+    var worst = F.slice().sort(function (a, b) { return a.total - b.total; }).slice(0, 15);
+    var w = el('div', 'tablewrap'), t = el('table'), tb = el('tbody');
+    var hr = el('tr'); ['Form', 'Section', 'Score', 'High findings'].forEach(function (h, i) { hr.appendChild(el('th', i > 1 ? 'n' : '', h)); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th);
+    worst.forEach(function (f) { var r = el('tr'), c = el('td'), a = el('a', '', f.label); a.href = '#' + f.key; c.appendChild(a);
+      add(r, c, el('td', '', f.section), el('td', 'n', f.total + ' / 35'), el('td', 'n', f.high)); tb.appendChild(r); });
+    t.appendChild(tb); w.appendChild(t); low.appendChild(w); main.appendChild(low);
+
+    if (arr(S.limits).length) main.appendChild(add(sect('Limits of this analysis'), bullets(S.limits)));
+  }
+
+  function standard() {
+    main.textContent = '';
+    var s = el('section');
+    add(s, el('span', 'eyebrow', 'Draft 1'), el('h1', '', 'The standard every input form should meet'),
+      el('p', 'lede', 'Each recommendation in this review moves a form toward these rules, so the forms end up consistent with each other. Findings cite the rule numbers.'));
+    var lines = (IDX.standard || '').split(/\r?\n/), ul = null;
+    lines.forEach(function (ln) {
+      if (/^## /.test(ln)) { ul = null; s.appendChild(el('h2', '', ln.slice(3))); }
+      else if (/^- /.test(ln)) { if (!ul) { ul = el('ul'); s.appendChild(ul); } ul.appendChild(el('li', '', ln.slice(2))); }
+      else if (/^\s{2,}\S/.test(ln) && ul && ul.lastChild) { ul.lastChild.textContent += ' ' + ln.trim(); }
+    });
+    main.appendChild(s);
+    var S = IDX.summary || {};
+    if (arr(S.standard_additions).length) main.appendChild(add(sect('Additions the reviewers suggest'), bullets(S.standard_additions)));
+  }
+
+  function formView(f, d) {
+    main.textContent = '';
+    var head = el('section');
+    add(head, el('span', 'eyebrow', f.section + (f.tab === 'dependent' ? '' : ' · family-head tab')), el('h1', '', f.label), el('p', 'lede', str(d.purpose_plain)));
+    var dl = el('dl', 'kv');
+    function kv(k, v) { if (!str(v)) return; dl.appendChild(el('dt', '', k)); dl.appendChild(el('dd', '', v)); }
+    var pn = d.proposed_name || {};
+    kv('Who needs it', d.who_needs_it); kv('Proposed name', pn.sidebar); kv('Proposed purpose line', pn.one_line_purpose);
+    kv('Placement', d.placement);
+    var sc = d.spouse_copy || {}; if (sc.exists) kv('Spouse copy', str(sc.differences));
+    kv('Screen', str(d.form_id) + ' · ' + str(d.component_file).replace(/^C:\/us-tax\/us-tax-ui\/src\/app\//, ''));
+    head.appendChild(dl); main.appendChild(head);
+
+    var ss = sect('Scores'), grid = el('div', 'scores'), reasons = d.score_reasons || {};
+    IDX.dims.forEach(function (k) { add(grid, el('span', '', DIM_LABEL[k]), meter(f.scores[k] || 0), el('span', 'why', reasons[k])); });
+    ss.appendChild(grid); main.appendChild(ss);
+
+    var t = d.today || {}, ts = sect('What the user meets today');
+    ts.appendChild(el('p', '', t.summary));
+    var c = t.counts || {};
+    if (Object.keys(c).length) { var st = el('div', 'stats');
+      Object.keys(c).forEach(function (k) { var sp = el('span'); sp.appendChild(el('b', '', c[k])); sp.appendChild(document.createTextNode(' ' + k.replace(/_/g, ' ').replace(' px', ' (px)'))); st.appendChild(sp); });
+      ts.appendChild(st); }
+    var secs = arr(t.sections).filter(function (x) { return x && typeof x === 'object'; });
+    if (secs.length) ts.appendChild(table(['Section', 'Opens when', 'Questions', 'Remark'], secs.map(function (x) { return [x.title, x.gate, x.questions, x.remark]; }), ['', '', 'n', '']));
+    main.appendChild(ts);
+
+    var ps = arr(d.proposed_structure).filter(function (x) { return x && typeof x === 'object'; });
+    if (ps.length) { var pr = sect('Proposed form'), wrap = el('div', 'steps');
+      pr.appendChild(el('p', '', 'The redesigned form in outline: sections in order, when each appears, and each question in plain words.'));
+      ps.forEach(function (x, i) { var b = el('div', 'step'); b.appendChild(el('span', 'no', str(x.step) || (i + 1)));
+        b.appendChild(el('h3', '', x.section)); if (str(x.shown_when)) b.appendChild(el('span', 'when', 'Shown when: ' + str(x.shown_when)));
+        if (arr(x.questions).length) b.appendChild(bullets(x.questions)); if (str(x.notes)) b.appendChild(el('span', 'nt', x.notes)); wrap.appendChild(b); });
+      pr.appendChild(wrap); main.appendChild(pr); }
+
+    var fs = arr(d.findings).filter(function (x) { return x && typeof x === 'object'; });
+    if (fs.length) { var fsec = sect('Findings (' + fs.length + ')'), fl = el('div', 'filters'), box = el('div'), cur = 'All';
+      var areas = []; fs.forEach(function (x) { var a = str(x.area).toLowerCase(); if (areas.indexOf(a) < 0) areas.push(a); });
+      var order = { High: 0, Medium: 1, Low: 2 };
+      function draw() { box.textContent = '';
+        fs.filter(function (x) { return cur === 'All' || str(x.area).toLowerCase() === cur; })
+          .sort(function (a, b) { return (order[str(a.severity)] === undefined ? 3 : order[str(a.severity)]) - (order[str(b.severity)] === undefined ? 3 : order[str(b.severity)]); })
+          .forEach(function (x) { var it = el('div', 'finding'), h = el('div', 'head');
+            add(h, el('span', 'pill ' + str(x.severity), x.severity), el('span', 'pill tag', AREA_LABEL[str(x.area).toLowerCase()] || x.area));
+            if (str(x.standard)) h.appendChild(el('span', 'pill tag', x.standard)); if (str(x.effort)) h.appendChild(el('span', 'pill tag', 'effort ' + str(x.effort)));
+            var rec = el('div', 'rec'); rec.appendChild(el('b', '', 'Recommendation: ')); rec.appendChild(document.createTextNode(str(x.recommendation)));
+            add(it, h, el('div', '', x.issue), rec, el('div', 'ev', x.evidence)); box.appendChild(it); });
+        Array.prototype.forEach.call(fl.children, function (b) { b.className = 'chip' + (b.dataset.a === cur ? ' on' : ''); }); }
+      ['All'].concat(areas).forEach(function (a) { var b = el('button', 'chip', a === 'All' ? 'All' : (AREA_LABEL[a] || a)); b.type = 'button'; b.dataset.a = a;
+        b.addEventListener('click', function () { cur = a; draw(); }); fl.appendChild(b); });
+      add(fsec, fl, box); draw(); main.appendChild(fsec); }
+
+    function tsec(title, key, heads, keys, cls) { var rows = arr(d[key]).filter(function (x) { return x && typeof x === 'object'; }); if (!rows.length) return;
+      main.appendChild(add(sect(title), table(heads, rows.map(function (r) { return keys.map(function (k) { return r[k]; }); }), cls))); }
+    tsec('Label rewrites', 'label_rewrites', ['Today', 'Proposed', 'Why'], ['current', 'proposed', 'why'], ['was', 'now', '']);
+    tsec('Notes and help', 'note_help_rewrites', ['Today', 'Action', 'Proposed'], ['current', 'action', 'proposed'], ['was', '', 'now']);
+    tsec('Hide when not relevant', 'hide_rules', ['What', 'Hide when', 'The app already knows this from'], ['what', 'hide_when', 'fact_source']);
+    tsec('Ask once', 'ask_once', ['Question', 'Also asked on', 'Should live on'], ['question', 'also_asked_on', 'recommended_owner']);
+    tsec('Fill in for the user', 'prefill', ['Field', 'From', 'How to show it'], ['field', 'from', 'how_shown']);
+
+    var sp = d.speed || {};
+    if (Object.keys(sp).length) { var s2 = sect('Input speed'), dl2 = el('dl', 'kv');
+      [['Typical user', 'typical_user'], ['Today (estimate)', 'today'], ['After (estimate)', 'after'], ['Biggest saving', 'biggest_saving']].forEach(function (p) {
+        if (str(sp[p[1]])) { dl2.appendChild(el('dt', '', p[0])); dl2.appendChild(el('dd', '', sp[p[1]])); } });
+      s2.appendChild(dl2); main.appendChild(s2); }
+
+    [['Quick wins', 'quick_wins'], ['Bigger changes', 'bigger_changes'], ['Questions for the owner', 'open_questions_for_owner'],
+     ['Possible defects', 'possible_defects'], ['Suggestions for the standard', 'standard_suggestions'],
+     ['Tax wording to verify before use', 'tax_wording_cautions'], ['Not checked', 'not_checked']].forEach(function (p) {
+      var s3 = listSection(p[0], d[p[1]]); if (s3) main.appendChild(s3); });
+  }
+
+  function route() {
+    if (!IDX) return;
+    var h = (location.hash || '').slice(1) || 'overview';
+    document.getElementById('lnk-overview').className = h === 'overview' ? 'on' : '';
+    document.getElementById('lnk-standard').className = h === 'standard' ? 'on' : '';
+    renderList();
+    if (h === 'standard') { standard(); window.scrollTo(0, 0); return; }
+    var f = IDX.forms.filter(function (x) { return x.key === h; })[0];
+    if (!f) { overview(); return; }
+    if (cache[h]) { formView(f, cache[h]); window.scrollTo(0, 0); return; }
+    main.textContent = ''; main.appendChild(el('p', 'eyebrow', 'Loading ' + f.label + '…'));
+    fetch('data/' + h + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { cache[h] = d; if ((location.hash || '').slice(1) === h) { formView(f, d); window.scrollTo(0, 0); } })
+      .catch(function () { main.textContent = ''; main.appendChild(el('p', 'note', 'This form\'s record could not be loaded. Reload the page to try again.')); });
+  }
+
+  document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value; renderList(); });
+  document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; renderList(); });
+  window.addEventListener('hashchange', route);
+  fetch('data/index.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { IDX = d; renderChips(); route(); })
+    .catch(function () { main.textContent = ''; main.appendChild(el('p', 'note', 'The review data could not be loaded. Reload the page to try again.')); });
+})();
+</script>

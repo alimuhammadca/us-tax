@@ -1,0 +1,97 @@
+{
+ "date": "11 December 2026",
+ "lede": "Every user input form was reviewed on its own against one shared standard. The forms are weakest on relevance and language: most people are shown forms and questions that cannot apply to them, in words written for someone who already knows the tax forms.",
+ "intro": [
+  "Each form has its own record: what the user meets today, scores, findings with evidence, plain rewrites of labels and notes, the redesigned form in outline, rules for hiding what does not apply, questions asked more than once, what the app could fill in, and an estimate of typing and clicks before and after. Pick a form from the list.",
+  "Nothing in the application was changed. Spouse copies are covered inside the family-head form's record."
+ ],
+ "sections": [
+  {
+   "title": "What the forms have in common",
+   "bullets": [
+    "Rare forms are listed for everyone. About 80 of the 103 forms are for occasional or rare situations, yet almost all sit in every person's list on both tabs. Relevance averages 2.0 out of 5, and 30 forms score 1. In most cases the record names a fact the app already holds that could hide the form.",
+    "One Yes opens everything. Most forms start with one good opening question, then show every section at once. Second-level questions are missing, and rare situations sit at full weight beside common ones.",
+    "Questions ask for the IRS classification, not the fact. Users are asked for an activity code, a recovery period, an exception number or a Form 8949 box letter instead of something they know.",
+    "The app asks what it already knows. Many forms ask the user to confirm that a statement was entered, or to retype amounts that are on a statement or on another form. The records list 352 repeated questions and 382 values the app could fill in.",
+    "No result on the page. Most forms never show the income, deduction or credit they produce, and a computed $0 does not say why.",
+    "A 'you can't take this' line does not close the form. The remaining questions stay open and often stay on the 'still to answer' list.",
+    "Labels are form lines. Language averages 2.3 out of 5. The records propose 1,219 label rewrites and 534 changes to notes and help.",
+    "Spouse copies have drifted. Several forms keep a separate hand-copied spouse screen whose wording and questions already differ from the family head's.",
+    "Wording goes to the wrong person on a dependent's tab, where a child's screens say 'you' and ask about bankruptcy, prison wages and car loans."
+   ]
+  },
+  {
+   "title": "The forms that matter most",
+   "paragraphs": [
+    "Low scores on rare forms matter less than middling scores on forms most people use. These are the common forms furthest from the standard."
+   ],
+   "bullets": [
+    "Refund and amount owed (11 of 35): the form that should give the answer. Penalty boxes take most of the page, bank details appear only after a refund is computed, and nothing says how to pay.",
+    "Employment (13): four rare topics are asked of every wage earner, one section renders outside the styled area, and the W-2 amounts are never shown.",
+    "Interest income (14) and IRA income (13): hand-built, unlike their sibling forms, and they ask what the statements already say.",
+    "Standard or itemized deductions (16): everyone walks the whole of Schedule A, and the page never says what the standard deduction is or which choice wins.",
+    "Filing status: asks for the legal status before the facts that decide it.",
+    "Education credits (18): the school is typed by hand although Form 1098-T has it, and the credit type is chosen before the eligibility questions.",
+    "Pension withdrawals (15): 16 boxed sections, nine of them holding a single Yes/No."
+   ]
+  },
+  {
+   "title": "Structure of the application",
+   "bullets": [
+    "Nobody owns 'who is on this return'. Choosing a married status or ticking 'I have children' creates no one; the only route is small toolbar buttons.",
+    "Get started should run: last year's return, who is on the return, what happened in 2026, then the overview. Carryovers move to one conditional question later.",
+    "The scenario answers should drive the sidebar, the checklist and each form's first question. Today the ticks hide nothing.",
+    "'Applications' should become a final group, 'Payments and refund', in the order people need it.",
+    "On a dependent's tab, one rule would remove ten screens: they exist only for a dependent's own return and are shown for every dependent.",
+    "Of the 103 forms, the records propose that 46 stay where they are, 32 move to another group, 18 merge with another form, 6 split, and 1 is removed.",
+    "Forms proposed for dissolving into others: Other tax items, Other earned income, Other payments / credits."
+   ]
+  },
+  {
+   "title": "How much work the findings represent",
+   "bullets": [
+    "1,305 findings: 354 high, 665 medium, 286 low.",
+    "By the reviewers' estimate, 771 are small changes, 485 medium and 49 large.",
+    "The rules cited most often: plain words (216 findings), never show what cannot apply (202), plain labels (194), gradual reveal (181), one opening question (149)."
+   ]
+  },
+  {
+   "title": "Possible defects found on the way",
+   "paragraphs": [
+    "The reviewers listed 381 possible defects across the forms. None has been fixed, and most were read from code without tracing the calculation. These are the ones most likely to affect a user's figures or block them."
+   ],
+   "bullets": [
+    "Interest income: answering Yes to the business-interest question hides every personal interest section, so personal interest cannot be entered.",
+    "Uncollected Social Security on a dependent's tab: when the dependent's SSN is blank, the family head's W-2 total is shown and written into the dependent's saved data.",
+    "Standard or itemized deductions: the home-loan follow-up questions appear only when an amount is typed, so a user relying on the Form 1098 on file never sees them. A typed interest figure replaces the statements rather than adding to them.",
+    "Additional deductions: typed overtime is ignored without notice when a W-2 already carries it.",
+    "Empowerment zone credit: still collects wages and shows them as 'Counted', though the zones ended in 2025.",
+    "IRA income: after No to the opening question the form still asks about Roth withdrawals, and a Yes opens nothing.",
+    "Depreciable assets: the 'Amortized costs' card is usable before the opening question is answered.",
+    "Business interest limit: the spouse copy never loads the figured values.",
+    "Removing a spouse clears only four profile fields; a failed dependent delete shows nothing."
+   ]
+  }
+ ],
+ "standard_additions": [
+  "A result line on every form: what this form adds to the return, and why when it is $0.",
+  "A verdict closes the form: once an answer rules the user out, the remaining questions collapse and leave the 'still to answer' list.",
+  "Ask for the fact, not the classification: the app works out the code, method or box letter from plain answers.",
+  "List the statements on file instead of asking whether they were entered.",
+  "Figured values the user may override: a read-only row with the amount, its source and a 'change' link, never an empty box with a placeholder.",
+  "Rare questions inside a repeated item: one 'less common' disclosure per item, closed by default.",
+  "Questions that can rule the user out come before any data entry.",
+  "One definition for the family-head and spouse copies of a form, with the person's wording filled in.",
+  "Wording follows the person the tab belongs to: 'you', 'your spouse', or the child's name.",
+  "A credit or rule that has ended is not offered as an entry form; at most one line says it ended.",
+  "A form the app can tell is irrelevant is not listed at all, rather than opening on a 'does not apply' message."
+ ],
+ "limits": [
+  "Reviewed from source code and captured screenshots; the live app was not operated, so keyboard order, focus and save messages are from code.",
+  "The test account held one W-2 and no spouse. States that need statements, a joint return, dependents or a business were read from code and are marked so in each record.",
+  "On a few forms the 'all gates Yes' capture took a branch that hides most of the form (Interest income, Mortgage interest credit, Clean vehicle credit, Filing status).",
+  "Proposed wording keeps the tax meaning as far as the reviewers could judge, but was not checked line by line against the 2026 IRS instructions. Each record lists its doubts.",
+  "Word counts, click counts and time savings are estimates.",
+  "Scores come from 11 reviewers working to the same standard; small differences between batches are not meaningful."
+ ]
+}

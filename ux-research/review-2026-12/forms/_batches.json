@@ -1,0 +1,554 @@
+{
+ "start_personal": [
+  [
+   "taxpayer",
+   "statements-select",
+   "Select statements"
+  ],
+  [
+   "taxpayer",
+   "prior-year-1040",
+   "Last year 1040"
+  ],
+  [
+   "taxpayer",
+   "prior-year-carryovers",
+   "Prior-year carryovers"
+  ],
+  [
+   "taxpayer",
+   "tax-scenarios-select",
+   "Select tax scenarios"
+  ],
+  [
+   "taxpayer",
+   "your-checklist",
+   "Your checklist"
+  ],
+  [
+   "taxpayer",
+   "your-checklist.with-4-scenarios",
+   "your-checklist.with-4-scenarios"
+  ],
+  [
+   "taxpayer",
+   "tax-scenarios-select.with-4-ticked",
+   "tax-scenarios-select.with-4-ticked"
+  ],
+  [
+   "taxpayer",
+   "your-checklist.after-compute",
+   "your-checklist.after-compute"
+  ],
+  [
+   "taxpayer",
+   "filing-status",
+   "Filing status"
+  ],
+  [
+   "taxpayer",
+   "address-taxpayer",
+   "Address"
+  ],
+  [
+   "taxpayer",
+   "digital-assets-taxpayer",
+   "Digital assets"
+  ],
+  [
+   "taxpayer",
+   "identification-taxpayer",
+   "Identification"
+  ],
+  [
+   "taxpayer",
+   "presidential-election-campaign-taxpayer",
+   "Presidential election campaign"
+  ],
+  [
+   "taxpayer",
+   "third-party-designee-taxpayer",
+   "Third party designee"
+  ]
+ ],
+ "dependent": [
+  [
+   "dependent",
+   "dependent (new, unsaved)",
+   "Add dependent"
+  ],
+  [
+   "dependent",
+   "dependent",
+   "Dependent"
+  ],
+  [
+   "dependent",
+   "own-children-dependent",
+   "Own children"
+  ],
+  [
+   "dependent",
+   "capital-gain-loss-dependent",
+   "Capital gain/loss"
+  ],
+  [
+   "dependent",
+   "child-interest-dividends",
+   "Child's int. & dividends"
+  ],
+  [
+   "dependent",
+   "employment-dependent",
+   "Employment"
+  ],
+  [
+   "dependent",
+   "income-adjustments-dependent",
+   "Income adjustments"
+  ],
+  [
+   "dependent",
+   "kiddie-income-dependent",
+   "Kiddie income"
+  ],
+  [
+   "dependent",
+   "medicaid-waiver-dependent",
+   "Medicaid waiver payments"
+  ],
+  [
+   "dependent",
+   "tips-dependent",
+   "Tips"
+  ],
+  [
+   "dependent",
+   "uncollected-ss-medicare-dependent",
+   "Uncollected Social Security"
+  ],
+  [
+   "dependent",
+   "additional-deductions-dependent",
+   "Additional deductions (Schedule 1-A)"
+  ],
+  [
+   "dependent",
+   "estimated-tax-payments-dependent",
+   "Estimated tax payments"
+  ]
+ ],
+ "applications": [
+  [
+   "taxpayer",
+   "ctc-actc-screening-taxpayer",
+   "Child Tax Credit settings"
+  ],
+  [
+   "taxpayer",
+   "form8862",
+   "Credits after disallowance"
+  ],
+  [
+   "taxpayer",
+   "estimated-tax-payments-taxpayer",
+   "Estimated tax payments"
+  ],
+  [
+   "taxpayer",
+   "extension-of-time-taxpayer",
+   "Extension of time"
+  ],
+  [
+   "taxpayer",
+   "form-8938",
+   "Foreign assets (Form 8938)"
+  ],
+  [
+   "taxpayer",
+   "form-8379",
+   "Injured spouse (Form 8379)"
+  ],
+  [
+   "taxpayer",
+   "form4852-taxpayer",
+   "Missing or wrong W-2 or 1099-R (Form 4852)"
+  ],
+  [
+   "taxpayer",
+   "31-other-payments",
+   "Other payments / credits"
+  ],
+  [
+   "taxpayer",
+   "refund-and-amount-owed-taxpayer",
+   "Refund and amount owed"
+  ]
+ ],
+ "incomes_1": [
+  [
+   "taxpayer",
+   "business-income-taxpayer",
+   "Business income (Schedule C)"
+  ],
+  [
+   "taxpayer",
+   "farm-rental-taxpayer",
+   "Farm rental (Form 4835)"
+  ],
+  [
+   "taxpayer",
+   "income-adjustments-taxpayer",
+   "Income adjustments"
+  ],
+  [
+   "taxpayer",
+   "other-incomes-taxpayer",
+   "Other incomes"
+  ],
+  [
+   "taxpayer",
+   "se-tax-options-taxpayer",
+   "Self-employment tax options"
+  ],
+  [
+   "taxpayer",
+   "schedule-h-taxpayer",
+   "Household employees (Schedule H)"
+  ],
+  [
+   "taxpayer",
+   "form-8611",
+   "Low-income housing credit recapture (Form 8611)"
+  ],
+  [
+   "taxpayer",
+   "form-8828",
+   "Mortgage subsidy recapture (Form 8828)"
+  ],
+  [
+   "taxpayer",
+   "interest-income-taxpayer",
+   "Interest income"
+  ]
+ ],
+ "incomes_2": [
+  [
+   "taxpayer",
+   "farm-income-taxpayer",
+   "Farm income (Schedule F)"
+  ],
+  [
+   "taxpayer",
+   "ira-income-taxpayer",
+   "IRA income"
+  ],
+  [
+   "taxpayer",
+   "depreciation-asset-taxpayer",
+   "Depreciable assets (Form 4562)"
+  ],
+  [
+   "taxpayer",
+   "msa-ltc-taxpayer",
+   "Archer MSA / LTC (Form 8853)"
+  ],
+  [
+   "taxpayer",
+   "adoption-expenses",
+   "Adoption expenses"
+  ],
+  [
+   "taxpayer",
+   "installment-sales-taxpayer",
+   "Installment sales (Form 6252)"
+  ],
+  [
+   "taxpayer",
+   "farm-income-averaging-taxpayer",
+   "Farm income averaging (Schedule J)"
+  ],
+  [
+   "taxpayer",
+   "foreign-earned-income-taxpayer",
+   "Foreign income"
+  ],
+  [
+   "taxpayer",
+   "possession-residence-exclusion-taxpayer",
+   "Income earned in a US territory"
+  ]
+ ],
+ "incomes_3": [
+  [
+   "taxpayer",
+   "capital-gain-loss-taxpayer",
+   "Capital gain/loss"
+  ],
+  [
+   "taxpayer",
+   "16-tax-taxpayer",
+   "Other tax items"
+  ],
+  [
+   "taxpayer",
+   "tips-taxpayer",
+   "Tips"
+  ],
+  [
+   "taxpayer",
+   "social-security-benefits-taxpayer",
+   "Social Security benefits"
+  ],
+  [
+   "taxpayer",
+   "dividend-income-taxpayer",
+   "Dividend income"
+  ],
+  [
+   "taxpayer",
+   "treaty-positions-taxpayer",
+   "Tax treaty positions (Form 8833)"
+  ],
+  [
+   "taxpayer",
+   "hsa-taxpayer",
+   "HSA (Form 8889)"
+  ],
+  [
+   "taxpayer",
+   "employment-taxpayer",
+   "Employment"
+  ],
+  [
+   "taxpayer",
+   "medicaid-waiver-taxpayer",
+   "Medicaid waiver payments"
+  ]
+ ],
+ "incomes_4": [
+  [
+   "taxpayer",
+   "rental-income-taxpayer",
+   "Rental & royalty income"
+  ],
+  [
+   "taxpayer",
+   "pension-annuity-income-taxpayer",
+   "Pension withdrawals"
+  ],
+  [
+   "taxpayer",
+   "childcare-expenses",
+   "Child and dependent care"
+  ],
+  [
+   "taxpayer",
+   "business-property-sales-taxpayer",
+   "Business property sales (Form 4797)"
+  ],
+  [
+   "taxpayer",
+   "business-casualties-taxpayer",
+   "Business casualties and thefts (Form 4684)"
+  ],
+  [
+   "taxpayer",
+   "like-kind-exchanges-taxpayer",
+   "Like-kind exchanges (Form 8824)"
+  ],
+  [
+   "taxpayer",
+   "lump-sum-distribution-taxpayer",
+   "Lump-sum distributions"
+  ],
+  [
+   "taxpayer",
+   "other-earned-income",
+   "Other earned income"
+  ],
+  [
+   "taxpayer",
+   "combat-pay-taxpayer",
+   "Combat pay"
+  ],
+  [
+   "taxpayer",
+   "uncollected-ss-medicare-taxpayer",
+   "Uncollected Social Security"
+  ]
+ ],
+ "deductions_1": [
+  [
+   "taxpayer",
+   "standard-deductions-taxpayer",
+   "Standard or itemized deductions"
+  ],
+  [
+   "taxpayer",
+   "additional-deductions-taxpayer",
+   "Additional deductions (Schedule 1-A)"
+  ],
+  [
+   "taxpayer",
+   "small-employer-health-credit-taxpayer",
+   "Small employer health insurance credit (Form 8941)"
+  ],
+  [
+   "taxpayer",
+   "fuel-tax-credit-taxpayer",
+   "Fuel tax credit (Form 4136)"
+  ],
+  [
+   "taxpayer",
+   "premium-tax-credit-taxpayer",
+   "Premium tax credit (Form 8962)"
+  ],
+  [
+   "taxpayer",
+   "qbi-deduction-taxpayer",
+   "Qualified business income deduction"
+  ],
+  [
+   "taxpayer",
+   "empowerment-zone-credit-taxpayer",
+   "Empowerment zone employment credit (Form 8844)"
+  ],
+  [
+   "taxpayer",
+   "energy-credit-taxpayer",
+   "Home energy credits (Form 5695)"
+  ]
+ ],
+ "deductions_2": [
+  [
+   "taxpayer",
+   "education-credits-taxpayer",
+   "Education credits (Form 8863)"
+  ],
+  [
+   "taxpayer",
+   "small-employer-plan-credit-taxpayer",
+   "Small employer retirement plan credits (Form 8881)"
+  ],
+  [
+   "taxpayer",
+   "investment-interest-expense-deduction",
+   "Investment interest (Form 4952)"
+  ],
+  [
+   "taxpayer",
+   "earned-income-credit-taxpayer",
+   "Earned income credit"
+  ],
+  [
+   "taxpayer",
+   "clean-hydrogen-credit-taxpayer",
+   "Clean hydrogen production credit (Form 7210)"
+  ],
+  [
+   "taxpayer",
+   "bond-credit-taxpayer",
+   "Credit for tax credit bonds (Form 8912)"
+  ],
+  [
+   "taxpayer",
+   "disabled-access-credit-taxpayer",
+   "Disabled access credit (Form 8826)"
+  ],
+  [
+   "taxpayer",
+   "electric-vehicle-credit-taxpayer",
+   "Electric vehicle credit (Form 8834)"
+  ]
+ ],
+ "deductions_3": [
+  [
+   "taxpayer",
+   "home-office-actual-taxpayer",
+   "Home office (Form 8829)"
+  ],
+  [
+   "taxpayer",
+   "foreign-tax-credit-taxpayer",
+   "Foreign tax credit (Form 1116)"
+  ],
+  [
+   "taxpayer",
+   "research-credit-taxpayer",
+   "Credit for increasing research activities (Form 6765)"
+  ],
+  [
+   "taxpayer",
+   "passive-activity-carryforward-taxpayer",
+   "Suspended passive losses (Form 8582)"
+  ],
+  [
+   "taxpayer",
+   "prior-min-tax-credit-taxpayer",
+   "Prior-year minimum tax credit (Form 8801)"
+  ],
+  [
+   "taxpayer",
+   "clean-car-credit-taxpayer",
+   "Clean vehicle credit (Form 8936)"
+  ],
+  [
+   "taxpayer",
+   "savings-credit-taxpayer",
+   "Retirement savings credit (Form 8880)"
+  ],
+  [
+   "taxpayer",
+   "general-business-credit-taxpayer",
+   "General business credit (Form 3800)"
+  ],
+  [
+   "taxpayer",
+   "mortgage-interest-credit-taxpayer",
+   "Mortgage interest credit (Form 8396)"
+  ]
+ ],
+ "deductions_4": [
+  [
+   "taxpayer",
+   "advanced-manufacturing-credit-taxpayer",
+   "Advanced manufacturing production credit (Form 7207)"
+  ],
+  [
+   "taxpayer",
+   "carbon-oxide-sequestration-credit-taxpayer",
+   "Carbon oxide sequestration credit (Form 8933)"
+  ],
+  [
+   "taxpayer",
+   "form-8990",
+   "Business interest limit (Form 8990)"
+  ],
+  [
+   "taxpayer",
+   "form-8283",
+   "Noncash charity (Form 8283)"
+  ],
+  [
+   "taxpayer",
+   "se-deductions-taxpayer",
+   "Self-employed health insurance and retirement plans"
+  ],
+  [
+   "taxpayer",
+   "alt-fuel-credit-taxpayer",
+   "Alternative fuel vehicle refueling credit (Form 8911)"
+  ],
+  [
+   "taxpayer",
+   "elderly-disabled-credit-taxpayer",
+   "Credit for the elderly or disabled (Schedule R)"
+  ],
+  [
+   "taxpayer",
+   "carryforward-homebuyer-credit-taxpayer",
+   "District of Columbia homebuyer credit (Form 8859)"
+  ]
+ ]
+}

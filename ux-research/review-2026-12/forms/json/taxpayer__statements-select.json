@@ -1,0 +1,434 @@
+{
+ "tab": "taxpayer",
+ "form_id": "statements-select",
+ "sidebar_section": "Get started",
+ "sidebar_label": "Select statements",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-statements-select.component.ts:11 (shell.component.ts:508, sidebar item :1527)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "statements-select (same id; personKind='spouse'; dependents get a reduced list under Statements: screens/dependent/dependent__statements-select.default.png)",
+  "differences": "Spouse sees the same 51 forms. On a dependent tab the picker lives in the Statements section instead of Get started, offers only the forms a dependent can have, and has no Prev/Next bar. Selection is one shared list: a form ticked on one tab is ticked for all (entries are split by SSN). From code; dependent capture exists but belongs to the dependent batch."
+ },
+ "purpose_plain": "Pick which tax documents you received (W-2, 1099s, 1098s and so on) so they appear in your list of documents to enter.",
+ "who_needs_it": "Everyone has at least one document - common. But most people have 1-5 of the 51 listed.",
+ "today": {
+  "summary": "Step 4 of Get started. Title 'Select statements' and a grey note ('Choose which statement forms you want to work with. Only selected forms appear in the Statements list.'). Then 51 checkbox cards in three columns under five group headings (Employment & compensation 10, Investment & capital 13, Pass-through, estate & trust 4, Retirement & government benefits 12, Other 12). Each card is the IRS form number in bold ('Form 1099-OID') and the official IRS title in 12 px grey ('Original Issue Discount'). Form W-2 is ticked by default. 2,026 px tall (2.5 screens). No search, no upload, no explanation of what any form looks like or who sends it. Unticking asks 'Remove Form W-2? This will delete its saved entries and cannot be undone.'",
+  "sections": [
+   {
+    "title": "Employment & compensation",
+    "gate": "always",
+    "questions": 10,
+    "remark": "Includes W-2GU, W-2VI, W-2AS, 499R-2/W-2PR next to W-2; W-2G (gambling) filed under employment."
+   },
+   {
+    "title": "Investment & capital",
+    "gate": "always",
+    "questions": 13,
+    "remark": "Includes Form 5498 (IRA contributions), 1099-LS, 1099-SB, 1097-BTC."
+   },
+   {
+    "title": "Pass-through, estate & trust",
+    "gate": "always",
+    "questions": 4,
+    "remark": "Three K-1s and Form 2439."
+   },
+   {
+    "title": "Retirement & government benefits",
+    "gate": "always",
+    "questions": 12,
+    "remark": "1099-R, SSA-1099, RRB forms, HSA/ABLE/education forms."
+   },
+   {
+    "title": "Other",
+    "gate": "always",
+    "questions": 12,
+    "remark": "Mortgage (1098), tuition (1098-T), student loan (1098-E), health coverage (1095-A/B/C) sit in 'Other'."
+   }
+  ],
+  "counts": {
+   "sections": 5,
+   "questions_default": 51,
+   "questions_all_open": 51,
+   "help_icons": 0,
+   "notes": 52,
+   "words_all_open": 480,
+   "height_default_px": 2026,
+   "height_expanded_px": 2026,
+   "first_question_y_px": 311
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 1,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Calm grid, first choice inside the first window (374 px). But three columns over the full card, uneven rows, and selected state shown by a faint blue fill plus a green outline only on the last-clicked card.",
+  "language": "Entirely form numbers and official IRS titles: 'Form 1099-PATR - Taxable Distributions Received From Cooperatives', 'Form 3922 - Transfer of Stock Acquired Through an Employee Stock Purchase Plan Under Section 423(c)'. The owner's brief says users will not remember form numbers. The word 'statement' itself is app jargon.",
+  "sections": "Five groups, but the biggest everyday documents (mortgage, tuition, student loan, health insurance) are in 'Other', and territory W-2s sit in the first row beside the ordinary W-2.",
+  "flow": "Comes straight after the situations screen that already added the needed documents, so the user is asked to confirm in form numbers what they just said in plain words. Nothing shows which cards were added by a situation.",
+  "speed": "For the typical user everything needed is already ticked - the page costs 2.5 screens of reading for zero input. For a user who skipped scenarios it is 51 codes to decode.",
+  "relevance": "All 51 shown to everyone, including Guam/USVI/Samoa/Puerto Rico wage forms, 1099-CAP, 1099-LS, 1099-SB, 1097-BTC, 1098-Q (documented as out of scope for the return).",
+  "consistency": "Same card pattern as the scenarios page (good). Private styles; 16 px native checkboxes; destructive untick with a confirm that fires even when nothing was entered."
+ },
+ "findings": [
+  {
+   "area": "language",
+   "issue": "Cards are IRS form numbers with official titles: 'Form 1099-G - Certain Government Payments', 'Form 1099-K - Payment Card and Third Party Network Transactions', 'Form 5498-SA - HSA, Archer MSA, or Medicare Advantage MSA Information'. Nothing says who sends it or what it is for.",
+   "evidence": "tiles/forms/start_personal/statements-select.default.t1.png",
+   "recommendation": "Lead with what the paper is and who sends it ('Wages from your employer'), form number second and muted ('Form W-2'). Add a one-line 'comes from...' and a thumbnail or 'what does it look like?' help.",
+   "standard": "S14, S20, S21",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "The page duplicates the previous step: ticking situations already pre-selects these documents, yet nothing here marks which ones came from the situations or why. A user who ticked 'I received unemployment benefits' sees 'Form 1099-G - Certain Government Payments' ticked without the connection.",
+   "evidence": "form-tax-scenarios-select.component.ts:218-222; checklist shows 'For: I received unemployment benefits' but this page does not",
+   "recommendation": "Merge into the situations result: show 'Documents you will need' (ticked, with the reason) and a closed 'Add another document' list for anything else.",
+   "standard": "S5, S8",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "51 forms for everyone, including four territory wage forms, 1099-CAP, 1099-LS, 1099-SB, 1097-BTC, 2439, 1042-S and 1098-Q (a contract-status form the project lists as out of scope for the return).",
+   "evidence": "tiles t1-t2; CLAUDE.md 'Out of Scope: Form 1098-Q'",
+   "recommendation": "Show about 12 common documents first; the rest behind 'Other / less common documents' with a search box. Territory wage forms appear only when the address or a situation says so.",
+   "standard": "S6, S7, S11",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "speed",
+   "issue": "The only way to add a document is to find its number in this list, then go to the Statements section, open it and type or upload. There is no 'upload my documents and let the app work out what they are' on this page, although statement screens can read uploaded files.",
+   "evidence": "component template has only checkboxes",
+   "recommendation": "Put a drop zone at the top: 'Drop all your tax documents here' - the app recognises each type, adds it and opens it for checking. The list becomes the manual fallback.",
+   "standard": "S26",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "defect",
+   "issue": "Unticking any card always opens 'Remove statement - Remove Form 1099-INT? This will delete its saved entries and cannot be undone.' even when the form was ticked a second ago and has no entries.",
+   "evidence": "form-statements-select.component.ts:130-145 (no check for existing entries)",
+   "recommendation": "Confirm only when entries with data exist, and say how many ('This deletes 2 saved Form W-2s').",
+   "standard": "S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "Group names and membership do not match how people think: mortgage interest, tuition, student-loan interest and health-insurance forms are in 'Other'; gambling winnings (W-2G) is under 'Employment & compensation'; IRA contribution info (5498) under 'Investment & capital'; HSA and education-savings forms under 'Retirement & government benefits'.",
+   "evidence": "tiles t1-t2",
+   "recommendation": "Regroup by life area, matching the situations screen: Work / Bank and investments / Retirement and benefits / Home / Education / Health / Business and partnerships / Other.",
+   "standard": "S10, S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Page note is about the app, not the user: 'Choose which statement forms you want to work with. Only selected forms appear in the Statements list.' 'Statement' is used for documents the user calls 'my W-2' or 'my tax forms'.",
+   "evidence": "component line 18",
+   "recommendation": "'Tick the tax documents you received for 2026. Not sure? You can add more later.' Use 'documents' (or 'tax documents') as the plain word everywhere.",
+   "standard": "S20, S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Selected cards get a pale blue fill (#EEF4FF) with no border; the just-clicked card also shows a green focus ring, so one ticked card looks different from the others. No count of how many are ticked, no 'only show ticked' view.",
+   "evidence": "tile t1 (Form W-2 card with green outline)",
+   "recommendation": "One selected style (border + fill + tick); a summary line 'You have ticked 3 documents' that stays visible.",
+   "standard": "S13, S16",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "No search on a 51-item list (the scenarios page has one). A user holding a paper marked '1099-NEC' must scan five groups.",
+   "evidence": "screenshot",
+   "recommendation": "Add 'Type the form number printed on your document' search at the top of the 'other documents' list.",
+   "standard": "S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Shared selection across person tabs: a form ticked on the family-head tab is ticked on the spouse tab; the dependent's picker is in a different sidebar section (Statements) with no step bar. The sidebar repeats each statement title twice ('Form W-2 - Wage and Tax Statement' and under it 'Wage and Tax Statement').",
+   "evidence": "screens/get-started/statements-select.default.png sidebar; shell.component.ts:1425",
+   "recommendation": "Choose documents per household and assign each entry to a person when it is entered; one place for the picker on every tab.",
+   "standard": "S8",
+   "severity": "Low",
+   "effort": "M"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Official titles are #7B8087 at 12 px (about 4.0:1). Group headings are divs, not headings. Checkbox is 16 px (the whole card is the label - good).",
+   "evidence": "component styles lines 59-68, 100",
+   "recommendation": "14 px / 4.5:1 for the second line; real headings for groups.",
+   "standard": "S22",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Missing: what to do when a document has not arrived or is wrong (the app has Form 4852 for a missing W-2 / 1099-R, hidden in Applications), and documents that are not IRS forms (property tax bill, charity receipts, childcare provider details).",
+   "evidence": "sidebar 'Missing or wrong W-2 or 1099-R (Form 4852)' under Applications",
+   "recommendation": "Add a line 'Missing a W-2 or 1099-R?' linking to that screen, and a short 'other papers to have ready' list driven by the situations ticked.",
+   "standard": "S21",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Select statements",
+   "proposed": "Your tax documents",
+   "why": "'Statements' is app vocabulary; users say tax documents or forms."
+  },
+  {
+   "current": "Choose which statement forms you want to work with. Only selected forms appear in the Statements list.",
+   "proposed": "Tick the tax documents you received for 2026. You can add more later.",
+   "why": "Speaks about the user's papers."
+  },
+  {
+   "current": "Form W-2 - Wage and Tax Statement",
+   "proposed": "Wages from an employer (Form W-2)",
+   "why": "Plain first, number second."
+  },
+  {
+   "current": "Form 1099-INT - Interest Income",
+   "proposed": "Bank or savings interest (Form 1099-INT)",
+   "why": "Names the sender."
+  },
+  {
+   "current": "Form 1099-G - Certain Government Payments",
+   "proposed": "Unemployment pay or a state tax refund (Form 1099-G)",
+   "why": "Says what it usually is."
+  },
+  {
+   "current": "Form 1099-NEC - Nonemployee Compensation",
+   "proposed": "Freelance or contract pay (Form 1099-NEC)",
+   "why": "Plain."
+  },
+  {
+   "current": "Form 1099-R - Distributions from Pensions, Annuities, Retirement",
+   "proposed": "Money taken from a pension, IRA or 401(k) (Form 1099-R)",
+   "why": "Plain."
+  },
+  {
+   "current": "Form 1098 - Mortgage Interest Statement",
+   "proposed": "Mortgage interest from your lender (Form 1098)",
+   "why": "Plain."
+  },
+  {
+   "current": "Form 1095-A - Health Insurance Marketplace Statement",
+   "proposed": "Marketplace health insurance (Form 1095-A)",
+   "why": "Plain."
+  },
+  {
+   "current": "Form 1099-K - Payment Card and Third Party Network Transactions",
+   "proposed": "Payments through apps or cards such as PayPal, Venmo, Etsy (Form 1099-K)",
+   "why": "Examples make it recognisable."
+  },
+  {
+   "current": "Schedule K-1 (Form 1065) - Partner's Share of Income, Deductions, Credits, etc.",
+   "proposed": "Share of a partnership's income (Schedule K-1, Form 1065)",
+   "why": "Plain."
+  },
+  {
+   "current": "Pass-through, estate & trust",
+   "proposed": "Partnerships, S corporations, estates and trusts",
+   "why": "'Pass-through' is jargon."
+  },
+  {
+   "current": "Remove Form W-2? This will delete its saved entries and cannot be undone.",
+   "proposed": "Delete your 2 saved Form W-2s? You can't undo this.",
+   "why": "States the real loss; shown only when there is one."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Choose which statement forms you want to work with. Only selected forms appear in the Statements list.",
+   "action": "shorten",
+   "proposed": "Tick the tax documents you received for 2026. You can add more later."
+  },
+  {
+   "current": "Official IRS titles under each form number (51 of them), e.g. 'Transfer of Stock Acquired Through an Employee Stock Purchase Plan Under Section 423(c)'",
+   "action": "move to help",
+   "proposed": "Plain name first; official title available in the 'what is this?' help with who sends it, when it arrives (usually by January 31) and what if you don't have it."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Your tax documents",
+  "page_title": "Your tax documents",
+  "one_line_purpose": "The papers you received for 2026 - tick them, or drop the files and we sort them."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Add your documents",
+   "shown_when": "always",
+   "questions": [
+    "Drop your tax documents here (PDFs or photos), or tick them below"
+   ],
+   "notes": "Each recognised file is added to the right type and listed with its sender ('Form W-2 - Acme Corp') ready to check."
+  },
+  {
+   "step": 2,
+   "section": "Documents you will need",
+   "shown_when": "situations were ticked or statements exist",
+   "questions": [
+    "(ticked) Wages from an employer (Form W-2) - because: you had a job",
+    "(ticked) Sales of shares or funds (Form 1099-B) - because: you sold stocks"
+   ],
+   "notes": "Read-mostly list with status (0 entered / 1 entered) and an 'Enter' button, i.e. the same rows the checklist shows. Each can be unticked if not received."
+  },
+  {
+   "step": 3,
+   "section": "Common documents",
+   "shown_when": "always",
+   "questions": [
+    "Wages (W-2)",
+    "Bank interest (1099-INT)",
+    "Dividends (1099-DIV)",
+    "Shares or funds sold (1099-B)",
+    "Unemployment or state refund (1099-G)",
+    "Freelance pay (1099-NEC)",
+    "Retirement withdrawals (1099-R)",
+    "Social Security (SSA-1099)",
+    "Mortgage interest (1098)",
+    "Tuition (1098-T)",
+    "Student loan interest (1098-E)",
+    "Marketplace health insurance (1095-A)"
+   ],
+   "notes": "One column or two at most; plain name first."
+  },
+  {
+   "step": 4,
+   "section": "Other / less common documents",
+   "shown_when": "closed disclosure with a search box",
+   "questions": [
+    "Type the form number printed on your document, e.g. 1099-K"
+   ],
+   "notes": "The remaining ~39 forms grouped by life area. Territory wage forms only when relevant."
+  },
+  {
+   "step": 5,
+   "section": "Missing something?",
+   "shown_when": "always, one line",
+   "questions": [
+    "A W-2 or 1099-R never arrived or is wrong - what to do"
+   ],
+   "notes": "Links to the Form 4852 screen."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "W-2GU, W-2VI, W-2AS, 499R-2/W-2PR",
+   "hide_when": "Address is not in a territory and the 'lived or worked in Puerto Rico, Guam, the USVI or American Samoa' situation is not ticked",
+   "fact_source": "address-taxpayer state; tax scenarios (military-foreign category)"
+  },
+  {
+   "what": "K-1s, 1099-PATR, 2439, 1099-CAP, 1099-LS, 1099-SB, 1097-BTC, 1042-S, 3921/3922",
+   "hide_when": "Default - shown only under 'less common' or when a matching situation is ticked",
+   "fact_source": "catalog statementIds per scenario"
+  },
+  {
+   "what": "Form 1098-Q",
+   "hide_when": "Always (not used on the return)",
+   "fact_source": "CLAUDE.md out-of-scope list"
+  },
+  {
+   "what": "The whole step as a separate page",
+   "hide_when": "Situations were ticked: fold into the situations result / checklist",
+   "fact_source": "TaxScenarioService.selectedIds"
+  },
+  {
+   "what": "Delete confirmation on untick",
+   "hide_when": "The form has no entries with data",
+   "fact_source": "StatementDataService.getEntrySummaries (hasData)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Which documents do you have?",
+   "also_asked_on": "Select tax scenarios (adds them), Your checklist (lists them), upload gates inside income forms ('Have you uploaded your W-2?' style checks)",
+   "recommended_owner": "One documents list fed by situations; forms read it instead of asking"
+  },
+  {
+   "question": "Did you have digital asset sales (1099-DA)?",
+   "also_asked_on": "Digital assets (Personal)",
+   "recommended_owner": "Digital assets question, pre-answered Yes when a 1099-DA is on file"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Ticked documents",
+   "from": "Situations ticked on the previous step (already done silently)",
+   "how_shown": "Listed first with the reason"
+  },
+  {
+   "field": "Likely documents",
+   "from": "Payers on the uploaded 2025 return is not available from a 1040 alone; use lines with amounts (wages, interest, dividends, pensions, Social Security)",
+   "how_shown": "'Last year you had: wages, interest - expect a W-2 and a 1099-INT' as suggestions"
+  },
+  {
+   "field": "Document type",
+   "from": "File upload recognition",
+   "how_shown": "Recognised type and sender shown for confirmation"
+  }
+ ],
+ "speed": {
+  "typical_user": "Employee with a W-2, a 1099-INT and a 1098 who ticked situations on the previous step",
+  "today": "Reads 2.5 screens of form numbers to confirm 3 ticks already made; 0-3 clicks",
+  "after": "Sees a 3-row 'Documents you will need' list on the situations result; 0 clicks, or 1 drop of files",
+  "biggest_saving": "Folding this step into the situations result removes a whole page for most users; upload-and-sort removes the need to know form numbers at all."
+ },
+ "placement": "merge with tax-scenarios-select (as its 'Documents you will need' result) and with the checklist's 'Statements to enter' group; keep a manual 'Add another document' list reachable from the Statements section",
+ "quick_wins": [
+  "Plain name first, form number second, on all 51 cards.",
+  "Rename page and section: 'Your tax documents'.",
+  "Confirm deletion only when entries exist, with the count.",
+  "Show 'because: <situation>' on pre-ticked cards.",
+  "Move rare forms behind 'Other / less common documents' with a search box.",
+  "Regroup mortgage, tuition, student loan and health forms out of 'Other'."
+ ],
+ "bigger_changes": [
+  "Upload-and-sort: drop all documents, the app works out the types.",
+  "Merge the step into the situations result and the checklist.",
+  "Relevance rules for territory and business documents."
+ ],
+ "open_questions_for_owner": [
+  "Is 'statement' the word to keep, or may user text switch to 'tax document' (sidebar section name included)?",
+  "Can multi-document upload with automatic type recognition be assumed for the redesign (the per-statement upload exists today)?",
+  "Should Form 1098-Q be removed from the picker since it has no place on the return?"
+ ],
+ "possible_defects": [
+  "Untick always asks to delete entries even when there are none (component lines 130-145).",
+  "A failed delete on untick only logs to the console and re-ticks the box - the user gets no message (lines 149-156).",
+  "Form 1098-Q is offered although documented as out of scope.",
+  "The sidebar shows each selected statement's title twice (label and description are the same text)."
+ ],
+ "standard_suggestions": [
+  "Add a naming rule for documents: plain description first, sender, then form number in muted text - used identically in the picker, the sidebar, the checklist and messages.",
+  "Add a rule for pickers longer than about 12 items: common first, the rest behind a disclosure with search.",
+  "Extend S24: a destructive confirmation states exactly what will be lost and is skipped when nothing would be lost."
+ ],
+ "tax_wording_cautions": [
+  "Plain names must not narrow a form's meaning: Form 1099-G also reports other government payments; Form 1099-R covers annuities, IRAs and more; keep the official title reachable in help.",
+  "Form 1099-K plain wording must not imply all amounts are taxable income."
+ ],
+ "not_checked": [
+  "The delete confirmation dialog was read from code; a generic statement-delete dialog capture exists in screens/shell but was not opened for this page.",
+  "Dependent picker (dependent batch).",
+  "Upload recognition capabilities of the backend.",
+  "1366 and 1920 widths (no captures for this page).",
+  "first_question_y_px is measured from the top of the content area (below the 57 px top bar), like data/metrics; y values quoted in findings from screenshots include the top bar."
+ ]
+}

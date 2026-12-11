@@ -1,0 +1,577 @@
+{
+ "tab": "taxpayer",
+ "form_id": "tax-scenarios-select",
+ "sidebar_section": "Get started",
+ "sidebar_label": "Select tax scenarios",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-tax-scenarios-select.component.ts:18 (catalog data/tax-scenarios.ts; shell.component.ts:507, sidebar item :1575)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "tax-scenarios-select (same id; shell passes personKind='spouse')",
+  "differences": "Same 106 cards and the same saved ticks (household-level). Only the form links in 'Your scenarios' switch to the spouse's copies. A spouse therefore sees 'I'm married' and 'I have children under 17' already ticked by the other person with no indication who ticked them. From code, not seen."
+ },
+ "purpose_plain": "Tell the app what happened in your life and money this year, so it can show you only the documents and screens you need.",
+ "who_needs_it": "Everyone - this is the one screen that should decide what the rest of the app shows. Common (all users).",
+ "today": {
+  "summary": "Step 3 of Get started. Title 'Select tax scenarios', a grey note ('Tick everything that happened to you this year...'), a search box, '0 selected', and 13 filter pills with counters ('Family & household 0/10'). Below, twelve groups of small checkbox cards in three columns - 106 cards, each a bold first-person line ('I'm unmarried and paid most of the costs of a home for a child or relative') over 2-6 lines of 12 px grey tax explanation full of form numbers. The page is 6,121 px tall at 1440 (7.6 screens; 8.2 screens at 1366). After ticking, a pale box 'Your scenarios' appears above the groups listing each tick with pills for its statements (white) and forms (navy). Ticking does not hide or show anything in the sidebar: the notes in code say 'Nothing is hidden'.",
+  "sections": [
+   {
+    "title": "Search + filter pills",
+    "gate": "always",
+    "questions": 0,
+    "remark": "13 pills with x/y counters; 'All 0/106'."
+   },
+   {
+    "title": "Your scenarios",
+    "gate": "at least one card ticked",
+    "questions": 0,
+    "remark": "Summary box with statement and form pills; pushes the first card from y=571 to y=900 with 4 ticks."
+   },
+   {
+    "title": "Family & household",
+    "gate": "always",
+    "questions": 10,
+    "remark": "Includes 'I'm married', 'I have children under 17' - facts the Personal screens and person tabs also own."
+   },
+   {
+    "title": "Jobs & wages",
+    "gate": "always",
+    "questions": 8,
+    "remark": ""
+   },
+   {
+    "title": "Investments & savings",
+    "gate": "always",
+    "questions": 11,
+    "remark": ""
+   },
+   {
+    "title": "Retirement & Social Security",
+    "gate": "always",
+    "questions": 13,
+    "remark": ""
+   },
+   {
+    "title": "Home & real estate",
+    "gate": "always",
+    "questions": 8,
+    "remark": ""
+   },
+   {
+    "title": "Deductions & charitable giving",
+    "gate": "always",
+    "questions": 7,
+    "remark": ""
+   },
+   {
+    "title": "Health care",
+    "gate": "always",
+    "questions": 5,
+    "remark": ""
+   },
+   {
+    "title": "Education",
+    "gate": "always",
+    "questions": 5,
+    "remark": ""
+   },
+   {
+    "title": "Self-employment & business",
+    "gate": "always",
+    "questions": 13,
+    "remark": ""
+   },
+   {
+    "title": "Life events & other income",
+    "gate": "always",
+    "questions": 10,
+    "remark": ""
+   },
+   {
+    "title": "Tax payments, credits & filing",
+    "gate": "always",
+    "questions": 8,
+    "remark": "Ends with a grey note: 'Need to fix a return you already filed? This app does not prepare amended returns (Form 1040-X)...'"
+   },
+   {
+    "title": "Military & international",
+    "gate": "always",
+    "questions": 8,
+    "remark": ""
+   }
+  ],
+  "counts": {
+   "sections": 12,
+   "questions_default": 106,
+   "questions_all_open": 106,
+   "help_icons": 0,
+   "notes": 108,
+   "words_all_open": 3200,
+   "height_default_px": 6121,
+   "height_expanded_px": 6592,
+   "first_question_y_px": 511
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 3,
+  "sections": 3,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "Three columns of ragged cards (heights 60-170 px) across the full 993 px card: the eye cannot scan down a column because rows are aligned by the tallest card. 7.6 screens. The first card starts 511 px below the top bar (571 px in the screenshot) - past the S3 line - after search, counter and three rows of pills.",
+  "language": "The bold first-person lines are the best wording in the app ('I sold stocks, bonds, ETFs or mutual funds'). The grey descriptions undo it: 'Advance premium tax credit must be reconciled with your actual income, which can mean a refund or repayment (Form 1095-A, Form 8962)'. 108 notes, 13,496 characters, at 12 px.",
+  "sections": "Twelve groups with sensible names and working filter pills. No ordering by how common a situation is: 'I paid a nanny, housekeeper or other household employee' sits in the first group; 'I worked as an employee' is the 11th card.",
+  "flow": "It comes after carryovers and before statements, which is right in principle. But its result is only advice: a summary box and a later warning at Compute. The follow-up screens re-ask the same things with their own Yes/No gates.",
+  "speed": "A simple filer must scroll 7.6 screens and read (or skip) 106 cards to tick three. No 'simple return' shortcut, no pre-ticks from the uploaded return or from statements already entered.",
+  "relevance": "The screen exists to create relevance but does not: nothing in the sidebar, Incomes or Deductions is hidden because of it. Cards that cannot apply are still shown (military cards to everyone; 'My spouse is not a U.S. citizen' to single people).",
+  "consistency": "Checkbox cards here vs Yes/No radios on every input form; private page styles; 13 px native checkboxes; the card tooltip shows a book reference ('Ch. 1 (1.1-1.6); Ch. 14 (14.3)')."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "Ticking scenarios changes nothing the user can see in the rest of the app except the Statements list: all ~35 Incomes, ~33 Deductions and 9 Applications links stay in the sidebar, and each of those forms opens with its own applicability question again.",
+   "evidence": "tiles/forms/start_personal/tax-scenarios-select.with-4-ticked.t1.png (sidebar unchanged); component comment lines 13-17 'Nothing is hidden'",
+   "recommendation": "Make these answers the single source of 'what applies': the sidebar, the checklist and each form's first gate read them. A form reached from a ticked situation opens already answered 'Yes'.",
+   "standard": "S5, S7, S8",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "layout",
+   "issue": "106 cards in a 3-column grid, 6,121 px tall (8.2 screens at 1366 px). Rows take the height of their tallest card, so a 2-line card sits beside a 7-line one and gaps open inside columns.",
+   "evidence": "data/metrics/tax-scenarios-select.default.json mainScrollHeight 6121; .w1366 6600; vertical gaps 92-169 px",
+   "recommendation": "Show one group at a time (a short interview of 12 group pages, or an accordion with only the first group open), in one reading column with one line per situation; long explanations move to help.",
+   "standard": "S2, S6, S21",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Every card carries a tax-rule description at 12 px grey, e.g. 'A dependent's wages and tips are their own income, reported on their own return - not yours. A single dependent must file if earned income was over $16,100 (2026 Form 1040 instructions, Chart B), or less when they also had investment income.' 108 notes, about 2,200 words (estimate) nobody needs in order to tick a box.",
+   "evidence": "tile t1; metrics noteCount 108, noteTotalChars 13496, fontSize 12px x106",
+   "recommendation": "Keep the bold line; cut the description to at most one short plain line saying what to tick it for ('daycare, after-school care, day camp'). Move rules, limits and form numbers to help.",
+   "standard": "S14, S21, S22",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "No fast path. A single employee with one W-2 must pass 106 cards. 'I worked as an employee' is the 11th card; nothing is pre-ticked although a Form W-2 is already selected by default and the uploaded 1040 shows which lines had amounts.",
+   "evidence": "tile t1; statements sidebar already shows 'Form W-2'",
+   "recommendation": "Start with the 8-10 most common situations as one short list ('Most people tick one or more of these'), then 'Anything else?' opening the groups. Pre-tick from last year's return and from statements already entered, saying why.",
+   "standard": "S5, S11, S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "Household facts are asked here as checkboxes and again elsewhere: 'I'm married' (Filing status; Add spouse), 'I have children under 17' / 'I support a parent, older child or other relative' (Add dependent; Dependent screen), 'I served in a combat zone' (Identification asks 'Did you serve in a combat zone during 2026?'), crypto card vs the Digital assets question, 'I'm in the U.S. Armed Forces'. Ticking 'I'm married' does not add a spouse; ticking children does not add a dependent.",
+   "evidence": "catalog ids married / children-under-17 (data/tax-scenarios.ts:54-64); personal.md PE-37; form-identification-taxpayer.component.ts:226",
+   "recommendation": "Ask who is in the household once, before this screen (marital status, children, other dependents), creating the people. Remove those cards here, or show them read-only ('Married - from About you').",
+   "standard": "S8",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "defect",
+   "issue": "Hovering a card shows a tooltip with an internal book reference such as 'Ch. 1 (1.1-1.6); Ch. 14 (14.3)' (title attribute bound to bookRef, J.K. Lasser chapter numbers).",
+   "evidence": "form-tax-scenarios-select.component.ts:82 [title]=\"s.bookRef\"",
+   "recommendation": "Remove the tooltip from the user interface.",
+   "standard": "S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "Unticking a card keeps the statements it added ('they may already hold entries') and says nothing; ticking silently adds statements to another screen. The only explanation is 12.5 px grey under the summary: 'Statements are added to Select statements and the Statements section of the sidebar; forms open where they live.'",
+   "evidence": "component toggle() lines 213-226; note line 75",
+   "recommendation": "Say what each tick did at the moment it happens ('Added to your documents: Form 1099-B') and, on untick, remove the still-empty documents it added.",
+   "standard": "S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "The 'Your scenarios' box grows above the list as cards are ticked: with 4 ticks the first card moves from y=571 to y=900 (off the first window at 1366x768 and 1440x900); each tick shifts the card the user just clicked.",
+   "evidence": "tax-scenarios-select.with-4-ticked.t1.png: Family & household heading at y=852",
+   "recommendation": "Do not insert content above the thing being clicked. Show the running result in a fixed side summary or only at the end ('You ticked 4 - here is your list').",
+   "standard": "S3, S13",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Title and label are system words: 'Select tax scenarios', 'Your scenarios', '0 selected', pills '0/10'. 'Scenario' is not how people describe their year.",
+   "evidence": "screenshot",
+   "recommendation": "Title: 'What happened in 2026?'. Counter: '3 ticked'. Drop the x/y fractions (they read as a score to complete).",
+   "standard": "S1, S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Person wording: all cards say 'I', the note says 'you', and on a joint return it is unclear whether 'I received unemployment benefits' covers the spouse. The saved ticks are shared between the two tabs.",
+   "evidence": "component comment; shell.component.ts:1530 'household-level'",
+   "recommendation": "For married users say 'you or your spouse' in the intro and ask 'who?' only where it matters later (on the form).",
+   "standard": "S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Summary pills mix three things with two looks: white pills for statements ('Form 1099-G - Certain Government Payments'), navy pills for both input forms ('Filing status', 'Other incomes') and read-only return forms ('Form 8958', 'Form 8949', 'Schedule D'). A user clicking 'Schedule D' lands on a blank preview.",
+   "evidence": "with-4-ticked.t1.png; scenarioFormLinks includes tax-return-* ids",
+   "recommendation": "List only things the user must do (documents to enter, questions to answer). Return forms that will be produced are information for the end, not navigation here.",
+   "standard": "S7, S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Dated or dead-end cards are shown to all: clean-vehicle card whose own text says the credit applied only to vehicles 'acquired ... by September 30, 2025'; the 2008 homebuyer-style items; a grey note inside 'Tax payments, credits & filing' about amended returns the app does not do.",
+   "evidence": "metrics longest label (clean vehicle); tile t5",
+   "recommendation": "Hide cards for credits that cannot apply to 2026; move 'we don't do amended returns' to help/FAQ.",
+   "standard": "S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Descriptions are #7B8087 at 12 px (about 4.0:1); checkboxes are 16 px native; the pills are buttons with aria-pressed (good); search is type=search with a label (good).",
+   "evidence": "component styles .card-description; metrics",
+   "recommendation": "Minimum 14 px and 4.5:1 for any text the user must read; larger hit area is already given by the label - keep that.",
+   "standard": "S22",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Saving is per click to the server; failure shows 'Unable to save your scenarios right now.' at the top of a 6,000 px page while the user is far below, and the checkbox stays ticked.",
+   "evidence": "component lines 29, 213-226",
+   "recommendation": "Show save failures next to the card clicked and revert the tick.",
+   "standard": "S23",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Missing: an explicit 'None of the others / that's everything' finish, and a statement of what happens next. The page ends with Prev / Next like any other.",
+   "evidence": "tile t5",
+   "recommendation": "End with a summary: 'Based on this you need: 2 documents, 3 short screens' and one button 'Show my checklist'.",
+   "standard": "S13, S24",
+   "severity": "Medium",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Select tax scenarios",
+   "proposed": "What happened in 2026?",
+   "why": "Plain; matches how the cards are written."
+  },
+  {
+   "current": "Tick everything that happened to you this year. We'll add the statements you'll need and point you to the forms to fill in. You can change this at any time.",
+   "proposed": "Tick what applies to you (or your spouse) in 2026. We'll show only the screens and documents you need. You can change this later.",
+   "why": "States the benefit; 'statements' and 'forms' are app words."
+  },
+  {
+   "current": "Your scenarios",
+   "proposed": "You ticked",
+   "why": "Plain."
+  },
+  {
+   "current": "0 selected / All 0/106",
+   "proposed": "Nothing ticked yet / All",
+   "why": "Fractions look like a quota."
+  },
+  {
+   "current": "I'm unmarried and paid most of the costs of a home for a child or relative",
+   "proposed": "I'm not married and I pay most of the cost of the home my child or a relative lives in",
+   "why": "Shorter clauses; present tense."
+  },
+  {
+   "current": "I worked and had low to moderate income",
+   "proposed": "My income from work was under about $68,000",
+   "why": "'Low to moderate' is not checkable; give the top figure (verify the 2026 Earned Income Credit limit)."
+  },
+  {
+   "current": "My child had interest, dividends or other investment income",
+   "proposed": "My child had more than $1,350 of interest, dividends or other investment income",
+   "why": "Gives the threshold that matters (verify 2026 figure)."
+  },
+  {
+   "current": "I have business, rental or pass-through income that may qualify for the 20% deduction",
+   "proposed": "(remove - work it out from business and rental answers)",
+   "why": "Users cannot know this; the app can."
+  },
+  {
+   "current": "I have rental or passive losses I could not deduct in past years",
+   "proposed": "(move to 'Left over from last year')",
+   "why": "Duplicate of the carryover question."
+  },
+  {
+   "current": "Tax payments, credits & filing",
+   "proposed": "Tax already paid and filing extras",
+   "why": "Clearer group name."
+  },
+  {
+   "current": "Life events & other income",
+   "proposed": "Other things that happened",
+   "why": "Plain."
+  },
+  {
+   "current": "Statements are added to Select statements and the Statements section of the sidebar; forms open where they live.",
+   "proposed": "(cut - replaced by the end-of-page summary)",
+   "why": "Describes app plumbing."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Married couples choose a joint return (usually cheaper, both spouses liable) or separate returns, which lose many credits and in community property states split community income 50/50.",
+   "action": "cut",
+   "proposed": "(card removed - marital status is asked on About you)"
+  },
+  {
+   "current": "Each qualifying child under 17 can bring a Child Tax Credit, part of it refundable (Schedule 8812).",
+   "action": "cut",
+   "proposed": "(card removed - children are added as people)"
+  },
+  {
+   "current": "Daycare, after-school or adult-day care costs can earn the Child and Dependent Care Credit, and employer dependent-care benefits must be reconciled (Form 2441).",
+   "action": "shorten",
+   "proposed": "Daycare, after-school care, day camp, or care for an adult who can't look after themselves."
+  },
+  {
+   "current": "Tips are taxable; unreported tips owe Social Security and Medicare tax (Form 4137), and for 2026 qualified tips may be deductible up to $25,000 (Schedule 1-A).",
+   "action": "move to help",
+   "proposed": "Card line: 'Cash or card tips at work.' Help keeps the rule and the $25,000 figure."
+  },
+  {
+   "current": "Exercising or vesting creates wage income or AMT adjustments, and selling the shares is a capital transaction (Forms 3921, 3922, 1099-B, 8949).",
+   "action": "move to help",
+   "proposed": "Card line: 'Shares or options from your job that vested, or that you exercised or sold.'"
+  },
+  {
+   "current": "Advance premium tax credit must be reconciled with your actual income, which can mean a refund or repayment (Form 1095-A, Form 8962).",
+   "action": "shorten",
+   "proposed": "HealthCare.gov or a state exchange. You will have Form 1095-A."
+  },
+  {
+   "current": "Need to fix a return you already filed? This app does not prepare amended returns (Form 1040-X). Please contact an accountant or tax professional.",
+   "action": "move to help",
+   "proposed": "FAQ entry: 'Can I change a return I already filed?'"
+  },
+  {
+   "current": "Typical 3-6 line descriptions on the other ~95 cards",
+   "action": "shorten",
+   "proposed": "One line of examples at most (under 12 words), 14 px, 4.5:1; rules and form numbers in a help popover per card."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "What happened in 2026",
+  "page_title": "What happened in 2026?",
+  "one_line_purpose": "Tick what applies; we show only the screens and documents you need."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "What we already know",
+   "shown_when": "a 2025 return was uploaded or carried over, or statements exist",
+   "questions": [
+    "(read-only) From your 2025 return you had: wages, interest, a mortgage ... Pre-ticked below - untick anything that did not happen in 2026."
+   ],
+   "notes": "S5: say what is known. Household facts (married, children) shown as read-only chips from About you."
+  },
+  {
+   "step": 2,
+   "section": "The most common",
+   "shown_when": "always",
+   "questions": [
+    "I had a job (Form W-2)",
+    "I had interest or dividends",
+    "I sold shares, funds or crypto",
+    "I was unemployed for part of the year",
+    "I own my home / pay a mortgage",
+    "I paid for childcare",
+    "I paid tuition or student loan interest",
+    "I had health insurance from the Marketplace",
+    "I did freelance, gig or contract work",
+    "I received retirement income or Social Security"
+   ],
+   "notes": "One column, one line each, 40 px rows, whole row clickable. Order by frequency. No descriptions unless needed to decide."
+  },
+  {
+   "step": 3,
+   "section": "Anything else?",
+   "shown_when": "always, after step 2",
+   "questions": [
+    "Open a topic to see more: Work / Investments / Retirement / Home and property / Giving and deductions / Health / Education / Business or self-employment / Other events / Tax already paid / Military or living abroad"
+   ],
+   "notes": "Each topic is a closed row with a count of what is ticked inside; opening it shows 5-13 one-line items. Search stays at the top for users who know their word ('crypto')."
+  },
+  {
+   "step": 4,
+   "section": "Less common in each topic",
+   "shown_when": "inside an opened topic, behind 'Show less common'",
+   "questions": [
+    "e.g. Retirement: inherited IRA, lump-sum distribution, Roth conversion, excess contribution..."
+   ],
+   "notes": "S6: rare items never open by default."
+  },
+  {
+   "step": 5,
+   "section": "Your list",
+   "shown_when": "bottom of page, always visible summary",
+   "questions": [
+    "You ticked 4. You will need: 2 documents (Form W-2, Form 1099-B) and 3 short screens. - Show my checklist"
+   ],
+   "notes": "Replaces the 'Your scenarios' box that grows above the list. 'That's everything' confirms and ticks the step."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "'I'm married', 'My spouse is not a U.S. citizen or resident', spouse-related cards",
+   "hide_when": "Marital status already answered (show as read-only fact); spouse cards hidden when not married",
+   "fact_source": "filing-status form (marriedForYear / filingStatus); spouse tab present"
+  },
+  {
+   "what": "Child cards ('I have children under 17', 'My child had interest...', childcare, 'I had a baby or adopted a child' as a way to add a child)",
+   "hide_when": "No dependents and user said none",
+   "fact_source": "PersonalDataService.listDependents(); dependents' dates of birth"
+  },
+  {
+   "what": "Retirement cards about required withdrawals, Social Security retirement",
+   "hide_when": "User (and spouse) under about 59 with no 1099-R / SSA-1099 statement",
+   "fact_source": "identification date of birth; statements on file"
+  },
+  {
+   "what": "Military group (3 cards)",
+   "hide_when": "Shown only after 'I'm in the U.S. Armed Forces' is ticked",
+   "fact_source": "this screen's own answer"
+  },
+  {
+   "what": "'I served in a combat zone'",
+   "hide_when": "Asked once - here or on Identification, not both",
+   "fact_source": "identification-taxpayer servedInCombatZone"
+  },
+  {
+   "what": "Clean vehicle / ended credits",
+   "hide_when": "Credit cannot apply to tax year 2026",
+   "fact_source": "ReferenceData / tax-year constants"
+  },
+  {
+   "what": "Cards whose statement is already entered",
+   "hide_when": "Never hide - pre-tick and say 'because you entered a Form 1099-B'",
+   "fact_source": "StatementDataService.getEntrySummaries"
+  },
+  {
+   "what": "Sidebar links in Incomes / Deductions / Applications",
+   "hide_when": "Their situation is not ticked and the form holds no data (with a 'Show all forms' switch)",
+   "fact_source": "catalog formIds per scenario + saved form data"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Are you married?",
+   "also_asked_on": "Filing status ('Were you married for 2026?'), Add spouse button, last-year upload",
+   "recommended_owner": "About you / marital status question; scenarios show it read-only"
+  },
+  {
+   "question": "Do you have children / other dependents?",
+   "also_asked_on": "Add dependent, Dependent screen, Child Tax Credit settings",
+   "recommended_owner": "Household step (add people)"
+  },
+  {
+   "question": "Did you serve in a combat zone?",
+   "also_asked_on": "Identification ('Did you serve in a combat zone during 2026?'), Combat pay form",
+   "recommended_owner": "Combat pay form gate, pre-answered from this tick"
+  },
+  {
+   "question": "Did you have crypto / digital assets?",
+   "also_asked_on": "Digital assets (Personal) and Form 1099-DA statement",
+   "recommended_owner": "Digital assets question; pre-answered Yes from this tick"
+  },
+  {
+   "question": "Which documents do you have?",
+   "also_asked_on": "Select statements (next step)",
+   "recommended_owner": "Derived from these ticks; Select statements becomes 'add another document'"
+  },
+  {
+   "question": "Each income/deduction form's first Yes/No gate",
+   "also_asked_on": "About 70 forms in Incomes and Deductions",
+   "recommended_owner": "This screen; the form opens pre-answered"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Ticks for wages, interest, dividends, capital gains, IRA/pension, Social Security, business, rental, itemised deductions",
+   "from": "Lines with amounts and schedules attached in the uploaded 2025 Form 1040",
+   "how_shown": "Pre-ticked with a small 'from your 2025 return' tag; one sentence at the top inviting the user to untick"
+  },
+  {
+   "field": "Ticks matching statements already entered or uploaded",
+   "from": "Statement entries with data (W-2, 1099-INT, 1098 ...)",
+   "how_shown": "Pre-ticked, tag 'you entered a Form 1098'"
+  },
+  {
+   "field": "Married / children / dependents",
+   "from": "Filing status, spouse tab, dependents list",
+   "how_shown": "Read-only chips at the top with 'change' links"
+  }
+ ],
+ "speed": {
+  "typical_user": "Single employee with one W-2 and a savings account",
+  "today": "Scrolls 7.6 screens (about 3,200 words on the page - estimate) to tick 2 cards; 0 typed, 2 clicks plus heavy scrolling",
+  "after": "One screen of 10 common items, 2 clicks, 'That's everything' (1 click); nothing typed",
+  "biggest_saving": "A first list of the ten common situations plus pre-ticks; groups and rare items stay closed."
+ },
+ "placement": "stay in Get started but move before any expert step, directly after 'About you and your household'; merge Select statements into its result - reason: this is the app's relevance engine and must come before anything it should filter",
+ "quick_wins": [
+  "Remove the bookRef tooltip.",
+  "Rename to 'What happened in 2026?' and drop the x/y counters.",
+  "Move the 'Your scenarios' box to the bottom (or a side summary) so ticks do not move the list.",
+  "Put a short 'Most common' group of ten first.",
+  "Remove 'I'm married' and child cards or show them as facts from Personal.",
+  "Cut each description to one line; raise to 14 px and darker grey.",
+  "Do not link return forms (Form 8949, Schedule D) as things to do."
+ ],
+ "bigger_changes": [
+  "Make the answers drive the sidebar, the checklist and the first gate of every form.",
+  "One-topic-at-a-time layout with rare items closed.",
+  "Pre-tick from last year's return and from statements.",
+  "Household step before this page that creates spouse and dependents."
+ ],
+ "open_questions_for_owner": [
+  "May unticked situations hide their forms from the sidebar (with a 'Show all forms' switch), or must every form stay listed?",
+  "Should the 106 situations be reduced (several are sub-cases of one form) or kept and layered as common / less common?",
+  "Is one shared set of ticks for both spouses intended, or should each tick record who it is about?",
+  "Should unticking remove an empty statement that the tick added?"
+ ],
+ "possible_defects": [
+  "Card tooltip exposes book chapter references (title = bookRef).",
+  "Ticking 'I'm married' or 'I have children under 17' adds no spouse or dependent; the links 'spouse' / 'dependent' in formIds have no sidebar label on the family-head tab so they silently drop out of 'Your scenarios' (scenarioFormLinks keeps only ids with a label) - the married row in the capture shows only 'Filing status' and 'Form 8958'.",
+  "Clean-vehicle card is offered for 2026 although its own text limits the credit to vehicles acquired by September 30, 2025.",
+  "Save failure leaves the checkbox visually ticked while the error shows at the top of the page (from code)."
+ ],
+ "standard_suggestions": [
+  "Add a rule for the situation picker: its answers are the single source for S5/S7 on every other form.",
+  "Add a rule for long choice lists: one column, one line per item, common first, at most about 12 visible before a disclosure.",
+  "Add a rule: content must not be inserted above the control the user just used."
+ ],
+ "tax_wording_cautions": [
+  "Any income threshold put into a card label (Earned Income Credit ceiling, child's investment income floor) must be the 2026 figure from IRS sources and depends on filing status and number of children - prefer 'about' wording or leave figures to help.",
+  "'I'm not married' for head of household must keep the 'considered unmarried' route (married but lived apart for the last six months) reachable.",
+  "Removing a card must not remove the route to its form; rare situations still need a path (search or 'Show all forms').",
+  "Pre-ticks from last year's return are suggestions only; the 2026 facts decide."
+ ],
+ "not_checked": [
+  "All 106 descriptions were not read one by one for tax accuracy; tiles 1, 3 and 5 of the default capture and tile 1 of the ticked capture were viewed.",
+  "Search behaviour and empty-search message: from code, not seen.",
+  "Spouse and dependent variants: from code, not seen.",
+  "Words total is an estimate from the measured character count (19,442 characters).",
+  "first_question_y_px is measured from the top of the content area (below the 57 px top bar), like data/metrics; y values quoted in findings from screenshots include the top bar."
+ ]
+}

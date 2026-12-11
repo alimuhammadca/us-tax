@@ -1,0 +1,144 @@
+{
+ "tab": "taxpayer",
+ "form_id": "tips-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Tips",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-tip-income-taxpayer.component.ts:84",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "tips-spouse",
+  "differences": "Separate component (form-tip-income-spouse.component.ts) with the same structure and spouse wording; expanded capture is 3,738 px vs 3,718 px (three empty employer cards in both). The dependent tab (tips-dependent) reuses the family-head file with who.* wording, so only the spouse file is a hand copy. No difference that changes the recommendations."
+ },
+ "purpose_plain": "Tell us about tips that are not already counted in your W-2 pay - tips you did not report to your employer, and 'allocated tips' in box 8 of the W-2.",
+ "who_needs_it": "People who work for tips (servers, bartenders, drivers, stylists) AND have tips their employer did not put in W-2 box 1. Occasional among tipped workers, rare overall; nobody without a tipped job needs it.",
+ "today": {
+  "summary": "The form opens well: title, a two-line intro and one Yes/No in a grey panel ('Did you receive tip income that was not fully reported to your employer in 2026?') at y = 322. Yes shows 'No employers added yet' with 'Add an employer'; each employer is a card with up to 16 fields in two columns: name, EIN, total tips, tips reported, allocated tips, tips under $20, a grey 'less common situations' panel with three tick-boxes and a railroad Yes/No, and a W-2 line at the foot. The W-2 that is on file is offered only at the very bottom, under all the cards, in 'Available Forms W-2 (Wage and Tax Statement) (1)' with 'Bring into form'. The capture shows three empty employer cards (3,718 px) while the one W-2 still waits in the picker.",
+  "sections": [
+   {"title": "(no title) gate panel", "gate": "always", "questions": 1, "remark": "Grey panel, 16 px question, no section title, no Clear - unlike every other section on the app."},
+   {"title": "Employer N (card per employer)", "gate": "gate = Yes and Add an employer / Bring into form", "questions": 16, "remark": "Sub-headings 'Allocated tips (W-2 box 8)' (repeated as the field label right under it), 'Other tip details', 'Social security wage base (from Form W-2)'. A grey panel inside the card holds the less-common ticks."},
+   {"title": "Available Forms W-2 (Wage and Tax Statement) (N)", "gate": "a W-2 with this person's SSN is not linked to a card", "questions": 0, "remark": "Placed after all cards and after 'Add another employer'; a second 'Add employer' button follows it."}
+  ],
+  "counts": {"sections": 3, "questions_default": 1, "questions_all_open": 14, "help_icons": 11, "notes": 4, "words_all_open": 330, "height_default_px": 856, "height_expanded_px": 3718, "first_question_y_px": 322}
+ },
+ "scores": {"layout": 2, "language": 3, "sections": 3, "flow": 2, "speed": 2, "relevance": 3, "consistency": 2},
+ "score_reasons": {
+  "layout": "Gate is in the first window. In the card (tips-taxpayer.expanded.png) the second row of labels touches the boxes of the first row (0 px), boxes are 460 / 885 / 943 px wide for money amounts, borderless grey fills, and the railroad note is 16 px black text while everything around it is 12.8 px.",
+  "language": "The intro and gate are plain. Inside the card: 'Substantiated unreported tips (if lower than allocated)', 'Medicare-only government tips (1.45%)', 'Non-cash tips - fair market value', 'RRTA compensation (W-2 box 14a)', 'Social security wage base'; placeholders are instructions ('Enter FMV of non-cash tips').",
+  "sections": "One card per employer is the right unit and a per-employer 'less common' panel exists; but sub-headings duplicate labels and the panel is a box inside a card.",
+  "flow": "The statement picker comes last, after the user has been told 'No employers added yet' and has probably added an empty card by hand; two Add buttons at the end.",
+  "speed": "Name, EIN, allocated tips (box 8), reported tips (box 7) and the wage figures are all on the W-2, but the user must find and press 'Bring into form' to get them, otherwise types them. Counts per card 31 help icons across three cards.",
+  "relevance": "Good single gate; rare items are behind ticks. But the gate is asked of people with no job and no W-2, and the railroad Yes/No shows on every card.",
+  "consistency": "Hand-built: 16 px blue browser radios, red text 'Remove' with no pill, own grey gate panel, two differently labelled Add buttons, a header pill counting all W-2s."
+ },
+ "findings": [
+  {"area": "flow", "issue": "The W-2 on file is offered at the bottom of the page ('Available Forms W-2 (Wage and Tax Statement) (1) ... Click Bring into form to add a pre-filled row') after three empty 'Employer' cards; the first thing shown after Yes is 'No employers added yet: Add an employer'.", "evidence": "tips-taxpayer.expanded.png: Employer 1 at y 400, picker heading at y 3434; metrics buttons 'Bring into form' y 3501", "recommendation": "After Yes, list this person's W-2 employers first ('Which job were the tips from?') with one click to start a card from each; 'Another employer' is the last option.", "standard": "S5, S9, S11, S26", "severity": "High", "effort": "M"},
+  {"area": "prefill", "issue": "A W-2 with allocated tips in box 8 already tells the app this form is needed, yet the gate is unanswered and the user has to know what 'not fully reported' means.", "evidence": "template: picker shows 'Box 8 allocated' and 'Box 7 SS tips' per W-2 but the gate is not pre-answered", "recommendation": "When a W-2 has box 8 > 0, open the form with that employer's card started and say why ('Your W-2 from Bella's shows $620 of allocated tips in box 8').", "standard": "S5, S9", "severity": "High", "effort": "M"},
+  {"area": "layout", "issue": "In each employer card the labels 'Total cash and charge tips received *' and 'Tips reported to the employer *' sit directly under the name and EIN boxes with no gap; the sub-heading 'Allocated tips (W-2 box 8)' is followed by a field label with the same words.", "evidence": "tips-taxpayer.expanded.png y 534-563 and y 643-663", "recommendation": "Standard 20-24 px question gap; delete the duplicate sub-heading.", "standard": "S19, S10", "severity": "Medium", "effort": "S"},
+  {"area": "layout", "issue": "Money amounts sit in 460 px, 885 px and 943 px boxes (allocated tips and tips under $20 are full width; the ticked sub-amounts 885 px), all borderless grey.", "evidence": "metrics distinct widths 460x12, 885x9, 943x6", "recommendation": "Money fields 160 px, visible 1 px border, right-aligned with $.", "standard": "S15, S16", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "Placeholders give instructions and vanish on typing: 'Employer legal name', 'Enter total cash/charge tips', 'Enter tips reported', 'Enter total under-$20 tips', 'Enter FMV of non-cash tips', 'Enter W-2 box 3'.", "evidence": "screenshot y 534-796; template placeholders", "recommendation": "Remove instruction placeholders; keep only a format example for the EIN.", "standard": "S14, S16", "severity": "Low", "effort": "S"},
+  {"area": "language", "issue": "'Do you have adequate records showing your actual unreported tips are less than the allocated amount?' then 'Substantiated unreported tips (if lower than allocated) *', a 60-word blue box ending 'the return will not compute until you either enter the substantiated total here ... or change the \"adequate records\" answer', a note about tip diaries and 'Describe your records (optional) ... not filed with your return'.", "evidence": "template allocated-tips block (from code, not seen - no allocated amount in the capture)", "recommendation": "Ask 'Did you keep a daily record of your tips that shows you got less than this?' Yes -> 'Tips you actually received and did not report'. One-line note about keeping the record; drop the description box.", "standard": "S20, S21, S26", "severity": "Medium", "effort": "S"},
+  {"area": "relevance", "issue": "Every card shows the railroad Yes/No 'These tips are from railroad (RRTA) work' below a tick 'This employer is a railroad employer covered by the Railroad Retirement Tax Act (RRTA, W-2 box 14a)' - two railroad questions, one of them outside the tick that should own it.", "evidence": "tips-taxpayer.expanded.png y 1105-1300", "recommendation": "One tick 'This is a railroad job'; show its amount and the consequence only when ticked. Pre-tick when the W-2 has box 14a railroad codes (already detected as rRTAAutoFillSourceLabel).", "standard": "S6, S7, S8", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "Railroad note in 16 px black: 'These tips stay on Form 1040, line 1c but are not put on Form 4137 (Social Security and Medicare Tax on Unreported Tip Income). To get railroad retirement credit, report them to the employer.'", "evidence": "tips-taxpayer.expanded.png y 1262-1300", "recommendation": "'We count these tips as income but do not add Social Security and Medicare tax. Tell your employer about them to get railroad retirement credit.' in the standard note style.", "standard": "S20, S21", "severity": "Low", "effort": "S"},
+  {"area": "validation", "issue": "EIN is optional until an amount makes it required, then a paragraph appears: 'Form 4137 ... needs the EIN of every employer with unreported or allocated tips. You can save this form without it, but the return will not compute until the EIN is provided - the IRS rejects e-filed returns with blank EINs on Form 4137.'", "evidence": "template EIN block; findings/incomes.md IN-12", "recommendation": "Field message: 'Enter the employer's EIN (box b of the W-2).' Take it from the W-2 whenever the card is linked.", "standard": "S18, S23, S9", "severity": "Medium", "effort": "S"},
+  {"area": "speed", "issue": "'Tips reported to the employer *' is typed by hand although W-2 box 7 (Social security tips) holds the tips the employer was told about for nearly every worker.", "evidence": "template: box 7 is read for the wage base but not offered as the reported amount", "recommendation": "Prefill from box 7 with the source named and editable (see caution: box 7 stops at the Social Security wage limit).", "standard": "S9, S26", "severity": "Medium", "effort": "M"},
+  {"area": "other", "issue": "No result line: after typing total and reported tips the user is not told what is added to income or that extra Social Security and Medicare tax will be charged.", "evidence": "template has no computed total", "recommendation": "Per card: 'Tips added to your income: $1,240. Social Security and Medicare tax on them: about $95.'", "standard": "S13", "severity": "Medium", "effort": "M"},
+  {"area": "consistency", "issue": "Two Add buttons at the bottom: 'Add another employer' (inside the list) and 'Add employer' (after the picker), plus 'Add an employer' in the empty state - three labels for one action.", "evidence": "metrics buttons y 3365 and 3561; template", "recommendation": "One 'Add another employer' at the foot of the list.", "standard": "S12", "severity": "Low", "effort": "S"},
+  {"area": "consistency", "issue": "Each card has 'Clear' (pill) and 'Remove' (red text, no pill); the gate has no section frame; radios are 16 px blue browser radios.", "evidence": "tips-taxpayer.expanded.png y 467, 389", "recommendation": "Standard item card: Remove with confirmation only; standard Yes/No control.", "standard": "S12, S17, S24", "severity": "Low", "effort": "S"},
+  {"area": "relevance", "issue": "The form is in the sidebar for everyone, including people with no W-2 and no job; the green pill 'Forms W-2 (Wage and Tax Statement) on file: 1' counts all W-2s.", "evidence": "tips-taxpayer.default.png", "recommendation": "Show Tips only when the person has wages (a W-2 on file or Employment = Yes) or ticked a tipped-work scenario; drop the pill.", "standard": "S7", "severity": "Medium", "effort": "M"},
+  {"area": "other", "issue": "Nothing connects this form to the 2026 deduction for tips (Additional deductions, Schedule 1-A), which a tipped worker will look for under a sidebar item called 'Tips'.", "evidence": "sidebar label 'Tips'; deduction lives on additional-deductions-taxpayer", "recommendation": "Add one line at the end: 'Looking for the tax break on tips? It is under Deductions.' with a link; consider renaming this item 'Tips not on your W-2'.", "standard": "S1, S8", "severity": "Medium", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you receive tip income that was not fully reported to your employer in 2026?", "proposed": "In 2026, did you get tips that are not included in your W-2 pay? (tips you did not tell your employer about, or 'allocated tips' in box 8)", "why": "Names the two real cases; 'not fully reported' is abstract."},
+  {"current": "Total cash and charge tips received *", "proposed": "All tips you got at this job in 2026 (cash and card)", "why": "Plain; says it is the full-year total."},
+  {"current": "Tips reported to the employer *", "proposed": "Tips you told this employer about", "why": "Active voice."},
+  {"current": "Allocated tips (W-2 box 8)", "proposed": "Allocated tips (W-2, box 8)", "why": "Keep - it matches the paper; remove the duplicate heading."},
+  {"current": "Do you have adequate records showing your actual unreported tips are less than the allocated amount?", "proposed": "Did you keep a daily tip record that shows you got less than the box 8 amount?", "why": "Says what 'adequate records' means."},
+  {"current": "Substantiated unreported tips (if lower than allocated) *", "proposed": "Tips your record shows you got and did not report", "why": "'Substantiated' is jargon."},
+  {"current": "Tips not reported because under $20 in any month", "proposed": "Tips from months when you got less than $20 at this job", "why": "The rule is per month per employer."},
+  {"current": "I received tips from a government employer subject only to Medicare tax (1.45%)", "proposed": "This is a government job where only Medicare tax is taken from my pay", "why": "The user can check a pay stub for that."},
+  {"current": "Non-cash tips - fair market value", "proposed": "Value of tips given as things (tickets, goods)", "why": "Avoids 'fair market value' in the label; keep the term in help."},
+  {"current": "This employer is a railroad employer covered by the Railroad Retirement Tax Act (RRTA, W-2 box 14a)", "proposed": "This is a railroad job", "why": "One tick; law name in help."},
+  {"current": "Social security wage base (from Form W-2)", "proposed": "(remove heading) 'Social Security wages and tips come from your W-2 from <employer>.'", "why": "'Wage base' is internal; the line needs no heading."},
+  {"current": "Employer legal name (placeholder)", "proposed": "(none)", "why": "'Legal name' worries users; the W-2 name is what is wanted."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Tell us about tips you received in 2026 that aren't in box 1 of your Form W-2 (Wage and Tax Statement): cash and charge tips not reported to the employer, tips under $20 in a month, allocated tips, and tips received as items such as tickets.", "action": "shorten", "proposed": "Only for tips that are not already in your W-2 pay. Tips you reported to your employer are already counted."},
+  {"current": "Pre-filled from Form W-2 (Wage and Tax Statement): <employer>. Review and correct if needed. To change what came from the W-2, correct the W-2.", "action": "keep", "proposed": "From your W-2 from <employer>. To change these amounts, open the W-2."},
+  {"current": "Form 4137 (Social Security and Medicare Tax on Unreported Tip Income) needs the EIN of every employer with unreported or allocated tips. You can save this form without it, but the return will not compute until the EIN is provided ...", "action": "shorten", "proposed": "Enter the employer's EIN (box b of the W-2)."},
+  {"current": "The answer says you have adequate records showing your actual unreported tips are less than the allocated amount in box 8 ... the return will not compute until you either enter the substantiated total here ... or change the \"adequate records\" answer ...", "action": "shorten", "proposed": "Enter the amount your record shows, or answer No to use the box 8 amount."},
+  {"current": "Records are not filed with your return, but the IRS expects a daily tip record kept each workday (a tip diary, or copies of bills and credit or debit card charge slips) and may disallow the lower amount without it. See IRS Pub. 531 (Reporting Tip Income).", "action": "shorten", "proposed": "Keep the record. The IRS can ask for it."},
+  {"current": "For your records - not filed with your return. Note the type of record, where it's stored, and how long it is kept.", "action": "cut", "proposed": ""},
+  {"current": "These Forms W-2 (Wage and Tax Statement) match your SSN but aren't linked to any employer row above. Click Bring into form to add a pre-filled row.", "action": "merge", "proposed": "Becomes the first question after Yes: 'Which job were the tips from?' with the W-2 employers as choices."},
+  {"current": "From W-2 box 14a code '<code>' - confirm this is RRTA compensation. Uncheck the box above to clear if it's not.", "action": "shorten", "proposed": "Your W-2 shows railroad pay (box 14). Untick if this is not a railroad job."}
+ ],
+ "proposed_name": {"sidebar": "Tips not on your W-2", "page_title": "Tips not included in your W-2 pay", "one_line_purpose": "For tips you did not report to your employer and for allocated tips (W-2 box 8)."},
+ "proposed_structure": [
+  {"step": 1, "section": "(no box) opening question", "shown_when": "the person has wages; skipped and stated as a fact when a W-2 has box 8 > 0", "questions": ["In 2026, did you get tips that are not included in your W-2 pay?"], "notes": "No = done. Under the question, one muted line: 'Tips you reported to your employer are already in your W-2.'"},
+  {"step": 2, "section": "Which job were the tips from?", "shown_when": "step 1 = Yes", "questions": ["Tick the job(s): one line per W-2 on file (employer, box 8 amount if any) + 'An employer whose W-2 I have not entered'"], "notes": "Each tick creates an employer card already filled with name, EIN, box 8, box 7 and box 3. W-2s with box 8 > 0 are pre-ticked."},
+  {"step": 3, "section": "Employer card: '<Employer name>'", "shown_when": "per ticked job", "questions": ["All tips you got at this job in 2026 (cash and card)", "Tips you told this employer about (prefilled from W-2 box 7)", "Allocated tips (W-2, box 8) - shown read-only from the W-2; typed only for a hand-entered employer", "(only when box 8 > 0) Did you keep a daily tip record that shows you got less than the box 8 amount?", "(if Yes) Tips your record shows you got and did not report", "Tips from months when you got less than $20 at this job (optional)"], "notes": "Result line: 'Tips added to your income: $X. Extra Social Security and Medicare tax: about $Y.' Hand-entered employer also asks name, EIN, Social Security wages (box 3) and tips (box 7). Collapsed summary when not being edited."},
+  {"step": 4, "section": "Less common for this job (closed, inside the card)", "shown_when": "user opens it, or a W-2 marker pre-ticks one", "questions": ["This is a railroad job -> Railroad pay (W-2, box 14)", "This is a government job where only Medicare tax is taken from my pay -> Tips from that job", "Some tips were given as things (tickets, goods) -> Their value"], "notes": "Plain sub-group, no nested box."},
+  {"step": 5, "section": "(link line)", "shown_when": "always at the end", "questions": [], "notes": "'Looking for the 2026 tax break on tips? See Deductions > Additional deductions.'"}
+ ],
+ "hide_rules": [
+  {"what": "The whole form (sidebar entry)", "hide_when": "the person has no wages (no W-2 on file and Employment not Yes) and no tipped-work scenario ticked", "fact_source": "W-2 statements by SSN; employment form; Select tax scenarios"},
+  {"what": "Opening question", "hide_when": "a W-2 on file has box 8 > 0 (answer is known)", "fact_source": "W-2 box 8 (already read for the picker)"},
+  {"what": "Daily-record question and amount", "hide_when": "allocated tips are blank or 0 (already coded)", "fact_source": "this card / W-2 box 8"},
+  {"what": "Employer name, EIN, box 3, box 7 inputs", "hide_when": "the card is linked to a W-2", "fact_source": "W-2 statement"},
+  {"what": "Railroad amount and note", "hide_when": "'railroad job' not ticked", "fact_source": "this card; W-2 box 14 codes"}
+ ],
+ "ask_once": [
+  {"question": "Employer name, EIN, allocated tips (box 8), Social Security wages (box 3) and tips (box 7)", "also_asked_on": "Form W-2 statement", "recommended_owner": "the W-2; read-only here"},
+  {"question": "Tips received (for the 2026 tips deduction)", "also_asked_on": "Additional deductions (Schedule 1-A) tips part", "recommended_owner": "check whether the deduction screen re-asks tip amounts that this form or the W-2 already has; one owner per amount"},
+  {"question": "Railroad employer", "also_asked_on": "asked twice on this card (tick + Yes/No)", "recommended_owner": "one tick on the card"}
+ ],
+ "prefill": [
+  {"field": "Employer name, EIN", "from": "W-2 employer name and box b", "how_shown": "card title and a muted line 'From your W-2 - open'"},
+  {"field": "Allocated tips", "from": "W-2 box 8", "how_shown": "read-only amount with source"},
+  {"field": "Tips you told this employer about", "from": "W-2 box 7", "how_shown": "prefilled, editable, 'from W-2 box 7'"},
+  {"field": "Social Security wages and tips", "from": "W-2 boxes 3 and 7", "how_shown": "one sentence, no fields (already done when a W-2 matches)"},
+  {"field": "Railroad job tick", "from": "W-2 box 14 railroad codes", "how_shown": "pre-ticked with the reason"}
+ ],
+ "speed": {"typical_user": "A restaurant server with one W-2 that shows allocated tips in box 8 and no tip diary (estimate of the typical case).", "today": "Gate Yes; scroll past the empty state to find 'Bring into form' (or add a card and type name, EIN, box 8); type total tips and reported tips; answer the records question; about 6 clicks, 2-5 typed values, 1.5-2 screens (estimate).", "after": "Form opens with the card filled from the W-2; type total tips (or accept box 7 + box 8), answer the record question; 2 clicks, 1 typed value, one screen (estimate).", "biggest_saving": "Starting the card from the W-2 automatically and prefilling reported tips from box 7."},
+ "placement": "stay in Incomes directly under Employment, renamed 'Tips not on your W-2'; hide for people without wages. Could become a block opened from Employment's 'Anything unusual about your pay?' list instead of its own sidebar item.",
+ "quick_wins": [
+  "Move the W-2 picker above the employer cards and reword it as a question.",
+  "Delete the duplicate 'Allocated tips (W-2 box 8)' sub-heading and the instruction placeholders.",
+  "Merge the two railroad controls into one tick.",
+  "One Add button label; Remove with confirmation; drop per-card Clear.",
+  "Shorten the EIN and 'adequate records' messages; remove 'will not compute'.",
+  "Add the link to the tips deduction."
+ ],
+ "bigger_changes": [
+  "Auto-open with a prefilled card when a W-2 has box 8 > 0.",
+  "Prefill 'tips you told this employer about' from box 7 and show a per-card result line.",
+  "Hide the form for people without wages; consider folding it into Employment."
+ ],
+ "open_questions_for_owner": [
+  "May 'Describe your records (optional)' be removed (it is not filed and not used)?",
+  "May reported tips be prefilled from W-2 box 7?",
+  "Should Tips stay a sidebar item or become a block inside Employment?",
+  "Should the sidebar label change, given the 2026 tips deduction lives elsewhere?"
+ ],
+ "possible_defects": [
+  "With a W-2 on file and three hand-added cards, every card shows 'Social security wages (box 3) and tips (box 7) will be read from your Form W-2' although none of the cards is linked to that W-2 (hasMatchingW2() looks at the form, not the card) - misleading when the employers differ (from code + screenshot y 1370).",
+  "The grey gate panel has no section title and no heading element; screen-reader users get no landmark for the first question.",
+  "Two buttons carry different labels for the same addEmployer action at the page foot."
+ ],
+ "standard_suggestions": [
+  "Rule for statement pickers: statements that can start a row are offered BEFORE the empty state and the Add button, never after the list.",
+  "Rule: a sidebar name must not promise a benefit that lives on another form without a link to it."
+ ],
+ "tax_wording_cautions": [
+  "W-2 box 7 is capped by the Social Security wage limit, so for very high earners it can be less than tips reported; the prefill must stay editable.",
+  "Allocated tips must be counted as income unless the worker has records showing a smaller amount; the reworded question must keep 'daily record'.",
+  "Tips under $20 in a month at one employer are income but are not charged Social Security and Medicare tax; the label must keep 'per month, at this job'.",
+  "Railroad tips are not put on Form 4137; do not word the railroad tick as only informational.",
+  "'Tips given as things' are valued at fair market value - keep the term in help."
+ ],
+ "not_checked": [
+  "Allocated-tips follow-up questions and the W-2-linked card state were read from code (the capture had empty hand-added cards).",
+  "Help texts in data/tips-help.ts not read in full.",
+  "Whether Additional deductions re-asks tip amounts was not verified (outside this batch).",
+  "Keyboard order not tested."
+ ]
+}

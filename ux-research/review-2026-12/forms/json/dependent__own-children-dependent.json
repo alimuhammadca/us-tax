@@ -1,0 +1,342 @@
+{
+ "tab": "dependent",
+ "form_id": "own-children-dependent",
+ "sidebar_section": "Personal (dependent tab)",
+ "sidebar_label": "Own children",
+ "component_file": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:64 (template 64-141)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "Lists the children of your dependent (your grandchildren, for example) who lived with the dependent, so the dependent's own tax return can claim the earned income credit for them.",
+ "who_needs_it": "Only a dependent who (a) files their own return, (b) has earned income and (c) has a child of their own living with them - very rare. It cannot apply to a young child at all.",
+ "today": {
+  "summary": "A dependent-only screen (form-dependent-own-children; not a family-head copy). It opens as a title 'Own children (Sample)', one intro line with a help icon and an 'Add a child' button - a clean empty state. Each added child is a card 'Child 1' with Clear and Remove, six boxes in two rows of three (first name, last name, Social security number, date of birth, relationship to Sample, months lived with Sample in the United States) and two Yes/No questions. It is listed under Personal for every saved dependent, whatever their age and whether or not they file their own return. Buttons are Reset and Save.",
+  "sections": [
+   {
+    "title": "(intro + Add a child)",
+    "gate": "always",
+    "questions": 0,
+    "remark": "good empty state"
+   },
+   {
+    "title": "Child 1 (repeats)",
+    "gate": "after 'Add a child'",
+    "questions": 8,
+    "remark": "6 boxes + student + disabled; no summary line when not being edited"
+   }
+  ],
+  "counts": {
+   "sections": 1,
+   "questions_default": 0,
+   "questions_all_open": 8,
+   "help_icons": 2,
+   "notes": 1,
+   "words_all_open": 70,
+   "height_default_px": 856,
+   "height_expanded_px": 856,
+   "first_question_y_px": 380
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 3,
+  "sections": 4,
+  "flow": 3,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Tidy 3-column card that fits one window, but full width, 298 px boxes for SSN / date / a 0-12 number, and the third box of row 2 drops 17 px because its label wraps.",
+  "language": "Mostly plain, but the title 'Own children' does not say whose, the intro uses 'earned income credit' without explaining, and the questions say 'the child' although a first name has just been typed.",
+  "sections": "One card per child with Clear / Remove and Add at the bottom - the pattern the standard wants; only the collapsed summary is missing.",
+  "flow": "Sensible order inside the card; no gate question, no Back / Next.",
+  "speed": "Six typed fields per child are unavoidable; student and disabled are asked even when the date of birth makes them irrelevant.",
+  "relevance": "Listed for every dependent, including a 6-year-old and one with no own return; nothing checks age or the own-return switch.",
+  "consistency": "SSN is unmasked with placeholder '123-45-6789' (Dependent form: masked, '###-##-####'); no required marks; student question worded differently from the Dependent form."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "This screen is for the dependent's OWN tax return, yet it is listed for every saved dependent - including one for whom no own return is being prepared. In the screenshots the sidebar's Tax Return section says 'Dependent is claimed on the parents' return' while this screen sits a few lines above it. For a 6-year-old dependent the parent is shown a screen about that child's children.",
+   "evidence": "us-tax-ui/src/app/shell/shell.component.ts:1583-1634 (dependent lists depend only on dependentId); screenshots: sidebar of any dependent__*.expanded.png",
+   "recommendation": "Show it only after the user has said <name> needs their own return (the app already has that fact); otherwise leave it out of the sidebar and checklist.",
+   "standard": "S7 S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Nothing uses the dependent's age. The earned income credit with a qualifying child needs the dependent to be older than the child and to have a child at all; a dependent aged under about 13 cannot have 'own children' in any practical case, yet the item sits second in the sidebar, right under 'Dependent'.",
+   "evidence": "sidebar in dependent__own-children-dependent.expanded.png (Personal: Dependent, Own children); us-tax-ui/src/app/shell/shell.component.ts:1583-1586",
+   "recommendation": "Hide by age and own-return; reach it from one line on the own-return screen: 'Does <name> have a child of their own living with them?'.",
+   "standard": "S7 S6",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Title and sidebar say 'Own children' / 'Own children (Sample)'. Read on a parent's screen it sounds like the parent's own children. The intro explains: 'Children of Sample who lived with Sample in 2026. They are used for the earned income credit on Sample's own return.'",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:69,71-72",
+   "recommendation": "Title '<name>'s children'; intro in one plain sentence saying why and who needs it.",
+   "standard": "S1 S14 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The two Yes/No questions say 'Was the child a full-time student in 2026?' and 'Is the child permanently and totally disabled?' after the user typed the child's first name two rows above; the Dependent form words the same test as 'a full-time student during some part of 5 months of 2026'.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:105-106; form-dependent.component.ts:191",
+   "recommendation": "Use the typed first name; one wording for the student test across forms.",
+   "standard": "S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Was the child a full-time student' and 'permanently and totally disabled' are asked for every child. For a child under 19 at the end of 2026 neither can change the result, and a dependent who is themselves under 24 will almost always have a child under 19.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:105-106; the date of birth is in the same card (:93)",
+   "recommendation": "Show the student question only when the child is 19-23 and the disabled question only when 19 or older.",
+   "standard": "S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Social security number is a plain visible box with placeholder '123-45-6789' and no show/hide; on the Dependent form the same kind of number is masked with an eye and uses '###-##-####'. Dates show 'YYYY-MM-DD'. No field is marked required although Save reports 'Still to answer: child 1: first name, SSN, date of birth, relationship, months lived together'.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:88-91, 112-116 (missingAnswers); form-dependent.component.ts:99-101",
+   "recommendation": "Same SSN control as everywhere (masked, show/hide); MM/DD/YYYY; mark the five needed fields.",
+   "standard": "S15 S18 S23",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Row 2: the label 'Months lived with Sample in the United States in 2026' wraps to two lines, so its box sits 17 px lower than 'Date of birth' and 'Relationship to Sample' beside it; the box is 298 px wide for a number from 0 to 12.",
+   "evidence": "dependent__own-children-dependent.expanded.png y=446-517; findings/visual_personal.md VP-14",
+   "recommendation": "Short label ('Months lived with Sample in the U.S.') in a 96 px box, or ask 'Did <child> live with Sample in the U.S. for more than half of 2026?' as Yes/No.",
+   "standard": "S15 S19",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "The help says 'A child already listed as a dependent on the household's return can't also be used here', but nothing on the screen checks the typed SSN against the household's dependents while typing.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:46-48 (help text); no check in the template",
+   "recommendation": "Warn at the SSN box when the number matches one of the household's dependents.",
+   "standard": "S23",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "Buttons are 'Reset' (left) and 'Save' (right) only. There is no Back / Next on a dependent's tab, the bar is not sticky, and after Save nothing says what is next for this child.",
+   "evidence": "screenshot bottom bar; us-tax-ui/src/app/shell/shell.component.ts:2757-2758 (the dependent tab's order is the single screen 'dependent')",
+   "recommendation": "Same sticky footer as every other input form: Back / Save / Save and continue, following the dependent tab's own short list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "Content runs the full 1,057 px card: three 298 px columns; a single child card leaves the page half empty at 1440.",
+   "evidence": "data/metrics (card.w 1057) + screenshot",
+   "recommendation": "Reading column of 760-860 px; boxes sized by content (money 160 px); help icon directly after the label.",
+   "standard": "S2 S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "accessibility",
+   "issue": "The two help icons are <i role=button tabindex=0> with a click handler only; Yes/No groups have role=radiogroup but no accessible name tied to the question text.",
+   "evidence": "us-tax-ui/src/app/forms/form-dependent-own-children.component.ts:73,100,123-124",
+   "recommendation": "Real buttons for help; label the radio groups with the question.",
+   "standard": "S25",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Own children (Sample)",
+   "proposed": "Sample's children",
+   "why": "Says whose children."
+  },
+  {
+   "current": "Children of Sample who lived with Sample in 2026. They are used for the earned income credit on Sample's own return.",
+   "proposed": "Only if Sample has a child of their own who lived with Sample in 2026. It can give Sample the earned income credit on Sample's own return.",
+   "why": "Leads with who needs it."
+  },
+  {
+   "current": "Was the child a full-time student in 2026?",
+   "proposed": "Was <child> a full-time student in at least 5 months of 2026?",
+   "why": "Name + same rule wording as the Dependent form."
+  },
+  {
+   "current": "Is the child permanently and totally disabled?",
+   "proposed": "Was <child> permanently and totally disabled in 2026?",
+   "why": "Name; year."
+  },
+  {
+   "current": "Months lived with Sample in the United States in 2026",
+   "proposed": "Months <child> lived with Sample in the U.S. (0-12)",
+   "why": "One line; shows the range."
+  },
+  {
+   "current": "Relationship to Sample",
+   "proposed": "<child> is Sample's ... (son, daughter, stepchild, foster child, brother, sister ...)",
+   "why": "Direction of the relationship is unambiguous."
+  },
+  {
+   "current": "Child 1",
+   "proposed": "<first name> (or 'Child 1' until named)",
+   "why": "Titled item card (S12)."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Help 'Own children': 'A dependent who files their own return can take the earned income credit only with a qualifying child of their own, and only if they could not be someone else's qualifying child for 2026 (Form 1040 instructions, lines 27a-27c, Step 3). A qualifying child is a son, daughter, ...' (about 120 words)",
+   "action": "shorten",
+   "proposed": "Who counts: Sample's son, daughter, stepchild, foster child, brother, sister or their children, under 19 (under 24 if a student, any age if disabled), younger than Sample, who lived with Sample in the U.S. for more than half of 2026. A child already claimed on your own return can't be listed here."
+  },
+  {
+   "current": "Help 'Months lived together'",
+   "action": "keep",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "<name>'s children (shown only when it can apply)",
+  "page_title": "Sample's children",
+  "one_line_purpose": "Only if Sample has a child of their own living with them - it can give Sample the earned income credit on Sample's own return."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Gate (on the '<name>'s own tax return' screen, not here)",
+   "shown_when": "own return is on AND <name> is 13 or older at the end of 2026",
+   "questions": [
+    "Does <name> have a child of their own who lived with <name> in 2026? (Yes / No)"
+   ],
+   "notes": "No = this screen never appears. Yes = it appears in the sidebar and opens with one empty child card."
+  },
+  {
+   "step": 2,
+   "section": "<Child's first name>",
+   "shown_when": "one card per child; first card open automatically",
+   "questions": [
+    "First name",
+    "Last name",
+    "Date of birth (MM/DD/YYYY)",
+    "Social Security number (masked)",
+    "<child> is <name>'s ... (pick list)",
+    "Did <child> live with <name> in the U.S. for more than half of 2026? (Yes / No) - or months 0-12"
+   ],
+   "notes": "Collapsed to one line when not being edited: 'Mia Child, daughter, born 2025 - counts for the credit'."
+  },
+  {
+   "step": 3,
+   "section": "Only when the child is 19 or older",
+   "shown_when": "date of birth makes the child 19+",
+   "questions": [
+    "19-23: Was <child> a full-time student in at least 5 months of 2026?",
+    "19+: Was <child> permanently and totally disabled in 2026?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "Result line",
+   "shown_when": "each card",
+   "questions": [
+    "(no question) '<child> counts for <name>'s earned income credit' / 'does not count because ...'"
+   ],
+   "notes": "S13."
+  },
+  {
+   "step": 5,
+   "section": "Add another child",
+   "shown_when": "bottom",
+   "questions": [
+    "Add another child (button)"
+   ],
+   "notes": "Remove asks for confirmation."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "the whole screen",
+   "hide_when": "the app is not preparing this dependent's own return",
+   "fact_source": "MultiReturnService.returns() has no 'dependent_own' row for this dependent (form-dependent.component.ts:506 ownReturnOn; the sidebar already prints 'Dependent is claimed on the parents' return')"
+  },
+  {
+   "what": "the whole screen",
+   "hide_when": "the dependent is under 13 at the end of the year",
+   "fact_source": "date of birth on the dependent's record (/api/dependents, read by sibling screens)"
+  },
+  {
+   "what": "student question",
+   "hide_when": "child under 19 or 24+",
+   "fact_source": "the child's date of birth in the same card"
+  },
+  {
+   "what": "disabled question",
+   "hide_when": "child under 19",
+   "fact_source": "the child's date of birth in the same card"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "The child's name / SSN / date of birth",
+   "also_asked_on": "a 'dependent' record, if this grandchild is also added as the household's dependent",
+   "recommended_owner": "one place - warn here when the SSN matches a household dependent"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Last name",
+   "from": "the dependent's last name",
+   "how_shown": "pre-filled, editable"
+  }
+ ],
+ "speed": {
+  "typical_user": "A parent whose 19-year-old dependent daughter has a baby and files her own return (estimate; very rare).",
+  "today": "6 typed/picked fields + 2 Yes/No per child = 8 answers; but every other family sees the sidebar item and may open it to find out it is not for them.",
+  "after": "1 gate click + 6 answers; 0 for everyone else (estimate).",
+  "biggest_saving": "Not showing the screen at all to the families it cannot apply to."
+ },
+ "placement": "move behind the '<name>'s own tax return' screen (a gated follow-up), out of the always-on Personal list - it applies to very few dependents.",
+ "quick_wins": [
+  "Rename to '<name>'s children'.",
+  "Hide when the own return is off or the dependent is under 13.",
+  "Use the child's name in the two questions.",
+  "Mask the SSN like the Dependent form; MM/DD/YYYY."
+ ],
+ "bigger_changes": [
+  "Gate question on the own-return screen.",
+  "Per-child result line and collapsed summary.",
+  "Live check against the household's dependents."
+ ],
+ "open_questions_for_owner": [
+  "Is age 13 an acceptable cut-off for hiding this screen, or should only the own-return switch decide?"
+ ],
+ "possible_defects": [
+  "Listed for dependents with no own return (see relevance finding) - answers saved here are then unused.",
+  "No on-screen check that a listed child is not already the household's dependent, although the help states the rule (calculation side not checked)."
+ ],
+ "standard_suggestions": [
+  "Add a relevance rule for whole screens: a screen that feeds a return that is not being prepared is not listed (applies to all own-return screens on a dependent's tab).",
+  "S12 should say what the collapsed summary line contains for a person card (name, relationship, year of birth, result)."
+ ],
+ "tax_wording_cautions": [
+  "Hiding student / disabled for a child under 19 assumes these only feed the earned income credit age test - confirm before hiding.",
+  "The earned income credit also requires the dependent not to be the qualifying child of another person; if the dependent is the user's qualifying child the credit is normally unavailable - the screen may be explaining a credit most of its users cannot get. Check the IRS rule (Form 1040 instructions, lines 27a-27c) before rewording."
+ ],
+ "not_checked": [
+  "Not opened in a browser; keyboard order, focus and error states are from code only.",
+  "Whether the calculation ignores this form when the own return is off.",
+  "Relationship pick-list contents were not listed."
+ ]
+}

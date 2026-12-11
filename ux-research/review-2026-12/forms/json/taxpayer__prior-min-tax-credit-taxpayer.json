@@ -1,0 +1,152 @@
+{
+ "tab": "taxpayer",
+ "form_id": "prior-min-tax-credit-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Prior-year minimum tax credit (Form 8801)",
+ "component_file": "us-tax-ui/src/app/forms/form-prior-min-tax-credit.component.ts:46",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "prior-min-tax-credit-spouse",
+  "differences": "On a joint return the spouse copy is a different, one-question screen: section 'Foreign earned income exclusion', question 'Did your spouse exclude foreign earned income or housing on a 2025 Form 2555 (Foreign Earned Income)?' and one amount, under the note 'On a joint return there is one minimum tax credit for both of you, figured on the Family Head's screen. This screen adds only your spouse's 2025 foreign earned income exclusion, if any.' On separate returns it is the full form. It is listed on the spouse tab for every joint couple although it matters only when the Family Head claims the credit and the spouse filed Form 2555 for 2025."
+ },
+ "purpose_plain": "If you had to pay the alternative minimum tax last year, part of it may come back as a credit this year; this form collects last year's figures to work that out.",
+ "who_needs_it": "Very rare: people who paid alternative minimum tax for 2025 because of timing items (most often exercising incentive stock options) or who carry an unused minimum tax credit from before. Nearly all will have a preparer's or software's 2025 Form 6251 / Form 8801 in hand.",
+ "today": {
+  "summary": "The page opens with a three-line purpose paragraph and one boxed yes/no at y=366 ('Did you pay alternative minimum tax for 2025, or have a minimum tax credit carried forward to 2026?'), with a grey note about last year's line 26 under it. Yes opens three more cards: '2025 alternative minimum tax' (a filing-status select showing 'Same as this year' and six amounts copied from last year's Form 6251 and worksheets), 'Credit carried over' (two amounts) and 'Capital gains and foreign income in 2025' (three yes/no, each revealing more boxes - including five labelled only 'Part III line 28', 'Part III line 29 (2025 Schedule D line 19)', 'Part III line 30 limit (Schedule D Tax Worksheet line 10)', 'Part III line 35', 'Part III line 42'). All open it is 1,886 px with up to 20 controls; every one is a transcription from last year's paperwork, and nothing is brought in automatically except line 26 when last year's return was done here.",
+  "sections": [
+   {"title": "Claiming the credit", "gate": "always", "questions": 1, "remark": "One yes/no in a card with Clear, plus a pale note about the 2025 Form 8801 line 26."},
+   {"title": "2025 alternative minimum tax", "gate": "gate = Yes", "questions": 7, "remark": "Select + 6 amounts in a 3-column grid; labels are line references ('2025 Form 6251 lines 1b and 2e combined')."},
+   {"title": "Credit carried over", "gate": "gate = Yes", "questions": 2, "remark": "Line 26 carryforward (auto-imported when blank) and an electric vehicle credit line that is almost never used."},
+   {"title": "Capital gains and foreign income in 2025", "gate": "gate = Yes", "questions": 10, "remark": "Three yes/no about last year's return; reveals 1 + 5 + 1 amounts. The five 'Part III line NN' labels are the weakest on the page."}
+  ],
+  "counts": {"sections": 4, "questions_default": 1, "questions_all_open": 20, "help_icons": 20, "notes": 3, "words_all_open": 300, "height_default_px": 856, "height_expanded_px": 1886, "first_question_y_px": 366}
+ },
+ "scores": {"layout": 3, "language": 1, "sections": 3, "flow": 3, "speed": 1, "relevance": 3, "consistency": 3},
+ "score_reasons": {
+  "layout": "Opens short with the question in the first window; the 3-column grid is tidy, but content is 993 px wide, boxes are borderless grey and labels of 1-2 lines push boxes out of line.",
+  "language": "Labels are line numbers of three different 2025 forms ('Part III line 28', 'Minimum tax credit NOL deduction (line 3)', 'Minimum tax foreign tax credit on exclusion items (line 12)'); a non-expert cannot fill a single box without last year's forms and cannot tell which form each line is on.",
+  "sections": "Four sections that follow the source documents reasonably; one single-question card; the third section mixes three unrelated conditions.",
+  "flow": "Gate first, then amounts; but the credit carried over (the one figure many users have) is second, and three yes/no about last year's return are asked although last year's return can answer them.",
+  "speed": "Up to 15 amounts retyped from last year's forms; only one is imported. This is the form in the batch with the largest avoidable typing.",
+  "relevance": "Single clear gate and conditional reveals inside; but the sidebar item is shown to everyone, and the spouse copy shows for every joint couple.",
+  "consistency": "Uses the shared look, shared help and Clear; 'Same as this year' as a select placeholder for a default, and line-number labels, are outliers."
+ },
+ "findings": [
+  {"area": "prefill", "issue": "Everything after the gate is copied by hand from last year's return: '2025 Form 6251 lines 1b and 2e combined', 'Exclusion items (Form 8801 line 2)', 'Minimum tax credit NOL deduction (line 3)', 'Minimum tax foreign tax credit on exclusion items (line 12)', '2025 Form 6251 line 10 (regular tax)', '2025 Form 6251 line 11 (alternative minimum tax)', five 'Part III' lines. Only 'Credit carried forward from 2025 (2025 Form 8801 line 26)' is brought in when the 2025 return was done here.", "evidence": "prior-min-tax-credit-taxpayer.expanded.p01/p02 tiles; component :288-304; note at :62-64", "recommendation": "When the 2025 return was done here, fill every figure from it and show the form as a read-only summary with 'change'. When it was not, read them from the uploaded 2025 return (Form 6251 / Schedule D pages), and only then fall back to typing.", "standard": "S9, S26, S8", "severity": "High", "effort": "L"},
+  {"area": "relevance", "issue": "The app usually knows the gate answer: if last year's return here had no alternative minimum tax and no Form 8801 carryforward, the answer to 'Did you pay alternative minimum tax for 2025, or have a minimum tax credit carried forward to 2026?' is No; if it had, Yes. The question is still asked from zero, and the form is in every filer's sidebar.", "evidence": "prior-min-tax-credit-taxpayer.default.png; component gate :60-65; shell.component.ts:1081", "recommendation": "List the form only when last year's return (here or uploaded) shows alternative minimum tax or a carried credit, or the user says so in a 'less common' checklist; otherwise answer the gate and say why.", "standard": "S5, S7", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "Five boxes are labelled only 'Part III line 28', 'Part III line 29 (2025 Schedule D line 19)', 'Part III line 30 limit (Schedule D Tax Worksheet line 10)', 'Part III line 35', 'Part III line 42' - they do not even say Part III of which form (it is this year's Form 8801, filled with last year's capital-gain figures).", "evidence": "prior-min-tax-credit-taxpayer.expanded.p02 tile; component :300-304", "recommendation": "Do not ask these when last year's return is available. If typed, say what each is and where it is on the 2025 paper (see label_rewrites), and group them under 'From your 2025 capital gains worksheet'.", "standard": "S14, S20", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "The other labels mix two forms without saying which paper to look at: '(line 3)', '(line 12)', '(line 20)' are lines of this year's Form 8801, while 'line 10' and 'line 11' are lines of the 2025 Form 6251. Abbreviations 'NOL' and 'exclusion items' are not explained on the page.", "evidence": "component :288-298", "recommendation": "Label by meaning and by the paper the user holds: 'Your 2025 alternative minimum tax (2025 Form 6251, line 11)'. Put values that are worked out (exclusion items, NOL, foreign tax credit on exclusion items) behind 'Less common' with defaults of 0.", "standard": "S14, S6", "severity": "High", "effort": "S"},
+  {"area": "flow", "issue": "'Capital gains and foreign income in 2025' asks three yes/no about last year's return: 'Did you file Form 2555 (Foreign Earned Income) for 2025?', 'Did the 2025 return have qualified dividends, capital gain distributions on Form 1040 line 7a, or a gain on both Schedule D lines 15 and 16?', 'Did you file Form 1040-NR (U.S. Nonresident Alien Income Tax Return) for 2025?'. Form 2555 and Form 1040-NR are rare and sit either side of the common one.", "evidence": "prior-min-tax-credit-taxpayer.expanded.p01/p02 tiles; component :103-118", "recommendation": "Answer all three from last year's return when available. Otherwise ask the capital-gains question first in plain words, and put Form 2555 and Form 1040-NR in 'Less common situations'.", "standard": "S11, S6, S8", "severity": "Medium", "effort": "M"},
+  {"area": "prefill", "issue": "'2025 filing status' is a select whose empty state reads 'Same as this year' - a default shown as a placeholder, with a clear (x) control; the filing status of the 2025 return is known when that return was done or uploaded here.", "evidence": "prior-min-tax-credit-taxpayer.expanded.p01 tile (y~683); component :78-85", "recommendation": "Show 'Your 2025 filing status: Single (same as this year) - change' as a read-only line; open the select only on 'change'.", "standard": "S8, S18", "severity": "Low", "effort": "S"},
+  {"area": "other", "issue": "No outcome: after 15 amounts the user is not told the credit for 2026 or what carries on, although the purpose text promises 'the credit for 2026 and what carries on are figured'.", "evidence": "template :46-160 has no result line", "recommendation": "Show 'Minimum tax credit for 2026: $X; carried to 2027: $Y' after compute, and explain when the credit is $0 because alternative minimum tax applies again this year.", "standard": "S13", "severity": "Medium", "effort": "M"},
+  {"area": "reveal", "issue": "'Electric vehicle credit not allowed for 2025 (line 20)' is a permanent box beside the common carryforward; it concerns a credit for vehicles bought before 2023 and is almost always empty.", "evidence": "prior-min-tax-credit-taxpayer.expanded.p01 tile (y~1045-1115); component :295-298", "recommendation": "Move to 'Less common situations'.", "standard": "S6", "severity": "Low", "effort": "S"},
+  {"area": "language", "issue": "The purpose paragraph is 60 words ('Alternative minimum tax paid for 2025 because of timing items (like depreciation or stock options) can come back as a credit in a later year when the regular tax is higher...') and the note under the gate, in pale grey, talks about 'that box' before any box is visible: 'If your 2025 return was done here, the credit it carried forward (2025 Form 8801 line 26) is brought in when that box is blank.'", "evidence": "prior-min-tax-credit-taxpayer.expanded.p01 tile (y~262-310, y~466)", "recommendation": "One sentence of purpose. Replace the note with the fact itself: 'From your 2025 return: $1,250 carried forward' (or nothing when there is none).", "standard": "S21, S22, S9", "severity": "Medium", "effort": "S"},
+  {"area": "validation", "issue": "'2025 Form 6251 lines 1b and 2e combined' asks the user to add two lines themselves (and it may be negative); no check relates the amounts to each other (for example a 2025 minimum tax entered with no regular tax); an empty box and a zero look the same ('0.00' placeholder).", "evidence": "component :288 (negative: true), no cross-checks (from code)", "recommendation": "Ask the two lines separately and add them; say '(can be negative)' under the box.", "standard": "S26, S23", "severity": "Low", "effort": "S"},
+  {"area": "consistency", "issue": "Spouse copy on a joint return is a different one-question screen under the same sidebar name, with 'Family Head's screen' in the note; it appears for every joint couple.", "evidence": "metrics prior-min-tax-credit-spouse.default.json; component :57, :66-68", "recommendation": "Fold the spouse's Form 2555 question into the main form (asked for both spouses there) and remove the spouse copy on joint returns.", "standard": "S7, S8, S20", "severity": "Medium", "effort": "M"},
+  {"area": "consistency", "issue": "Frame: content 993 px wide, 298 px borderless money boxes without $, small radios, static Reset / Save at the bottom, 48 px between cards.", "evidence": "metrics prior-min-tax-credit-taxpayer.expanded.json (controlWidths 298 x16; actionsBar static)", "recommendation": "Standard page frame and field kit.", "standard": "S2, S4, S15, S16, S17", "severity": "Low", "effort": "M"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you pay alternative minimum tax for 2025, or have a minimum tax credit carried forward to 2026?", "proposed": "Did your 2025 return include alternative minimum tax (Form 6251), or an unused minimum tax credit (Form 8801)?", "why": "Names the papers to look for; pre-answered when last year is known."},
+  {"current": "2025 Form 6251 lines 1b and 2e combined", "proposed": "From your 2025 Form 6251: line 1b / line 2e (two boxes; we add them)", "why": "No arithmetic for the user."},
+  {"current": "2025 Form 6251 line 10 (regular tax)", "proposed": "Your 2025 regular tax (2025 Form 6251, line 10)", "why": "Meaning first, reference after."},
+  {"current": "2025 Form 6251 line 11 (alternative minimum tax)", "proposed": "Your 2025 alternative minimum tax (2025 Form 6251, line 11)", "why": "Same."},
+  {"current": "Exclusion items (Form 8801 line 2)", "proposed": "Part of your 2025 minimum tax that never comes back, such as state taxes or the standard deduction (worked out for you when your 2025 return is here)", "why": "Explains 'exclusion items'."},
+  {"current": "Minimum tax credit NOL deduction (line 3)", "proposed": "(Less common) Business loss from other years used on your 2025 minimum tax", "why": "Spells out NOL; rare."},
+  {"current": "Minimum tax foreign tax credit on exclusion items (line 12)", "proposed": "(Less common) Foreign tax credit used against your 2025 minimum tax", "why": "Rare; plain."},
+  {"current": "Credit carried forward from 2025 (2025 Form 8801 line 26)", "proposed": "Unused minimum tax credit from earlier years (2025 Form 8801, line 26)", "why": "Says what it is; pre-filled when known."},
+  {"current": "Electric vehicle credit not allowed for 2025 (line 20)", "proposed": "(Less common) Old electric vehicle credit you could not use in 2025", "why": "Rare."},
+  {"current": "Did the 2025 return have qualified dividends, capital gain distributions on Form 1040 line 7a, or a gain on both Schedule D lines 15 and 16?", "proposed": "Did your 2025 return have qualified dividends or long-term capital gains?", "why": "Plain; line detail in help."},
+  {"current": "Part III line 28 / Part III line 29 (2025 Schedule D line 19) / Part III line 30 limit (Schedule D Tax Worksheet line 10) / Part III line 35 / Part III line 42", "proposed": "From your 2025 capital gains tax worksheet: qualified dividends and net long-term gain / gain from depreciated real estate (Schedule D, line 19) / ... (each with its 2025 source line)", "why": "Tells the user which paper and what the number is. Exact wording needs the Form 8801 Part III instructions."},
+  {"current": "2025 Form 2555 exclusions (worksheet line 2c)", "proposed": "Foreign income and housing you excluded on your 2025 Form 2555", "why": "Plain."},
+  {"current": "Net gain on U.S. real property interests (2025 Form 1040-NR)", "proposed": "(Less common) Gain from selling U.S. real estate while a nonresident in 2025", "why": "Rare; plain."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Alternative minimum tax paid for 2025 because of timing items (like depreciation or stock options) can come back as a credit in a later year when the regular tax is higher. If you paid alternative minimum tax for 2025 or have a minimum tax credit carried forward, enter the 2025 figures here; the credit for 2026 and what carries on are figured.", "action": "shorten", "proposed": "If you paid alternative minimum tax last year (often after exercising stock options), part of it can come back as a credit this year."},
+  {"current": "If your 2025 return was done here, the credit it carried forward (2025 Form 8801 line 26) is brought in when that box is blank.", "action": "merge", "proposed": "Show the value: 'From your 2025 return: $X carried forward.'"},
+  {"current": "From your 2025 Form 6251 (Alternative Minimum Tax-Individuals) and its worksheets.", "action": "keep", "proposed": "Copy these from your 2025 Form 6251 (Alternative Minimum Tax). Upload your 2025 return and we will fill them in."},
+  {"current": "On a joint return there is one minimum tax credit for both of you, figured on the Family Head's screen. This screen adds only your spouse's 2025 foreign earned income exclusion, if any.", "action": "cut", "proposed": "(spouse copy removed on joint returns; the question moves to the main form)"}
+ ],
+ "proposed_name": {"sidebar": "Credit for last year's minimum tax", "page_title": "Credit for last year's alternative minimum tax  (small, muted: Form 8801)", "one_line_purpose": "If you paid alternative minimum tax last year, part of it can come back as a credit this year."},
+ "proposed_structure": [
+  {"step": 1, "section": "What we know from 2025", "shown_when": "The 2025 return was done here or uploaded", "questions": ["Read-only verdict: 'Your 2025 return had $4,300 of alternative minimum tax and no unused credit. We have filled in the figures below.' or 'Your 2025 return had no alternative minimum tax - nothing to do here.'"], "notes": "With last year known, the form is a summary: 0 questions for most users."},
+  {"step": 2, "section": "Did this apply to you?", "shown_when": "2025 is not known to the app", "questions": ["Did your 2025 return include alternative minimum tax (Form 6251), or an unused minimum tax credit (Form 8801)?", "Offer: 'Upload your 2025 return and we will read the figures'"], "notes": "The one opening question. No = done."},
+  {"step": 3, "section": "Unused credit from earlier years", "shown_when": "Step 2 = Yes (or known)", "questions": ["Unused minimum tax credit from earlier years (2025 Form 8801, line 26)"], "notes": "First, because it is the one number many users have and it alone can produce a credit."},
+  {"step": 4, "section": "Your 2025 alternative minimum tax", "shown_when": "Step 2 = Yes and 2025 Form 6251 showed tax on line 11", "questions": ["Your 2025 alternative minimum tax (2025 Form 6251, line 11)", "Your 2025 regular tax (line 10)", "Line 1b", "Line 2e", "Your 2025 filing status (read-only 'same as this year - change')"], "notes": "Order follows the 2025 Form 6251 from the bottom line up only if testing shows users look for the tax first; otherwise strict form order 1b, 2e, 10, 11 (S11: follow the paper)."},
+  {"step": 5, "section": "2025 capital gains", "shown_when": "Step 4 shown", "questions": ["Did your 2025 return have qualified dividends or long-term capital gains?", "If Yes: the five figures from the 2025 capital gains tax worksheet, each named with its 2025 source line"], "notes": "Answered automatically when last year is known."},
+  {"step": 6, "section": "Less common situations (closed)", "shown_when": "User opens it", "questions": ["Part of the 2025 minimum tax from items that never come back (exclusion items), if you worked it out", "Business loss from other years used on your 2025 minimum tax", "Foreign tax credit used against your 2025 minimum tax", "Did you (or your spouse) exclude foreign income on a 2025 Form 2555? - amount for each", "Did you file as a nonresident (Form 1040-NR) for 2025? - gain on U.S. real estate", "Old electric vehicle credit not used in 2025"], "notes": "Spouse's Form 2555 amount is asked here on a joint return, replacing the spouse copy."},
+  {"step": 7, "section": "Result", "shown_when": "After compute", "questions": ["'Minimum tax credit for 2026: $X. Carried to 2027: $Y.'"], "notes": "S13."}
+ ],
+ "hide_rules": [
+  {"what": "Whole form (sidebar item)", "hide_when": "Last year's return (here or uploaded) shows no alternative minimum tax and no Form 8801 carryforward; with no prior-year data, list it only under a 'less common' group", "fact_source": "Prior-year return done here (carryforward bridge already imports Form 8801 line 26) / Last year 1040 upload (Personal section)"},
+  {"what": "Gate question", "hide_when": "The prior-year return answers it", "fact_source": "same"},
+  {"what": "Three yes/no about the 2025 return (Form 2555, capital gains, Form 1040-NR)", "hide_when": "The 2025 return is known", "fact_source": "prior-year return: Form 2555 present, qualified dividends / Schedule D, return type"},
+  {"what": "'2025 filing status' select", "hide_when": "2025 filing status is known or unchanged", "fact_source": "prior-year return / filing-status form"},
+  {"what": "Spouse copy on a joint return", "hide_when": "Always (moved into the main form); at minimum hide unless the Family Head's gate is Yes", "fact_source": "filing status + this form's gate"},
+  {"what": "Electric vehicle credit, NOL, foreign tax credit on exclusion items, Form 1040-NR", "hide_when": "Until 'Less common situations' is opened", "fact_source": "user choice"}
+ ],
+ "ask_once": [
+  {"question": "2025 filing status", "also_asked_on": "Last year's return upload / prior-year data; Retirement savings credit asks 'Did you and your spouse file a joint return for 2025?'", "recommended_owner": "One 'last year' fact set (from the uploaded or prior return)"},
+  {"question": "Did you file Form 2555 for 2025 / amount excluded", "also_asked_on": "Asked on both the Family Head copy and the spouse copy", "recommended_owner": "This form once, per person, or last year's return"},
+  {"question": "Foreign tax credit against the alternative minimum tax in earlier years", "also_asked_on": "Foreign tax credit screen ('Have you claimed a foreign tax credit against the alternative minimum tax on an earlier return?')", "recommended_owner": "One AMT-history fact"},
+  {"question": "Unused electric vehicle credit from before", "also_asked_on": "Electric vehicle credit (Form 8834) screen", "recommended_owner": "Form 8834 screen; shown here read-only"}
+ ],
+ "prefill": [
+  {"field": "Credit carried forward (line 26)", "from": "2025 return done here (already imported when blank)", "how_shown": "Visible in the box with 'from your 2025 return - change' (today it is only promised in a note)"},
+  {"field": "2025 Form 6251 lines 1b, 2e, 10, 11; exclusion items; filing status", "from": "2025 return done here, or uploaded 2025 return", "how_shown": "Read-only summary with 'change'"},
+  {"field": "Capital-gain figures for Part III", "from": "2025 Schedule D / qualified dividends worksheet from the same source", "how_shown": "Filled; section collapsed to one line 'Capital gains figures from 2025: filled in'"},
+  {"field": "Form 2555 exclusion (each spouse)", "from": "2025 Form 2555 from the same source", "how_shown": "Filled"}
+ ],
+ "speed": {
+  "typical_user": "Someone who exercised incentive stock options in 2025, paid alternative minimum tax, had capital gains, and did the 2025 return elsewhere (estimate).",
+  "today": "Estimate: 4 clicks (gate + 3 yes/no) and 11-12 typed amounts hunted across the 2025 Form 6251, Schedule D and worksheets, on a 1,886 px page (2.1 screens); one of the amounts must be added by hand from two lines.",
+  "after": "Estimate: with the 2025 return uploaded or done here - 0 typed, 0-1 clicks (confirm). Without it - 2 clicks and 6-10 typed amounts, each label naming the 2025 line.",
+  "biggest_saving": "Reading last year's figures from last year's return instead of retyping them (up to 15 amounts)."
+ },
+ "placement": "stay in Deductions (credits) but only when last year's return shows alternative minimum tax or a carried credit; otherwise under a collapsed 'Less common / from last year' group. Consider one 'Carried over from last year' hub that owns this, General business credit carryforwards, Mortgage interest credit carryforwards and the District of Columbia homebuyer credit.",
+ "quick_wins": [
+  "Rename the five 'Part III line NN' labels so each says what the number is and where it is on the 2025 paper.",
+  "Split 'lines 1b and 2e combined' into two boxes.",
+  "Show the imported line 26 value instead of the note about 'that box'.",
+  "Move the electric vehicle line, NOL and foreign-tax-credit lines to a closed 'Less common' group.",
+  "Shorten the purpose paragraph to one sentence; darken the notes.",
+  "Replace 'Family Head's screen' on the spouse copy."
+ ],
+ "bigger_changes": [
+  "Fill the whole form from the 2025 return (done here or uploaded) and present it as a summary.",
+  "Hide the sidebar item unless 2025 shows alternative minimum tax or a carried credit.",
+  "Remove the joint-return spouse copy by asking each spouse's Form 2555 amount on the main form.",
+  "Add the result line (credit this year / carried on)."
+ ],
+ "open_questions_for_owner": [
+  "Can the 'Last year 1040 upload' read Form 6251 and Schedule D figures, or only Form 1040 lines? That decides how much typing can be removed.",
+  "May the form be hidden when last year's return here shows no alternative minimum tax?",
+  "May the spouse copy be removed for joint returns?",
+  "Are 'exclusion items (line 2)', 'NOL (line 3)' and 'line 12' ever worked out by the app from last year's Form 6251, or must they always be typed?"
+ ],
+ "possible_defects": [
+  "'Part III line 28/35/42' labels do not name the form; '(line 3)', '(line 12)', '(line 20)' refer to this year's Form 8801 while neighbours refer to the 2025 Form 6251 - easy to copy from the wrong paper.",
+  "Internal field names still carry older years (comment 'a 2024 Form 1040-NR', key names with 2024 semantics) - not user-visible, but a sign labels and help should be re-read for the 2026 year roll.",
+  "The note mentions 'that box' before the box exists on screen (gate unanswered).",
+  "The gate note is shown when the gate is unanswered or Yes but the amount it promises is not displayed anywhere until the user scrolls to 'Credit carried over' - and then only as an empty box (the note says it is brought in 'when that box is blank'; where the import happens was not traced).",
+  "Spouse copy is listed for all joint couples although it only matters with a 2025 Form 2555."
+ ],
+ "standard_suggestions": [
+  "Add a rule for 'copy from last year's return' forms: prefer import; when typed, every label = plain meaning + '(2025 Form X, line N)'; fields in the order of that paper.",
+  "Add a rule that an imported value is shown in its field with its source, never described in a note.",
+  "Add a rule against asking the user to add two lines together."
+ ],
+ "tax_wording_cautions": [
+  "The credit arises only from alternative minimum tax caused by deferral (timing) items, not exclusion items - the plain purpose line must not promise that all of last year's minimum tax comes back.",
+  "The credit can be used only to the extent this year's regular tax exceeds this year's tentative minimum tax; in a year with alternative minimum tax again the credit is $0 and carries on - say this in the result line.",
+  "Line references must match the 2025 Form 6251 and the 2026 Form 8801 exactly; verify numbers ('lines 1b and 2e', 'line 10', 'line 11', 'line 26') against the final 2026 Form 8801 instructions before rewording.",
+  "The Part III figures follow the 2025 Qualified Dividends and Capital Gain Tax Worksheet or Schedule D Tax Worksheet, whichever the 2025 return used - the labels must offer both sources.",
+  "The carryforward has no expiry."
+ ],
+ "not_checked": [
+  "Help popups (1,841 words in data/prior-min-tax-credit-help.ts) were not read in full.",
+  "Whether the prior-year upload can supply Form 6251 figures was not traced.",
+  "Separate-return spouse copy (full form) not seen.",
+  "yamls/8801-prior-min-tax-credit-taxpayer.yaml not compared field by field.",
+  "Not run live; word count is an estimate (rendered characters / 6)."
+ ]
+}

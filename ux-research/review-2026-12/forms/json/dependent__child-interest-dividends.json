@@ -1,0 +1,438 @@
+{
+ "tab": "dependent",
+ "form_id": "child-interest-dividends",
+ "sidebar_section": "Incomes (dependent tab)",
+ "sidebar_label": "Child's int. & dividends",
+ "component_file": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:61 (template 61-179; field lists 219-236)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "Lets you put your child's bank interest and dividends on your own tax return, so the child does not have to file a return of their own.",
+ "who_needs_it": "Parents of a child under 19 (or under 24 and a full-time student) whose only income is interest and dividends between about $1,350 and $13,500 - occasional. Not for adult dependents or children with wages.",
+ "today": {
+  "summary": "A dependent-only screen (form-child-interest-dividends; no family-head copy) that feeds the parents' return, not the child's. It opens with a two-line intro naming Form 8814, a card titled 'Form 8814 election' and one question, 'Do you elect to report Sample's interest and dividends on your return for 2026?'. On Yes four more cards open: six money boxes in two rows (statement totals appear as grey placeholders such as '120.00 (statements)'), 'Eligibility' (2 Yes/No), 'Which parent can elect' (2 Yes/No, hidden on a joint return) and 'Less common amounts' (7 money boxes, always open). Warnings are orange unboxed lines. 'you' here correctly means the parent.",
+  "sections": [
+   {
+    "title": "Form 8814 election",
+    "gate": "always",
+    "questions": 1,
+    "remark": "orange warnings above the question"
+   },
+   {
+    "title": "Sample's interest and dividends",
+    "gate": "elects = Yes",
+    "questions": 6,
+    "remark": "statement list or 'No Form 1099-INT ... is entered' + 6 override boxes"
+   },
+   {
+    "title": "Eligibility",
+    "gate": "elects = Yes",
+    "questions": 2,
+    "remark": "joint return; estimated payments"
+   },
+   {
+    "title": "Which parent can elect",
+    "gate": "elects = Yes and not filing jointly",
+    "questions": 2,
+    "remark": "second label is 38 words"
+   },
+   {
+    "title": "Less common amounts",
+    "gate": "elects = Yes",
+    "questions": 7,
+    "remark": "nominee x4, Alaska dividend, PTEP x2 - always open"
+   }
+  ],
+  "counts": {
+   "sections": 5,
+   "questions_default": 1,
+   "questions_all_open": 18,
+   "help_icons": 19,
+   "notes": 4,
+   "words_all_open": 290,
+   "height_default_px": 856,
+   "height_expanded_px": 1785,
+   "first_question_y_px": 430
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "One-question first window, regular 3-column rows; full width, 13 identical 298 px money boxes, far-right help icons.",
+  "language": "'Do you elect ...', 'Form 8814 election', 'nominee', 'PTEP part of the Schedule K-1 ordinary dividends', line numbers in labels; the sidebar abbreviates 'int.'.",
+  "sections": "Five cards with reasonable titles, but the rare 'Less common amounts' is open by default and 'Eligibility' comes after the amounts.",
+  "flow": "The user is asked to decide before being told whether the child qualifies or whether it is worth it; the eligibility questions come after the amounts.",
+  "speed": "Good: amounts come from statements and typing is only an override. Lost again by questions the app can already answer.",
+  "relevance": "Age and student status are read from the dependent's record but only produce a warning; joint return, custody and estimated payments are asked although other screens hold them.",
+  "consistency": "Shared look; warnings are orange text with no box or icon, unlike the blue / amber panels on sibling screens."
+ },
+ "findings": [
+  {
+   "area": "flow",
+   "issue": "The first and only opening question is 'Do you elect to report Sample's interest and dividends on your return for 2026?' in a card titled 'Form 8814 election'. An ordinary parent does not know what electing means, whether the child qualifies, or which choice costs less tax - and the screen gives no hint until after Yes.",
+   "evidence": "dependent__child-interest-dividends.default.png; us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:75-80",
+   "recommendation": "Lead with what the app knows: 'Sample had $X of interest and dividends in 2026. You can put it on your return so Sample doesn't need to file. Do you want to?' and say when it is not allowed or not needed (under the filing amount).",
+   "standard": "S5 S9 S13 S20",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "The app reads the child's age and student status from the dependent's record, but when the child is too old it only prints an orange sentence ('Sample is 25 at the end of 2026: the election is only for a child under 19, or under 24 as a full-time student.') and still asks the question and shows the sidebar item.",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:77 (ageWarning), 318-322",
+   "recommendation": "Hide the screen (and its sidebar item) when age rules it out; one muted line on the dependent's summary instead.",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Three answers are asked although the app holds them: 'Does Sample file a joint return for 2026?' (Dependent > Marriage asks 'Was Sample married ...' and '... file a joint return'), 'Did Sample live with you for most of 2026 (you are the custodial parent)?' (Dependent > months lived with you), and 'Were any estimated tax payments made for Sample for 2026 ...?' (the dependent's own Estimated tax payments screen).",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:118-119,127; form-dependent.component.ts:263-267,141; estimated-tax-payments-dependent",
+   "recommendation": "Show them as facts with a 'change' link to the owning screen; for a child who was never married skip the joint-return question entirely.",
+   "standard": "S8 S7",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Jargon in visible text: 'Form 8814 election', 'Do you elect', 'Which parent can elect', 'Interest received as a nominee', 'PTEP part of the Schedule K-1 ordinary dividends', 'Of it, private activity bond interest', and line numbers in every money label ('Taxable interest (line 1a)'). The sidebar label is 'Child's int. & dividends' while the page title is 'Child's interest and dividends (Sample)'.",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:66,74,223-235; us-tax-ui/src/app/shell/shell.component.ts:1180",
+   "recommendation": "Plain names (see rewrites); line numbers to muted text; one name in sidebar and title.",
+   "standard": "S14 S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "One label is a 38-word conditional: 'Only if you file separately from your spouse, or you and Sample's other parent never married and lived together all year: does the other parent have the higher taxable income?'",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:128; screenshot y=1238-1255",
+   "recommendation": "Ask it only in the situations it names (filing status and the lived-apart answer are on Filing status); then the label is 'Does Sample's other parent have a higher taxable income than you?'.",
+   "standard": "S7 S8 S14",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "Warnings are plain orange 13.6 px sentences with no icon, box or link: 'Sample's dependent record has no SSN, so Sample's statements can't be matched. Add it on the dependent's record.' sits between the card title and the question.",
+   "evidence": "dependent__child-interest-dividends.expanded.png y=384; us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:76,189 (.field-warning #b45309)",
+   "recommendation": "One warning box style with an icon and a link that opens the dependent's record at the SSN box.",
+   "standard": "S23 S22",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Statement amounts are shown well: a linked list of the child's statements and, in each box, a placeholder like '120.00 (statements)'; the note says 'Type an amount only to replace the statements for that line.' But a placeholder is grey and looks empty, and the six boxes are shown even when every statement is entered.",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:89-109, placeholderFor :271-274",
+   "recommendation": "Show the statement totals as read-only values with 'from Sample's statements - change' and open an override box only on 'change'.",
+   "standard": "S9 S26",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "reveal",
+   "issue": "'Less common amounts' (nominee interest and dividends x4, Alaska Permanent Fund dividends, two 'PTEP' boxes) is open by default for everyone who answers Yes - 348 px, 7 boxes that almost nobody fills.",
+   "evidence": "dependent__child-interest-dividends.expanded.png tile 2; metrics section 'Less common amounts' 7 fields",
+   "recommendation": "Closed 'Less common situations' disclosure; open only when a saved value is inside.",
+   "standard": "S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "When the gross amount is $13,500 or more the screen warns ('the election is only for a child with gross income under $13,500') but nothing tells the user what to do next; when the answer is No a link to 'Kiddie income' appears with the slang name.",
+   "evidence": "us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:79-80,111-112",
+   "recommendation": "Say the consequence and the next step in plain words ('Sample must file their own return - set it up'), linking to the own-return screen.",
+   "standard": "S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Content runs the full 1,057 px card: 13 money boxes all 298 px in three columns; single Yes/No lines 943 px long with the help icon at the right edge.",
+   "evidence": "data/metrics (card.w 1057) + screenshot",
+   "recommendation": "Reading column of 760-860 px; boxes sized by content (money 160 px); help icon directly after the label.",
+   "standard": "S2 S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "Buttons are 'Reset' (left) and 'Save' (right) only. There is no Back / Next on a dependent's tab, the bar is not sticky, and after Save nothing says what is next for this child.",
+   "evidence": "screenshot bottom bar; us-tax-ui/src/app/shell/shell.component.ts:2757-2758 (the dependent tab's order is the single screen 'dependent')",
+   "recommendation": "Same sticky footer as every other input form: Back / Save / Save and continue, following the dependent tab's own short list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Child's int. & dividends",
+   "proposed": "Sample's interest and dividends on your return",
+   "why": "No abbreviation; says what it does."
+  },
+  {
+   "current": "Form 8814 election",
+   "proposed": "Report Sample's interest and dividends on your return?",
+   "why": "Plain section title."
+  },
+  {
+   "current": "Do you elect to report Sample's interest and dividends on your return for 2026?",
+   "proposed": "Do you want to put Sample's 2026 interest and dividends on your own tax return? (Form 8814)",
+   "why": "'Elect' is IRS wording."
+  },
+  {
+   "current": "Taxable interest (line 1a)",
+   "proposed": "Interest (taxable) - Form 1099-INT box 1",
+   "why": "Tie to the paper the parent holds; line number to help."
+  },
+  {
+   "current": "Of it, private activity bond interest",
+   "proposed": "Part of the tax-exempt interest from private activity bonds (Form 1099-INT box 9)",
+   "why": "Says where it is."
+  },
+  {
+   "current": "Of them, qualified dividends (line 2b)",
+   "proposed": "Qualified dividends (Form 1099-DIV box 1b)",
+   "why": "Box reference instead of line."
+  },
+  {
+   "current": "Eligibility",
+   "proposed": "Two checks",
+   "why": "Program word."
+  },
+  {
+   "current": "Which parent can elect",
+   "proposed": "Which parent reports it",
+   "why": "Plain."
+  },
+  {
+   "current": "Did Sample live with you for most of 2026 (you are the custodial parent)?",
+   "proposed": "Did Sample live with you for more nights in 2026 than with the other parent?",
+   "why": "Explains 'custodial'."
+  },
+  {
+   "current": "Were any estimated tax payments made for Sample for 2026, including a 2025 refund applied to them?",
+   "proposed": "Did anyone pay 2026 estimated tax in Sample's name (or apply Sample's 2025 refund to 2026)?",
+   "why": "Shorter."
+  },
+  {
+   "current": "Interest received as a nominee",
+   "proposed": "Interest on Sample's statement that belongs to someone else",
+   "why": "'Nominee' explained."
+  },
+  {
+   "current": "PTEP part of the Schedule K-1 ordinary dividends",
+   "proposed": "Dividends on a Schedule K-1 that were already taxed (PTEP)",
+   "why": "Still rare, but readable."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "You can choose to report Sample's interest and dividends on your own return instead of Sample filing a return - Form 8814 (Parents' Election To Report Child's Interest and Dividends). We take the amounts from Sample's statements.",
+   "action": "shorten",
+   "proposed": "If Sample's only income is interest and dividends, you can put it on your return so Sample doesn't have to file. We use Sample's statements."
+  },
+  {
+   "current": "No Form 1099-INT, 1099-DIV, 1099-OID or Schedule K-1 with Sample's SSN is entered. Add them under Statements, or type the amounts below.",
+   "action": "keep",
+   "proposed": "No statements for Sample yet. Add Sample's Form 1099-INT or 1099-DIV, or type the amounts here."
+  },
+  {
+   "current": "Type an amount only to replace the statements for that line.",
+   "action": "merge",
+   "proposed": "(becomes the 'change' link on each read-only statement total)"
+  },
+  {
+   "current": "Sample's dependent record has no SSN, so Sample's statements can't be matched. Add it on the dependent's record.",
+   "action": "keep",
+   "proposed": "We can't find Sample's statements because Sample has no Social Security number yet. Add it (link)."
+  },
+  {
+   "current": "Then Sample may need to file Sample's own return; the kiddie tax questions are on Kiddie income.",
+   "action": "shorten",
+   "proposed": "Then Sample may need their own tax return. Set it up (link)."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Child's interest and dividends",
+  "page_title": "Sample's interest and dividends on your return",
+  "one_line_purpose": "If Sample's only income is interest and dividends, you can report it on your return so Sample doesn't have to file."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "What we found",
+   "shown_when": "always (screen exists only for a child under 19, or under 24 and a full-time student)",
+   "questions": [
+    "(no question) 'Sample's 2026 statements: interest $420, dividends $1,150 (2 statements - view)' or 'No statements for Sample yet - add one / type amounts'",
+    "(no question) one of: 'Under $1,350: nothing to report, you are done' / '$1,350-$13,500: you can report it on your return' / '$13,500 or more: Sample must file their own return - set it up'"
+   ],
+   "notes": "S9 and S13: the app says what it knows before asking."
+  },
+  {
+   "step": 2,
+   "section": "Your choice",
+   "shown_when": "amounts are within the allowed range",
+   "questions": [
+    "Do you want to put Sample's interest and dividends on your own return? (Yes / No) - with one line on the trade-off"
+   ],
+   "notes": "No -> link to '<name>'s own tax return'."
+  },
+  {
+   "step": 3,
+   "section": "Amounts",
+   "shown_when": "Yes",
+   "questions": [
+    "Read-only totals per line from statements, each with 'change' (opens a money box): interest, tax-exempt interest, ordinary dividends, qualified dividends, capital gain distributions"
+   ],
+   "notes": "Typed amounts only when there is no statement."
+  },
+  {
+   "step": 4,
+   "section": "Checks we could not answer ourselves",
+   "shown_when": "Yes; only the lines the app cannot answer",
+   "questions": [
+    "Not on a joint return and parents live apart only: Did Sample live with you for more nights than with the other parent?",
+    "Married filing separately / never-married parents living together only: Does Sample's other parent have a higher taxable income than you?",
+    "Only if nothing is saved on Sample's Estimated tax payments: Did anyone pay 2026 estimated tax in Sample's name?"
+   ],
+   "notes": "Joint-return question comes from the Dependent form (read-only)."
+  },
+  {
+   "step": 5,
+   "section": "Less common situations",
+   "shown_when": "closed disclosure",
+   "questions": [
+    "Interest or dividends on Sample's statements that belong to someone else (4 amounts)",
+    "Alaska Permanent Fund dividends (Form 1099-MISC box 3)",
+    "Schedule K-1 dividends already taxed (PTEP) - 2 amounts"
+   ],
+   "notes": "Open by default only when a value is saved."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "the whole screen and its sidebar item",
+   "hide_when": "child is 24 or older, or 19-23 and not a full-time student on the dependent's record",
+   "fact_source": "date of birth + isFullTimeStudent on the dependent's record (already read at us-tax-ui/src/app/forms/form-child-interest-dividends.component.ts:318-322)"
+  },
+  {
+   "what": "the whole screen",
+   "hide_when": "the app is preparing this dependent's own return (the two are alternatives) - show a one-line note instead",
+   "fact_source": "MultiReturnService.returns() dependent_own row"
+  },
+  {
+   "what": "'Does Sample file a joint return for 2026?'",
+   "hide_when": "the Dependent form says not married (or under 16)",
+   "fact_source": "Dependent form: marriedAtYearEnd / filesJointReturn"
+  },
+  {
+   "what": "'Did Sample live with you for most of 2026?'",
+   "hide_when": "months lived with you is 7 or more on the Dependent form",
+   "fact_source": "Dependent form: monthsLivedWithTaxpayer"
+  },
+  {
+   "what": "'... does the other parent have the higher taxable income?'",
+   "hide_when": "filing jointly (done), or single / head of household with no 'lived together all year' situation",
+   "fact_source": "Filing status form"
+  },
+  {
+   "what": "'Were any estimated tax payments made for Sample'",
+   "hide_when": "Sample's Estimated tax payments screen has amounts (answer is Yes) ",
+   "fact_source": "estimated-tax-payments-dependent saved data"
+  },
+  {
+   "what": "'Less common amounts'",
+   "hide_when": "no saved value inside",
+   "fact_source": "this form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Does Sample file a joint return for 2026?",
+   "also_asked_on": "dependent (Marriage)",
+   "recommended_owner": "dependent"
+  },
+  {
+   "question": "Did Sample live with you for most of 2026?",
+   "also_asked_on": "dependent (months lived with you)",
+   "recommended_owner": "dependent"
+  },
+  {
+   "question": "Estimated tax payments made for Sample",
+   "also_asked_on": "estimated-tax-payments-dependent",
+   "recommended_owner": "estimated-tax-payments-dependent (or drop that screen for a child with no own return)"
+  },
+  {
+   "question": "Full-time student",
+   "also_asked_on": "dependent",
+   "recommended_owner": "dependent (already read from there - good)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "All six amounts",
+   "from": "the child's Forms 1099-INT, 1099-DIV, 1099-OID and Schedules K-1 matched by SSN (already done, shown as placeholders)",
+   "how_shown": "read-only totals with the statement named and a 'change' link"
+  },
+  {
+   "field": "Joint return / custody / estimated payments",
+   "from": "Dependent form, Filing status, Estimated tax payments",
+   "how_shown": "read-only facts with 'change'"
+  }
+ ],
+ "speed": {
+  "typical_user": "A parent whose 10-year-old has one Form 1099-INT and one 1099-DIV already entered (estimate).",
+  "today": "1 click Yes + 2 to 4 Yes/No clicks + scrolling 2 windows past 13 empty-looking money boxes; 0 typing when statements are in.",
+  "after": "1 click (Yes) and Save; everything else shown as known facts (estimate).",
+  "biggest_saving": "Dropping the three questions other screens already answer and collapsing 'Less common amounts'."
+ },
+ "placement": "stay on the dependent's tab but under a parent-facing heading (it changes the parents' return, not the child's); hide when the child's age rules it out or when the child's own return is being prepared.",
+ "quick_wins": [
+  "Full name in the sidebar ('Child's interest and dividends').",
+  "Rename the first card and question without 'election / elect'.",
+  "Collapse 'Less common amounts'.",
+  "Box the orange warnings and link the SSN one to the dependent's record.",
+  "Hide the screen when the age warning would fire."
+ ],
+ "bigger_changes": [
+  "'What we found' summary first, with the three ranges and the recommended next step.",
+  "Statement totals as read-only values with 'change'.",
+  "Read joint return, custody and estimated payments from their owning screens."
+ ],
+ "open_questions_for_owner": [
+  "Should the screen show a comparison (tax if reported on your return vs Sample filing) to help the choice? The app has both calculations.",
+  "When the child's own return is switched on, should this screen disappear or stay with a note?"
+ ],
+ "possible_defects": [
+  "Age over the limit only warns; the election can still be saved Yes (calculation-side handling not checked).",
+  "The unanswered rest of the form is hidden while 'elects' is No, but 'Less common amounts' values typed earlier may stay saved (normalisation on save not checked)."
+ ],
+ "standard_suggestions": [
+  "S9 should say that a statement-derived amount is a visible read-only value, not a placeholder inside an empty-looking box.",
+  "A rule for 'either / or' screens (this one vs the child's own return): show only the one that is in play and a one-line pointer to the other."
+ ],
+ "tax_wording_cautions": [
+  "'Under $1,350 nothing to report' and the $13,500 limit must be taken from the 2026 Form 8814 instructions (the code uses 13,500; the lower filing amount was not checked).",
+  "'Lived with you for more nights than with the other parent' paraphrases the custodial-parent rule - keep the IRS definition in help.",
+  "Form 8814 can cost more tax than the child filing (no lower rates on the first amounts in some cases, effect on the parents' AGI-based limits); any 'recommended' wording needs the calculation behind it."
+ ],
+ "not_checked": [
+  "Not opened in a browser; keyboard order, focus and error states are from code only.",
+  "The state with statements on file (the linked list) was read in code, not seen - the test dependent had no SSN.",
+  "Help texts (data/child-interest-dividends-help.ts) were not read in full.",
+  "How the calculation treats a saved Yes for an over-age child."
+ ]
+}

@@ -1,0 +1,422 @@
+{
+ "tab": "taxpayer",
+ "form_id": "small-employer-health-credit-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Small employer health insurance credit (Form 8941)",
+ "component_file": "us-tax-ui/src/app/forms/form-own-business-credit.component.ts:37 (shared by 4 credit screens) + config us-tax-ui/src/app/data/own-business-credit-config.ts:113-168",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "small-employer-health-credit-spouse",
+  "differences": "Seen (screens/spouse/small-employer-health-credit-spouse.default.png): identical - same title with '(spouse)', same subtitle and the same gate 'Did the business pay employee health insurance premiums in 2026?' (not reworded to 'your spouse's business'). The business list is the spouse's own businesses (from code). A spouse with no business still gets the whole screen."
+ },
+ "purpose_plain": "If you run a small business and paid at least half of your employees' health insurance bought through the government's small-business marketplace (SHOP), you may get a tax credit for part of what you paid.",
+ "who_needs_it": "Very rare: only a sole proprietor or farmer with employees (fewer than 25 full-time equivalents, average pay under about $69,000) who bought SHOP coverage and has not already used the credit's two years. Nobody without a business on the return.",
+ "today": {
+  "summary": "Every filer finds this item in the Deductions list. It opens with a title that carries two brackets in a row - 'Small employer health insurance premiums credit (Form 8941) (E2E)' - a dense 3-line subtitle of limits, and one box 'The credit' with one yes/no and a Clear pill. A Yes opens four more boxes 48 px apart: 'The business' (a 'Kind of business' dropdown, then 'Which business'), 'Lines A-C' (three questions labelled with form line letters), 'Employees (Worksheets 1-4)' (a county dropdown and an employee list where each employee is up to ten fields in a three-column grid, with two yes/no inside grid cells), and 'State help with the premiums (line 10)' (one amount). 'Add an employee' is an unstyled browser button and the result line under the list is plain 16 px black text in form-line language: 'Line 1: 1 employees; line 2: 1 full-time equivalents; line 3: $0 average wages; line 5: choose the county and complete each enrolled employee.'",
+  "sections": [
+   {
+    "title": "The credit",
+    "gate": "always",
+    "questions": 1,
+    "remark": "'Did the business pay employee health insurance premiums in 2026?' - 'the business' before any business is named; a box with one yes/no and Clear. The title says nothing."
+   },
+   {
+    "title": "The business",
+    "gate": "gate Yes",
+    "questions": 2,
+    "remark": "'Kind of business' (Business (Schedule C) / Farm (Schedule F)) then 'Which business'. With none entered: 'None entered yet - add it on Business income (Schedule C).' - the user learns only here that a business must exist first."
+   },
+   {
+    "title": "Lines A-C",
+    "gate": "gate Yes",
+    "questions": 4,
+    "remark": "Two knock-out questions hidden under a form-letter title: 'Were the premiums for coverage through a SHOP Marketplace (or does an exception apply)? (line A)' and 'Did a return for 2014 through 2024 claim this credit (line A Yes and a positive line 12)? (line C)'; between them 'Marketplace identifier (if any)' and 'EIN for employment taxes, if different (line B)'."
+   },
+   {
+    "title": "Employees (Worksheets 1-4)",
+    "gate": "gate Yes",
+    "questions": 11,
+    "remark": "'County where the employees enroll for coverage (rating area)' + repeated employee rows of 5-10 fields; row 'Remove' is a grey pill with no confirmation; a live summary line in form-line wording."
+   },
+   {
+    "title": "State help with the premiums (line 10)",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "A whole box for one optional amount, 'State premium subsidies and credits (line 10)'."
+   }
+  ],
+  "counts": {
+   "sections": 5,
+   "questions_default": 1,
+   "questions_all_open": 18,
+   "help_icons": 8,
+   "notes": 2,
+   "words_all_open": 270,
+   "height_default_px": 856,
+   "height_expanded_px": 2013,
+   "first_question_y_px": 366
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "Fits a window when closed, but open it is full-width boxes with 460 px single inputs, a ten-field employee grid with yes/no radios in cells, an unstyled browser button, an unstyled black result line and a Remove pill under a long row.",
+  "language": "'Lines A-C', 'Worksheets 1-4', '(line A)', '(line C)', 'rating area', 'SHOP Marketplace (or does an exception apply)', 'Hours of service', 'Wages subject to Medicare tax', 'full-time equivalents', '(line A Yes and a positive line 12)'.",
+  "sections": "Sections are named after form parts; one box holds a single yes/no, another a single optional amount; the first is called 'The credit'.",
+  "flow": "The two questions that rule the credit out (SHOP coverage, credit already used in two earlier years) come third, after choosing the business; the county comes before the employees it only matters for.",
+  "speed": "For the rare user it is workable: 5-9 fields per employee and the worksheets are done for them. But the business is picked through two dropdowns even when there is one business.",
+  "relevance": "Shown to every filer, including the 95%+ with no business; no check for a business on file; a spouse copy for every spouse.",
+  "consistency": "Title differs from the sidebar ('premiums credit' vs 'credit'); raw 'Add an employee' button; Remove without confirmation styled as Clear; two-column grid here, three-column on siblings; 'Saved. Still to answer: whether there is a credit' on an untouched screen."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "The screen is offered to every filer and every spouse, although the credit exists only for someone with a business that has employees. The app knows whether a Schedule C business or Schedule F farm is on the return (this very screen lists them in 'Which business').",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.default.png (sidebar item for a W-2-only test user); us-tax-ui/src/app/forms/form-own-business-credit.component.ts:298-304 loadActivityNames",
+   "recommendation": "Do not list the screen unless the person has a business or farm on file; reach it from the business screen ('Did you pay for your employees' health insurance?').",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "The knock-out questions come late and under a title that hides them: 'Lines A-C' holds 'Were the premiums for coverage through a SHOP Marketplace (or does an exception apply)? (line A)' - where the help says 'If No, the credit can't be claimed and Form 8941 isn't filed' - and 'Did a return for 2014 through 2024 claim this credit ...? (line C)'. A No (or a Yes to the second) still leaves the employee list open below.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t0 (y 757-1040); us-tax-ui/src/app/data/own-business-credit-config.ts:123-133",
+   "recommendation": "Ask the three deciding facts first, one at a time: employees? SHOP coverage? credit already used in earlier years? Stop with a plain message as soon as one rules it out, and hide the rest.",
+   "standard": "S5 S6 S11",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Section titles and labels are form references: 'Lines A-C', 'Employees (Worksheets 1-4)', 'State help with the premiums (line 10)', '(line A)', '(line B)', '(line C)', 'County where the employees enroll for coverage (rating area)'. The second knock-out reads 'Did a return for 2014 through 2024 claim this credit (line A Yes and a positive line 12)? (line C)'.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t0; us-tax-ui/src/app/data/own-business-credit-config.ts:122-135",
+   "recommendation": "Plain titles ('Is the business eligible?', 'Your employees', 'Help from your state') and plain questions; line letters in help.",
+   "standard": "S14 S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "An employee is up to ten fields in a three-column grid with no card around it: name, 'Hours of service in 2026', 'Wages subject to Medicare tax', then two yes/no radios sitting in grid cells ('Seasonal, 120 or fewer days?', 'Enrolled in the coverage you provided?'), then five more fields that appear in the remaining cells, then a small grey 'Remove' pill under the left column and a hairline. With several employees the rows run together.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t1 (y 18-390); us-tax-ui/src/app/forms/form-own-business-credit.component.ts:92-125",
+   "recommendation": "One card per employee titled with the name ('Employee 1 - Maria Lopez'), collapsed to a summary line when done ('1,900 hours - $38,000 - enrolled, employee only, 12 months'); questions top to bottom; Remove in the card header with confirmation.",
+   "standard": "S12 S10",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "'Add an employee' renders as a raw browser button (grey, square, system font) - class btn-secondary has no style here - and 'Remove' uses the grey Clear-pill style and deletes the row at once with no confirmation, unlike every Remove on Standard or itemized deductions.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t1 (y 371-404); us-tax-ui/src/app/forms/form-own-business-credit.component.ts:123, :126, :269-272",
+   "recommendation": "Use the shared Add / Remove buttons and the shared confirmation.",
+   "standard": "S12 S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "The running result is useful but written in form-line language, with a grammar slip, as plain 16 px black text: 'Line 1: 1 employees; line 2: 1 full-time equivalents; line 3: $0 average wages; line 5: choose the county and complete each enrolled employee.'",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t1 (y 432-455); us-tax-ui/src/app/utils/form8941-worksheets.ts:84-94",
+   "recommendation": "Say what it means for the credit: '1 employee, counts as 1 full-time worker, average pay $0. Credit so far: not yet - choose the county and finish each enrolled employee.' Styled as the shared result line.",
+   "standard": "S13 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "'The credit' (one yes/no + Clear) and 'State help with the premiums (line 10)' (one optional amount + Clear) are each a full bordered box; 'The business' is two dropdowns that the app could fill.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.expanded.png t0-t1",
+   "recommendation": "Fold the gate into the page top, the state subsidy into the end of the employees section, and show the business as a read-only line when there is only one.",
+   "standard": "S10 S5",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "'Kind of business' and 'Which business' are always two manual dropdowns, even when the person has exactly one business; the business county could seed 'County where the employees enroll'.",
+   "evidence": "us-tax-ui/src/app/forms/form-own-business-credit.component.ts:62-75, :330-337",
+   "recommendation": "One business on file: show 'For: Lopez Landscaping (your business)' with a change link. Several: one dropdown listing all businesses and farms together.",
+   "standard": "S8 S26",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The subtitle packs five rules into three lines: 'A credit for a small employer that pays at least half of its employees' health insurance premiums for coverage bought through a Small Business Health Options Program (SHOP) Marketplace - for 2 consecutive years only. It shrinks above 10 full-time equivalent employees and $34,000 of average wages, and is zero at 25 or $69,000. The premium deduction goes down by the credit.'",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.default.png (y 262-320); us-tax-ui/src/app/data/own-business-credit-config.ts:115-117",
+   "recommendation": "One sentence of purpose; the limits become the eligibility questions and the result line.",
+   "standard": "S1 S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Page title 'Small employer health insurance premiums credit (Form 8941) (E2E)' differs from the sidebar 'Small employer health insurance credit (Form 8941)' and ends in two brackets.",
+   "evidence": "screens/deductions/small-employer-health-credit-taxpayer.default.png (title, sidebar)",
+   "recommendation": "One plain name in both places; form number small and second; person's name on its own line.",
+   "standard": "S1",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Saving the untouched screen answers 'Saved. Still to answer: whether there is a credit.' - a warning for a credit almost nobody has. With the gate Yes the list becomes labels lower-cased: 'were the premiums for coverage through a shop marketplace (or does an exception apply)'.",
+   "evidence": "us-tax-ui/src/app/forms/form-own-business-credit.component.ts:385-403, :432",
+   "recommendation": "No 'still to answer' for an unanswered optional gate; use short human names in the list, as links.",
+   "standard": "S23 S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "From code: employee-row fields have no help icons and the two in-grid yes/no have their question as a plain label pointing at a div; help icon is a focusable <i> with click only; the employee name box is limited to 60 characters with no hint.",
+   "evidence": "us-tax-ui/src/app/forms/form-own-business-credit.component.ts:94-118",
+   "recommendation": "Named radio groups, real help buttons.",
+   "standard": "S25",
+   "severity": "Low",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "The credit (section) / Did the business pay employee health insurance premiums in 2026?",
+   "proposed": "Did your business pay for health insurance for its employees in 2026?",
+   "why": "'The business' before a business is chosen; add 'your'."
+  },
+  {
+   "current": "Lines A-C",
+   "proposed": "Is the business eligible?",
+   "why": "Form letters are not a topic."
+  },
+  {
+   "current": "Were the premiums for coverage through a SHOP Marketplace (or does an exception apply)? (line A)",
+   "proposed": "Did you buy the coverage through the SHOP marketplace (the government's health insurance marketplace for small businesses)?",
+   "why": "Explain SHOP; the exception goes in help."
+  },
+  {
+   "current": "Did a return for 2014 through 2024 claim this credit (line A Yes and a positive line 12)? (line C)",
+   "proposed": "Have you already claimed this credit in an earlier year (before 2025)?",
+   "why": "The credit is for two years in a row; the form-line clause is for preparers."
+  },
+  {
+   "current": "EIN for employment taxes, if different (line B)",
+   "proposed": "Employer ID number (EIN) used for payroll taxes, if it is not the business's own (optional)",
+   "why": "Say optional the standard way."
+  },
+  {
+   "current": "County where the employees enroll for coverage (rating area)",
+   "proposed": "County where the business is (we use it to look up the average premium)",
+   "why": "'Rating area' is insurer language; say why it is asked."
+  },
+  {
+   "current": "Hours of service in 2026",
+   "proposed": "Hours worked in 2026 (include paid vacation and sick time)",
+   "why": "Matches how payroll reports it."
+  },
+  {
+   "current": "Wages subject to Medicare tax",
+   "proposed": "Wages in 2026 (Form W-2 box 5)",
+   "why": "Tell the employer where the number is."
+  },
+  {
+   "current": "Seasonal, 120 or fewer days?",
+   "proposed": "Seasonal worker who worked 120 days or fewer?",
+   "why": "Full question."
+  },
+  {
+   "current": "Total premium (yours and theirs)",
+   "proposed": "Total cost of their coverage for the year (your share plus theirs)",
+   "why": "Clearer."
+  },
+  {
+   "current": "County, if not the business's (another SHOP plan)",
+   "proposed": "Enrolled through a plan in a different county? Choose it (optional)",
+   "why": "Rare; behind the question."
+  },
+  {
+   "current": "State premium subsidies and credits (line 10)",
+   "proposed": "Money your state paid or credited toward these premiums (optional)",
+   "why": "Line number to help."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "A credit for a small employer that pays at least half of its employees' health insurance premiums for coverage bought through a Small Business Health Options Program (SHOP) Marketplace - for 2 consecutive years only. It shrinks above 10 full-time ...",
+   "action": "shorten",
+   "proposed": "A credit for small businesses that pay at least half of their employees' health insurance through the SHOP marketplace."
+  },
+  {
+   "current": "Line 1: 1 employees; line 2: 1 full-time equivalents; line 3: $0 average wages; line 5: choose the county and complete each enrolled employee.",
+   "action": "shorten",
+   "proposed": "1 employee (counts as 1 full-time worker), average pay $0. Choose the county and finish each enrolled employee to see the credit."
+  },
+  {
+   "current": "None entered yet - add it on Business income (Schedule C).",
+   "action": "keep",
+   "proposed": "Keep, earlier: if no business is on file the screen should not be listed at all."
+  },
+  {
+   "current": "Help 'Employees' (about 190 words: who to list, who not to, hours, seasonal, wages, premiums, months, other marketplace)",
+   "action": "shorten",
+   "proposed": "Split into short help on each field: who counts as an employee (not you, your family or co-owners); hours; wages; premiums."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Health insurance for your employees (credit)",
+  "page_title": "Credit for paying your employees' health insurance",
+  "one_line_purpose": "For small businesses that pay at least half of their employees' health insurance through the SHOP marketplace."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Is this for you?",
+   "shown_when": "screen listed only when a business or farm is on the return",
+   "questions": [
+    "(read-only) For: Lopez Landscaping (your business) - change (dropdown only when there are several)",
+    "Did your business pay for health insurance for its employees in 2026? (Yes / No)",
+    "-> Did you buy the coverage through the SHOP marketplace? (No: 'This credit needs SHOP coverage, so there is nothing to enter.' stop)",
+    "-> Have you already claimed this credit in an earlier year (before 2025)? (Yes: 'The credit lasts two years in a row, so it has run out.' stop)"
+   ],
+   "notes": "Three quick answers decide everything; a stop hides the rest but keeps the answers."
+  },
+  {
+   "step": 2,
+   "section": "Your employees",
+   "shown_when": "step 1 passed",
+   "questions": [
+    "County where the business is (pre-chosen from the business address when known)",
+    "Per employee card: Name (optional); Hours worked in 2026; Wages in 2026 (W-2 box 5); Seasonal worker, 120 days or fewer? ; Enrolled in the coverage you paid for? -> What you paid for them; Total cost of their coverage; Employee only or family; Months enrolled; (optional) different county",
+    "Add an employee"
+   ],
+   "notes": "Cards collapse to a summary line. Running line under the list: employees, full-time count, average pay, 'credit so far' in plain words; warns at 25 full-time workers or $69,000 average pay that no credit remains."
+  },
+  {
+   "step": 3,
+   "section": "Other details",
+   "shown_when": "step 1 passed; closed 'Less common' block",
+   "questions": [
+    "Money your state paid or credited toward these premiums (optional)",
+    "Marketplace ID for the coverage (optional)",
+    "Employer ID number used for payroll taxes, if different (optional)"
+   ],
+   "notes": "All optional - never in the 'still needed' list."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "The whole screen (and its sidebar item)",
+   "hide_when": "the person has no Schedule C business and no Schedule F farm on the return",
+   "fact_source": "business-income-* / farm-income-* forms - already loaded here by loadActivityNames (us-tax-ui/src/app/forms/form-own-business-credit.component.ts:298)"
+  },
+  {
+   "what": "The spouse copy",
+   "hide_when": "the spouse has no business or farm",
+   "fact_source": "same, with isSpouse"
+  },
+  {
+   "what": "Employees, county and state-help sections",
+   "hide_when": "SHOP answer is No, or the credit was already claimed in two earlier years",
+   "fact_source": "this form's own answers (shopMarketplace, priorCreditClaimed)"
+  },
+  {
+   "what": "'Kind of business' + 'Which business' dropdowns",
+   "hide_when": "exactly one business or farm on file - show it as text",
+   "fact_source": "loadActivityNames result"
+  },
+  {
+   "what": "Per-employee premium fields",
+   "hide_when": "'Enrolled' is not Yes - done today",
+   "fact_source": "us-tax-ui/src/app/data/own-business-credit-config.ts:153-161"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Which business / kind of business",
+   "also_asked_on": "Business income (Schedule C), Farm income (Schedule F); the three sibling credit screens (Forms 6765, 8826, 8844) ask the same two dropdowns",
+   "recommended_owner": "The business screens; credit screens pick from the list"
+  },
+  {
+   "question": "Employer EIN",
+   "also_asked_on": "Business income (Schedule C) asks the business EIN",
+   "recommended_owner": "Business income; shown here read-only"
+  },
+  {
+   "question": "County of the business",
+   "also_asked_on": "Business address on Business income (not verified whether a county is stored)",
+   "recommended_owner": "Business income address"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "The business",
+   "from": "business-income-* / farm-income-* names",
+   "how_shown": "Read-only line when there is one"
+  },
+  {
+   "field": "County",
+   "from": "business address ZIP (if stored)",
+   "how_shown": "Pre-chosen in the dropdown with 'from your business address'"
+  },
+  {
+   "field": "Months enrolled",
+   "from": "default 12 is NOT safe - leave empty",
+   "how_shown": "n/a"
+  }
+ ],
+ "speed": {
+  "typical_user": "A sole proprietor with 3 employees on a SHOP plan (very rare); and, far more often, a filer with no business who opens it by mistake.",
+  "today": "Estimate. No-business filer: opens, reads a 3-line subtitle, answers No or leaves, may get 'Still to answer: whether there is a credit'. Employer: 1 gate click, 2 dropdowns for the business, 2 knock-out clicks, 1 county pick, then per employee about 4 typed fields + 2 clicks + 4 more fields if enrolled = about 30 fields and 12 clicks for 3 employees, 2.5 windows.",
+  "after": "Estimate. No-business filer: never sees it. Employer: 3 clicks to pass eligibility, business and county prefilled, same employee fields in cards (about 27 fields, 9 clicks).",
+  "biggest_saving": "Hiding the screen from everyone without a business; stopping early when SHOP or the two-year rule rules the credit out."
+ },
+ "placement": "move out of the general Deductions list: show only when a business or farm exists, grouped with the other business credits (Forms 6765, 8826, 8844, 8881, 3800) under one 'Business credits' entry reached from the business screens.",
+ "quick_wins": [
+  "Rename 'Lines A-C' and 'Employees (Worksheets 1-4)'; drop '(line A/B/C/10)' from labels.",
+  "Style 'Add an employee' and add a confirmation to row 'Remove'.",
+  "Fix '1 employees' and restyle the result line.",
+  "Make the page title match the sidebar and remove the double brackets.",
+  "Stop reporting 'Still to answer: whether there is a credit' for an untouched screen.",
+  "Say 'your business' / 'your spouse's business' in the gate."
+ ],
+ "bigger_changes": [
+  "Hide the screen without a business or farm; reach it from the business screens.",
+  "Eligibility first (SHOP, two-year rule) with early stop.",
+  "Employee cards with collapsed summaries and a plain-language credit line."
+ ],
+ "open_questions_for_owner": [
+  "May business-only credit screens disappear from the list when the return has no business or farm? Example: a W-2 employee would no longer see 'Small employer health insurance credit'.",
+  "Should all own-business credits be reached from the Business income screen instead of the Deductions list?",
+  "May the form stop (hide the employee list) when SHOP coverage is No? Today it stays open."
+ ],
+ "possible_defects": [
+  "'Add an employee' is an unstyled native button (class btn-secondary not defined for this component) - seen in the expanded capture.",
+  "Row 'Remove' deletes an employee without confirmation (us-tax-ui/src/app/forms/form-own-business-credit.component.ts:269-272).",
+  "Result line grammar: 'Line 1: 1 employees' (form8941-worksheets.ts:87).",
+  "Title mismatch between page ('...insurance premiums credit (Form 8941)') and sidebar ('...insurance credit (Form 8941)').",
+  "A No to the SHOP question (credit not allowed) leaves the Employees and State-help sections open and required by the 'still to answer' list (us-tax-ui/src/app/forms/form-own-business-credit.component.ts:390-402: only showIf hides fields)."
+ ],
+ "standard_suggestions": [
+  "Add a rule: forms that need a parent fact (a business, a rental, a dependent) are not listed until that fact exists; the parent screen links to them.",
+  "S12 should forbid yes/no controls inside a multi-column field grid.",
+  "A config-driven form must still use plain section titles - add 'no form part letters or worksheet numbers in titles' to S14."
+ ],
+ "tax_wording_cautions": [
+  "The SHOP requirement has exceptions (for example counties with no SHOP plans) named in the Form 8941 instructions - the plain question must keep 'or an exception applies' reachable through help.",
+  "'Already claimed in an earlier year' simplifies line C (a tax year beginning after 2013 and before 2025 with line A Yes and a positive line 12) - keep the exact test in help.",
+  "'Wages (Form W-2 box 5)' equals wages subject to Medicare tax for most employees but not all (for example certain exempt workers) - verify before using the box reference.",
+  "Thresholds quoted (10 / 25 full-time equivalents, $34,000 / $69,000) are from the screen's own subtitle, not re-checked against the 2026 instructions."
+ ],
+ "not_checked": [
+  "Nothing run live. Not seen: the business dropdown with businesses, a completed employee row, several rows, the result line with a credit, the 'no business' note.",
+  "The 8941 worksheet logic (form8941-worksheets.ts) was read only for the result sentence.",
+  "The intake spec yamls/8941-small-employer-health-credit-taxpayer.yaml was not read."
+ ]
+}

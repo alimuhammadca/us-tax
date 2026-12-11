@@ -1,0 +1,405 @@
+{
+ "tab": "taxpayer",
+ "form_id": "form4852-taxpayer",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Missing or wrong W-2 or 1099-R (Form 4852)",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-form4852.component.ts:90",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "form4852-spouse",
+  "differences": "Same component and keys, wording 'your spouse'. Spouse screenshot not opened."
+ },
+ "purpose_plain": "Lets you file with your own best figures when an employer or pension payer never sent your W-2 or 1099-R, or sent a wrong one and would not fix it.",
+ "who_needs_it": "People whose employer or payer went out of business, cannot be reached or refuses to correct a form. Rare (well under 1 filer in 100, my estimate). Today it is listed for everyone.",
+ "today": {
+  "summary": "The default page has no field: an intro, then a box 'Before you use Form 4852' with three pale-grey paragraphs (ask the employer first; the IRS phone number; 'Lines 1-3 ... come from Identification and Address'), a list 'Your statements on file' with a bare link 'Form W-2', and a button 'Add a Form 4852'. Adding one opens a card titled 'Form 4852 1' with 'Which form does it replace? (line 4)', a 3-row box for the employer's name and address, a TIN box, and two 3-row text boxes for explanations. The money boxes (11 for a W-2, 13 for a 1099-R) appear only after the form type is picked.",
+  "sections": [
+   {
+    "title": "Before you use Form 4852",
+    "gate": "always",
+    "questions": 0,
+    "remark": "Three notes with three help icons, in the palest text colour on the page, plus the list of statements on file."
+   },
+   {
+    "title": "Form 4852 N (repeats)",
+    "gate": "user clicks 'Add a Form 4852'",
+    "questions": 16,
+    "remark": "Type; name-address-ZIP in one box; TIN; then 11 W-2 amounts/boxes or 13 Form 1099-R ones (not captured - type not picked); 2 explanations."
+   }
+  ],
+  "counts": {
+   "sections": 2,
+   "questions_default": 0,
+   "questions_all_open": 16,
+   "help_icons": 8,
+   "notes": 4,
+   "words_all_open": 145,
+   "height_default_px": 856,
+   "height_expanded_px": 1192,
+   "first_question_y_px": 605
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "Calm page; but three box looks in one card (white 81 px text areas, grey 41 px TIN box, radios) and a TIN label that wraps.",
+  "language": "The page title is plain and good; inside, 'Form 4852 1', 'Add a Form 4852', '(line 4)', '(7a; W-2 box 1)', 'TIN', 'Taxable amount not determined? (8c - then line 8b stays blank)'.",
+  "sections": "One card per missing form is right; the opening box is advice, not a section.",
+  "flow": "Sits far from where W-2s are entered; amounts follow Form 4852's line letters, not the pay stub the user copies from.",
+  "speed": "The user retypes a whole W-2 in a second layout; employer name, address and ZIP are one free-text box.",
+  "relevance": "Listed for everyone; no input until the user asks, which is the right default once reached.",
+  "consistency": "Text areas use a different skin from every other field; advice text at about 2.6:1."
+ },
+ "findings": [
+  {
+   "area": "flow",
+   "issue": "The screen lives under Applications, but the need arises while adding statements ('I never got my W-2'). The Employment screen already has to send people here ('Before continuing this form, add a Form 4852 ...').",
+   "evidence": "shell.component.ts:1134; findings/incomes.md:257",
+   "recommendation": "Offer it where W-2s and 1099-Rs are added: 'My form is missing or wrong' on Select statements and on the W-2 / 1099-R lists.",
+   "standard": "S11",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "speed",
+   "issue": "The user types the W-2 or 1099-R figures into a second, different layout (11 or 13 boxes in a 3-column grid, ordered box 1, 3, 5, 7, 2, 4, 6) although the app has statement screens that look like the paper forms.",
+   "evidence": "component :153-166, :174-188 (from code; amounts not in the capture)",
+   "recommendation": "Reuse the statement screen with a switch 'These are my own figures - I have no correct form', then ask the two explanation questions. Until then, order the boxes as on a pay stub: wages | federal tax; Social Security wages | Social Security tax; Medicare wages | Medicare tax; state; local.",
+   "standard": "S11,S26",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "accessibility",
+   "issue": "The three advice paragraphs in 'Before you use Form 4852' - including 'the IRS can help (800-829-1040)' - are in the palest grey on the page (the class measured at about 2.6:1 in the visual review).",
+   "evidence": "screens/applications/form4852-taxpayer.default.png (y 375-465); findings/visual_shell.md VS-37",
+   "recommendation": "Normal text colour; make the phone number a link; cut to two lines.",
+   "standard": "S21,S22",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Card title 'Form 4852 1' (digit after a form number) and button 'Add a Form 4852'. Labels: 'Which form does it replace? (line 4)', 'Employer's or payer's name, address and ZIP code (line 5)', 'Employer's or payer's TIN, if known (line 6)', 'Wages, tips, other compensation (7a; W-2 box 1)', 'Taxable amount not determined? (8c - then line 8b stays blank)', 'Is line 8a a total distribution? (8d)'.",
+   "evidence": "screens/applications/form4852-taxpayer.expanded.png (y 611, y 1099); component :135-190, :356-359",
+   "recommendation": "'Missing form 1 - Acme Corp', 'Add another missing or wrong form'; labels in pay-stub words with the W-2 box number only ('Wages (W-2 box 1)').",
+   "standard": "S12,S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "In one card: a white bordered 621 px text area (81 px high, radius 6) beside a grey borderless 298 px TIN box (41 px, radius 8) whose label wraps to 'Employer's or payer's TIN, if known (line' / '6)'; then two 943 px text areas, full width.",
+   "evidence": "screens/applications/form4852-taxpayer.expanded.png (y 700-1020); metrics controlWidths 943 x2, 621, 298; controlHeights 81 x3, 41",
+   "recommendation": "One field skin; employer name, street, city, state, ZIP as separate boxes (as on a W-2); text areas capped at the reading column.",
+   "standard": "S2,S15,S16",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "The two explanations ('How did you figure the amounts? (line 9)', 'What was done to get the form or a corrected one? (line 10)') are needed - the calculation raises FORM_4852_EXPLANATION_MISSING - but nothing marks them as required.",
+   "evidence": "data/flag-form-links.ts:1333-1334; component :196-207",
+   "recommendation": "Mark both required; offer two or three starter sentences to pick ('From my last pay stub of 2026', 'I asked my employer on <date>').",
+   "standard": "S18,S23,S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "After adding a card nothing shows that amounts are still to come: with no type picked the card shows type, name, TIN and the two explanations only.",
+   "evidence": "screens/applications/form4852-taxpayer.expanded.png (card 580-1055)",
+   "recommendation": "Ask the type when adding ('Add a missing W-2' / 'Add a missing 1099-R') so the card opens complete.",
+   "standard": "S6,S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: the person's statements are listed with links and the one a Form 4852 replaces is marked 'left out, replaced by Form 4852 1' (matched by employer number, else by name). In the capture the list shows only 'Form W-2' with no employer name.",
+   "evidence": "screens/applications/form4852-taxpayer.default.png (y 490); component :103-112",
+   "recommendation": "Start from the statement: a 'This one is wrong' action on each listed W-2 that copies its employer details into a new card. Always show the employer name in the list.",
+   "standard": "S8,S9,S26",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "The employer's number is masked like a password after the first character although it is 'if known' and not secret.",
+   "evidence": "component :146-148",
+   "recommendation": "Plain text box with the 12-3456789 pattern.",
+   "standard": "S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Good: plain warnings exist - 'Federal income tax withheld is entered but the wages on line 7a are blank.', 'Social security wages are more than Medicare wages ...', wage-base check.",
+   "evidence": "component :167-171 (from code, not seen)",
+   "recommendation": "Keep; drop the line numbers from the sentences.",
+   "standard": "S23",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Missing or wrong W-2 or 1099-R (Form 4852)",
+   "proposed": "My W-2 or 1099-R is missing or wrong",
+   "why": "First person matches the user's thought; form number in small text."
+  },
+  {
+   "current": "Before you use Form 4852",
+   "proposed": "First try to get the form",
+   "why": "Says what to do."
+  },
+  {
+   "current": "Form 4852 1",
+   "proposed": "Missing form 1 - <employer name>",
+   "why": "No digit after a form number."
+  },
+  {
+   "current": "Add a Form 4852",
+   "proposed": "Add a missing or wrong form",
+   "why": "Plain."
+  },
+  {
+   "current": "Which form does it replace? (line 4)",
+   "proposed": "Which form is missing or wrong?  W-2 (job) / 1099-R (pension, IRA)",
+   "why": "Plain; line in help."
+  },
+  {
+   "current": "Employer's or payer's name, address and ZIP code (line 5)",
+   "proposed": "Employer or payer: name / street / city, state, ZIP",
+   "why": "Separate boxes."
+  },
+  {
+   "current": "Employer's or payer's TIN, if known (line 6)",
+   "proposed": "Employer's tax ID number (EIN), if you know it",
+   "why": "'TIN' is not on a pay stub; 'EIN' is on a W-2."
+  },
+  {
+   "current": "Wages, tips, other compensation (7a; W-2 box 1)",
+   "proposed": "Wages (W-2 box 1)",
+   "why": "Short."
+  },
+  {
+   "current": "Taxable amount not determined? (8c - then line 8b stays blank)",
+   "proposed": "Don't know how much of it is taxable?",
+   "why": "Plain."
+  },
+  {
+   "current": "Is line 8a a total distribution? (8d)",
+   "proposed": "Did you take out the whole balance?",
+   "why": "Plain."
+  },
+  {
+   "current": "How did you figure the amounts? (line 9)",
+   "proposed": "How did you work out these amounts?",
+   "why": "'Figure' is on the banned list (S20)."
+  },
+  {
+   "current": "What was done to get the form or a corrected one? (line 10)",
+   "proposed": "What did you do to get the form, or a corrected one?",
+   "why": "Second person."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "If you didn't get a Form W-2 or Form 1099-R for 2026, or got one that is wrong and wasn't corrected, enter your best estimate of the amounts here (Form 4852). They are used on the return the way the statement's would be.",
+   "action": "shorten",
+   "proposed": "No W-2 or 1099-R, or a wrong one that was never fixed? Enter your own best figures here. We use them like the real form."
+  },
+  {
+   "current": "First ask the employer or payer for the form; after February the IRS can help (800-829-1040). Enter one Form 4852 for each missing or wrong statement.",
+   "action": "keep",
+   "proposed": "First ask your employer or payer. After February the IRS can help: 800-829-1040. Add one entry for each missing or wrong form."
+  },
+  {
+   "current": "Lines 1-3 (name, social security number, address) come from Identification and Address.",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "Form W-2 amounts (line 7) - from the final 2026 pay stub where the Form W-2 is missing or wrong.",
+   "action": "shorten",
+   "proposed": "Copy the year-to-date totals from your last 2026 pay stub."
+  },
+  {
+   "current": "<statement> - left out, replaced by Form 4852 1",
+   "action": "keep",
+   "proposed": "<Employer> W-2 - not counted, because your own figures replace it (undo)"
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "(under Statements) My W-2 or 1099-R is missing or wrong",
+  "page_title": "My W-2 or 1099-R is missing or wrong",
+  "one_line_purpose": "Use your own figures when an employer or payer did not send the form, or sent a wrong one and would not correct it."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Start",
+   "shown_when": "always",
+   "questions": [
+    "Which form is missing or wrong? Add a missing W-2 / Add a missing 1099-R / 'This one is wrong' beside each statement on file"
+   ],
+   "notes": "Two-line advice above: ask the employer first; IRS number. No box."
+  },
+  {
+   "step": 2,
+   "section": "Who should have sent it",
+   "shown_when": "an entry exists",
+   "questions": [
+    "Employer or payer name",
+    "Street; city; state; ZIP",
+    "Employer's tax ID number (EIN), if you know it"
+   ],
+   "notes": "Copied from the statement when started from 'This one is wrong'."
+  },
+  {
+   "step": 3,
+   "section": "Your figures - W-2",
+   "shown_when": "type = W-2",
+   "questions": [
+    "Wages (box 1) | Federal income tax taken out (box 2)",
+    "Social Security wages (box 3) | Social Security tax (box 4)",
+    "Medicare wages (box 5) | Medicare tax (box 6)",
+    "Social Security tips (box 7) - under 'more'",
+    "State: state, state tax; local tax, locality - under 'more'"
+   ],
+   "notes": "Pairs in pay-stub order. Existing checks kept."
+  },
+  {
+   "step": 4,
+   "section": "Your figures - 1099-R",
+   "shown_when": "type = 1099-R",
+   "questions": [
+    "Total paid to you (box 1)",
+    "Taxable part (box 2a) - or tick 'I don't know how much is taxable'",
+    "Federal income tax taken out (box 4)",
+    "Distribution code (box 7)",
+    "Did you take out the whole balance? Was it from a traditional, SEP or SIMPLE IRA?",
+    "More: capital gain, your own contributions, state and local"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 5,
+   "section": "Two short explanations (required)",
+   "shown_when": "an entry exists",
+   "questions": [
+    "How did you work out these amounts? (pick a starter or write)",
+    "What did you do to get the form, or a corrected one?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Result",
+   "shown_when": "an entry exists",
+   "questions": [
+    "We will add Form 4852 to your return. <Employer>'s W-2 on file is not counted."
+   ],
+   "notes": "S13."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Sidebar item under Applications",
+   "hide_when": "Always - reach it from Statements instead",
+   "fact_source": "Select statements; W-2 and 1099-R lists; Employment's 'missing W-2' answer (hasEmploymentIncome / missing-form flags MISSING_FORM4852_AFTER_USER_REPORTED_MISSING_W2_*)"
+  },
+  {
+   "what": "1099-R boxes",
+   "hide_when": "Type is W-2 (and the reverse)",
+   "fact_source": "this form (already applied)"
+  },
+  {
+   "what": "Taxable amount",
+   "hide_when": "'Don't know how much is taxable' ticked",
+   "fact_source": "this form (already applied for 8b / 8c)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Name, Social Security number, address (lines 1-3)",
+   "also_asked_on": "Identification, Address",
+   "recommended_owner": "Those screens (already not re-asked - good)"
+  },
+  {
+   "question": "Employer name, address, EIN",
+   "also_asked_on": "The W-2 / 1099-R statement on file when the form is 'wrong' rather than missing",
+   "recommended_owner": "Statement; copied into the entry"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Employer details",
+   "from": "The statement being replaced",
+   "how_shown": "Copied, editable"
+  },
+  {
+   "field": "Explanations",
+   "from": "Starter sentences",
+   "how_shown": "Pick list plus free text"
+  },
+  {
+   "field": "State",
+   "from": "Address state",
+   "how_shown": "Pre-selected state in the 'more' part"
+  }
+ ],
+ "speed": {
+  "typical_user": "Worker whose employer closed and never sent a W-2",
+  "today": "Estimate: find the screen under Applications, 1 click Add, 1 radio, type name + address in one box, 6-8 amounts, 2 explanations of a sentence each - about 12 typed fields.",
+  "after": "Estimate: reached from the W-2 list; 3 address boxes, 6 amounts in pay-stub order, 2 picks for the explanations - about 9 typed fields, no hunting.",
+  "biggest_saving": "Finding it where W-2s are added; pay-stub order."
+ },
+ "placement": "move to Statements (as an option when adding a W-2 or 1099-R) - it is a substitute statement, not an application.",
+ "quick_wins": [
+  "Darken the advice text.",
+  "Rename the card title and the Add button.",
+  "Drop '(line N)' from labels.",
+  "Mark the two explanations required.",
+  "Unmask the employer number.",
+  "Show the employer name in 'statements on file'."
+ ],
+ "bigger_changes": [
+  "Entry from the statement lists, with 'this one is wrong' copying the statement.",
+  "Reuse the statement layout or reorder amounts to pay-stub order.",
+  "Separate address boxes."
+ ],
+ "open_questions_for_owner": [
+  "May this screen move under Statements?",
+  "May a missing W-2 be entered on the normal W-2 screen with an 'own figures' switch (Form 4852 produced from it)?",
+  "If the employer's number is unknown and the name differs slightly, how should the replaced statement be matched - should the user pick it?"
+ ],
+ "possible_defects": [
+  "'Statements on file' lists a bare 'Form W-2' with no employer name (seen; may be a blank test entry).",
+  "Matching the replaced statement by EIN, else by name (from code comment :80-81): when neither matches, both the statement and the Form 4852 could count - not verified."
+ ],
+ "standard_suggestions": [
+  "A rule for long-text answers: height, width within the reading column, starter phrases.",
+  "A rule that advice the user must act on outside the app (phone numbers, 'ask your employer') is normal-contrast text, never a pale note."
+ ],
+ "tax_wording_cautions": [
+  "Form 4852 requires the explanations on lines 9 and 10 - keep both, in the user's own words.",
+  "'Don't know how much is taxable' must still map to box 2b 'Taxable amount not determined' and leave the taxable amount blank.",
+  "The IRS asks filers to try the employer first and to wait until after February before calling - keep that order in the advice.",
+  "'EIN' applies to employers; a payer of a 1099-R also has a TIN - keep 'tax ID number' as the label, with EIN / TIN in brackets."
+ ],
+ "not_checked": [
+  "The W-2 and 1099-R amount grids were not in the capture (no type picked) - order and labels from code.",
+  "Help texts (data/form4852-help.ts) not read beyond the subtitle.",
+  "Spouse screenshot not opened.",
+  "questions_all_open (16) is for a W-2 entry, from code; words is an estimate."
+ ]
+}

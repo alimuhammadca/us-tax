@@ -1,0 +1,448 @@
+{
+ "tab": "taxpayer",
+ "form_id": "qbi-deduction-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Qualified business income deduction",
+ "component_file": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:62 (template); help in data/qbi-deduction-help.ts",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "qbi-deduction-spouse",
+  "differences": "Seen (screens/spouse/qbi-deduction-spouse.default.png): identical layout with 'your spouse' wording - 'No business, Schedule K-1 or Form 1099-DIV with qualified REIT dividends is entered for your spouse.' followed by the same two carryforward questions and three 'rare' boxes. Each spouse's copy lists that person's own businesses and K-1s. A spouse with nothing gets the same 1,045 px page."
+ },
+ "purpose_plain": "People with their own business, a farm, a share in a partnership or S corporation, or certain real-estate fund dividends can deduct up to 20% of that income. The app works it out from what you already entered; this screen is only for the few extra figures it cannot find.",
+ "who_needs_it": "Occasional: the self-employed, farmers, K-1 holders and investors with REIT dividends - and for almost all of them nothing needs to be typed here. Rare: people above the income threshold ($201,750; $403,500 joint) with K-1s that need wages and property figures, loss carryforwards from 2025 when last year's return was not done here, cooperative patrons. Everyone else (most filers) needs nothing.",
+ "today": {
+  "summary": "There is no 'does this apply to me' question. A filer with only a job sees a 3-line subtitle, then a box 'Already counted' that says nothing is counted ('No business, Schedule K-1 or Form 1099-DIV with qualified REIT dividends is entered for you.') plus a sentence about Forms 8995 and 8995-A, then a box 'Losses carried forward from 2025' with two yes/no, then 'Amounts not on any statement (rare)' with three open money boxes: 'Qualified business income', 'Qualified REIT dividends', 'Qualified PTP income or loss'. The first answerable question sits at y 580. With businesses or K-1s on file (from code) a 'Businesses' box adds a card per K-1 asking for 'Qualified business income', 'W-2 wages', 'UBIA of qualified property', 'Specified service trade or business?' and 'Aggregation group (optional)'. The deduction itself is never shown.",
+  "sections": [
+   {
+    "title": "Already counted",
+    "gate": "always",
+    "questions": 0,
+    "remark": "A sentence listing the sources as links - a good idea - or, with none, a sentence saying there are none and where business income goes. Then a threshold note: 'At or below $201,750 of taxable income before this deduction, Form 8995 is used; above it, Form 8995-A, where W-2 wages, property and specified-service status also count.' Title contradicts the empty case."
+   },
+   {
+    "title": "Businesses",
+    "gate": "only when a business or a Schedule K-1 is on file (from code, not seen)",
+    "questions": 5,
+    "remark": "One card per business: for a K-1 three amounts from 'Statement A (section 199A)' and a yes/no; for every business 'Aggregation group (optional)' as free text with placeholder 'Group A'. Asked whatever the income level."
+   },
+   {
+    "title": "Losses carried forward from 2025",
+    "gate": "always",
+    "questions": 4,
+    "remark": "'Is there a qualified business net loss carried forward from 2025?' and 'Is there a REIT dividend / PTP net loss carried forward from 2025?', each opening 'Loss carried forward (enter as a positive amount)'. The closing note says they are filled from last year's return when done here - yet both questions are asked."
+   },
+   {
+    "title": "Cooperative patron (Form 8995-A Schedule D)",
+    "gate": "only with a Form 1099-PATR box 7 on file (from code, not seen)",
+    "questions": 2,
+    "remark": "Two amounts labelled with form lines. Correctly hidden otherwise."
+   },
+   {
+    "title": "Amounts not on any statement (rare)",
+    "gate": "always",
+    "questions": 3,
+    "remark": "Three open boxes the title itself calls rare; a warning appears if amounts are typed with no source on file."
+   }
+  ],
+  "counts": {
+   "sections": 3,
+   "questions_default": 5,
+   "questions_all_open": 7,
+   "help_icons": 8,
+   "notes": 4,
+   "words_all_open": 215,
+   "height_default_px": 1045,
+   "height_expanded_px": 1233,
+   "first_question_y_px": 580
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "First question at y 580 (below the S3 line of 500) after 9 lines of faint grey prose; full-width boxes; three always-open money boxes at 298 px; two help icons inside one sentence in the Businesses note.",
+  "language": "'Qualified business income', 'REIT dividend / PTP net loss', 'UBIA of qualified property', 'Specified service trade or business?', 'Aggregation group', 'Statement A (section 199A)', 'Form 8995-A Schedule D', 'on Form 1040 line 13b (line 13a before 2026)'.",
+  "sections": "Roles are sensible (what we have / per business / carryforwards / rare) and the patron part is conditional; but the first title is wrong when empty and 'rare' is a top-level open box.",
+  "flow": "No applicability check; carryforward questions come before anything is known to apply; the per-K-1 figures that matter only above a threshold are asked regardless.",
+  "speed": "For most people with a business the right amount of typing is zero and the page almost achieves that - but it never says so, so the user reads three boxes to learn they can leave.",
+  "relevance": "Everything is shown to people with no business income at all; wages / property / service-business questions are not limited to people above the threshold; carryforward questions are not limited to people without a prior return here.",
+  "consistency": "Shared look and row cards; 'Already counted with links' is the section's best statement pattern. Section gaps 48 px, own grid class, yes/no inside a grid cell for the service-business question, free-text grouping."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "A filer with no business, K-1 or REIT dividends gets the whole page: the app writes 'No business, Schedule K-1 or Form 1099-DIV with qualified REIT dividends is entered for you' and still asks two carryforward questions and shows three money boxes. The spouse copy repeats it.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.default.png and screens/spouse/qbi-deduction-spouse.default.png (1,045 px each); us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:84-89, :148-195",
+   "recommendation": "When there is no source and no carryforward on file, show one sentence - 'Nothing to do here: this deduction is for business, partnership or REIT income, and you have none on this return.' - with a single link 'I have something to add' that opens the rest. Better still, do not list the screen.",
+   "standard": "S5 S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "The deduction is never shown. The page says 'The deduction is figured from <links>' but not what it comes to, and nothing confirms to the business owner that they are done.",
+   "evidence": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:78-83; code comment :52 ('the client-side estimate ... removed')",
+   "recommendation": "Result line from the calculation: 'Your business income deduction: $4,860 (20% of $24,300 from Lopez Landscaping).' plus 'Nothing else is needed from you.' when that is the case.",
+   "standard": "S13",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "Per-K-1 figures 'W-2 wages', 'UBIA of qualified property' and 'Specified service trade or business?' and the 'Aggregation group' matter only above the income threshold (the page's own note: above it 'W-2 wages, property and specified-service status also count'). They are asked for every K-1 at every income level.",
+   "evidence": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:109-144, :335-336 (from code, not seen)",
+   "recommendation": "Below the threshold (taxable income from the last calculation, with a margin) ask only the K-1's business income; open the other three and the grouping only when income is above or near the threshold, saying why.",
+   "standard": "S6 S7 S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "The Schedule K-1 figures are typed on this screen ('For each Schedule K-1 enter the figures from its Statement A (section 199A).') rather than on the K-1 statement where the paper is being copied; the help says that without them 'the amount beside the section 199A code on the K-1 is used'.",
+   "evidence": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:98-125; us-tax-ui/src/app/data/qbi-deduction-help.ts:49-53",
+   "recommendation": "Collect Statement A on the K-1 statement screen's surround (or straight after it); show the figures here read-only with a link.",
+   "standard": "S8 S9 S11",
+   "severity": "Medium",
+   "effort": "L"
+  },
+  {
+   "area": "prefill",
+   "issue": "Carryforwards: 'When last year's return was done here and these are blank, they are filled from its Form 8995 or 8995-A.' - yet both yes/no questions are asked of everyone and the filled value is not shown. A separate 'Prior-year carryovers' screen exists under Personal.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.expanded.png (y 586-930); us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:148-164",
+   "recommendation": "Show the imported amount as a tagged value ('From your 2025 return: $3,200 loss carried forward'); ask only when no prior return exists here, and in one place (Prior-year carryovers).",
+   "standard": "S8 S9",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Carryforward labels: 'Is there a qualified business net loss carried forward from 2025?', 'Is there a REIT dividend / PTP net loss carried forward from 2025?', 'Loss carried forward (enter as a positive amount)'.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.expanded.png (y 618-852)",
+   "recommendation": "'Did your businesses have an overall loss on your 2025 return that was carried to 2026? (2025 Form 8995 line 16 or Form 8995-A line 39 - help)' and 'How much? (type it without a minus sign)'.",
+   "standard": "S14 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "'Amounts not on any statement (rare)' is a top-level open box with three money inputs for every visitor: 'Qualified business income', 'Qualified REIT dividends', 'Qualified PTP income or loss'.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.default.png (y 860-945)",
+   "recommendation": "Closed 'Less common' disclosure: 'Add business, REIT or publicly traded partnership income that is not on anything you entered (for example a corrected K-1)'.",
+   "standard": "S6 S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Nine lines of small grey text come before the first control: a 3-line subtitle, the two-line 'No business ...' sentence and the two-line threshold sentence; the first yes/no is at y 580 at 1440x900.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.default.png; data/metrics/qbi-deduction-taxpayer.default.json first control y 580.1, noteTotalChars 810",
+   "recommendation": "One-sentence purpose; drop the Form 8995 / 8995-A sentence (the user cannot act on it); put the status line and the result first.",
+   "standard": "S1 S3 S21 S22",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The subtitle exposes an internal renumbering: '... on Form 1040 line 13b (line 13a before 2026).' The first box title 'Already counted' reads oddly above 'No business ... is entered for you'.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.default.png (y 271-310, 371); us-tax-ui/src/app/data/qbi-deduction-help.ts:30-33",
+   "recommendation": "Remove line references from the subtitle; title the box by what it shows: 'What this is worked out from'.",
+   "standard": "S14 S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Aggregation group (optional)' is a free-text box with placeholder 'Group A'; the Businesses note embeds two help icons mid-sentence ('... (section 199A). (i) Businesses may be combined above the threshold by giving them the same aggregation group. (i)').",
+   "evidence": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:98-103, :140-143 (from code, not seen)",
+   "recommendation": "Ask 'Do you run some of these businesses together as one? (only matters at higher incomes)' and let the user tick the businesses to combine; one help link after the sentence.",
+   "standard": "S14 S21",
+   "severity": "Low",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "'Specified service trade or business?' is a yes/no rendered inside a grid cell next to a text box, with no help icon; elsewhere on the page yes/no are full-width rows with an icon.",
+   "evidence": "us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:126-139 (from code, not seen)",
+   "recommendation": "Full-width question with plain wording and examples.",
+   "standard": "S17 S10",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Sidebar name 'Qualified business income deduction' is the statute's name; it sits 27th in the alphabetical list for all filers.",
+   "evidence": "screens/deductions/qbi-deduction-taxpayer.default.png (sidebar)",
+   "recommendation": "'Business income deduction (20%)', listed only when a source exists.",
+   "standard": "S14 S7",
+   "severity": "Medium",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Qualified business income deduction",
+   "proposed": "Business income deduction (20%)",
+   "why": "Recognisable; 'qualified' is the app's job."
+  },
+  {
+   "current": "Already counted",
+   "proposed": "What we work this out from",
+   "why": "Works for both the filled and the empty case."
+  },
+  {
+   "current": "At or below $201,750 of taxable income before this deduction, Form 8995 is used; above it, Form 8995-A, where W-2 wages, property and specified-service status also count.",
+   "proposed": "(remove; if above the threshold: 'Because your income is over $201,750, we need three more figures for each partnership or S corporation.')",
+   "why": "The user cannot act on form numbers."
+  },
+  {
+   "current": "Qualified business income (K-1 card)",
+   "proposed": "Business income for this deduction (from the K-1's section 199A statement)",
+   "why": "Says where to find it."
+  },
+  {
+   "current": "W-2 wages",
+   "proposed": "Wages the business paid its employees (your share, from the K-1 statement)",
+   "why": "Not the user's own W-2."
+  },
+  {
+   "current": "UBIA of qualified property",
+   "proposed": "Original cost of the business's buildings and equipment (your share - 'UBIA' on the K-1 statement)",
+   "why": "Keep the search word, explain it."
+  },
+  {
+   "current": "Specified service trade or business?",
+   "proposed": "Is this a service business such as health, law, accounting, consulting, performing arts, sports or finance? (the K-1 statement says 'SSTB')",
+   "why": "Plain with the paper's keyword."
+  },
+  {
+   "current": "Aggregation group (optional)",
+   "proposed": "Combine with another of your businesses? (optional, higher incomes only)",
+   "why": "Free-text grouping is opaque."
+  },
+  {
+   "current": "Is there a qualified business net loss carried forward from 2025?",
+   "proposed": "Did your businesses show an overall loss on your 2025 return that carried over to 2026?",
+   "why": "Plain."
+  },
+  {
+   "current": "Is there a REIT dividend / PTP net loss carried forward from 2025?",
+   "proposed": "Did you have a loss from publicly traded partnerships carried over from 2025?",
+   "why": "'REIT dividend / PTP net loss' is form shorthand."
+  },
+  {
+   "current": "Loss carried forward (enter as a positive amount)",
+   "proposed": "Amount of the loss (no minus sign)",
+   "why": "Shorter."
+  },
+  {
+   "current": "Amounts not on any statement (rare) / Qualified PTP income or loss",
+   "proposed": "Something not on any form you entered - Income or loss from publicly traded partnerships",
+   "why": "Spell out PTP."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Up to 20% of your qualified business income - from a sole proprietorship, a farm, a partnership, an S corporation or a trust - plus 20% of qualified REIT dividends and PTP income, on Form 1040 line 13b (line 13a before 2026). It is figured for 2026 from the businesses and statements already entered; this screen adds what they don't carry.",
+   "action": "shorten",
+   "proposed": "A deduction of up to 20% of income from your own business, farm, partnership or S corporation, and of real-estate fund (REIT) dividends. We work it out from what you already entered."
+  },
+  {
+   "current": "No business, Schedule K-1 or Form 1099-DIV with qualified REIT dividends is entered for you. Business income goes on Business income (Schedule C); a Schedule K-1 or Form 1099-DIV under Statements.",
+   "action": "shorten",
+   "proposed": "Nothing to do here - you have no business, partnership or REIT income on this return. [I have something to add]"
+  },
+  {
+   "current": "For each Schedule K-1 enter the figures from its Statement A (section 199A). Businesses may be combined above the threshold by giving them the same aggregation group.",
+   "action": "shorten",
+   "proposed": "Your K-1 came with a page headed 'Section 199A' (Statement A). Copy these figures from it."
+  },
+  {
+   "current": "When last year's return was done here and these are blank, they are filled from its Form 8995 or 8995-A.",
+   "action": "merge",
+   "proposed": "Show the imported amount itself: 'From your 2025 return: $3,200.'"
+  },
+  {
+   "current": "A Form 1099-PATR shows qualified payments in box 7, so the deduction for the business is reduced.",
+   "action": "keep",
+   "proposed": "Keep; add the amount found."
+  },
+  {
+   "current": "Help 'Aggregation' (about 110 words citing Regulations section 1.199A-4)",
+   "action": "shorten",
+   "proposed": "What combining does, who may do it (same owners, not service businesses), one example; the regulation cite at the end."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Business income deduction (20%)",
+  "page_title": "Business income deduction (20%)",
+  "one_line_purpose": "Up to 20% off income from your own business, farm, partnership, S corporation or REIT dividends - worked out from what you already entered."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Where you stand",
+   "shown_when": "always",
+   "questions": [
+    "(sources exist) read-only list: Lopez Landscaping (Business income) $24,300 - K-1 from Oak Partners $8,000 - REIT dividends $310 (Form 1099-DIV), each a link",
+    "(after a calculation) Your deduction: $6,522. Nothing else is needed from you.",
+    "(no source, no carryforward) Nothing to do here - you have no business, partnership or REIT income on this return. [I have something to add]"
+   ],
+   "notes": "For most visitors this is the whole page."
+  },
+  {
+   "step": 2,
+   "section": "More about your partnerships and S corporations",
+   "shown_when": "a K-1 is on file AND taxable income is above or near the threshold ($201,750; $403,500 joint - from reference data)",
+   "questions": [
+    "Per K-1 card (titled with the entity's name): Business income for this deduction (prefilled from the K-1's code amount) ; Wages the business paid (your share) ; Original cost of its buildings and equipment (your share) ; Is it a service business (health, law, accounting ...)?",
+    "Do you run some of these businesses together as one? -> tick the ones to combine"
+   ],
+   "notes": "Below the threshold only the first figure is asked, and only when the K-1 carries no code amount."
+  },
+  {
+   "step": 3,
+   "section": "Losses from last year",
+   "shown_when": "no prior-year return in the app (else shown read-only inside step 1)",
+   "questions": [
+    "Did your businesses show an overall loss on your 2025 return that carried over? -> amount",
+    "Did you have a publicly traded partnership or REIT loss carried over from 2025? -> amount"
+   ],
+   "notes": "Single home: Prior-year carryovers; this step links there."
+  },
+  {
+   "step": 4,
+   "section": "Less common",
+   "shown_when": "closed disclosure; opens by itself for a Form 1099-PATR box 7",
+   "questions": [
+    "Income not on any form you entered: business income ; REIT dividends ; publicly traded partnership income or loss",
+    "(Form 1099-PATR box 7 on file) Cooperative payments: business income tied to those payments ; wages tied to them"
+   ],
+   "notes": "Sticky footer Back / Save / Save and continue."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "The whole screen body (and ideally the sidebar item, both copies)",
+   "hide_when": "no Schedule C / F business, no Schedule K-1, no Form 1099-DIV box 5, no safe-harbor rental, no Form 1099-PATR and no imported carryforward for this person",
+   "fact_source": "already computed on this screen as 'sources' / 'businesses' / 'hasPatronPayments' / 'hasSafeHarborRental' (us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:266-270, :340)"
+  },
+  {
+   "what": "K-1 'W-2 wages', 'UBIA', 'service business' and 'Aggregation group'",
+   "hide_when": "taxable income before the deduction is clearly below the threshold",
+   "fact_source": "last computed return (Form 1040 line 15 before QBI) + ReferenceDataService thresholds (already loaded, us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:333-336)"
+  },
+  {
+   "what": "Carryforward yes/no questions",
+   "hide_when": "last year's return was done in the app (value is imported)",
+   "fact_source": "prior-year return / carryforward bridge (the note at us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:163 says it is filled)"
+  },
+  {
+   "what": "'Amounts not on any statement (rare)'",
+   "hide_when": "always, until opened under 'Less common'",
+   "fact_source": "no fact needed"
+  },
+  {
+   "what": "'Cooperative patron' section",
+   "hide_when": "no Form 1099-PATR box 7 - done today",
+   "fact_source": "1099-PATR statements"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Schedule K-1 section 199A figures (business income, wages, property cost, service business)",
+   "also_asked_on": "the Schedule K-1 statement (codes Z / V) holds the code amount",
+   "recommended_owner": "With the K-1 statement; shown here read-only"
+  },
+  {
+   "question": "Loss carryforwards from 2025",
+   "also_asked_on": "Prior-year carryovers (Personal); last year's return import",
+   "recommended_owner": "Prior-year carryovers"
+  },
+  {
+   "question": "Is the rental a business (safe harbor)",
+   "also_asked_on": "Rental & royalty income",
+   "recommended_owner": "Rental screen (already read here)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Sources list",
+   "from": "Business income, Farm income, K-1s, Form 1099-DIV box 5, safe-harbor rental",
+   "how_shown": "Already listed as links - add each amount"
+  },
+  {
+   "field": "K-1 business income",
+   "from": "K-1 section 199A code amount",
+   "how_shown": "Filled, editable via 'change'"
+  },
+  {
+   "field": "Loss carryforwards",
+   "from": "2025 return's Form 8995 / 8995-A",
+   "how_shown": "Tagged value 'from your 2025 return'"
+  },
+  {
+   "field": "The deduction",
+   "from": "computed Form 8995 / 8995-A",
+   "how_shown": "Result line"
+  }
+ ],
+ "speed": {
+  "typical_user": "A sole proprietor with one Schedule C business below the threshold (nothing to enter) - and the far larger group of wage earners who open it by mistake.",
+  "today": "Estimate: read about 9 lines of grey text and three boxes; 2 optional yes/no clicks about carryforwards; scroll 1.3 windows; Save. No confirmation that nothing more is needed.",
+  "after": "Estimate: read 2 lines (sources and the deduction, or 'nothing to do here'); Save and continue - 1 click.",
+  "biggest_saving": "Saying 'nothing to do here' (or the result) in the first two lines instead of showing three boxes."
+ },
+ "placement": "stay, renamed, but list only when the person has a source; reach the K-1 detail from the K-1 statement and carryforwards from Prior-year carryovers. Merge the spouse copy into one page with a block per person on a joint return.",
+ "quick_wins": [
+  "Empty state: one sentence and a link instead of three boxes.",
+  "Remove the Form 8995 / 8995-A sentence and '(line 13a before 2026)'.",
+  "Collapse 'Amounts not on any statement (rare)'.",
+  "Reword the two carryforward questions; show the imported amount when there is one.",
+  "Rename 'Already counted' and the sidebar item.",
+  "Add amounts to the list of sources."
+ ],
+ "bigger_changes": [
+  "Result line from the calculation.",
+  "Threshold-aware K-1 questions (ask wages / property / service only when income is high enough).",
+  "Statement A figures collected with the K-1 statement.",
+  "Hide the screen when no source exists."
+ ],
+ "open_questions_for_owner": [
+  "May the K-1 wages / property / service-business questions be hidden when taxable income is clearly below the threshold? Example: income $90,000 - only the K-1's business income matters, so three boxes per K-1 disappear.",
+  "May the screen be hidden (or reduced to one sentence) for people with no business, K-1 or REIT income?",
+  "Should carryforward entry live only on Prior-year carryovers?",
+  "May 'Aggregation group' free text become a 'combine these businesses' tick list?"
+ ],
+ "possible_defects": [
+  "Box titled 'Already counted' shows 'No business ... is entered for you' (title contradicts content) - seen.",
+  "Subtitle exposes '(line 13a before 2026)'.",
+  "Carryforward questions are asked although the note says the amounts are filled from last year's return; the filled values are not displayed (us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:148-164).",
+  "Three 'rare' money boxes open by default to all filers, with a warning only after typing (us-tax-ui/src/app/forms/form-qbi-deduction.component.ts:186-194).",
+  "First question below the first-window line (y 580)."
+ ],
+ "standard_suggestions": [
+  "Add an explicit empty state rule: when a form does not apply and the app knows it, the form body is one sentence plus 'I have something to add'.",
+  "Add: questions that matter only above / below a threshold the app can evaluate are hidden on the other side of it, with a margin.",
+  "Add: a figure copied from a statement's attachment is collected with that statement."
+ ],
+ "tax_wording_cautions": [
+  "'Business income deduction (20%)' is shorthand: the deduction is the lesser of 20% of QBI (plus REIT / PTP) and 20% of taxable income less net capital gain, with wage / property limits and the service-business phase-out above the threshold - help must say 'up to'.",
+  "Hiding wages / UBIA / SSTB below the threshold is safe only with a margin and a re-check at calculation, because taxable income changes as the return is completed; within the phase-in range all three are needed.",
+  "Threshold figures on screen ($201,750; $403,500 joint; MFS differs) come from reference data - the plain text must not hard-code them.",
+  "'Service business' examples must match the statute's list (health, law, accounting, actuarial science, performing arts, consulting, athletics, financial services, brokerage, and businesses whose principal asset is the reputation or skill of its employees or owners).",
+  "Loss carryforward lines quoted in a rewrite (2025 Form 8995 line 16 / Form 8995-A line 39) are from memory of the 2025 forms - verify before use."
+ ],
+ "not_checked": [
+  "Nothing run live. Not seen: the 'Businesses' section and K-1 cards, the sources list with links, the cooperative patron section, the manual-amount warning.",
+  "Statement loading logic (us-tax-ui/src/app/forms/form-qbi-deduction.component.ts loadSources) was not read line by line.",
+  "yamls/13a-qualified-business-income-taxpayer.yaml not read (note its file name still says 13a).",
+  "Whether the K-1 statement screens can hold Statement A figures (layout frozen)."
+ ]
+}

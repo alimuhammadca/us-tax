@@ -1,0 +1,161 @@
+{
+ "tab": "taxpayer",
+ "form_id": "mortgage-interest-credit-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Mortgage interest credit (Form 8396)",
+ "component_file": "us-tax-ui/src/app/forms/form-mortgage-interest-credit.component.ts:54",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "mortgage-interest-credit-spouse",
+  "differences": "On a joint return the spouse copy is a different one-question screen: section 'Interest your spouse paid', question 'Did your spouse pay interest on the certified mortgage that isn't in the Family Head's amount?' and one amount ('Interest your spouse paid on the certified mortgage, not in the Family Head's amount'). On separate returns it is the full form with the gate 'Does your spouse claim a mortgage interest credit (a certificate in their name, or a credit carried forward) on their separate return?'. 'Family Head' appears three times in user text on the joint copy."
+ },
+ "purpose_plain": "If a state or local housing agency gave you a mortgage credit certificate when you bought your home, part of your mortgage interest becomes a tax credit each year.",
+ "who_needs_it": "Rare: homeowners (usually first-time buyers with modest income) who received a mortgage credit certificate (MCC) at purchase. Most homeowners have never heard of it, and the name 'Mortgage interest credit' will attract everyone who pays mortgage interest.",
+ "today": {
+  "summary": "The page opens with a two-line purpose paragraph that helpfully says 'Most people have none - you would have received the certificate when you bought the home', and one boxed yes/no at y=346. Yes reveals three eligibility yes/no in the same card; a disqualifying answer shows an amber line ('No mortgage interest credit is allowed: the interest was paid to a related person. Schedule A home mortgage interest is not reduced.') and hides the rest - the captured 'all Yes' state ends there at 856 px. When eligible (from code, not seen), four more sections follow: 'The certificate' (issuer, number, date, address, rate, a reissue yes/no with three more fields), 'Interest paid in 2026 (line 1)' (five amounts), 'Other mortgage credit certificates in 2026' (an Add button under a 60-word note) and 'Credit carried forward from earlier years (lines 4-6)' (three amounts labelled by line numbers of last year's form).",
+  "sections": [
+   {"title": "The credit", "gate": "always; three eligibility questions after gate = Yes", "questions": 4, "remark": "Seen. Good knock-out behaviour: later sections disappear when not eligible."},
+   {"title": "The certificate", "gate": "gate = Yes and eligible", "questions": 9, "remark": "From code, not seen. 5 fields + reissue yes/no + 3 conditional."},
+   {"title": "Interest paid in 2026 (line 1)", "gate": "same", "questions": 5, "remark": "From code. Interest falls back to the deductions screen when blank (good); two rare boxes ('if figured yourself', share with another owner) always open."},
+   {"title": "Other mortgage credit certificates in 2026", "gate": "same; cards via 'Add a certificate'", "questions": 5, "remark": "From code. Very rare; always shown with a long note."},
+   {"title": "Credit carried forward from earlier years (lines 4-6)", "gate": "same", "questions": 3, "remark": "From code. Auto-filled when last year was done here and the boxes are blank."}
+  ],
+  "counts": {"sections": 5, "questions_default": 1, "questions_all_open": 26, "help_icons": 22, "notes": 4, "words_all_open": 320, "height_default_px": 856, "height_expanded_px": 856, "first_question_y_px": 346}
+ },
+ "scores": {"layout": 3, "language": 2, "sections": 3, "flow": 4, "speed": 3, "relevance": 3, "consistency": 3},
+ "score_reasons": {
+  "layout": "Short opening, question in the first window; small radios, full-width card, borderless boxes; the eligible state (from code) is a 3-column grid like its siblings.",
+  "language": "The purpose line is good; the questions are long and formal ('... issued by a state or local government unit or agency under a qualified mortgage credit certificate program?', '... paid to a related person?'); carryforward labels are line references to last year's form; 'Family Head' on the spouse copy.",
+  "sections": "Sensible groups; a section title with '(line 1)' and one with '(lines 4-6)'; a rare section always open.",
+  "flow": "Best in the batch: eligibility first, knock-outs hide the rest, then certificate, interest, carryforward.",
+  "speed": "A real claimant types about 6 values, one of which (interest) the app can already supply; three eligibility clicks could be one.",
+  "relevance": "Clear gate with an honest 'most people have none'; still listed for all filers including renters, and the name invites every mortgage payer.",
+  "consistency": "Shared look and knock-out pattern; help icon in a section header; sub-fields without help; own 'row-card'."
+ },
+ "findings": [
+  {"area": "language", "issue": "The name 'Mortgage interest credit (Form 8396)' sounds like the place for anyone who pays mortgage interest. The real condition - holding a mortgage credit certificate - is only in the purpose text and the question.", "evidence": "mortgage-interest-credit-taxpayer.default.png; shell.component.ts:1115", "recommendation": "Rename to 'Mortgage credit certificate (MCC) credit' and open with 'Only for homeowners who received a mortgage credit certificate from a state or local housing agency when they bought their home.'", "standard": "S1, S14", "severity": "High", "effort": "S"},
+  {"area": "relevance", "issue": "Listed for every filer, including people with no mortgage. The app knows whether mortgage interest (Form 1098 or the deductions screen) exists.", "evidence": "shell.component.ts:1115-1116; the component reads standard-deductions interest (component :143-147)", "recommendation": "Show only when the person has home mortgage interest on file or last year's return carried this credit; otherwise leave out or list under 'less common'.", "standard": "S7", "severity": "Medium", "effort": "S"},
+  {"area": "flow", "issue": "After the gate, three more yes/no appear at once: 'Was the certificate issued by a state or local government unit or agency under a qualified mortgage credit certificate program?', 'Is the home your main home, in the area of the government unit that issued the certificate?', 'Was the mortgage interest paid to a related person?'. The third is reversed (Yes is the bad answer) after two where Yes is good; in the capture, answering Yes to all four ends with 'No mortgage interest credit is allowed'.", "evidence": "mortgage-interest-credit-taxpayer.expanded.png (y~385-632)", "recommendation": "One confirmation instead of three: 'All of these are true: the certificate is from a state or local housing agency; the home is your main home; you do not pay the mortgage interest to a relative.' (Yes / No - which one is not true?). Keep the detail for the No path.", "standard": "S11, S26", "severity": "Medium", "effort": "S"},
+  {"area": "defect", "issue": "A carried-forward credit can be claimed without a current certificate (the gate says 'or a mortgage interest credit carried forward'), but the certificate questions that follow apply to everyone who answers Yes; a user with only a carryforward must answer questions about a certificate, and a 'No' to any of them hides the carryforward section.", "evidence": "component :70, :77-90 (carryforward section inside *ngIf showCore && !notEligible), gate text :341", "recommendation": "Split the opening: 'Do you have a mortgage credit certificate for a loan you paid interest on in 2026?' and separately 'Do you have unused mortgage interest credit from earlier years?' Each opens only its own part. Confirm the tax rule with the Form 8396 instructions.", "standard": "S6, S11", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "Carryforward labels are positions on last year's form: '2023 credit (line 16 of the 2025 Form 8396)', '2024 credit (line 14 of the 2025 Form 8396)', '2025 credit (line 17 of the 2025 Form 8396)', under the title 'Credit carried forward from earlier years (lines 4-6)'. The line order 16, 14, 17 looks like an error to a reader even if it follows the form.", "evidence": "component :201-208 (from code, not seen)", "recommendation": "'Unused credit from 2023 / 2024 / 2025' with the source line as muted text; show them pre-filled when last year was done here instead of the note about blanks.", "standard": "S14, S9", "severity": "Medium", "effort": "S"},
+  {"area": "prefill", "issue": "'Interest paid on the certified mortgage (Form 1098 box 1)' is typed again; the fallback note says 'Left blank, the 8,400.00 of home mortgage interest on Deductions is used.' - a good idea shown as a condition on an empty box. 'Whole mortgage loan amount' and 'Loan amount on the certificate' are needed only when the certificate covers part of the loan.", "evidence": "component :137-152 (from code, not seen)", "recommendation": "Show the interest filled in from Form 1098 / the deductions screen with its source and 'change'. Ask 'Does the certificate cover the whole loan?' and reveal the two loan amounts only on No.", "standard": "S9, S6, S26", "severity": "Medium", "effort": "M"},
+  {"area": "reveal", "issue": "Rare items are open by default in the eligible state: 'Was the certificate reissued during 2026 (after a refinance) at a different rate?', 'Interest on the covered loan, if figured yourself', 'Your share of the home, if it has another owner', and the whole section 'Other mortgage credit certificates in 2026' with its 60-word note ('Only if you had another certificate this year - for example for a new main home bought after moving. The interest above is for the certificate above only. Each one is figured on its own and added into lines 1 and 3, with a statement for the return.').", "evidence": "component :121-129, :150-152, :156-197 (from code, not seen)", "recommendation": "One 'Less common situations' disclosure at the end: refinanced with a reissued certificate; someone other than your spouse co-owns the home; a second certificate this year; you worked out the covered interest yourself.", "standard": "S6, S21", "severity": "Medium", "effort": "S"},
+  {"area": "other", "issue": "No result and no warning of the side effect: the credit reduces the home mortgage interest deduction on Schedule A, and a rate over 20% caps the credit at $2,000. The page mentions Schedule A only in the knock-out line ('Schedule A home mortgage interest is not reduced').", "evidence": "component :84-86; no result line in the template", "recommendation": "Result line: 'Credit: $1,680 (20% of $8,400). Your mortgage interest deduction is reduced by the same amount.' and the cap when it applies.", "standard": "S13", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Field labels from the form: 'Certificate credit rate (line 2)', 'Name of the issuer', 'Address of the home, if not the address on the return', 'Interest paid in 2026 (line 1)'; and on the spouse copy 'Interest your spouse paid on the certified mortgage, not in the Family Head's amount'.", "evidence": "component :74, :97-116, :134", "recommendation": "See label_rewrites; replace 'Family Head' with the person's name.", "standard": "S14, S20", "severity": "Medium", "effort": "S"},
+  {"area": "consistency", "issue": "The joint-return spouse copy is a separate sidebar item for one amount that depends on the other spouse's screen ('... not in the Family Head's amount').", "evidence": "metrics mortgage-interest-credit-spouse.default.json", "recommendation": "On the main form ask 'Interest your spouse paid on this mortgage that is not already included' in the interest section (joint returns only) and remove the spouse copy for joint returns.", "standard": "S7, S8", "severity": "Medium", "effort": "M"},
+  {"area": "validation", "issue": "The rate check ('The certificate credit rate can't be less than 10% or more than 50% - check the rate on the certificate. No credit is figured at this rate.') is shown as an amber section note; reissue date and 'Date it was reissued' have no help; the address is one free-text box.", "evidence": "component :118-120, :123-126, :111-114 (from code)", "recommendation": "Show the rate error at the field on leaving it; default the address to the return's address with 'The home is at a different address' as a link.", "standard": "S23, S8", "severity": "Low", "effort": "S"},
+  {"area": "layout", "issue": "Frame issues shared with siblings: 993 px content, small radios with long questions spanning the full width (up to 780 px lines), help icons pinned to the far right edge 900 px from the radio they explain, static Reset / Save.", "evidence": "mortgage-interest-credit-taxpayer.expanded.png (help icons at x~1336, radios at x~410)", "recommendation": "Reading column of about 800 px puts the help icon next to its question; segmented Yes/No; sticky footer.", "standard": "S2, S4, S17", "severity": "Low", "effort": "M"}
+ ],
+ "label_rewrites": [
+  {"current": "Mortgage interest credit (Form 8396)", "proposed": "Mortgage credit certificate (MCC) credit", "why": "Names the thing that decides who this is for."},
+  {"current": "Do you have a mortgage credit certificate (MCC), or a mortgage interest credit carried forward, for 2026?", "proposed": "When you bought your home, did a state or local housing agency give you a mortgage credit certificate (MCC)?  - and separately: Do you have unused MCC credit from earlier years?", "why": "Two facts, two questions; plain."},
+  {"current": "Was the certificate issued by a state or local government unit or agency under a qualified mortgage credit certificate program?", "proposed": "Is the certificate from a state or local government housing agency?", "why": "Shorter; 'qualified program' in help."},
+  {"current": "Is the home your main home, in the area of the government unit that issued the certificate?", "proposed": "Do you live in this home as your main home?", "why": "The location condition follows from the certificate; keep it in help."},
+  {"current": "Was the mortgage interest paid to a related person?", "proposed": "Do you pay the mortgage to a relative instead of a bank or lender?", "why": "Plain; note the reversed polarity or fold into one confirmation."},
+  {"current": "Name of the issuer", "proposed": "Agency that issued the certificate", "why": "Plain."},
+  {"current": "Certificate credit rate (line 2)", "proposed": "Credit rate shown on the certificate (%)", "why": "Tells where to find it."},
+  {"current": "Address of the home, if not the address on the return", "proposed": "(link) The home is at a different address than your mailing address", "why": "Hidden unless needed."},
+  {"current": "Interest paid on the certified mortgage (Form 1098 box 1)", "proposed": "Mortgage interest you paid in 2026 on this loan (Form 1098, box 1)", "why": "Plain; pre-filled."},
+  {"current": "Loan amount on the certificate / Whole mortgage loan amount", "proposed": "Does the certificate cover the whole loan? - if No: Loan amount named on the certificate / Total amount you borrowed", "why": "Yes/no before two amounts most people do not need."},
+  {"current": "Interest on the covered loan, if figured yourself", "proposed": "(Less common) Interest on the part of the loan the certificate covers, if you worked it out yourself", "why": "Rare override."},
+  {"current": "Your share of the home, if it has another owner", "proposed": "(Less common) Does someone other than your spouse own part of the home? - your share (%)", "why": "Yes/no first."},
+  {"current": "2023 credit (line 16 of the 2025 Form 8396)", "proposed": "Unused credit from 2023  (muted: 2025 Form 8396, line 16)", "why": "Meaning first."},
+  {"current": "Did your spouse pay interest on the certified mortgage that isn't in the Family Head's amount?", "proposed": "Did your spouse pay interest on this mortgage that is not already included above?", "why": "No 'Family Head'; asked on the main form."}
+ ],
+ "note_help_rewrites": [
+  {"current": "A credit for part of the 2026 interest on a mortgage covered by a mortgage credit certificate (MCC) from a state or local government, figured on Form 8396 (Mortgage Interest Credit). Most people have none - you would have received the certificate when you bought the home.", "action": "shorten", "proposed": "Only for homeowners who received a mortgage credit certificate (MCC) from a state or local housing agency when they bought their home. Most people have none."},
+  {"current": "No mortgage interest credit is allowed: the interest was paid to a related person. Schedule A home mortgage interest is not reduced.", "action": "shorten", "proposed": "No credit: the mortgage is paid to a relative. Your mortgage interest deduction stays as it is."},
+  {"current": "Left blank, the 8,400.00 of home mortgage interest on Deductions is used.", "action": "merge", "proposed": "Show $8,400.00 in the box with 'from Standard or itemized deductions - change'."},
+  {"current": "Only if you had another certificate this year - for example for a new main home bought after moving. The interest above is for the certificate above only. Each one is figured on its own and added into lines 1 and 3, with a statement for the return.", "action": "move to help", "proposed": "On page (under Less common): 'I had a second certificate in 2026 (for example after moving).'"},
+  {"current": "When last year's return was done here and these are blank, they are filled from its Form 8396.", "action": "merge", "proposed": "Show the amounts in the boxes with 'from your 2025 return'."},
+  {"current": "On a joint return there is one Form 8396 (Mortgage Interest Credit), on the Family Head's screen. Use this screen only for interest your spouse paid on the certified mortgage that isn't in the Family Head's amount.", "action": "cut", "proposed": "(spouse copy removed on joint returns)"}
+ ],
+ "proposed_name": {"sidebar": "Mortgage credit certificate (MCC) credit", "page_title": "Mortgage credit certificate (MCC) credit  (small, muted: Form 8396)", "one_line_purpose": "Only for homeowners who received a mortgage credit certificate from a state or local housing agency when they bought their home."},
+ "proposed_structure": [
+  {"step": 1, "section": "Do you have a certificate?", "shown_when": "Always (item listed only for people with mortgage interest or a prior-year carryforward)", "questions": ["When you bought your home, did a state or local housing agency give you a mortgage credit certificate (MCC)?"], "notes": "The one opening question. A line under it: 'Not sure? It is a separate paper from the housing agency, not your Form 1098.'"},
+  {"step": 2, "section": "Quick check", "shown_when": "Step 1 = Yes", "questions": ["All of these are true: the certificate is from a state or local government housing agency; you live in the home as your main home; you do not pay the mortgage to a relative. (Yes / No)", "If No: which one is not true? -> verdict with the reason"], "notes": "One click instead of three for the usual case; knock-out hides step 3-4."},
+  {"step": 3, "section": "From your certificate", "shown_when": "Step 2 = Yes", "questions": ["Agency that issued the certificate", "Certificate number", "Date it was issued", "Credit rate shown on the certificate (%)", "Does the certificate cover the whole loan? - if No: loan amount named on the certificate; total amount you borrowed"], "notes": "Order of the certificate. Rate checked at the field (10% to 50%). Copied forward next year."},
+  {"step": 4, "section": "Mortgage interest for 2026", "shown_when": "Step 2 = Yes", "questions": ["Mortgage interest you paid on this loan (pre-filled from Form 1098 / deductions screen, with 'change')", "(joint return) Interest your spouse paid on this mortgage that is not already included"], "notes": "Usually nothing to type."},
+  {"step": 5, "section": "Unused credit from earlier years", "shown_when": "Last year's return carried a credit (shown filled, read-only with 'change'), or the user answers Yes to 'Do you have unused MCC credit from 2023, 2024 or 2025?' - asked whatever the answer in step 1", "questions": ["Unused credit from 2023", "Unused credit from 2024", "Unused credit from 2025"], "notes": "Reachable without a current certificate, if the tax rule allows (see cautions)."},
+  {"step": 6, "section": "Less common situations (closed)", "shown_when": "User opens it", "questions": ["I refinanced and the certificate was reissued in 2026 at a different rate - date, new rate, interest paid after the reissue", "Someone other than my spouse owns part of the home - my share (%)", "I had a second certificate in 2026 - number, rate, interest, loan amounts", "The home is at a different address than my mailing address", "I worked out the interest on the covered part of the loan myself - amount"], "notes": ""},
+  {"step": 7, "section": "Result", "shown_when": "Rate and interest known", "questions": ["'Credit: $X (rate x interest; limited to $2,000 when the rate is over 20%). Your mortgage interest deduction is reduced by $X. Carried to 2027: $Y.'"], "notes": "S13."}
+ ],
+ "hide_rules": [
+  {"what": "Whole form (sidebar item)", "hide_when": "No home mortgage interest on file (no Form 1098, none on the deductions screen) and no carryforward from last year", "fact_source": "Form 1098 statements; standard-deductions-taxpayer (already read at component :143); prior-year return (Form 8396 carryforward, already imported)"},
+  {"what": "Certificate, interest and 'other certificates' sections", "hide_when": "No current certificate (carryforward only) or a knock-out answer", "fact_source": "this form's answers (knock-out already implemented)"},
+  {"what": "Two loan-amount boxes", "hide_when": "The certificate covers the whole loan", "fact_source": "new yes/no"},
+  {"what": "Reissue fields, co-owner share, second certificate, own computation", "hide_when": "Until opened under 'Less common situations'", "fact_source": "user choice"},
+  {"what": "Carryforward boxes", "hide_when": "Last year's return shows none and the user has not said they have any", "fact_source": "prior-year return"},
+  {"what": "Spouse copy on a joint return", "hide_when": "Always (one field moved to the main form)", "fact_source": "filing status"}
+ ],
+ "ask_once": [
+  {"question": "Home mortgage interest paid in 2026", "also_asked_on": "Form 1098 statement; Standard or itemized deductions; Home office (Form 8829) expense table", "recommended_owner": "Form 1098 / deductions screen (already used as a fallback here)"},
+  {"question": "Is this your main home / home address", "also_asked_on": "Identification (address); home sale, home energy and District of Columbia homebuyer screens ask about the main home", "recommended_owner": "One household fact: main home address"},
+  {"question": "Unused credit from earlier years", "also_asked_on": "General business credit, Prior-year minimum tax credit and District of Columbia homebuyer credit each have their own carryforward boxes", "recommended_owner": "Each stays with its credit, but imported the same way and shown in one 'from last year' summary"},
+  {"question": "Spouse's share of the mortgage interest", "also_asked_on": "Spouse copy of this form; 'Who paid - separate returns' on the deductions screen", "recommended_owner": "Deductions screen / this form once"}
+ ],
+ "prefill": [
+  {"field": "Mortgage interest paid", "from": "Form 1098 box 1 or Standard or itemized deductions", "how_shown": "In the box with source and 'change' (today: a note about leaving it blank)"},
+  {"field": "Carryforward for 2023, 2024, 2025", "from": "Last year's Form 8396 done here (already imported when blank)", "how_shown": "Visible in the boxes with 'from your 2025 return'"},
+  {"field": "Issuer, certificate number, issue date, rate, loan amounts", "from": "Last year's entry (the certificate does not change)", "how_shown": "Copied forward, 'same as last year - check'"},
+  {"field": "Home address", "from": "Identification address", "how_shown": "Assumed; a link to enter a different one"}
+ ],
+ "speed": {
+  "typical_user": "A first-time buyer with one certificate covering the whole loan, a Form 1098 on file, no carryforward (estimate).",
+  "today": "Estimate: 4 clicks (gate + 3 eligibility), then about 5 typed values (issuer, number, date, rate, interest or leave blank), 1 more click (reissued: No), and 6-8 rare boxes to read and skip; about 2 screens.",
+  "after": "Estimate: 2 clicks, 4 typed values in the first year (issuer, number, date, rate), 0 typed in later years (copied forward; interest from Form 1098); about 1 screen.",
+  "biggest_saving": "Carrying the certificate's details forward each year and taking the interest from Form 1098 - from the second year the form needs only a confirmation."
+ },
+ "placement": "stay in Deductions, grouped with home items (Standard or itemized deductions' mortgage interest, Home energy credits, District of Columbia homebuyer credit) under a 'Your home' heading; list only when mortgage interest or a carryforward exists. Remove the joint-return spouse copy.",
+ "quick_wins": [
+  "Rename to 'Mortgage credit certificate (MCC) credit'.",
+  "Replace 'Family Head' in the spouse copy's title, question and field.",
+  "Rewrite the three carryforward labels as 'Unused credit from <year>' with the line in muted text.",
+  "Show the Form 1098 / deductions interest in the box instead of the 'Left blank ...' note.",
+  "Move 'Other mortgage credit certificates', reissue, co-owner share and own computation under one closed 'Less common situations'.",
+  "Shorten the three eligibility questions; flag that Yes is the disqualifying answer on the third."
+ ],
+ "bigger_changes": [
+  "Separate 'I have a certificate' from 'I have unused credit from earlier years' so a carryforward-only user is not asked about a certificate.",
+  "One-click eligibility confirmation.",
+  "Copy the certificate details forward every year.",
+  "Result line including the reduction of the mortgage interest deduction.",
+  "Fold the spouse's interest into the main form on joint returns."
+ ],
+ "open_questions_for_owner": [
+  "Can a carryforward be claimed in a year with no current certificate interest? The gate implies yes, but the layout forces certificate questions first - confirm the rule and the intended path.",
+  "May the form be hidden when no home mortgage interest is on file?",
+  "May the three eligibility questions be merged into one confirmation?",
+  "Rename to include 'MCC'? The IRS form title is 'Mortgage Interest Credit'.",
+  "Is the capture state 'all gates = Yes' (which ends in 'No credit allowed' here) acceptable for review, or should this form be re-captured with 'related person = No'?"
+ ],
+ "possible_defects": [
+  "Carryforward section is inside the 'eligible certificate' block: a user with only a carried credit must pass certificate eligibility questions to reach it (component :90, :199).",
+  "Third eligibility question has reversed polarity; answering Yes to every question gives 'No mortgage interest credit is allowed'.",
+  "'Family Head' in user-facing text three times on the joint spouse copy.",
+  "Help icon for 'Other mortgage credit certificates' sits in the section header; the five fields of an added certificate and the reissue date have no help.",
+  "Carryforward labels show lines 16, 14, 17 in that order for 2023, 2024, 2025 - verify against the 2025 Form 8396 (lines 14-17) that each year maps to the right line; internal key names still say '2022/2023/2024 From 2024 Form 8396'.",
+  "The fallback amount is printed without a $ sign ('the 8,400.00 of home mortgage interest')."
+ ],
+ "standard_suggestions": [
+  "Add a rule on question polarity: in a run of eligibility questions, Yes always means 'qualifies', or use one combined confirmation.",
+  "Add a rule that facts which do not change year to year (certificate details, home cost, start dates) are copied forward and shown as 'same as last year - check'.",
+  "Add a rule that when a credit changes another figure (here: the mortgage interest deduction), the result line says so."
+ ],
+ "tax_wording_cautions": [
+  "The certificate must be a qualified mortgage credit certificate issued by a state or local governmental unit or agency under a qualified program - certificates from the Federal Housing Administration, Department of Veterans Affairs or Farmers Home Administration, and Homestead Staff Exemption Certificates, do not qualify; the shortened question needs this in help.",
+  "The home must be the main home and located in the issuing jurisdiction; dropping the location clause from the question is safe only if help keeps it.",
+  "'Related person' has a defined list (spouse, ancestors, lineal descendants, siblings, certain entities) - 'a relative' is an approximation.",
+  "If the rate is over 20% the credit is limited to $2,000 (shared between co-owners other than spouses filing jointly).",
+  "Itemizers must reduce the Schedule A home mortgage interest deduction by the credit - even when part of the credit is carried forward.",
+  "Unused credit carries forward 3 years, used oldest first; verify the per-year line mapping on the 2025 and 2026 Form 8396.",
+  "'MCC' in the name is a plain-language aid; the IRS title 'Mortgage Interest Credit (Form 8396)' should remain visible as the muted second line."
+ ],
+ "not_checked": [
+  "Sections 2-5 (certificate, interest, other certificates, carryforward) were NOT in either capture - the 'expanded' capture answered Yes to 'paid to a related person', which hides them. Everything about those sections is from code, not seen.",
+  "Heights and counts for the eligible state are estimates from code (26 possible questions; about 320 words per findings/deductions.md).",
+  "Help popups (1,711 words) not read in full.",
+  "The tax rule on claiming a carryforward without a current certificate was not checked in the IRS instructions.",
+  "yamls/8396-mortgage-interest-credit-taxpayer.yaml not compared field by field; separate-return spouse copy not seen."
+ ]
+}

@@ -1,0 +1,440 @@
+{
+ "tab": "taxpayer",
+ "form_id": "form-8828",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Mortgage subsidy recapture (Form 8828)",
+ "component_file": "us-tax-ui/src/app/forms/form-form-8828.component.ts:35 (template 35-202; help data/mortgage-subsidy-help.ts)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": "One household form on the family head's tab; when married it asks 'Whose home is it?' (You / Your spouse / Both of you). No file under screens/spouse/. Only one home can be entered."
+ },
+ "purpose_plain": "If you sold or gave away a home within about nine years of buying it with a special state or local first-time-buyer mortgage or a mortgage credit certificate, you may have to pay back part of that help.",
+ "who_needs_it": "Sellers of a home bought with a tax-exempt bond mortgage or a mortgage credit certificate, sold within 9 years. Very rare.",
+ "today": {
+  "summary": "A well-worded gate ('Did you sell or give away a home in 2026 that was financed with a tax-exempt bond mortgage or a mortgage credit certificate?') under a 60-word purpose. Yes opens two cards: 'The home and the loan' (subsidy type, address, issuer, lender, three dates) and 'Figuring the recapture' (six amounts, a percentage, a Yes/No about a 'QSML government lender'). Every label ends in a Form 8828 line number; three amounts ('Adjusted qualifying income (line 16)', 'Federally subsidized amount (line 19)', 'Holding period percentage (line 20)') come from a notice the lender gave at closing, which the screen does not mention. Notes say how long the home was held and whether tax is due. 1,479 px all open.",
+  "sections": [
+   {
+    "title": "Federal mortgage subsidy",
+    "gate": "always",
+    "questions": 1,
+    "remark": "Plain question; no required mark."
+   },
+   {
+    "title": "The home and the loan",
+    "gate": "gate = Yes",
+    "questions": 7,
+    "remark": "Form header order (lines 1-8); 'Original lender: name and address (line 4)' sits alone on a row."
+   },
+   {
+    "title": "Figuring the recapture",
+    "gate": "gate = Yes and the loan closed in 1991 or later",
+    "questions": 10,
+    "remark": "Lines 9-20; income box shows 'Figured if left blank'."
+   }
+  ],
+  "counts": {
+   "sections": 3,
+   "questions_default": 1,
+   "questions_all_open": 18,
+   "help_icons": 19,
+   "notes": 3,
+   "words_all_open": 265,
+   "height_default_px": 856,
+   "height_expanded_px": 1479,
+   "first_question_y_px": 366
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Short, two tidy cards; full-width; one orphan field; bordered dropdown and date buttons beside borderless boxes.",
+  "language": "Good gate; then 15 labels with '(line N)', 'Adjusted qualifying income', 'Federally subsidized amount', 'QSML government lender'.",
+  "sections": "Two sections with sensible names; 'Figuring the recapture' mixes sale figures the user knows with lender-notice figures.",
+  "flow": "Paperwork details (issuer, lender) come before the two dates and the gain that decide whether any tax exists.",
+  "speed": "About 14 typed fields; several could come from the home-sale entry or be skipped when no tax can arise.",
+  "relevance": "In every household's Incomes list; almost nobody needs it.",
+  "consistency": "Shared look; same departures; tax screen under Incomes; 'figured' in user text."
+ },
+ "findings": [
+  {
+   "area": "layout",
+   "issue": "The white page card is 1,057 px wide and the form inside it 993 px, with no maximum width; a Yes/No question's help icon sits at the far right edge, up to 940 px away from the question it explains.",
+   "evidence": "data/metrics (card.w 1057, formView.w 993, maxWidth none); tiles/forms/incomes_1/form-8828.expanded.t1.png",
+   "recommendation": "Put the content in one reading column of about 800 px and place the help icon directly after the label text.",
+   "standard": "S2, S14",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "Text and amount boxes are pale grey fills with no border (298 px wide whatever goes in them), while dropdowns and the date button have a 1 px border and white fill - two kits on one screen. Yes/No is a pair of small radio buttons.",
+   "evidence": "data/metrics (control borderWidth 0px); tiles/forms/incomes_1/form-8828.expanded.t1.png",
+   "recommendation": "Use one box style (1 px border, white, 40 px) for text, amount, select and date; size money boxes to about 160 px; make Yes/No the two-button choice.",
+   "standard": "S15, S16, S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "Reset and Save sit at the very end of the page (not sticky); on the long state the user must scroll to the bottom to save, and nothing shows where they are. 'Reset' (wipes the whole screen) is the same size as Save and sits where 'Back' would be expected.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png; form-actions bar",
+   "recommendation": "Sticky footer with Back / Save / Save and continue; move 'Reset this screen' into a quiet overflow action with its confirmation.",
+   "standard": "S4, S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Mortgage subsidy recapture (Form 8828)' is listed for every user under Incomes.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (sidebar y 448-471)",
+   "recommendation": "Show only when a home sale is entered (Form 1099-S or Capital gain/loss home sale) and the person has or had a mortgage credit certificate (Mortgage interest credit screen) or answers Yes to one follow-up on the home sale.",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "The card asks subsidy type, address, 'Bond or certificate issuer: state, city or county, agency (line 3)' and 'Original lender: name and address (line 4)' before the closing date, sale date and gain - the facts that decide whether anything is owed (no gain means no tax: the note says 'No gain on the sale (line 13), so no recapture tax.').",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 590-815)",
+   "recommendation": "Dates and gain first; say the outcome at once; collect issuer and lender only for the form.",
+   "standard": "S11, S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Adjusted qualifying income (line 16)', 'Federally subsidized amount (line 19)', 'Holding period percentage (line 20)' - nothing on screen says these are printed on the recapture notice the lender gave at closing.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 1061-1180)",
+   "recommendation": "Add 'from the notice your lender gave you when you bought the home' to the group; line numbers in muted text.",
+   "standard": "S14, S21",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Did you pay part of the gain to a QSML government lender (a qualifying subordinate mortgage loan or grant)?' - an acronym few borrowers know.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 1218)",
+   "recommendation": "Less common; plain wording.",
+   "standard": "S20, S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Sales price of your interest (line 9)', 'Expenses of sale (line 10)', 'Adjusted basis of your interest (line 12)' repeat the home-sale figures of Capital gain/loss; 'Modified adjusted gross income (line 15)' is an input with the placeholder 'Figured if left blank'.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 980-1096)",
+   "recommendation": "Read the sale figures from the home sale entry; show income as a read-only line with a 'use my own number' link.",
+   "standard": "S8, S9",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "'Original lender: name and address (line 4)' is a 298 px box alone on its row for a value that needs a name and a full address; the 'Type of federal subsidy' dropdown is bordered while the boxes beside it are not.",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 688-740, 605-643)",
+   "recommendation": "Full-column box (or name + address); one box style.",
+   "standard": "S15, S16",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Result notes are small grey sentences in form language: 'There is no gain on the sale (line 13), so the lender's share does not change anything.', 'The recapture tax is figured when the return is computed (line 15 comes from your return).', 'Line 15 is not more than line 16, so no recapture tax.'",
+   "evidence": "tiles/forms/incomes_1/form-8828.expanded.t1.png (y 1355-1385); us-tax-ui/src/app/forms/form-form-8828.component.ts:283-289 (class section)",
+   "recommendation": "One clear result row in plain words ('Nothing to pay back: your income is under the limit on your lender's notice').",
+   "standard": "S13, S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "The warning 'The loan closed before January 1, 1991, so recapture tax does not apply ...' covers a case that cannot occur for a 2026 sale within 9 years; no message was found in the component for the real cut-off (a sale more than 9 years after closing).",
+   "evidence": "us-tax-ui/src/app/forms/form-form-8828.component.ts:84-86 of the template (from code, not seen)",
+   "recommendation": "Replace with the 9-year message, worked out from the two dates.",
+   "standard": "S7, S24",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Only one home can be entered; under Incomes though the result is an added tax.",
+   "evidence": "us-tax-ui/src/app/forms/form-form-8828.component.ts (single model h)",
+   "recommendation": "Acceptable for one home; move to a taxes / rare situations group.",
+   "standard": "S1",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Federal mortgage subsidy",
+   "proposed": "Home bought with a first-time-buyer mortgage program",
+   "why": "Section title in plain words."
+  },
+  {
+   "current": "Type of federal subsidy (line 2)",
+   "proposed": "Which kind of help did you get? A mortgage funded by tax-exempt bonds / A mortgage credit certificate (MCC)",
+   "why": "Visible choice of two."
+  },
+  {
+   "current": "Bond or certificate issuer: state, city or county, agency (line 3)",
+   "proposed": "Who issued the bond or certificate? (state, city or county and agency - on your lender's notice)",
+   "why": "Says where to find it."
+  },
+  {
+   "current": "Closing date of the original loan (line 5)",
+   "proposed": "Date you closed on the original mortgage",
+   "why": "Plain."
+  },
+  {
+   "current": "Date of sale or other disposition (line 6)",
+   "proposed": "Date you sold or gave away the home",
+   "why": "Plain."
+  },
+  {
+   "current": "Date the loan was fully repaid, if before the sale (line 8)",
+   "proposed": "Date you paid off or refinanced the loan, if before the sale (optional)",
+   "why": "Adds the common case."
+  },
+  {
+   "current": "Sales price of your interest (line 9)",
+   "proposed": "Sale price (your share)",
+   "why": "Plain."
+  },
+  {
+   "current": "Adjusted basis of your interest (line 12)",
+   "proposed": "What the home cost you, plus improvements (your share)",
+   "why": "Explains basis."
+  },
+  {
+   "current": "Modified adjusted gross income (line 15)",
+   "proposed": "Your income for this test (we take it from your return)",
+   "why": "Not an input for most."
+  },
+  {
+   "current": "Adjusted qualifying income (line 16)",
+   "proposed": "Income limit for your family size and year of sale - from your lender's notice",
+   "why": "Says what and where."
+  },
+  {
+   "current": "Federally subsidized amount (line 19)",
+   "proposed": "Federally subsidized amount - from your lender's notice",
+   "why": "Keeps the notice's own term so the user can match it."
+  },
+  {
+   "current": "Did you pay part of the gain to a QSML government lender (a qualifying subordinate mortgage loan or grant)?",
+   "proposed": "Did you have to share your gain with a government agency that gave you a second loan or grant?",
+   "why": "No acronym."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "If you sold or gave away a home in 2026 that was bought with a tax-exempt bond mortgage or a mortgage credit certificate in the last 9 years, part of that subsidy may have to be paid back. Your answers fill in Form 8828 (Recapture of Federal Mortgage Subsidy), and any tax is added to your return.",
+   "action": "shorten",
+   "proposed": "Sold a home you bought in the last 9 years with a state or local first-time-buyer mortgage or a mortgage credit certificate? You may have to pay back part of that help."
+  },
+  {
+   "current": "Held 4 years and 3 full months (line 7).",
+   "action": "keep",
+   "proposed": "You owned the home for 4 years and 3 months."
+  },
+  {
+   "current": "The recapture tax is figured when the return is computed (line 15 comes from your return).",
+   "action": "shorten",
+   "proposed": "We work out the amount when you compute your return, because it depends on your income."
+  },
+  {
+   "current": "Help for the gate (202 words)",
+   "action": "shorten",
+   "proposed": "Under 80 words: what the two kinds of help are, how you would know (a notice at closing), and that there is nothing to pay after 9 years or with no gain."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Home sale: pay back mortgage help",
+  "page_title": "Paying back first-time-buyer mortgage help",
+  "one_line_purpose": "Only if you sold a home bought with a tax-exempt bond mortgage or a mortgage credit certificate (Form 8828)."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Does this apply?",
+   "shown_when": "Asked as a follow-up on a home sale, or prefilled when a mortgage credit certificate is known",
+   "questions": [
+    "Did you sell or give away a home in 2026 that you bought with a tax-exempt bond mortgage or a mortgage credit certificate?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 2,
+   "section": "When",
+   "shown_when": "Step 1 = Yes",
+   "questions": [
+    "Date you closed on the original mortgage",
+    "Date you sold or gave away the home"
+   ],
+   "notes": "More than 9 years apart: 'Nothing to pay back.' and stop."
+  },
+  {
+   "step": 3,
+   "section": "Your gain",
+   "shown_when": "Within 9 years",
+   "questions": [
+    "Sale price (your share)",
+    "Selling costs",
+    "What the home cost you, plus improvements"
+   ],
+   "notes": "Prefilled from the home sale. No gain: 'Nothing to pay back - we still file the form for you.'"
+  },
+  {
+   "step": 4,
+   "section": "From your lender's notice",
+   "shown_when": "There is a gain",
+   "questions": [
+    "Income limit for your family size and year of sale",
+    "Federally subsidized amount",
+    "Your income for this test (read-only, from your return)"
+   ],
+   "notes": "Holding-period percentage worked out from the dates. Result row: 'To pay back: $X' or 'Nothing to pay back'."
+  },
+  {
+   "step": 5,
+   "section": "Details for the form",
+   "shown_when": "After the result",
+   "questions": [
+    "Which kind of help did you get?",
+    "Address of the home (prefilled)",
+    "Who issued the bond or certificate?",
+    "Original lender's name and address",
+    "Whose home is it? (married only)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Other / less common situations",
+   "shown_when": "Closed",
+   "questions": [
+    "You paid off or refinanced the loan before the sale (date)",
+    "You shared your gain with a government agency that gave you a second loan or grant (amount, date)"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "The form in the sidebar",
+   "hide_when": "No home sale entered and no mortgage credit certificate on file",
+   "fact_source": "Form 1099-S / Capital gain-loss home sale; Mortgage interest credit (Form 8396) screen"
+  },
+  {
+   "what": "Gain and lender-notice steps",
+   "hide_when": "Sale date more than 9 years after closing",
+   "fact_source": "The two dates on this form"
+  },
+  {
+   "what": "Lender-notice step",
+   "hide_when": "No gain",
+   "fact_source": "Sale figures"
+  },
+  {
+   "what": "'Whose home is it?'",
+   "hide_when": "Not married (already applied)",
+   "fact_source": "Filing status"
+  },
+  {
+   "what": "Income input",
+   "hide_when": "Unless the user chooses to override",
+   "fact_source": "Computed return"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Sale price, selling costs, cost basis, sale date, address of the home",
+   "also_asked_on": "Capital gain/loss (home sale) and Form 1099-S",
+   "recommended_owner": "Home sale entry; read here"
+  },
+  {
+   "question": "Mortgage credit certificate issuer",
+   "also_asked_on": "Mortgage interest credit (Form 8396) - not checked in this batch",
+   "recommended_owner": "Mortgage interest credit"
+  },
+  {
+   "question": "Address of the home",
+   "also_asked_on": "Address form (if the sold home was the address on file)",
+   "recommended_owner": "Offer as default"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Sale date, price, selling costs, basis",
+   "from": "Home sale on Capital gain/loss / Form 1099-S",
+   "how_shown": "Read-only with 'change on Capital gain/loss'"
+  },
+  {
+   "field": "Kind of help, issuer",
+   "from": "Mortgage interest credit screen (certificate)",
+   "how_shown": "Pre-selected with a sentence"
+  },
+  {
+   "field": "Income for the test",
+   "from": "Computed return (already done when left blank)",
+   "how_shown": "Read-only line"
+  },
+  {
+   "field": "Holding-period percentage",
+   "from": "Closing and sale dates (already worked out in one case)",
+   "how_shown": "Never typed"
+  }
+ ],
+ "speed": {
+  "typical_user": "A first-time buyer who sold after 5 years at a gain and still has the lender's notice (estimate).",
+  "today": "1 gate, 1 dropdown, 3 text fields, 3 dates, 6 amounts, 1 percentage, 1 Yes/No: about 14 typed fields.",
+  "after": "2 dates, 2 amounts from the notice, 2 form details; sale figures and address prefilled: about 6 typed fields (estimate).",
+  "biggest_saving": "Stopping after two dates when the sale is outside 9 years or at no gain, and reusing the home-sale figures."
+ },
+ "placement": "move out of Incomes; make it a follow-up of the home sale (Capital gain/loss) or a rare-situations item, hidden unless triggered.",
+ "quick_wins": [
+  "Put the three dates first.",
+  "Add 'from your lender's notice' to the three notice amounts.",
+  "Line numbers to muted text.",
+  "Rewrite the result notes.",
+  "Replace the pre-1991 warning with the 9-year rule."
+ ],
+ "bigger_changes": [
+  "Trigger-only visibility tied to a home sale.",
+  "Reuse the home-sale figures.",
+  "Early stop with a clear result."
+ ],
+ "open_questions_for_owner": [
+  "Should this become a follow-up question on the home sale instead of a sidebar item?",
+  "Is one home enough (no repeat)?"
+ ],
+ "possible_defects": [
+  "No 9-year cut-off message found in the component (only the pre-1991 warning and the held-time note) - to verify in the helper that works out the result.",
+  "'Modified adjusted gross income (line 15)' placeholder 'Figured if left blank' looks like a disabled value in the same grey as real placeholders."
+ ],
+ "standard_suggestions": [
+  "Rule: where numbers come from a paper the user holds (a lender's notice, a K-1 statement), name the paper in the group heading.",
+  "Rule: early exit - as soon as the answers show nothing is owed, say so and stop asking."
+ ],
+ "tax_wording_cautions": [
+  "'First-time-buyer mortgage program' is a paraphrase of a federally subsidized loan (qualified mortgage bond or MCC); keep the exact terms in help and in the two choices.",
+  "Form 8828 must be filed even when no recapture tax is due if the home was sold within 9 years; an early stop must still collect lines 1-8.",
+  "Refinancing or repaying the loan has its own rule (line 8 and the line 20 worksheet); moving it to less common must not hide it from people who refinanced - consider asking it as a plain Yes/No in the main flow.",
+  "'What the home cost you, plus improvements' approximates adjusted basis; check against the Form 8828 line 12 instructions."
+ ],
+ "not_checked": [
+  "Married variant, pre-1991 warning, held-time note, worksheet note, result with numbers - from code, not seen.",
+  "form-8828.expanded.t2.png (bottom 220 px: Reset / Save) not opened.",
+  "yamls/8828-mortgage-subsidy-recapture.yaml not compared; help read for one entry only.",
+  "Whether the result helper stops at 9 years."
+ ]
+}

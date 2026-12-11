@@ -1,0 +1,161 @@
+{
+ "tab": "taxpayer",
+ "form_id": "16-tax-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Other tax items",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-line16-tax.component.ts:191",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "16-tax-spouse",
+  "differences": "Same component with person='spouse' (wording via who.*). Only the default state was captured: 3,042 px vs 3,005 px - the extra lines are the joint-return note under 'Net investment income tax (Form 8960)': 'On a joint return each spouse enters their own amounts and they are added; lines 3, 9a and 9b replace a figure we work out for the household, so enter those on one copy only.' So on a joint return the whole 3,000 px list of rare taxes is shown twice, once per person, with a rule about which copy to use for three of the boxes."
+ },
+ "purpose_plain": "A catch-all for rare extra taxes and adjustments that no other screen asks about - for example paying back an education credit, or tax on certain foreign investments.",
+ "who_needs_it": "Almost nobody. Each of the eight topics is rare to very rare (education credit pay-back: occasional among families with students; farmland installment election, section 962, PFIC, partnership audit push-out, section 965(i): very rare; Schedule 2 odd lines and Form 8960 overrides: adviser-level).",
+ "today": {
+  "summary": "The only form in the batch with no opening question: eight cards are open at once and the default page is already 3,005 px (3.7 screens) with 34 questions and 36 help icons. Six cards start with a Yes/No in expert wording ('Are you a U.S. shareholder of a controlled foreign corporation making the section 962 election (corporate rate on its subpart F income and NCTI, formerly GILTI)?'); the last two - 'Other Schedule 2 taxes' (22 boxes labelled by line number, plus 'Line 13z - any other taxes') and 'Net investment income tax (Form 8960)' (8-9 boxes) - have no gate at all. With every gate at Yes the page is 5,268 px with 72 questions and 72 help icons. The intro itself says 'Most people leave this screen blank'.",
+  "sections": [
+   {"title": "Paying back an education credit", "gate": "always (own Yes/No)", "questions": 2, "remark": "The one topic an ordinary family may meet; plain question; one amount 'Amount to pay back (the increase in the earlier year's tax)' that the user must work out."},
+   {"title": "Farmland sold to a farmer (Form 1062)", "gate": "always (own Yes/No)", "questions": 17, "remark": "Yes opens up to 16 fields; nine labels start 'Schedule A line N -'."},
+   {"title": "Section 962 election", "gate": "always (own Yes/No)", "questions": 9, "remark": "Title and question are statute references; two 'Or:' / 'another way' override boxes."},
+   {"title": "Passive foreign investment company (Form 8621)", "gate": "always (own Yes/No)", "questions": 11, "remark": "One block only (a filer with two funds has nowhere for the second); labels carry form lines; two 'Or:' override boxes."},
+   {"title": "Partnership adjustment (Form 8978)", "gate": "always (own Yes/No)", "questions": 2, "remark": "'Form 8978 line 14 (negative if it lowers the tax)'."},
+   {"title": "Section 965(i) deferred tax", "gate": "always (own Yes/No)", "questions": 2, "remark": "Statute reference as title."},
+   {"title": "Other Schedule 2 taxes", "gate": "always, no gate", "questions": 23, "remark": "22 boxes in two columns, each labelled 'Line 1d - ...', 'Line 13h - section 409A additional tax'; order on screen is 1d, 1e, 1f, 1y, 1y code, 7, 8, 13a, 13a, 13g-13n, 19a, 19b, 10, 12; then a repeatable 'Line 13z - any other taxes' list."},
+   {"title": "Net investment income tax (Form 8960)", "gate": "always, no gate", "questions": 9, "remark": "Override / adjustment boxes labelled 'Line 5b - gains (negative) and losses (positive) not subject to the tax'."}
+  ],
+  "counts": {"sections": 8, "questions_default": 34, "questions_all_open": 72, "help_icons": 72, "notes": 7, "words_all_open": 975, "height_default_px": 3005, "height_expanded_px": 5268, "first_question_y_px": 346}
+ },
+ "scores": {"layout": 3, "language": 1, "sections": 2, "flow": 1, "speed": 2, "relevance": 1, "consistency": 3},
+ "score_reasons": {
+  "layout": "Regular shared-kit cards and a strict two-column 460 px grid (16-tax-taxpayer.default.png), first question at y = 346. But 460 px boxes for every amount, 48 px card gaps, two-line labels that push boxes out of line (y 200-240 on tile 1), and a default page of 3.7 screens.",
+  "language": "Titles and labels are statute and form references: 'Section 962 election', 'Section 965(i) deferred tax', 'Line 1d - net elective payment recapture (Form 4255 line 2a, column (l))', 'Line 13j - excess benefits tax, 5% owners', 'NCTI (formerly GILTI) included (Form 8992 line 3)'. Only the education-credit question is plain.",
+  "sections": "Eight unrelated topics share a page because they land on nearby lines of the return; 'Other Schedule 2 taxes' is itself a bag of 22 unrelated lines.",
+  "flow": "No order of likelihood (the one commoner topic is first, by luck); inside 'Other Schedule 2 taxes' lines are out of numeric order (19a, 19b, then 10, 12) and 'Line 13a - type' and 'Line 13a - amount' are split across two rows.",
+  "speed": "A user with nothing to enter must still scroll 3,005 px to learn that; a user with one item cannot find it without reading 34 labels. Nothing is prefilled although several triggers are on file (Form 1098-T box 4, K-1s, Form 1099-DIV).",
+  "relevance": "Nothing is hidden for anyone: both spouses see all eight cards and 31 ungated boxes.",
+  "consistency": "Uses the shared kit faithfully (cards, radios, Clear, action bar). Outliers: no page gate, H5 + H6 inside a card for the 13z list, 'Or:' labels, signed amounts explained in brackets."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "No opening question: eight cards and 34 questions are on screen for every person on every return, on a page whose own intro says 'Most people leave this screen blank; enter only what applies to you.'", "evidence": "16-tax-taxpayer.default.png (3,005 px); metrics default questions 34; findings/incomes.md IN-4", "recommendation": "Replace the page with a short checklist of plain situations ('Did any of these happen in 2026?'), nothing else open; each tick opens its block or leads to the form that owns it. Better still, dissolve the screen (see placement).", "standard": "S5, S6, S7", "severity": "High", "effort": "M"},
+  {"area": "relevance", "issue": "'Other Schedule 2 taxes' shows 22 boxes with no gate: 'Line 1e - excessive payments on an elective payment (Form 4255 column (n)(1))', 'Line 13i - section 457A additional tax', 'Line 13m - insider stock compensation excise tax', 'Line 13n - look-back interest (Form 8697 or 8866)' ...", "evidence": "16-tax-taxpayer.default.png tile 1 y 45-1100", "recommendation": "One repeatable row: 'Add another tax' -> choose the kind from a list of plain names (each with its Schedule 2 line in muted text) -> amount (+ extra fields only for kinds that need them). Zero rows by default.", "standard": "S6, S12, S26", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "Gates written for specialists: 'Did you get an excess distribution from, or sell shares of, a passive foreign investment company taxed under section 1291?'; 'Did an event in 2026 end the deferral of a section 965 net tax liability you deferred as an S corporation shareholder?'; 'Did you get a Form 8986 from a partnership that pushed out an audit adjustment?'", "evidence": "16-tax-taxpayer.default.png y 754, 955, 1139, 1324", "recommendation": "Plain checklist wording with the official term after it (see label rewrites); people who have these items will recognise the form number, others will see quickly it is not them.", "standard": "S14, S20", "severity": "High", "effort": "S"},
+  {"area": "prefill", "issue": "'Paying back an education credit' asks a Yes/No and then 'Amount to pay back (the increase in the earlier year's tax)'. A Form 1098-T with a box 4 adjustment is the trigger and the app can work the amount out from last year's return (the backend has this recapture computation).", "evidence": "form-line16-tax.component.ts ecr fields; project notes: recapture is figured when a Form 1098-T box 4 shows a refund", "recommendation": "Move this topic to Education credits. Show it only when a Form 1098-T has box 4 (or the user ticks it); show the worked-out amount with 'change' rather than asking for it.", "standard": "S5, S7, S9, S26", "severity": "High", "effort": "M"},
+  {"area": "flow", "issue": "Lines in 'Other Schedule 2 taxes' are not in order: ... 'Line 19a', 'Line 19b', then 'Line 10', 'Line 12'; 'Line 13a - type and form number of the recapture' is the right-hand box of one row and 'Line 13a - amount' the left-hand box of the next; 'Line 1y - other additions to tax' and 'Line 1y - code (ARPCR, EPE8933, NEPE8933, EPGEPE or 6418(g)(2))' likewise split.", "evidence": "tile 1 y 266-560, 850-1000", "recommendation": "With the repeatable row each kind keeps its own fields together; if the grid stays, order by line and keep pairs on one row.", "standard": "S11", "severity": "Medium", "effort": "S"},
+  {"area": "sections", "issue": "Farmland card: after the eligibility questions, nine labels start with 'Schedule A line A / B / 1 / 2 / 5 / 8 / 9 / 10 / 11 / 12 -' and the card grows to about 1,050 px.", "evidence": "metrics expanded headings: 'Farmland sold to a farmer' y 575 to next card y 1627", "recommendation": "Give the farmland installment election its own screen next to Farm income / Capital gains, shown only when a farm exists or the user ticks it; plain labels with the line in muted text.", "standard": "S6, S14", "severity": "Medium", "effort": "M"},
+  {"area": "validation", "issue": "Override boxes with 'Or:' labels: 'Or: the deemed-paid foreign tax credit (Form 1118)', 'Tax figured another way - only if no income is entered above', 'Or: excess distribution allocated to earlier years', 'Or: Form 8621 line 16e, figured another way'. Nothing says which wins when both are filled.", "evidence": "form-line16-tax.component.ts 962 and pfic fields", "recommendation": "First ask 'Do you already have the finished figure from your adviser?' Yes -> one amount; No -> the detailed inputs. Never both sets at once.", "standard": "S6, S23", "severity": "Medium", "effort": "M"},
+  {"area": "defect", "issue": "The passive foreign investment company card holds one set of dates and amounts. A person with two such funds (each needs its own Form 8621) has no way to add the second.", "evidence": "SECTIONS 'pfic' is a flat field list, no repeat; project rule: one Form 8621 per PFIC", "recommendation": "Make it a repeatable item card ('Fund 1 - <name>').", "standard": "S12", "severity": "Medium", "effort": "M"},
+  {"area": "other", "issue": "On a joint return the whole screen exists on both tabs, and the Form 8960 note says 'lines 3, 9a and 9b replace a figure we work out for the household, so enter those on one copy only.'", "evidence": "16-tax-spouse.default.png (3,042 px); template note for isJoint", "recommendation": "Household-level items (net investment income tax adjustments, most Schedule 2 lines) asked once per return; person-level items (PFIC, section 962) carry a 'whose' choice instead of a second screen.", "standard": "S8", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Signed amounts are explained in brackets: 'Form 8978 line 14 (negative if it lowers the tax)', 'Line 5b - gains (negative) and losses (positive) not subject to the tax'.", "evidence": "tile 1 y 1213; 8978 field", "recommendation": "Ask the direction in words ('Does it raise or lower your tax?') and take a positive amount.", "standard": "S14, S23", "severity": "Low", "effort": "S"},
+  {"area": "language", "issue": "Note in 'Other Schedule 2 taxes': 'Household employment taxes, low-income housing and mortgage subsidy recapture, and the HSA and MSA taxes are figured on Household employees (Schedule H), Low-income housing credit recapture (Form 8611), Mortgage subsidy recapture (Form 8828), HSA (Form 8889) and Archer MSA / LTC (Form 8853).' - a list of five other screens to say what is NOT here.", "evidence": "tile 1 y 108-145", "recommendation": "Not needed once the list is a pick-list of kinds; otherwise move to help.", "standard": "S21", "severity": "Low", "effort": "S"},
+  {"area": "layout", "issue": "Every amount, date, year and code sits in a 460 px box; two-line labels on one side of a row drop that box 17 px below its neighbour.", "evidence": "tile 1 y 168-240, 347-420; metrics widths 460x28", "recommendation": "Reading column, one question per row, widths by content (money 160, date 160, year 96).", "standard": "S2, S15", "severity": "Low", "effort": "S"},
+  {"area": "other", "issue": "The sidebar name 'Other tax items' and its place under Incomes tell the user nothing; none of it is income.", "evidence": "sidebar; findings/incomes.md IN-1, IN-4", "recommendation": "See placement: dissolve, or rename 'Rare extra taxes' and move out of Incomes.", "standard": "S1", "severity": "Medium", "effort": "M"},
+  {"area": "accessibility", "issue": "72 help icons when open, each the only explanation of its label; a keyboard user tabs through 72 extra stops (icons have tabindex 0).", "evidence": "metrics expanded help icons 72", "recommendation": "Fewer fields on screen (ticks / pick-list) removes most; help should be a real button reachable but skippable.", "standard": "S25, S21", "severity": "Low", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Other tax items", "proposed": "Rare extra taxes", "why": "Says what it is; or dissolve."},
+  {"current": "In 2026, did you get a refund, or tax-free help such as a scholarship, for college expenses an education credit was claimed for in an earlier year?", "proposed": "In 2026, did you get money back or a scholarship for college costs that you had already used for an education credit in an earlier year?", "why": "Active voice; keep the meaning."},
+  {"current": "Amount to pay back (the increase in the earlier year's tax)", "proposed": "Credit to pay back: $X (worked out from your earlier return) - change", "why": "Computed, not asked."},
+  {"current": "Did you sell qualified farmland to a qualified farmer and want to pay the tax on the gain in 4 yearly installments (section 1062)?", "proposed": "I sold farmland to a farmer and want to pay the tax on the gain over 4 years", "why": "Checklist tick; 'qualified' tests follow as questions."},
+  {"current": "Section 962 election / Are you a U.S. shareholder of a controlled foreign corporation making the section 962 election (corporate rate on its subpart F income and NCTI, formerly GILTI)?", "proposed": "I own 10% or more of a foreign company and choose to be taxed on its income at the corporate rate (section 962 election)", "why": "Plain first, official name last."},
+  {"current": "Did you get an excess distribution from, or sell shares of, a passive foreign investment company taxed under section 1291?", "proposed": "I own a foreign mutual fund or similar foreign investment company (PFIC) and got a large payout from it or sold shares", "why": "Most holders know it as a foreign fund."},
+  {"current": "Did you get a Form 8986 from a partnership that pushed out an audit adjustment?", "proposed": "A partnership sent me Form 8986 after an IRS audit of the partnership", "why": "The form number is the thing the user holds."},
+  {"current": "Form 8978 line 14 (negative if it lowers the tax)", "proposed": "Change to your tax from that form: raises / lowers it by $...", "why": "No negative-number convention."},
+  {"current": "Did an event in 2026 end the deferral of a section 965 net tax liability you deferred as an S corporation shareholder?", "proposed": "I had put off a 'section 965' tax through an S corporation, and in 2026 something ended that (for example, I sold the shares)", "why": "Example makes it recognisable; verify the example."},
+  {"current": "Line 13h - section 409A additional tax", "proposed": "Extra tax on deferred pay that broke the rules (section 409A) - shown on your W-2, box 12 code Z", "why": "Says where the user would see it; verify the box reference."},
+  {"current": "Line 8 - interest on deferred tax, installment sales over $150,000", "proposed": "Interest on tax you put off with a large installment sale (over $150,000)", "why": "Plain; line number muted."},
+  {"current": "Line 13z - any other taxes / Type of tax", "proposed": "Another tax not listed / What is it?", "why": "Plain."},
+  {"current": "Line 5b - gains (negative) and losses (positive) not subject to the tax", "proposed": "Gains or losses that should be left out of the investment income tax (Form 8960, line 5b)", "why": "Remove the sign convention from the label."},
+  {"current": "Or: Form 8621 line 16e, figured another way", "proposed": "I already have the final tax figure from Form 8621 (line 16e)", "why": "States when to use it."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Taxes few people owe that no other screen asks about - paying back an education credit, foreign corporation and fund taxes, a partnership adjustment, and rare Schedule 2 and net investment income tax amounts. Most people leave this screen blank; enter only what applies to you.", "action": "shorten", "proposed": "Rare extra taxes. Tick anything that applies; if nothing does, you are done."},
+  {"current": "Household employment taxes, low-income housing and mortgage subsidy recapture, and the HSA and MSA taxes are figured on Household employees (Schedule H), Low-income housing credit recapture (Form 8611), Mortgage subsidy recapture (Form 8828), HSA (Form 8889) and Archer MSA / LTC (Form 8853).", "action": "move to help", "proposed": ""},
+  {"current": "On a joint return each spouse enters their own amounts and they are added; lines 3, 9a and 9b replace a figure we work out for the household, so enter those on one copy only.", "action": "cut", "proposed": "(ask these once per return instead)"},
+  {"current": "(per-card note shown after Yes, boxNote[...])", "action": "keep", "proposed": "Keep one line per block saying where the amount goes in plain words; not read in this review."}
+ ],
+ "proposed_name": {"sidebar": "Rare extra taxes", "page_title": "Rare extra taxes", "one_line_purpose": "A short checklist of unusual taxes. Most people tick nothing."},
+ "proposed_structure": [
+  {"step": 1, "section": "Did any of these happen in 2026? (tick any that apply)", "shown_when": "always - this is the whole page until something is ticked", "questions": ["I own a foreign mutual fund or similar foreign investment company (PFIC) and got a large payout from it or sold shares", "I own 10% or more of a foreign company and choose to be taxed at the corporate rate (section 962 election)", "A partnership sent me Form 8986 after an IRS audit", "I had put off a 'section 965' tax through an S corporation and that ended in 2026", "I owe another unusual tax (pick from a list)", "I need to adjust the net investment income tax (only if your adviser gave you Form 8960 figures)"], "notes": "Six ticks, about 300 px. Items pre-ticked when data exists. Education credit pay-back moves to Education credits; farmland sale moves to its own screen (see placement). 'None of these' is the default - no click needed."},
+  {"step": 2, "section": "Foreign fund (PFIC) - one card per fund", "shown_when": "tick 1", "questions": ["Fund name (for your reference)", "Do you already have the final tax figure from Form 8621 (line 16e)? Yes -> amount", "(No) Date you got the shares / Date of the payout or sale / First year it was a PFIC, if later / Payout in 2026 / Payouts in the 3 years before / Gain on shares sold in 2026 / Foreign tax paid on the payout", "Is this payout also on a Form 1099-DIV you entered?", "Interest charged on the deferred tax (Form 8621 line 16f) and section 1294 interest (line 24), if any"], "notes": "The two PFIC interest lines move here from the Schedule 2 list. 'Add another fund'."},
+  {"step": 3, "section": "Foreign company taxed at the corporate rate (section 962)", "shown_when": "tick 2", "questions": ["Do you already have the tax figure from your adviser? Yes -> Tax / Credits against it (Form 1118)", "(No) Subpart F income included / NCTI (formerly GILTI) included / Take the 40% deduction on the NCTI? / Foreign taxes the company paid on each, or the deemed-paid credit"], "notes": "Either the finished figure or the inputs - never both."},
+  {"step": 4, "section": "Partnership audit adjustment (Form 8986)", "shown_when": "tick 3", "questions": ["Does it raise or lower your tax?", "By how much? (Form 8978, line 14)"], "notes": ""},
+  {"step": 5, "section": "Section 965 tax that became due", "shown_when": "tick 4", "questions": ["Deferred tax that became due in 2026", "Section 965 installment due this year (Form 965-A), if any"], "notes": "The 965 installment line moves here from the Schedule 2 list."},
+  {"step": 6, "section": "Other unusual taxes - repeatable row", "shown_when": "tick 5", "questions": ["Which tax? (pick-list in plain words, Schedule 2 line in muted text: interest on a large installment sale; interest on timeshare / lot installment sales (dealers); recapture of a credit; extra tax on deferred pay (409A / 457A); excess benefits tax; trust accumulation distribution; insider stock pay excise tax; look-back interest; clean-energy payment recapture (Form 4255); other - describe)", "Amount", "(only for kinds that need them) description / form number / code / Form 4255 line"], "notes": "'Add another tax'. Total line: 'Extra taxes entered: $X'."},
+  {"step": 7, "section": "Net investment income tax adjustments (Form 8960) - once per return", "shown_when": "tick 6 AND income is above the threshold where this tax can apply (or unknown before Compute)", "questions": ["Annuities to count (line 3) - replaces our figure", "Gains or losses to leave out (line 5b): gain / loss + amount", "Adjustment for a partnership or S corporation interest you sold (line 5c) + Did you materially take part in its business?", "Adjustments for foreign companies and funds (line 6)", "Other changes to investment income (line 7)", "Investment interest expense (line 9a) - replaces our figure", "State, local and foreign income tax on investment income (line 9b) - replaces our figure", "Other changes (line 10)"], "notes": "Shown on the family-head tab only for a joint return; each 'replaces our figure' box shows the app's own figure beside it after Compute."}
+ ],
+ "hide_rules": [
+  {"what": "Every block on the page", "hide_when": "its tick is not set and no saved data", "fact_source": "this form"},
+  {"what": "Education credit pay-back (moved to Education credits)", "hide_when": "no Form 1098-T with a box 4 amount and no tick", "fact_source": "Form 1098-T statements; prior-year return"},
+  {"what": "Farmland installment election (own screen)", "hide_when": "no Farm income / farm rental / farmland sale on Capital gain/loss or Business property sales, and no scenario tick", "fact_source": "farm-income, farm-rental, business-property-sales forms; Select tax scenarios"},
+  {"what": "Partnership audit adjustment tick", "hide_when": "no Schedule K-1 (Form 1065) on file and no prior-year partnership - show only under 'show all'", "fact_source": "K-1 statements"},
+  {"what": "Section 965 tick", "hide_when": "no Schedule K-1 (Form 1120-S) on file and no prior-year 965 data", "fact_source": "K-1 statements; prior-year import"},
+  {"what": "Net investment income tax adjustments", "hide_when": "return income is below the threshold for that tax after Compute; spouse tab on a joint return", "fact_source": "computed return (Form 8960 produced or not); filing status"},
+  {"what": "Spouse copy of household-level items", "hide_when": "filing jointly", "fact_source": "filing status"}
+ ],
+ "ask_once": [
+  {"question": "Education credit pay-back", "also_asked_on": "Education credits (Form 8863) area; Form 1098-T statement box 4", "recommended_owner": "Education credits"},
+  {"question": "PFIC distribution also on a Form 1099-DIV", "also_asked_on": "Dividend income / Form 1099-DIV statement", "recommended_owner": "this block, but pick the statement from a list instead of Yes/No"},
+  {"question": "Form 8960 lines 3, 9a, 9b", "also_asked_on": "both spouses' copies of this form; investment interest also on Investment interest (Form 4952)", "recommended_owner": "once per return; line 9a read from the Form 4952 screen"},
+  {"question": "Farmland sale details (price, basis, date, gain)", "also_asked_on": "Capital gain/loss or Business property sales (Form 4797) where the sale itself is reported", "recommended_owner": "the sale entry; the election block points at it"},
+  {"question": "HSA / MSA / household employment / housing recapture taxes", "also_asked_on": "their own forms (already retired from this screen)", "recommended_owner": "their own forms"}
+ ],
+ "prefill": [
+  {"field": "Education credit pay-back amount", "from": "Form 1098-T box 4 + last year's return (existing backend computation)", "how_shown": "worked-out amount with 'change'"},
+  {"field": "Farmland gain, sale date, long-term flag, prices and basis", "from": "the sale entry on Capital gain/loss or Business property sales", "how_shown": "'From your sale of <description> - change'"},
+  {"field": "K-1 entity name and EIN for the farmland election", "from": "Schedule K-1 statements", "how_shown": "pick-list of K-1s"},
+  {"field": "Section 965 installment, prior deferrals", "from": "prior-year return import", "how_shown": "pre-ticked block with last year's figures"},
+  {"field": "Form 8960 lines 3, 9a, 9b", "from": "the app's own computed figures", "how_shown": "shown beside the override box after Compute"}
+ ],
+ "speed": {"typical_user": "An ordinary filer with none of these items (the overwhelmingly common case).", "today": "0 typed; scrolls 3.7 screens (3,005 px) past 34 questions to confirm nothing applies - twice on a joint return; or skips the screen unsure (estimate).", "after": "Reads six ticks in one window and moves on; or never sees the screen because nothing triggers it (estimate).", "biggest_saving": "Replacing eight open cards with a six-line checklist (and hiding it when nothing triggers it)."},
+ "placement": "split and move out of Incomes: education credit pay-back -> Education credits; farmland installment election -> its own item beside Farm income; PFIC + section 962 + section 965 -> a 'Foreign investments' item shown on trigger; partnership audit adjustment + odd Schedule 2 lines + Form 8960 adjustments -> 'Rare extra taxes' under a 'Less common' group, once per return. None of it is income.",
+ "quick_wins": [
+  "Close every card by default behind a one-page checklist of the six gate questions in plain words.",
+  "Gate 'Other Schedule 2 taxes' and 'Net investment income tax' behind their own ticks.",
+  "Put Schedule 2 boxes in line order and keep the 13a and 1y pairs together.",
+  "Reword the six gates (plain first, official term after).",
+  "Shorten the intro; drop the five-screen cross-reference note."
+ ],
+ "bigger_changes": [
+  "Turn the 22 Schedule 2 boxes into a repeatable 'which tax / amount' row (field restructuring - needs sign-off).",
+  "Move education credit pay-back to Education credits and compute it from Form 1098-T box 4.",
+  "Give farmland installment sales their own screen linked to the sale entry.",
+  "Make the PFIC block repeatable (one card per fund).",
+  "Ask household-level items once per return instead of on both spouses' tabs.",
+  "Replace 'Or:' override boxes with an explicit 'I already have the final figure' branch."
+ ],
+ "open_questions_for_owner": [
+  "May this screen be dissolved into the four places listed under placement?",
+  "May the 22 fixed Schedule 2 boxes become a repeatable pick-list row (field add/delete sign-off)?",
+  "Should PFIC be one card per fund on the input side (the return already files one Form 8621 per fund)?",
+  "Which of these items are per person and which per return on a joint return?",
+  "Is the education credit pay-back amount always computable, or must an override remain?"
+ ],
+ "possible_defects": [
+  "Schedule 2 boxes render out of line order (19a, 19b before 10 and 12) and split the two-part lines 13a and 1y across rows.",
+  "Only one PFIC can be entered per person although each PFIC needs its own Form 8621.",
+  "Field keys still carry old line numbers (schedule2Line17h... shown as 'Line 13h'; schedule2Line14... shown as 'Line 7') - harmless to users unless a key leaks into an error or flag message (not checked).",
+  "Both the detailed inputs and the 'figured another way' override can be filled at once in the section 962 and PFIC cards; the screen does not say which is used.",
+  "On a joint return lines 3, 9a and 9b of Form 8960 can be entered on both tabs despite the note asking for one."
+ ],
+ "standard_suggestions": [
+  "A form may not open with more than one card visible unless data already exists in the others (sharpen S5/S6 for multi-topic forms).",
+  "A fixed grid of more than about six optional amounts must become a repeatable 'kind + amount' row.",
+  "Ban sign conventions in labels ('negative if ...'); ask direction in words.",
+  "Rule for 'I already have the final figure' branches versus detailed inputs.",
+  "Household-level questions appear once per return, never on both spouses' tabs."
+ ],
+ "tax_wording_cautions": [
+  "Every plain rewording here needs checking against the form instructions: 'own 10% or more of a foreign company' is a simplification of 'U.S. shareholder of a controlled foreign corporation'; 'foreign mutual fund' is the common case of a PFIC, not the definition.",
+  "PFIC: only the section 1291 (excess distribution) regime is covered by these fields; holders with a QEF or mark-to-market election must not be led into this block.",
+  "The farmland election (section 1062) has four eligibility tests (qualified farmland, qualified farmer, 10 years of farm use, 10-year covenant); the tick must not replace them.",
+  "The W-2 box 12 code reference suggested for section 409A must be verified before use.",
+  "Schedule 2 line numbers shown to the user must be the 2026 numbers; the list of line 1y codes comes from the Form 4255 instructions."
+ ],
+ "not_checked": [
+  "Expanded capture tiles (5,268 px) were not viewed; the open state of each card was read from code and metrics. Default tiles 0 and 1 were viewed, tile 2 (rest of Form 8960 card and footer) was not.",
+  "Per-card notes (boxNote) and help texts were not read.",
+  "Whether the backend supports more than one PFIC from input was not checked.",
+  "The spouse capture was compared by height and the joint note only.",
+  "The intake spec yamls/16-tax-taxpayer.yaml was not compared with the screen."
+ ]
+}

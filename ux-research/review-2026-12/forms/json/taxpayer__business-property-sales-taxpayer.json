@@ -1,0 +1,457 @@
+{
+ "tab": "taxpayer",
+ "form_id": "business-property-sales-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Business property sales (Form 4797)",
+ "component_file": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts:157",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "business-property-sales-spouse",
+  "differences": "Same component; wording switches to 'your spouse' and the title to '(spouse)'. No other difference seen (default screenshot only)."
+ },
+ "purpose_plain": "Tell us about a building, land, vehicle, equipment or farm animals that you used in a business, farm or rental and sold or got rid of in 2026.",
+ "who_needs_it": "Landlords, farmers and the self-employed in a year they sell or scrap an asset - rare for the general public; irrelevant to anyone with no business, farm or rental on the return.",
+ "today": {
+  "summary": "One clear gate ('Did you sell, trade or otherwise dispose of business, farm or rental property in 2026?') with a pointer line to Capital gain/loss and Installment sales. After Yes each sale is a card with capital sub-headings: The property, Dates, Amounts, (Special rules), Condemnation, Qualified opportunity fund - 15 visible questions, an info icon on each. The 'What kind of property?' list has 12 options written with tax-code section numbers. A final card 'Section 1231 losses from earlier years' asks one money box. Two sales give 3,012 px. There is no gain or loss shown anywhere.",
+  "sections": [
+   {
+    "title": "Business property sales",
+    "gate": "always (gate inside)",
+    "questions": 1,
+    "remark": "also lists the person's Forms 1099-S and assets marked disposed on Depreciable assets, with 'Use this Form 1099-S' / 'Add the sale of this asset' - shown whatever the gate answer"
+   },
+   {
+    "title": "Sale N (repeats)",
+    "gate": "gate Yes",
+    "questions": 15,
+    "remark": "6 sub-groups; Condemnation (3 questions) and Qualified opportunity fund (1-4) shown on every sale"
+   },
+   {
+    "title": "Section 1231 losses from earlier years",
+    "gate": "gate Yes",
+    "questions": 1,
+    "remark": "label: 'Net section 1231 losses of 2021-2025 on returns not prepared here, not yet recaptured'"
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 1,
+   "questions_all_open": 32,
+   "help_icons": 32,
+   "notes": 3,
+   "words_all_open": 405,
+   "height_default_px": 856,
+   "height_expanded_px": 3012,
+   "first_question_y_px": 346
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 3,
+  "speed": 3,
+  "relevance": 2,
+  "consistency": 4
+ },
+ "score_reasons": {
+  "layout": "Shared look, sensible 3-column amounts; but full-width frame, a lone 621 px money box in the last card, a wide gap around the 'Not figured here' footnote, tick box styled differently from everything else.",
+  "language": "The gate is plain; the property list and several labels are section numbers ('section 1250', 'section 1245', 'Section 1231 losses', 'partial disposition of a MACRS asset', 'Depreciation allowed or allowable').",
+  "sections": "Card per sale with sensible groups; rare groups (Condemnation, Qualified opportunity fund) have the same weight as Amounts; capital-letter sub-headings.",
+  "flow": "Property, dates, amounts is the natural order; the related-buyer and partial-disposition questions interrupt 'The property'.",
+  "speed": "Can start a sale from a disposed asset or a Form 1099-S (good), but no result is shown and the same sale is touched on up to three screens.",
+  "relevance": "Offered to every household; condemnation and opportunity-fund questions on every sale; the 1231 lookback asked of everyone.",
+  "consistency": "Shared list-driven pattern; small deviations (browser tick box, 'Used in' as a label, footnote paragraph outside any section)."
+ },
+ "findings": [
+  {
+   "area": "language",
+   "issue": "'What kind of property?' offers 12 options such as 'Building or other real property (section 1250)', 'Equipment, vehicle or other depreciable property (section 1245)', 'Farm or horticultural structure used for one purpose (livestock barn, greenhouse) or a petroleum storage facility (section 1245)', 'Property bought or improved with excluded cost-sharing payments (section 1255)', 'A growing crop sold with the farmland, to the same buyer at the same time (section 1231(b)(4))'.",
+   "evidence": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts:52-65",
+   "recommendation": "Plain names first ('Building', 'Vehicle or equipment', 'Land', 'Farm animals', 'Timber', ...), section numbers dropped or in help; show the 5 common ones and 'Other kinds' for the rest; farm options only when a farm is on the return.",
+   "standard": "S14 S20 S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Every sale card shows 'CONDEMNATION - Was it condemned - taken by a government or other authority for public use (or sold under threat of that)?' and 'QUALIFIED OPPORTUNITY FUND - Amount invested in a qualified opportunity fund to defer the gain - optional'.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=1180-1400 (tile .00)",
+   "recommendation": "Put both in a closed 'Less common for this sale' disclosure.",
+   "standard": "S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Section 1231 losses from earlier years - Net section 1231 losses of 2021-2025 on returns not prepared here, not yet recaptured' is asked of every seller in a 621 px money box.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=2742-2890 (tile .02)",
+   "recommendation": "Move under 'Less common', fill from prior-year returns done here, and reword (see rewrites).",
+   "standard": "S6 S9 S15 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "speed",
+   "issue": "No result: after typing price, expenses, cost and depreciation the card never shows the gain or loss, nor how much is taxed as ordinary income.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=980-1170",
+   "recommendation": "Result line per sale: 'Gain $42,000 (of which $18,000 is depreciation taken back)'; say 'figured when you compute' if it cannot be shown live.",
+   "standard": "S13",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "'Add the sale of this asset' starts a sale from a disposed asset and shows a 'filled from' note, but the amounts stay ordinary editable boxes with no source shown ('Depreciation allowed or allowable (incl. section 179 and bonus)', 'Cost or other basis'); the app holds the asset's cost, date placed in service and depreciation. (from code, not seen; how much is filled was not verified)",
+   "evidence": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts disposedAssets / saleFromAsset; filledFrom note",
+   "recommendation": "Fill cost, date acquired and depreciation from the asset and show them as 'from Depreciable assets - change'.",
+   "standard": "S9 S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "Inside 'The property' the 55-word question 'Was it sold to a related company, trust or estate that will depreciate it - a corporation or partnership you (with your family) own more than 50% of, a trust you or your spouse benefit from, or an estate where you are the executor?' appears as soon as a depreciable type is picked, before dates and amounts. (from code, not seen)",
+   "evidence": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts:77-78",
+   "recommendation": "Move to 'Less common for this sale' as 'Was the buyer a company, trust or estate you control?'.",
+   "standard": "S11 S6 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'This is a partial disposition of a MACRS asset (for example a replaced roof)' - a browser tick box, the only one on the screen.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=781",
+   "recommendation": "'I replaced part of a building or asset (for example the roof) and am writing off the old part' under Less common; use the standard control.",
+   "standard": "S14 S16 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Used in' (a label, not a question) with options 'A business (Schedule C)', 'A farm (Schedule F)', 'A rental (Schedule E)', 'Another trade or business', 'Held for investment or a not-for-profit activity - not a business'; then a second list 'Which rental, farm or business'.",
+   "evidence": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts:66-70, 79",
+   "recommendation": "'What did you use it for?' -> pick the actual business / farm / rental by name from the return in one step ('Rental - 12 Elm St'), with 'Something else' last.",
+   "standard": "S14 S8",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "The lists 'Your Forms 1099-S' and 'Disposed of on Depreciable assets' with their action links sit in the gate card and show before / regardless of the answer. (from code, not seen)",
+   "evidence": "us-tax-ui/src/app/forms/form-business-property-sales.component.ts template (own1099S / disposedAssets blocks outside the gate *ngIf)",
+   "recommendation": "Use them to pre-answer the gate: 'You marked 1 asset as disposed of in 2026 - add its sale?'",
+   "standard": "S5",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Footnote 'Not figured here: a securities or commodities trader's mark-to-market sales (section 475(f)).' floats between 'Add a sale' and the last card.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=2700 (tile .02 y=160)",
+   "recommendation": "Move to the gate's help.",
+   "standard": "S21 S19",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "'Was it inherited? Yes' hides 'Date acquired' (correct), but nothing explains it; dates show a 'YYYY-MM-DD' placeholder.",
+   "evidence": "screens/incomes/business-property-sales-taxpayer.expanded.png y=840-960",
+   "recommendation": "One-line confirmation 'Inherited property counts as held more than one year'; MM/DD/YYYY.",
+   "standard": "S15 S21",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Sidebar label carries the form number 'Business property sales (Form 4797)'; the section title repeats the page title; generic card title 'Sale 1' until a description is typed.",
+   "evidence": "shell.component.ts:1023; screens/incomes/business-property-sales-taxpayer.expanded.png",
+   "recommendation": "Sidebar 'Sale of business or rental property'; card title from the description.",
+   "standard": "S1 S12",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Did you sell, trade or otherwise dispose of business, farm or rental property in 2026?",
+   "proposed": "Did you sell, trade, scrap or give up anything you used in a business, farm or rental in 2026 - a building, land, vehicle, equipment or animals?",
+   "why": "Examples make 'property' concrete."
+  },
+  {
+   "current": "Building or other real property (section 1250)",
+   "proposed": "A building",
+   "why": "No section numbers."
+  },
+  {
+   "current": "Equipment, vehicle or other depreciable property (section 1245)",
+   "proposed": "A vehicle, machine, furniture or other equipment",
+   "why": ""
+  },
+  {
+   "current": "Used in",
+   "proposed": "What did you use it for?",
+   "why": "A question, not a fragment."
+  },
+  {
+   "current": "Gross sales price",
+   "proposed": "Sale price (before any costs)",
+   "why": ""
+  },
+  {
+   "current": "Commissions and other expenses of sale",
+   "proposed": "Costs of selling (commission, legal fees)",
+   "why": ""
+  },
+  {
+   "current": "Cost or other basis, including improvements",
+   "proposed": "What it cost you, plus improvements",
+   "why": ""
+  },
+  {
+   "current": "Depreciation allowed or allowable (incl. section 179 and bonus)",
+   "proposed": "Total depreciation you claimed (or could have claimed) on it, all years",
+   "why": ""
+  },
+  {
+   "current": "Depreciation above straight line - optional",
+   "proposed": "Extra depreciation above the straight-line amount (older buildings only) - optional",
+   "why": ""
+  },
+  {
+   "current": "AMT depreciation, if different - optional",
+   "proposed": "Depreciation as figured for the alternative minimum tax, if different - optional",
+   "why": "Spell out AMT."
+  },
+  {
+   "current": "Do you choose to postpone the gain by buying replacement property similar or related in use?",
+   "proposed": "Will you replace it with similar property and put off the tax on the gain?",
+   "why": ""
+  },
+  {
+   "current": "Net section 1231 losses of 2021-2025 on returns not prepared here, not yet recaptured",
+   "proposed": "Net losses on business property sales you deducted in 2021-2025 (on returns not done in this app) that later gains have not yet offset",
+   "why": "Explains the idea."
+  },
+  {
+   "current": "Section 1231 losses from earlier years",
+   "proposed": "Earlier losses on business property sales",
+   "why": ""
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about each business, farm or rental property you sold, traded, scrapped or otherwise got rid of in 2026. We figure the depreciation recapture and the gain or loss on Form 4797 (Sales of Business Property).",
+   "action": "shorten",
+   "proposed": "Tell us about each thing you used in a business, farm or rental and sold, traded or scrapped in 2026. We work out the gain or loss."
+  },
+  {
+   "current": "Stocks and a personal home go on Capital gain/loss; a sale at a gain paid over more than one year also on Installment sales.",
+   "action": "keep",
+   "proposed": "Shares and your own home go on Capital gain/loss. If the buyer pays you over more than one year, also fill in Installment sales."
+  },
+  {
+   "current": "A Form 1099-S for a home, land or investment goes on Capital gain/loss instead.",
+   "action": "keep",
+   "proposed": ""
+  },
+  {
+   "current": "Not figured here: a securities or commodities trader's mark-to-market sales (section 475(f)).",
+   "action": "move to help",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Sale of business or rental property",
+  "page_title": "Sale of business or rental property",
+  "one_line_purpose": "Buildings, land, vehicles or equipment from a business, farm or rental that you sold or scrapped in 2026."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Start",
+   "shown_when": "always",
+   "questions": [
+    "Did you sell, trade, scrap or give up anything you used in a business, farm or rental in 2026?"
+   ],
+   "notes": "Pre-answered when Depreciable assets has an asset with a 2026 disposal date, a rental is marked sold, or a business-type Form 1099-S is on file: 'You marked the Ford F-150 as disposed of on 06/30/2026 - add its sale'."
+  },
+  {
+   "step": 2,
+   "section": "Your sales (list)",
+   "shown_when": "Yes",
+   "questions": [
+    "Row per sale: description, date sold, price, result - Edit / Remove",
+    "Add a sale (from a disposed asset / from a Form 1099-S / start blank)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 3,
+   "section": "Sale - what and when",
+   "shown_when": "a sale is open",
+   "questions": [
+    "Describe it",
+    "What was it? (short list)",
+    "What did you use it for? (the named business / farm / rental)",
+    "Was it inherited?",
+    "Date you got it (hidden if inherited)",
+    "Date sold or given up"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "Sale - the money",
+   "shown_when": "a sale is open",
+   "questions": [
+    "Sale price",
+    "Costs of selling",
+    "What it cost you, plus improvements",
+    "Total depreciation claimed (shown from Depreciable assets when linked)"
+   ],
+   "notes": "Result line: gain or loss."
+  },
+  {
+   "step": 5,
+   "section": "Sale - less common (closed)",
+   "shown_when": "user opens; type-specific items appear open when the type needs them",
+   "questions": [
+    "Buyer is a company, trust or estate you control",
+    "Only part of the asset was replaced",
+    "Taken by the government (condemned) -> replace and postpone? -> cost of replacement",
+    "Gain invested in a qualified opportunity fund -> amount, fund EIN, date, value",
+    "It was also my main home -> home-sale exclusion",
+    "Extra depreciation above straight line; alternative-minimum-tax depreciation",
+    "Farm / mineral / timber amounts (only for those types)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Earlier years (closed)",
+   "shown_when": "Less common at the end",
+   "questions": [
+    "Net losses on business property sales in 2021-2025 not yet offset"
+   ],
+   "notes": "Prefilled from earlier returns done here."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole form in the sidebar",
+   "hide_when": "no Schedule C business, farm, rental, depreciable asset, or business-type Form 1099-S on the return, and not chosen in 'Select tax scenarios'",
+   "fact_source": "business-income, farm-income, rental-income, depreciation-asset forms; Statements"
+  },
+  {
+   "what": "Farm-only property kinds (cattle, livestock, farmland, cost-sharing, growing crop)",
+   "hide_when": "no farm on the return",
+   "fact_source": "farm-income / farm-rental forms"
+  },
+  {
+   "what": "Mineral / timber kinds",
+   "hide_when": "no royalty property or farm",
+   "fact_source": "rental-income royaltyKind"
+  },
+  {
+   "what": "Condemnation, opportunity fund, related-buyer, partial disposition",
+   "hide_when": "until 'Less common for this sale' is opened",
+   "fact_source": "user"
+  },
+  {
+   "what": "Earlier-losses box",
+   "hide_when": "until opened; hidden entirely if all 2021-2025 returns were done here",
+   "fact_source": "prior-year returns in the app"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Did you sell the whole property / asset disposed",
+   "also_asked_on": "Rental & royalty income ('Did you sell or dispose of the whole property in 2026?' + related buyer), Depreciable assets (date disposed)",
+   "recommended_owner": "Start here from those answers; never ask the date and buyer twice"
+  },
+  {
+   "question": "Installment sale",
+   "also_asked_on": "Installment sales (Form 6252) - same property described again",
+   "recommended_owner": "This form, with 'paid over more than one year?' opening the installment details in place"
+  },
+  {
+   "question": "Home-sale exclusion",
+   "also_asked_on": "Capital gain/loss (home sale), Like-kind exchanges",
+   "recommended_owner": "Capital gain/loss owns the home; this form reads the excluded amount"
+  },
+  {
+   "question": "Qualified opportunity fund investment",
+   "also_asked_on": "Capital gain/loss (QOF rows)",
+   "recommended_owner": "Capital gain/loss; link here"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Description, date acquired, cost, depreciation",
+   "from": "Depreciable assets row marked disposed (started via 'Add the sale of this asset')",
+   "how_shown": "Read-only values with 'from Depreciable assets - change'"
+  },
+  {
+   "field": "Date sold, sale price",
+   "from": "Form 1099-S ('Use this Form 1099-S' exists)",
+   "how_shown": "Filled with the source named"
+  },
+  {
+   "field": "What it was used for",
+   "from": "the business / farm / rental the asset belongs to",
+   "how_shown": "Preselected"
+  },
+  {
+   "field": "Earlier 1231 losses",
+   "from": "prior-year Forms 4797 prepared here",
+   "how_shown": "Read-only"
+  }
+ ],
+ "speed": {
+  "typical_user": "Landlord who sold the one rental house (already on Rental and Depreciable assets)",
+  "today": "Estimate: gate + ~7 clicks (type, used in, which rental, inherited, condemned, 2 dates) + 5 amounts typed, 2 windows; the same sale also touched on Rental and Depreciable assets",
+  "after": "Estimate: confirm the pre-started sale, type price and selling costs (2 amounts), 1 window",
+  "biggest_saving": "Carrying cost, dates and depreciation over from Depreciable assets."
+ },
+ "placement": "stay in Incomes but show only to households with a business, farm or rental; consider merging Installment sales in as a follow-up ('Is the buyer paying over more than one year?').",
+ "quick_wins": [
+  "Plain names in the 'What kind of property?' list.",
+  "'Less common for this sale' disclosure for condemnation, opportunity fund, related buyer, partial disposition.",
+  "Reword the 1231 box and narrow it to money width.",
+  "Move the 'Not figured here' footnote to help.",
+  "Pre-answer the gate from disposed assets."
+ ],
+ "bigger_changes": [
+  "Result line per sale.",
+  "Full prefill from Depreciable assets and Form 1099-S, shown with its source.",
+  "Hide farm/mineral kinds without a farm or royalty.",
+  "Fold Installment sales into the sale card."
+ ],
+ "open_questions_for_owner": [
+  "May section numbers be removed from the property-kind list (they would stay in help)?",
+  "Should this form disappear from the sidebar when the return has no business, farm or rental?"
+ ],
+ "possible_defects": [
+  "Lists of Forms 1099-S and disposed assets are shown even when the gate is No (template blocks sit outside the gate condition) - from code, not seen.",
+  "Tick box 'partial disposition' is a raw browser checkbox, visually unlike the rest (screens/incomes/business-property-sales-taxpayer.expanded.png y=781)."
+ ],
+ "standard_suggestions": [
+  "A rule for long option lists: at most 5-6 common options plus 'Other kinds', never statute numbers in option text.",
+  "A rule that a section-level footnote ('Not figured here ...') belongs in help."
+ ],
+ "tax_wording_cautions": [
+  "'Total depreciation you claimed (or could have claimed)' must keep 'allowed or allowable'.",
+  "Removing section numbers must not merge categories that are taxed differently (single-purpose farm structures are section 1245 although they are buildings).",
+  "'Inherited counts as held more than one year' is the general rule; livestock has its own holding periods (the code keeps the date for livestock).",
+  "The earlier-losses rewrite must still mean nonrecaptured net section 1231 losses of the 5 preceding years."
+ ],
+ "not_checked": [
+  "Special rules group, related-buyer question, 1099-S and disposed-asset lists, the 'filled from' note: from code, not seen.",
+  "What saleFromAsset / saleFrom1099S actually prefill (utils/business-property-sales-screen.ts not read).",
+  "Help texts (data/business-property-sales-help.ts) not read.",
+  "Spouse copy: default state only.",
+  "words_all_open is an estimate (captured characters / 6)."
+ ]
+}

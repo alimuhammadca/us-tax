@@ -1,0 +1,161 @@
+{
+ "tab": "taxpayer",
+ "form_id": "clean-car-credit-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Clean vehicle credit (Form 8936)",
+ "component_file": "us-tax-ui/src/app/forms/form-clean-car-credit.component.ts:73",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "clean-car-credit-spouse",
+  "differences": "On a joint return the gate changes to 'Did your spouse buy a clean vehicle in 2026 whose seller's report is in your spouse's name?' and the 'Income limit' section is not shown ('your joint income is on the Family Head's screen'). The vehicle cards are the same. On separate returns it is a full copy with its own income section."
+ },
+ "purpose_plain": "A tax credit for buying an electric or plug-in vehicle - but for 2026 it is only for a vehicle ordered under a signed contract by September 30, 2025 and delivered in 2026.",
+ "who_needs_it": "Very rare for 2026: the credit has ended, and only someone who signed and paid on a contract by September 30, 2025 and received the car in 2026 can claim. In earlier years this was a common credit, so many users will open it expecting to qualify.",
+ "today": {
+  "summary": "The page opens with a purpose paragraph whose first sentence invites ('A credit of up to $7,500 for a new, or $4,000 for a used, electric, plug-in hybrid or fuel cell vehicle you took delivery of in 2026.') and whose second sentence takes it back ('The credits have expired: they are allowed only for a vehicle with a binding contract by September 30, 2025 that was delivered after December 31, 2025.'). One boxed yes/no follows at y=346 with a pale note repeating the cutoff. Yes opens 'Income limit' (a 2025 income box and a 2026 add-back box) and then 'Vehicles' with a 'Vehicle 1' card: a 'New, previously owned or commercial' select, nickname, VIN, model year, make, model, two dates, then three yes/no; choosing a kind adds 3-7 more fields. Up to 11 amber 'no credit' lines can appear inside the card, but the card stays open and editable. Captured all-open height 1,578 px (no kind selected).",
+  "sections": [
+   {"title": "Claiming the credit", "gate": "always", "questions": 1, "remark": "One yes/no in a card with Clear; the cutoff rule is a pale grey note under it."},
+   {"title": "Income limit", "gate": "gate = Yes (Family Head copy, or spouse on separate returns)", "questions": 2, "remark": "Comes before the vehicle. '2025 modified AGI (Form 8936 line 3a)' and '2026 excluded income added to AGI (lines 1b-1d)' with placeholder 'Figured from the return'."},
+   {"title": "Vehicles > Vehicle 1", "gate": "gate = Yes (first card added automatically)", "questions": 22, "remark": "8 always + 3 yes/no (+1 amount) for new/used, + 4 (new) or 3 (used) or 7 (commercial). A nested 'row-card' inside the section."}
+  ],
+  "counts": {"sections": 3, "questions_default": 1, "questions_all_open": 30, "help_icons": 15, "notes": 4, "words_all_open": 235, "height_default_px": 856, "height_expanded_px": 1578, "first_question_y_px": 346}
+ },
+ "scores": {"layout": 3, "language": 2, "sections": 3, "flow": 2, "speed": 2, "relevance": 2, "consistency": 3},
+ "score_reasons": {
+  "layout": "Short opening with the question in the first window; tidy 3-column card. Full-width content, borderless boxes ('Name for this vehicle', 'Make', 'Model' are faint ghost rectangles with no placeholder), 298 px box for a 4-digit year.",
+  "language": "The gate is plain; but 'binding written contract (signed and paid)', 'placed in service', 'seller's report', 'modified AGI (Form 8936 line 3a)', 'excluded income added to AGI (lines 1b-1d)', 'Incremental cost', 'Tentative credit' need explaining, and one note leaks 'Schedule A line 13g' (of Form 8936).",
+  "sections": "Three sensible groups; a single-question card; vehicle card nested in a section; no sub-groups inside a card of up to 22 fields.",
+  "flow": "The two dates that decide everything for 2026 are the 7th and 8th fields of the card, after nickname, VIN, year, make and model; income comes before the vehicle.",
+  "speed": "Up to 12 fields are typed before the app says 'no clean vehicle credit for this vehicle'; VIN, make, model, year typed by hand although a VIN encodes them.",
+  "relevance": "The credit has ended for nearly everyone, yet the form is listed for all and the gate does not ask the deciding question (contract by September 30, 2025).",
+  "consistency": "Shared look, Clear/Remove with confirmation, shared date control, inline warnings - consistent with siblings; commercial-vehicle path duplicates a business-credit concern on a personal screen."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "The credit has ended, but the gate asks only 'Did you buy a new, used or commercial clean vehicle (electric, plug-in hybrid or fuel cell) and start using it in 2026?'. Someone who bought an electric car in 2026 answers Yes, fills the income section and 8+ vehicle fields, and only then sees 'Acquired after September 30, 2025: no clean vehicle credit for this vehicle.'", "evidence": "clean-car-credit-taxpayer.expanded.p01 tile; component :89-90, :163; findings/deductions.md DE-10", "recommendation": "Make the deciding fact the opening question: 'Did you sign a contract and make a payment for an electric or plug-in vehicle on or before September 30, 2025, and receive it in 2026?' No = one closing sentence ('The credit ended for vehicles bought after that date') and nothing else.", "standard": "S5, S7, S11", "severity": "High", "effort": "S"},
+  {"area": "language", "issue": "The purpose paragraph contradicts itself: sentence 1 offers 'A credit of up to $7,500 for a new, or $4,000 for a used ... vehicle you took delivery of in 2026', sentence 2 says 'The credits have expired'. The same cutoff is then repeated in a pale note under the gate.", "evidence": "clean-car-credit-taxpayer.default.png / expanded.p01 tile (y~262-300, y~446)", "recommendation": "Lead with the limit: 'This credit has ended. For 2026 it is only for a vehicle you ordered and paid something on by September 30, 2025 and received in 2026.' Say it once.", "standard": "S1, S21", "severity": "High", "effort": "S"},
+  {"area": "flow", "issue": "Inside the vehicle card the order is: kind, 'Name for this vehicle', VIN, model year, make, model, then 'Date of the binding written contract (signed and paid)' and 'Delivery date (placed in service)'. The dates - which alone can rule the vehicle out - come after six fields.", "evidence": "clean-car-credit-taxpayer.expanded.p01 tile (y~860-1110); component :119-161", "recommendation": "Dates first, with the verdict at once ('This vehicle can qualify' / 'No credit: the contract date is after September 30, 2025'); identity fields only after a pass.", "standard": "S11, S23", "severity": "High", "effort": "S"},
+  {"area": "reveal", "issue": "When a 'no credit' rule fires (11 different amber lines: resold within 30 days, no seller's report, price over the cap, model year too recent, dependent, and so on) the card stays fully open and editable, and the amber text is the only signal.", "evidence": "clean-car-credit-taxpayer.expanded.p02 tile ('No credit for a vehicle resold within 30 days - the transferred amount is repaid on Schedule 2 (Additional Taxes).'); component :162-230", "recommendation": "On a knock-out, collapse the rest of the card to one verdict line with the reason and what happens next (for a transferred credit: 'You must repay the $X the dealer gave you - we add it to your tax'), with 'change my answer'.", "standard": "S6, S13, S23", "severity": "Medium", "effort": "M"},
+  {"area": "flow", "issue": "'Income limit' is asked before any vehicle: '2025 modified AGI (Form 8936 line 3a)' and '2026 excluded income added to AGI (lines 1b-1d)' (placeholder 'Figured from the return'). It does not apply to commercial vehicles, and the 2026 figure is the app's own.", "evidence": "clean-car-credit-taxpayer.expanded.p01 tile (y~567-690); component :93-105", "recommendation": "Move after the vehicle, show the app's verdict ('Your 2026 income is under the $150,000 limit') and ask for the 2025 income only when 2026 is over the limit and 2025 is not already known.", "standard": "S11, S7, S8", "severity": "Medium", "effort": "M"},
+  {"area": "prefill", "issue": "'2026 excluded income added to AGI (lines 1b-1d)' is an input box for something the return already figures (foreign and territory income exclusions); the 2025 income is typed unless last year's return was done here.", "evidence": "component :100-104 (auto-answer note 'Filled in from your 2025 return (line 11 plus the income it excluded)...')", "recommendation": "Remove the 2026 box (show the figure read-only if at all). Fill 2025 from last year's return or the uploaded one.", "standard": "S8, S9, S26", "severity": "Medium", "effort": "S"},
+  {"area": "speed", "issue": "VIN, model year, make and model are four typed fields; the seller's report (which the user must have) carries all of them plus the sale price, credit amount and transfer election. 'Name for this vehicle' is a fifth, optional field in the second position of the card.", "evidence": "component :126-150", "recommendation": "Ask for the VIN first and fill year and make from it (standard VIN decoding) for confirmation; drop the nickname (title the card from make and model); follow the seller's report order for the rest.", "standard": "S26, S11", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Field wording from the form: 'New, previously owned or commercial', 'Date of the binding written contract (signed and paid)', 'Delivery date (placed in service)', 'Was the credit transferred to the dealer at the time of sale?', 'Tentative credit (seller's report)', 'Business or investment use %', 'Incremental cost' (placeholder 'Blank: $7,500'), 'Gross vehicle weight rating (pounds)', 'Section 179 deduction for it'.", "evidence": "component :121, :152, :157, :168, :184-191, :213-215", "recommendation": "See label_rewrites; keep the IRS term in muted text.", "standard": "S14, S20", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "A note under the used-vehicle questions reads 'Schedule A line 13g (can you be claimed as a dependent?): No - from \"Someone can claim you as a dependent\" on the Standard deduction screen.' The reference is to Schedule A of Form 8936, which the user will read as the itemized deductions schedule.", "evidence": "component :229-230 (from code, not seen - used path not captured)", "recommendation": "'Nobody can claim you as a dependent (from Standard or itemized deductions - change).' No line reference.", "standard": "S8, S20", "severity": "Low", "effort": "S"},
+  {"area": "relevance", "issue": "The 'Commercial (business vehicle)' path (depreciable?, bought to use not resell?, also a gas engine?, weight rating, cost, Section 179, incremental cost) sits on a personal screen and is offered to people with no business.", "evidence": "component :176-194, :307-308", "recommendation": "Offer 'business vehicle' only when the person has a business or farm; otherwise two choices (new / used).", "standard": "S7", "severity": "Medium", "effort": "S"},
+  {"area": "layout", "issue": "Text boxes 'Name for this vehicle', 'Make', 'Model' are faint grey rectangles with no border; 'Make' and 'Model' have no placeholder and look like blank space. 'Model year' is a 288 px box for 4 digits. Dates show 'YYYY-MM-DD'.", "evidence": "clean-car-credit-taxpayer.expanded.p01 tile (y~905-1030); metrics controlWidths 288 x7; visual_deductions.md", "recommendation": "Standard kit: bordered white boxes, 96 px year, 160 px dates as MM/DD/YYYY, VIN in a 320 px monospace-friendly box with a 17-character counter.", "standard": "S15, S16", "severity": "Medium", "effort": "S"},
+  {"area": "validation", "issue": "The VIN warning 'A VIN is 17 letters and digits, without I, O or Q.' is driven by a check on every render rather than on leaving the field (from code); a credit over $7,500 or a price over $25,000 is warned but still saved.", "evidence": "component :162, :217-218, :226 (from code, not seen live)", "recommendation": "Validate on leaving the field; cap the credit at the limit with a message; turn knock-outs into the verdict line above.", "standard": "S23", "severity": "Low", "effort": "S"},
+  {"area": "other", "issue": "No result: the user is not told the credit for each vehicle or the total, nor - when the credit was transferred to the dealer - whether anything must be repaid because income is over the limit.", "evidence": "template has no result line (findings/deductions.md mentions running totals as a pattern on other screens, not here)", "recommendation": "Per vehicle: 'Credit: $7,500 (already given to you by the dealer: $7,500 - nothing more to claim)'. If income is over the limit and the credit was transferred: 'You must repay $7,500'.", "standard": "S13", "severity": "Medium", "effort": "M"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you buy a new, used or commercial clean vehicle (electric, plug-in hybrid or fuel cell) and start using it in 2026?", "proposed": "Did you sign a contract and make a payment for an electric or plug-in vehicle on or before September 30, 2025, and receive the vehicle in 2026?", "why": "Asks the fact that decides the credit for 2026."},
+  {"current": "New, previously owned or commercial", "proposed": "Was the vehicle new or used? (and 'for my business' only when a business exists)", "why": "Plain; hides the business path from non-business users."},
+  {"current": "Date of the binding written contract (signed and paid)", "proposed": "Date you signed the purchase contract and made a payment", "why": "Plain; 'binding written contract' in help."},
+  {"current": "Delivery date (placed in service)", "proposed": "Date you received the vehicle", "why": "Plain."},
+  {"current": "Did you get the seller's report for this vehicle?", "proposed": "Did the dealer give you a 'time of sale' report for this vehicle? (a one-page form with the VIN and the credit amount)", "why": "Describes the paper."},
+  {"current": "Was the credit transferred to the dealer at the time of sale?", "proposed": "Did the dealer take the credit off the price (or pay it to you) when you bought the vehicle?", "why": "How the user experienced it."},
+  {"current": "Amount transferred (seller's report)", "proposed": "Amount the dealer gave you for the credit (on the dealer's report)", "why": "Plain."},
+  {"current": "Was the vehicle resold within 30 days of the date placed in service?", "proposed": "Did you sell the vehicle within 30 days of receiving it?", "why": "Plain."},
+  {"current": "Vehicle class - Car or other vehicle (MSRP up to $55,000) / Van, SUV or pickup (MSRP up to $80,000)", "proposed": "What type of vehicle is it? - Van, SUV or pickup truck / Car or anything else", "why": "Limits belong in the verdict, not in the option labels."},
+  {"current": "Manufacturer's suggested retail price", "proposed": "Sticker price (MSRP) shown on the dealer's report", "why": "Names the everyday word and the source."},
+  {"current": "Tentative credit (seller's report)", "proposed": "Credit amount shown on the dealer's report", "why": "Plain."},
+  {"current": "Business or investment use %", "proposed": "Did you use the vehicle for a business? - if Yes: share of business use (%)", "why": "Yes/no before a percent most people leave empty."},
+  {"current": "2025 modified AGI (Form 8936 line 3a)", "proposed": "Your income for 2025 (adjusted gross income from your 2025 Form 1040, line 11)", "why": "Names the paper; asked only when needed."},
+  {"current": "Did you claim the used clean vehicle credit for another vehicle bought in the 3 years before this one?", "proposed": "In the 3 years before you bought this vehicle, did you claim this credit for another used vehicle?", "why": "Reordered for reading."}
+ ],
+ "note_help_rewrites": [
+  {"current": "A credit of up to $7,500 for a new, or $4,000 for a used, electric, plug-in hybrid or fuel cell vehicle you took delivery of in 2026. The credits have expired: they are allowed only for a vehicle with a binding contract by September 30, 2025 that was delivered after December 31, 2025.", "action": "shorten", "proposed": "This credit has ended. For 2026 it applies only to an electric or plug-in vehicle you ordered and paid something on by September 30, 2025 and received in 2026."},
+  {"current": "No credit is allowed for a vehicle acquired (contract signed and a payment made) after September 30, 2025.", "action": "cut", "proposed": "(now part of the opening question)"},
+  {"current": "The 2026 modified AGI is figured from the return; the credit is also allowed if the 2025 one was under the limit.", "action": "shorten", "proposed": "Your income must be under the limit in 2026 or in 2025. We check 2026 for you."},
+  {"current": "Filled in from your 2025 return (line 11 plus the income it excluded). Change it if that return isn't the one this test uses.", "action": "shorten", "proposed": "From your 2025 return. [Change]"},
+  {"current": "Schedule A line 13g (can you be claimed as a dependent?): No - from 'Someone can claim you as a dependent' on the Standard deduction screen.", "action": "shorten", "proposed": "Nobody can claim you as a dependent (from Standard or itemized deductions - change)."},
+  {"current": "No credit for a vehicle resold within 30 days - the transferred amount is repaid on Schedule 2 (Additional Taxes).", "action": "keep", "proposed": "No credit: you sold the vehicle within 30 days. The $X the dealer gave you is added back to your tax."},
+  {"current": "On a joint return the credit for a vehicle bought in your spouse's name goes on the same return. Enter here the vehicles whose seller's report names your spouse; your joint income is on the Family Head's screen.", "action": "shorten", "proposed": "Add here only vehicles whose dealer's report names your spouse."}
+ ],
+ "proposed_name": {"sidebar": "Electric vehicle credit (ordered by Sept 30, 2025)", "page_title": "Electric and plug-in vehicle credit  (small, muted: Form 8936)", "one_line_purpose": "This credit has ended; for 2026 it is only for a vehicle ordered and paid on by September 30, 2025 and received in 2026."},
+ "proposed_structure": [
+  {"step": 1, "section": "Does it still apply?", "shown_when": "Always", "questions": ["Did you sign a contract and make a payment for an electric or plug-in vehicle on or before September 30, 2025, and receive the vehicle in 2026?"], "notes": "No -> 'The credit ended for vehicles bought after September 30, 2025. Nothing to enter.' One sentence, done. Also covers the spouse: 'you or your spouse'."},
+  {"step": 2, "section": "The vehicle (item card)", "shown_when": "Step 1 = Yes", "questions": ["Date you signed the purchase contract and made a payment", "Date you received the vehicle", "Verdict line: 'These dates qualify' or the reason they do not", "Was the vehicle new or used? (business vehicle only if a business exists)", "Whose name is on the dealer's report? (you / your spouse) - joint returns only", "Did the dealer give you a 'time of sale' report?", "VIN (17 characters) - year and make filled from it for confirmation; model typed"], "notes": "Knock-outs stop the card at the verdict line. Replaces the separate spouse copy on joint returns by asking whose name is on the report."},
+  {"step": 3, "section": "From the dealer's report", "shown_when": "Vehicle passes step 2", "questions": ["New: type of vehicle (van, SUV or pickup / car or other); sticker price (MSRP); credit amount on the report", "Used: sale price; in the 3 years before, did you claim this credit for another used vehicle?", "Did the dealer take the credit off the price or pay it to you? - amount", "Did you sell the vehicle within 30 days of receiving it?"], "notes": "Order follows the dealer's report."},
+  {"step": 4, "section": "Your income", "shown_when": "A new or used vehicle passes steps 2-3", "questions": ["Verdict: 'Your 2026 income is under the limit - nothing needed.'", "Only if 2026 is over the limit and 2025 is unknown: Your income for 2025 (2025 Form 1040, line 11)"], "notes": "No box for the 2026 add-backs."},
+  {"step": 5, "section": "Less common situations (closed)", "shown_when": "User opens it", "questions": ["Did you use the vehicle for a business? - share of business use", "Business vehicle path: is it depreciated; bought to use or lease, not resell; also has a gas or diesel engine; weight rating; cost; Section 179 amount; extra cost over a comparable gas vehicle"], "notes": "Business vehicle path shown only with a business or farm."},
+  {"step": 6, "section": "Result", "shown_when": "Vehicle complete", "questions": ["'Credit for this vehicle: $X. Already received from the dealer: $Y. Still to claim: $Z' or 'To repay: $Y'"], "notes": "S13."},
+  {"step": 7, "section": "Add another vehicle", "shown_when": "Link at the end", "questions": ["Same card"], "notes": "Small link - a second qualifying vehicle is very unlikely for 2026."}
+ ],
+ "hide_rules": [
+  {"what": "Whole form (sidebar item)", "hide_when": "Tax year 2027 and later (no vehicle can qualify); for 2026 keep but place under 'ended credits / less common'", "fact_source": "tax year constant (tax-year.ts)"},
+  {"what": "Everything after the opening question", "hide_when": "Opening question = No", "fact_source": "this form"},
+  {"what": "'Income limit' inputs", "hide_when": "2026 modified income from the computed return is under the limit, or the vehicle is a business (commercial) vehicle", "fact_source": "computed return AGI; vehicle kind"},
+  {"what": "'2026 excluded income added to AGI' box", "hide_when": "Always (figured from the return)", "fact_source": "computed return: Form 2555 / territory exclusions"},
+  {"what": "'Commercial (business vehicle)' option and its fields", "hide_when": "The person has no Schedule C business or farm", "fact_source": "Business income / Farm income screens"},
+  {"what": "Remaining fields of a vehicle card", "hide_when": "A knock-out fired (dates after cutoff, no seller's report, price over cap, resold in 30 days, used + dependent, used + claimed in prior 3 years)", "fact_source": "this card's answers; dependent status from Standard or itemized deductions"},
+  {"what": "Spouse copy on a joint return", "hide_when": "Always, once the card asks whose name is on the report", "fact_source": "filing status"}
+ ],
+ "ask_once": [
+  {"question": "Can someone claim you as a dependent?", "also_asked_on": "Standard or itemized deductions (correctly read here, not re-asked)", "recommended_owner": "Standard or itemized deductions / Filing status"},
+  {"question": "2025 adjusted gross income", "also_asked_on": "Last year's return upload; other screens that need last year's income", "recommended_owner": "One 'last year' fact set"},
+  {"question": "Vehicle make, model, year, VIN", "also_asked_on": "Additional deductions (Schedule 1-A) car loan interest asks for a vehicle and VIN; Alternative fuel refueling and Electric vehicle (Form 8834) screens ask vehicle facts", "recommended_owner": "One 'your vehicles' list reused by each screen"},
+  {"question": "Business use percentage / Section 179 for the vehicle", "also_asked_on": "Depreciation / vehicle expenses on Business income", "recommended_owner": "Business screens"}
+ ],
+ "prefill": [
+  {"field": "2025 income", "from": "2025 return done here or uploaded (already done when available)", "how_shown": "'From your 2025 return - change'"},
+  {"field": "2026 income test", "from": "Computed return", "how_shown": "Verdict sentence, no box"},
+  {"field": "Model year and make", "from": "VIN (10th character = model year; first 3 = maker)", "how_shown": "Filled after the VIN is typed, editable"},
+  {"field": "Vehicle already entered elsewhere", "from": "Additional deductions car loan vehicle (VIN)", "how_shown": "'Use the vehicle you entered for car loan interest: 2026 <make> ...'"},
+  {"field": "Dependent status", "from": "Standard or itemized deductions (already read)", "how_shown": "Read-only line with 'change' link"}
+ ],
+ "speed": {
+  "typical_user": "Someone who bought an electric car in spring 2026 and remembers there was a $7,500 credit (estimate) - they do not qualify.",
+  "today": "Estimate: gate Yes, 0-1 income amount, then kind, VIN (17 characters), year, make, model and the contract date - about 7 fields and 30+ keystrokes - before 'Acquired after September 30, 2025: no clean vehicle credit for this vehicle.' appears; about 1.5 screens.",
+  "after": "Estimate: 1 click (No) and one sentence. A real 2026 claimant: 1 click + 2 dates + VIN + 3-4 values from the dealer's report + 3 clicks.",
+  "biggest_saving": "Asking the September 30, 2025 contract question first, so the many people who no longer qualify leave after one click."
+ },
+ "placement": "stay in Deductions for 2026 but under an 'ended credits - only if ordered before the cutoff' group together with Home energy credits and Alternative fuel refueling; merge the leftover Electric vehicle credit (Form 8834) carryforward into the same place; remove for 2027.",
+ "quick_wins": [
+  "Rewrite the purpose paragraph so the limit comes first and is said once.",
+  "Change the gate to the contract-by-September-30 question.",
+  "Move the two dates to the top of the vehicle card.",
+  "Remove the '2026 excluded income added to AGI' box (or make it read-only).",
+  "Drop 'Schedule A line 13g' from the dependent note.",
+  "Give 'Make' and 'Model' visible borders; shrink 'Model year' to 96 px."
+ ],
+ "bigger_changes": [
+  "Verdict-first card: knock-outs collapse the card to a reason line.",
+  "Income check as a stated result; ask 2025 income only when needed.",
+  "VIN-first entry with year and make filled; no nickname.",
+  "Whose-name question to remove the spouse copy on joint returns; business-vehicle path only with a business."
+ ],
+ "open_questions_for_owner": [
+  "For 2026, should this item be grouped with other ended credits and hidden by default?",
+  "May the gate become the 'contract and payment by September 30, 2025' question (the current gate lets non-qualifying buyers in)?",
+  "Should the business (commercial) vehicle path move to the business credits group?",
+  "Is the app allowed to assume the 2026 income test from the computed return without showing an input?",
+  "Can the spouse copy be replaced by a 'whose name is on the dealer's report' question?"
+ ],
+ "possible_defects": [
+  "Purpose text invites a claim in sentence 1 and says the credits have expired in sentence 2.",
+  "'Schedule A line 13g' in a user-facing note points to Schedule A of Form 8936 but reads as the itemized deductions schedule (component :229).",
+  "The same help ('creditPath') is attached to 'Model year', and the VIN help to 'Make' and 'Model' (component :138, :143, :148) - help icons that open unrelated text.",
+  "A knocked-out vehicle keeps all inputs open; amounts typed afterwards are saved (from code).",
+  "Gate wording 'start using it in 2026' admits vehicles whose contract is after the cutoff; the card then rejects them.",
+  "'Incremental cost' placeholder 'Blank: $7,500' / 'Required' puts rules in placeholders."
+ ],
+ "standard_suggestions": [
+  "Add a rule for ended or year-limited credits: the opening question is the cutoff fact; the purpose line starts with the limit; the item leaves the list the year after.",
+  "Add a rule for knock-out answers: collapse the remaining questions and show a verdict with the reason and a 'change my answer' link.",
+  "Add a field type for VIN (17 characters, no I/O/Q, checked on leaving)."
+ ],
+ "tax_wording_cautions": [
+  "'Acquired' means a written binding contract was entered into and a payment was made; both parts must stay in the opening question. 'Placed in service' is the date the buyer takes possession - 'received' is acceptable only with that help text.",
+  "Confirm against the 2026 Form 8936 instructions that a vehicle acquired by September 30, 2025 and placed in service in 2026 is claimed on the 2026 return (the app's subtitle says so).",
+  "The income test uses the lesser of current-year and prior-year modified AGI ($300,000 / $225,000 / $150,000 for new; $150,000 / $112,500 / $75,000 for used); the verdict sentence must state the right limit for the filing status and vehicle kind.",
+  "If the credit was transferred to the dealer and the buyer is over the income limit, the amount is repaid as additional tax - the result line must say so plainly.",
+  "MSRP caps ($80,000 vans, SUVs, pickups; $55,000 others) and the $25,000 used price cap; used vehicles need a model year at least 2 years earlier than the year of purchase and a dealer sale.",
+  "Do not call the seller's report by a made-up name; IRS calls it the time-of-sale report / seller report from IRS Energy Credits Online."
+ ],
+ "not_checked": [
+  "New, used and commercial sub-paths were not in the capture (no kind selected) - from code, not seen.",
+  "Help popups (2,028 words) were not read in full.",
+  "Whether a VIN decode is available or acceptable was not checked.",
+  "yamls/8936sa-clean-car-credit-taxpayer.yaml not compared field by field.",
+  "Not run live; word count is an estimate (rendered characters / 6)."
+ ]
+}

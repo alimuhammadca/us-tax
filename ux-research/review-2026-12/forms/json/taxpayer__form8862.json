@@ -1,0 +1,378 @@
+{
+ "tab": "taxpayer",
+ "form_id": "form8862",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Credits after disallowance",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-form8862.component.ts:91",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "form8862-spouse",
+  "differences": "Same component. On a joint return: a box 'Joint return' with one sentence ('A joint return has one Form 8862, on <name>'s Credits after disallowance') plus Save. On separate returns the spouse's own questions. From code."
+ },
+ "purpose_plain": "If the IRS refused one of three credits in an earlier year, this collects the few facts that prove you qualify again.",
+ "who_needs_it": "Only someone whose earned income credit, child tax credit or American opportunity credit was reduced or denied before (not for a math error) and who claims it again. Very rare. Today every filer sees it.",
+ "today": {
+  "summary": "As captured (nobody denied): a 39-word intro and one box 'Credits disallowed before (line 2)' with three bullets, each '<credit>: not disallowed for an earlier year, or no Form 8862 needed (<link>)', then 'Form 8862 isn't needed: ...'. Reset and Save follow although the page has no field. From code, not seen: when a credit needs the form, up to three more boxes appear - 'Earned income credit (Part II)', 'Child tax credit and credit for other dependents (Part III)', 'American opportunity credit (Part IV)'. The answers that decide this live on three other screens.",
+  "sections": [
+   {
+    "title": "Credits disallowed before (line 2)",
+    "gate": "always",
+    "questions": 0,
+    "remark": "Read-only status of three credits with links to three other screens."
+   },
+   {
+    "title": "Earned income credit (Part II)",
+    "gate": "Earned income credit screen says denied and proof needed (from code, not seen)",
+    "questions": 4,
+    "remark": "1 Yes/No; then days per child (one box per child) and 1-2 'days your main home was in the United States' boxes; several read-only facts with line numbers."
+   },
+   {
+    "title": "Child tax credit and credit for other dependents (Part III)",
+    "gate": "Child Tax Credit settings says denied and proof needed (from code, not seen)",
+    "questions": 1,
+    "remark": "One citizen/resident Yes/No per dependent."
+   },
+   {
+    "title": "American opportunity credit (Part IV)",
+    "gate": "Education credits says denied and proof needed (from code, not seen)",
+    "questions": 0,
+    "remark": "Read-only list of students: 'eligible student (19a) Yes; claimed for 4 earlier years (19b) No'."
+   }
+  ],
+  "counts": {
+   "sections": 1,
+   "questions_default": 0,
+   "questions_all_open": 5,
+   "help_icons": 1,
+   "notes": 2,
+   "words_all_open": 140,
+   "height_default_px": 856,
+   "height_expanded_px": 856,
+   "first_question_y_px": 0
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 4,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Clean when empty; a bullet's link in brackets breaks over two lines.",
+  "language": "'disallowance', '(line 2)', 'Part II/III/IV', 'Section B', '(19a)', 'Line 4 - qualifying child of another person'.",
+  "sections": "Sections follow the IRS form's Parts, which is a fair grouping, but titles are form addresses.",
+  "flow": "The gate answers are on three other screens; the user is bounced out and back.",
+  "speed": "Almost everything is worked out; a 'Use 365' shortcut exists for days.",
+  "relevance": "A no-input 'not needed' page is listed for every filer, with Save.",
+  "consistency": "Shared frame; amber warnings and grey notes as elsewhere in this batch; no page-level differences."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "Every filer has a sidebar item 'Credits after disallowance' that opens to three lines saying 'not disallowed for an earlier year, or no Form 8862 needed' and 'Form 8862 isn't needed'. Reset and Save are offered with nothing to reset or save. The 'expanded' capture is identical to the default one (856 px).",
+   "evidence": "screens/applications/form8862.default.png = form8862.expanded.png; metrics counts.controls 0",
+   "recommendation": "List the screen only when one of the three credits is claimed and a denial was reported; otherwise nothing.",
+   "standard": "S5,S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "The page cannot be answered here: each bullet ends in a link ('Earned income credit', 'Child Tax Credit settings', 'Education credits') where the denial is reported. After answering there the user must come back to find new boxes.",
+   "evidence": "component :109-120",
+   "recommendation": "Ask 'which credit was denied, why, which year, allowed since' on this one screen and drop the three copies elsewhere.",
+   "standard": "S8,S11",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "language",
+   "issue": "Title 'Credits after disallowance'; box titles 'Credits disallowed before (line 2)', 'Earned income credit (Part II)', '... (Part III)', '... (Part IV)'; notes 'Line 4 - qualifying child of another person: not answered on Earned income credit', 'No child has 183 days, so the credit is figured without a qualifying child (Section B):', 'eligible student (19a) Yes; claimed for 4 earlier years (19b) No'.",
+   "evidence": "component :109, :124, :146, :162, :191, :218",
+   "recommendation": "Plain titles ('Earned income credit - show you qualify'); move line and part numbers to help.",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Was the only reason the credit was reduced or disallowed that you reported the earned income or investment income incorrectly?' (21 words, hard to parse).",
+   "evidence": "component :130 (from code, not seen)",
+   "recommendation": "'Was the credit cut only because an income amount on your return was wrong?'",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Second bullet: the opening bracket ends line 1 and the link starts line 2 - 'needed (' / 'Child Tax Credit settings ->)'.",
+   "evidence": "screens/applications/form8862.default.png (y about 405-423)",
+   "recommendation": "Drop the brackets; put the link as 'Change on ...' at the end of each line, or remove the list.",
+   "standard": "S19",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: days a child lived with you offers 'Lived with you all year (Dependents): 365 Use'; ages and 'can be claimed' come from Identification and Standard or itemized deductions; students come from Education credits.",
+   "evidence": "component :154-155, :176-180 (from code, not seen)",
+   "recommendation": "Keep, but fill 365 directly (shown as 'from Dependents - change') instead of a hint plus a 'Use' link.",
+   "standard": "S9,S26",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Verdicts appear as small amber text: 'Fewer than 183 days: the earned income credit can't be claimed.', 'Then the credit can't be claimed for <name>.'. They are consequences, shown in the same style as warnings on other screens.",
+   "evidence": "component :182, :208, :339-341 (from code, not seen)",
+   "recommendation": "A clear result line per credit: 'You can claim it' / 'You can't claim it this year because ...'.",
+   "standard": "S13,S23",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "defect",
+   "issue": "The issues review reports that FORM_8862_* flags have no 'take me there' button by omission, so a user told that Form 8862 is required may not be led to this screen.",
+   "evidence": "findings/issues_and_overrides.md:62, :409 (not re-verified; data/flag-form-links.ts does list FORM_8862_EIC_REQUIRED, _CTC_REQUIRED, _AOTC_REQUIRED)",
+   "recommendation": "Re-check which FORM_8862 codes lack a link.",
+   "standard": "",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Days boxes accept 0-366 with placeholder 'Days'; 2026 has 365 days.",
+   "evidence": "component :152, :166 [max]=366 (from code)",
+   "recommendation": "Cap at the days in the tax year.",
+   "standard": "S23",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Help icons are <i> elements with click handlers only (from code); a help icon sits inside a sentence ('Line 4 - ...: <strong>..</strong> (i)').",
+   "evidence": "component :143-145",
+   "recommendation": "Real buttons; help beside a label, not inside running text.",
+   "standard": "S25",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Credits after disallowance",
+   "proposed": "Credit denied in an earlier year",
+   "why": "'Disallowance' is not an everyday word."
+  },
+  {
+   "current": "Credits disallowed before (line 2)",
+   "proposed": "Which credits did the IRS cut or refuse before?",
+   "why": "A question, no line number."
+  },
+  {
+   "current": "Was the only reason the credit was reduced or disallowed that you reported the earned income or investment income incorrectly?",
+   "proposed": "Was the credit cut only because an income amount on your return was wrong?",
+   "why": "Shorter."
+  },
+  {
+   "current": "Days your main home was in the United States (line 9a)",
+   "proposed": "How many days in 2026 was your main home in the United States?",
+   "why": "Question form; no line number."
+  },
+  {
+   "current": "<child name> (label of a days box)",
+   "proposed": "How many days in 2026 did <name> live with you in the United States?",
+   "why": "The box label is only a name today; the question is in a paragraph above."
+  },
+  {
+   "current": "Is <name> a U.S. citizen, U.S. national or U.S. resident? (child)",
+   "proposed": "Is <name> a U.S. citizen, U.S. national or U.S. resident?",
+   "why": "Drop the trailing '(child)' / '(other dependent)'."
+  },
+  {
+   "current": "Earned income credit (Part II)",
+   "proposed": "Earned income credit - show you qualify again",
+   "why": "Plain."
+  },
+  {
+   "current": "American opportunity credit (Part IV)",
+   "proposed": "College credit (American opportunity credit) - your students",
+   "why": "Plain first."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "If the IRS reduced or disallowed your earned income credit, child tax credit or American opportunity credit for an earlier year, you must show you qualify again to claim it for 2026. Most of that form is filled in from the return; answer the few questions below.",
+   "action": "shorten",
+   "proposed": "If the IRS cut or refused one of these credits before, we need a few facts to show you qualify again."
+  },
+  {
+   "current": "Form 8862 isn't needed: no credit on the return was reduced or disallowed for an earlier year, other than for a math or clerical error.",
+   "action": "cut",
+   "proposed": "(the screen is not shown in this case)"
+  },
+  {
+   "current": "Line 4 - qualifying child of another person: not answered on Earned income credit",
+   "action": "merge",
+   "proposed": "Show the answer from Earned income credit as a plain sentence with 'change', or ask it here if unanswered."
+  },
+  {
+   "current": "No child has 183 days, so the credit is figured without a qualifying child (Section B):",
+   "action": "shorten",
+   "proposed": "No child lived with you for more than half the year, so we need this about you:"
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Credit denied in an earlier year",
+  "page_title": "Credit denied in an earlier year",
+  "one_line_purpose": "Only if the IRS cut or refused your earned income credit, child credit or college credit before."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Which credit",
+   "shown_when": "the return claims at least one of the three credits",
+   "questions": [
+    "Has the IRS ever cut or refused one of these for you (2016 or later for child credits)? Tick any: Earned income credit / Child tax credit or credit for other dependents / American opportunity (college) credit / None"
+   ],
+   "notes": "'None' ends the screen. Only credits actually on the return are offered."
+  },
+  {
+   "step": 2,
+   "section": "What happened (per ticked credit)",
+   "shown_when": "a credit is ticked",
+   "questions": [
+    "What reason did the IRS letter give?",
+    "Which tax year was the denied claim for? (only for 'ignored the rules' / 'fraud')",
+    "Since then, have you claimed it again and received it?"
+   ],
+   "notes": "Result line per credit: nothing more needed / banned until <year> / questions below."
+  },
+  {
+   "step": 3,
+   "section": "Earned income credit - show you qualify",
+   "shown_when": "EIC needs proof",
+   "questions": [
+    "Was the credit cut only because an income amount on your return was wrong? Yes / No",
+    "(if No) For each child: days <name> lived with you in the United States in 2026 - filled with 365 when Dependents says all year",
+    "(if no child reaches 183) Days your main home was in the United States; your spouse's days on a joint return"
+   ],
+   "notes": "Ages and 'can be claimed as a dependent' shown read-only with source."
+  },
+  {
+   "step": 4,
+   "section": "Child credits - show you qualify",
+   "shown_when": "child credit needs proof",
+   "questions": [
+    "Is <name> a U.S. citizen, U.S. national or U.S. resident? (per child)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 5,
+   "section": "College credit",
+   "shown_when": "AOTC needs proof",
+   "questions": [
+    "Read-only: each student and whether they qualify, from Education credits (change)"
+   ],
+   "notes": "No input."
+  },
+  {
+   "step": 6,
+   "section": "Result",
+   "shown_when": "always when listed",
+   "questions": [
+    "We will add Form 8862 to your return for: <credits>"
+   ],
+   "notes": "S13."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole screen",
+   "hide_when": "None of EIC / child credits / AOTC is claimed, or no denial reported",
+   "fact_source": "earned-income-credit-*, ctc-actc-screening-*, education-credits-* answers (component :383-392) and the computed return"
+  },
+  {
+   "what": "Spouse copy",
+   "hide_when": "Joint return",
+   "fact_source": "Filing status (jointSpouseCopy)"
+  },
+  {
+   "what": "Days-at-home boxes",
+   "hide_when": "A child has 183 days or more",
+   "fact_source": "this form (childMeetsDays)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Denied before / reason / year / allowed since",
+   "also_asked_on": "Earned income credit, Child Tax Credit settings, Education credits",
+   "recommended_owner": "This screen"
+  },
+  {
+   "question": "Could you be the qualifying child of another person (line 4)",
+   "also_asked_on": "Earned income credit",
+   "recommended_owner": "Earned income credit (show read-only here)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Days each child lived with you",
+   "from": "Dependents (months lived with you = 12, or born in 2026)",
+   "how_shown": "Filled in, 'from Dependents - change'"
+  },
+  {
+   "field": "Age, can be claimed as dependent",
+   "from": "Identification, Standard or itemized deductions",
+   "how_shown": "Read-only facts"
+  },
+  {
+   "field": "Students",
+   "from": "Education credits",
+   "how_shown": "Read-only list"
+  }
+ ],
+ "speed": {
+  "typical_user": "Any filer (never denied)",
+  "today": "Estimate: 1 sidebar click to find a page that says it is not needed; 0 typed.",
+  "after": "0 - not listed.",
+  "biggest_saving": "For the rare denied filer: one screen instead of four."
+ },
+ "placement": "merge with ctc-actc-screening and the denial blocks of Earned income credit / Education credits; move to the credits area (Deductions and credits); list only when it applies.",
+ "quick_wins": [
+  "Hide when not needed.",
+  "Remove Reset/Save when there is no field.",
+  "Plain titles without '(line 2)' / '(Part II)'.",
+  "Fill 365 days directly."
+ ],
+ "bigger_changes": [
+  "Single denied-credit screen that owns the gate questions for all three credits."
+ ],
+ "open_questions_for_owner": [
+  "Same as Child Tax Credit settings: may the three 'denied before' blocks be merged into this screen?"
+ ],
+ "possible_defects": [
+  "Days boxes allow 366 in a 365-day year (:152, :166, from code).",
+  "issues_and_overrides.md reports FORM_8862_* flags without a jump link - to re-verify.",
+  "shell.component.ts:2233 shows the Form 8862 return form unconditionally (TEMP debug toggle; known)."
+ ],
+ "standard_suggestions": [
+  "A screen with no input must not show Save / Reset.",
+  "Result lines ('you can / can't claim') need their own style, separate from warnings."
+ ],
+ "tax_wording_cautions": [
+  "'Cut or refused' must map to IRS 'reduced or disallowed' and exclude math or clerical errors.",
+  "The 183-day (more than half the year) test and the Form 8862 line 7/9 wording should stay exact in help.",
+  "'U.S. citizen, U.S. national or U.S. resident' must not be shortened."
+ ],
+ "not_checked": [
+  "Parts II-IV were not captured (the test user has no denial) - analysed from code only.",
+  "Help texts (data/credits-after-disallowance-help.ts) not read.",
+  "questions_all_open (5) is a from-code estimate for one child; words is an estimate.",
+  "first_question_y_px is 0 because the captured page has no question."
+ ]
+}

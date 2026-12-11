@@ -1,0 +1,563 @@
+{
+ "tab": "taxpayer",
+ "form_id": "childcare-expenses",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Child and dependent care",
+ "component_file": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html:1",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "childcare-expenses-spouse",
+  "differences": "Same component with person='spouse'; the code comment says it is 'used only on the MFS spouse leg' (the head's form is the joint Form 2441), yet it is listed on the spouse tab regardless. Wording becomes 'Did your spouse pay for the care of a child under 13, a disabled spouse, or a disabled dependent ...' - 'a disabled spouse' now points back at the user. Same layout defects."
+ },
+ "purpose_plain": "Tell us what you paid for daycare, a nanny, after-school care or care of a disabled family member so you could work - it can give a tax credit and keeps employer childcare benefits tax-free.",
+ "who_needs_it": "Working parents of children under 13 and people paying for care of a disabled spouse or dependent - common among families (occasional overall). Also anyone whose Form W-2 box 10 shows dependent care benefits, even with no care paid.",
+ "today": {
+  "summary": "The page renders without the shared form look: no section boxes, black 16 px labels, tiny browser radios, and every text box stretched to the full 993 px. It opens with two pills ('Forms W-2 (Wage and Tax Statement) on file: 1' in green, 'Dependent care benefits in Form W-2 box 10: 0' in alarm red) and a section titled 'Screening'. After Yes come 'People you paid care for' (a card per person whose title is blank until a name is typed), 'Care providers' (a card per provider), 'Employer-provided benefits' and a 'Less common situations' link that opens up to 25 more fields about last year's return. Cards run into each other with no gaps; Clear and Remove float above each untitled person. With three people and three providers the page is 3,942 px.",
+  "sections": [
+   {
+    "title": "Screening",
+    "gate": "always",
+    "questions": 1,
+    "remark": "the title is a program word"
+   },
+   {
+    "title": "Filing separately",
+    "gate": "gate Yes and married filing separately",
+    "questions": 1,
+    "remark": "45-word AND-question; from code, not seen"
+   },
+   {
+    "title": "People you paid care for",
+    "gate": "gate Yes",
+    "questions": 7,
+    "remark": "per person: first name, last name, SSN, amount, disability Yes/No, custodial-parent tick box (+ date of birth); dependent picker when dependents exist"
+   },
+   {
+    "title": "Care providers",
+    "gate": "gate Yes",
+    "questions": 7,
+    "remark": "per provider: person/business, name, ID number, one-line address, amount, household employee?, ineligible relative?"
+   },
+   {
+    "title": "Employer-provided benefits",
+    "gate": "gate Yes, or gate No with W-2 box 10 > 0",
+    "questions": 2,
+    "remark": "Yes opens 8-10 more fields (grace period, forfeited, plan maximum, own-business plan ...)"
+   },
+   {
+    "title": "Less common situations",
+    "gate": "link at the bottom",
+    "questions": 25,
+    "remark": "student/disabled months, last year's care paid this year with 7-13 'Values from the 2025 return' boxes, extra earned income; not opened in the capture"
+   }
+  ],
+  "counts": {
+   "sections": 5,
+   "questions_default": 1,
+   "questions_all_open": 45,
+   "help_icons": 45,
+   "notes": 14,
+   "words_all_open": 825,
+   "height_default_px": 856,
+   "height_expanded_px": 3942,
+   "first_question_y_px": 382
+  }
+ },
+ "scores": {
+  "layout": 1,
+  "language": 3,
+  "sections": 2,
+  "flow": 3,
+  "speed": 2,
+  "relevance": 3,
+  "consistency": 1
+ },
+ "score_reasons": {
+  "layout": "No cards, no gaps (section gaps measured 0-12 px), name/SSN/address boxes 993 px wide, money boxes 181 px, the SSN show/hide eye floating mid-row, Clear/Remove with no title beside them.",
+  "language": "The gate and most questions are plain; but 'Screening', 'Provider's identification number (SSN or ITIN for a person, EIN for a business)', 'type Tax-Exempt ... LAFCP', and the 'Values from the 2025 return' block are not.",
+  "sections": "Logical parts exist (people, providers, employer benefits, less common) but none is visually a section, person cards have no title, and section-level Clear sits beside row-level Clear.",
+  "flow": "People before providers before employer benefits is sensible; the custodial-parent tick box and disability question are asked for every child even when the age answers them.",
+  "speed": "Dependents can be picked (good), but a manual person costs 3 identity fields the app has, providers need a free-text address, and totals of people vs providers are never compared.",
+  "relevance": "Gated by one clear question and W-2 box 10 is read; but the disability question shows for children known to be under 13 and the form is offered to households with no dependents and no spouse.",
+  "consistency": "The single worst outlier in the batch: none of the shared styles apply (visual finding VI-2), browser radios, green PrimeNG buttons, red text 'Remove', duplicate Add buttons."
+ },
+ "findings": [
+  {
+   "area": "layout",
+   "issue": "The whole screen renders unstyled: section titles 'Screening', 'People you paid care for', 'Care providers' are bare 16 px black headings with no box; fields touch each other; 'Yes ( ) No' browser radios 13 px; the next person's 'Clear / Remove' sits directly under the previous person's date box.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png (tiles childcare-expenses.expanded.00-02); data/metrics sectionGaps [-0.1, 12.1, 11.9, 4]",
+   "recommendation": "Rebuild on the shared form-view pattern (card per section, item cards, shared radios) before any finer change.",
+   "standard": "S1 S10 S16 S17 S19",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "First name, Last name, Social security number, Provider name, Provider address and the identification number are each a 993 px wide box on its own row; money boxes are 181 px.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=540-700; metrics controlWidths 993 x18",
+   "recommendation": "Name row: first (320) + last (320); SSN 160; address block; money 160.",
+   "standard": "S2 S15",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "A person card has no title until a name is typed - the template builds it from first + last name, which gives a single space instead of 'Person 1' - so the screen shows 'Clear  Remove' floating over 'First name *'.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=505, 945, 1385; us-tax-ui/src/app/forms/form-childcare-expenses.component.html h4 section-title of persons",
+   "recommendation": "Title 'Person 1' / the name; fix the fallback.",
+   "standard": "S12",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The first heading the user reads is 'Screening'.",
+   "evidence": "screens/incomes/childcare-expenses.default.png y=374",
+   "recommendation": "No title; the question is the section (or 'Did you pay for care?').",
+   "standard": "S14 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Header pill 'Dependent care benefits in Form W-2 box 10: 0' is red although zero is the normal case; the other pill reads 'Forms W-2 (Wage and Tax Statement) on file: 1'.",
+   "evidence": "screens/incomes/childcare-expenses.default.png y=262",
+   "recommendation": "Drop the pills; say in the employer-benefits section 'Your W-2 from Acme shows $5,000 of dependent care benefits' only when there are any.",
+   "standard": "S9 S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Is this person over age 12 AND unable to care for themselves due to a physical or mental disability?' with the hint 'For a child under 13, answer No - the child qualifies automatically by age.' is asked for every person, including dependents the picker has just labelled 'Under 13 (age 6)'.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=790-850; us-tax-ui/src/app/forms/form-childcare-expenses.component.html qualifyingOver12AndDisabled; ts ageBadge :814",
+   "recommendation": "For a picked dependent under 13: no question, show 'Age 6 - qualifies'. Ask only when 13 or older or age unknown, worded positively.",
+   "standard": "S5 S7 S8",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "speed",
+   "issue": "Manual people need first name, last name and SSN typed; the dependent picker exists only as an extra list above ('These dependents are on the return. Pick one to add it ...'). The spouse (a 'disabled spouse' can qualify) cannot be picked.",
+   "evidence": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html dependent picker; availableDependents()",
+   "recommendation": "Start from the household: tick boxes for each dependent (and the spouse) with age shown, then one amount per ticked person. 'Someone else' adds a manual row.",
+   "standard": "S8 S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Provider number: 'Provider's identification number (SSN or ITIN for a person, EIN for a business) *' with hint 'For a tax-exempt organization type Tax-Exempt; for a foreign provider abroad without a U.S. number, LAFCP.' The user is asked to type magic words into a number field.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=1840-1905",
+   "recommendation": "Add two tick boxes under the number: 'A church, school or other tax-exempt organization' and 'A provider abroad with no U.S. number'; the app writes the words.",
+   "standard": "S14 S20 S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Provider address is one free-text box with placeholder \"Provider's street, city, state, ZIP\".",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=1925-1975",
+   "recommendation": "Use the standard address block (Form 2441 prints the address in one cell, so join on output).",
+   "standard": "S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Nothing compares the money: total paid for people vs total paid to providers, or the $3,000 / $6,000 limit; the hint under an ineligible relative says only 'Amounts paid to this provider don't qualify and are left out of the care expenses.'",
+   "evidence": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html (no totals)",
+   "recommendation": "Running line under each list: 'Paid for 2 people: $9,400 - paid to providers: $9,400' with a warning when they differ; show the counted amount ('up to $6,000 counts').",
+   "standard": "S13",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "Two sets of Add buttons: 'Add another person' / 'Add another provider' inside the lists and 'Add person' 'Add provider' again above Reset/Save; 'More than three people' and 'More than three care providers' are green links that open a Yes/No ('Are there more than three qualifying people to report?') the app can count itself.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=3150-3830 (tile .02 y=938-1280)",
+   "recommendation": "One Add at the foot of each list; delete the 'more than three' questions - count the rows.",
+   "standard": "S12 S26",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'This is your child who lived with you more than half of 2026, and the other parent claims the child as a dependent' is a tick box on every person; ticking it asks 'Child's date of birth' again.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png y=866-920",
+   "recommendation": "Show only for a manually added child (a picked dependent is claimed here); take the date of birth from the row.",
+   "standard": "S7 S8",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Less common block: 'Values from the 2025 return - Copy these from the 2025 return. We figure Worksheet A in the Form 2441 (Child and Dependent Care Expenses) instructions with them; until they are all there, line 9b is 0.' with boxes '2025 Form 2441, line 3', '2025 Form 2441, line 6', '2025 dependent care benefits excluded or deducted (2025 Form 2441 lines 24 + 25)' ... (from code, not seen)",
+   "evidence": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html creditComputation prior2024* fields",
+   "recommendation": "Keep behind 'I paid a 2025 care bill in 2026'; fill from last year's return when it was done here or uploaded (Last year 1040).",
+   "standard": "S6 S9 S21",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "'Employer-provided benefits' comes last and its money questions (grace period, forfeited, plan maximum, own business plan) are shown to everyone with benefits; 'Total care expenses (only if different from the sum above)' invites a second total.",
+   "evidence": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html Employer-provided benefits section",
+   "recommendation": "Keep after people/providers; open only 'Did you forfeit any of it?' by default, the rest under 'Less common'. Remove the override total or explain when it differs.",
+   "standard": "S6 S11",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Browser radios 13 px with small labels; the SSN eye button sits ~580 px from its field's label; hints are italic grey; Remove is red text without a button shape.",
+   "evidence": "screens/incomes/childcare-expenses.expanded.png",
+   "recommendation": "Shared controls; eye inside the field; Remove as the standard pill with confirmation.",
+   "standard": "S16 S17 S22 S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Sidebar puts a credit form under Incomes.",
+   "evidence": "shell.component.ts:987",
+   "recommendation": "Move to Deductions and credits (or a 'Family' group) - see placement.",
+   "standard": "",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: Form W-2 box 10 amounts are listed per employer with a link, and the employer-benefits question is set to Yes from them ('The question about employer dependent care benefits below is set to Yes.'); the form stays reachable after No when box 10 has an amount.",
+   "evidence": "us-tax-ui/src/app/forms/form-childcare-expenses.component.html w2-attribution-panel",
+   "recommendation": "Keep; make it the model for other screens.",
+   "standard": "S5 S9",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Screening",
+   "proposed": "(no heading)",
+   "why": "Program word."
+  },
+  {
+   "current": "Did you pay for the care of a child under 13, a disabled spouse, or a disabled dependent in 2026 so that you could work or look for work?",
+   "proposed": "Did you pay someone to look after your child (under 13), or a spouse or dependent who cannot care for themselves, so that you could work or look for work in 2026?",
+   "why": "'Disabled' test is 'cannot care for themselves'; active voice."
+  },
+  {
+   "current": "Is this person over age 12 AND unable to care for themselves due to a physical or mental disability?",
+   "proposed": "Is this person unable to care for themselves because of a physical or mental condition?",
+   "why": "Asked only for age 13+."
+  },
+  {
+   "current": "Amount you paid for this person's care in 2026",
+   "proposed": "What you paid for <name>'s care in 2026",
+   "why": ""
+  },
+  {
+   "current": "Provider's identification number (SSN or ITIN for a person, EIN for a business)",
+   "proposed": "Their taxpayer number (a person's Social Security number, or a business's EIN)",
+   "why": ""
+  },
+  {
+   "current": "Amount paid to provider",
+   "proposed": "What you paid this provider in 2026",
+   "why": ""
+  },
+  {
+   "current": "Was this provider your household employee (for example, a nanny paid directly)?",
+   "proposed": "Did this person work in your home as your employee (for example a nanny you pay directly)?",
+   "why": ""
+  },
+  {
+   "current": "Is this provider your spouse, the parent of the child, someone you can claim as a dependent, or your child under 19?",
+   "proposed": "Is this provider your spouse, the child's parent, your dependent, or your own child under 19?",
+   "why": "Shorter."
+  },
+  {
+   "current": "This is your child who lived with you more than half of 2026, and the other parent claims the child as a dependent",
+   "proposed": "The child lived with me more than half of 2026, but the other parent claims them as a dependent",
+   "why": ""
+  },
+  {
+   "current": "Did you receive dependent care benefits from an employer in 2026 (a dependent care flexible spending account, or amounts the employer paid for care)?",
+   "proposed": "Did your employer help pay for care in 2026 (a dependent care FSA, or care the employer paid for)?",
+   "why": ""
+  },
+  {
+   "current": "Benefits forfeited or rolled to next plan year (use-it-or-lose-it)",
+   "proposed": "Money left in the account that you lost or carried into 2027",
+   "why": ""
+  },
+  {
+   "current": "Unused 2025 benefits used in 2026 (grace period)",
+   "proposed": "2025 account money you spent in early 2026",
+   "why": ""
+  },
+  {
+   "current": "Dependent care benefits already included in Form W-2 box 1 wages (already taxed)",
+   "proposed": "Benefits your employer already taxed (included in W-2 box 1) - usually blank",
+   "why": ""
+  },
+  {
+   "current": "More than three care providers",
+   "proposed": "(remove)",
+   "why": "The app counts the rows."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about care you paid for in 2026 for a child under 13, or a spouse or dependent who can't care for themselves, so that you could work or look for work. It can give a credit, and lets employer dependent care benefits stay out of income.",
+   "action": "keep",
+   "proposed": ""
+  },
+  {
+   "current": "For a child under 13, answer No - the child qualifies automatically by age.",
+   "action": "cut",
+   "proposed": "(question hidden for under-13s)"
+  },
+  {
+   "current": "For a tax-exempt organization type Tax-Exempt; for a foreign provider abroad without a U.S. number, LAFCP.",
+   "action": "cut",
+   "proposed": "(two tick boxes instead)"
+  },
+  {
+   "current": "Enter everyone here. Form 2441 (Child and Dependent Care Expenses) shows the three with the highest expenses, and we make the statement for the others.",
+   "action": "shorten",
+   "proposed": "Add everyone - we handle the extra page."
+  },
+  {
+   "current": "A household employer may need to file Schedule H (Household Employment Taxes): Household employees (Schedule H).",
+   "action": "keep",
+   "proposed": "You may owe household employment taxes - see Household employees."
+  },
+  {
+   "current": "Copy these from the 2025 return. We figure Worksheet A in the Form 2441 (Child and Dependent Care Expenses) instructions with them; until they are all there, line 9b is 0. With one joint 2025 return, enter its values ...",
+   "action": "shorten",
+   "proposed": "We need a few numbers from your 2025 return to work out the extra credit."
+  },
+  {
+   "current": "Most users do not need any of the questions below. Expand only if any of these apply.",
+   "action": "keep",
+   "proposed": "Most people can skip this."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Child and dependent care",
+  "page_title": "Child and dependent care costs",
+  "one_line_purpose": "What you paid for care so you could work - for the credit, and for employer care benefits."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Start",
+   "shown_when": "always",
+   "questions": [
+    "Did you pay someone to look after your child (under 13), or a spouse or dependent who cannot care for themselves, so you could work or look for work in 2026?"
+   ],
+   "notes": "If W-2 box 10 has an amount, say so first: 'Your W-2 from Acme shows $5,000 of dependent care benefits, so we need this form.' If No and no box 10: done."
+  },
+  {
+   "step": 2,
+   "section": "Who was cared for",
+   "shown_when": "Yes",
+   "questions": [
+    "Tick each person: <dependent name, age> ... (and spouse, if on the return) / Someone else",
+    "For each ticked person: What you paid for <name>'s care in 2026",
+    "(13 or older / age unknown) Is <name> unable to care for themselves?",
+    "(someone else) first name, last name, SSN, date of birth; 'lives with me more than half the year but the other parent claims them'"
+   ],
+   "notes": "Running line: 'Paid for 2 people: $9,400 (up to $6,000 counts)'."
+  },
+  {
+   "step": 3,
+   "section": "Who you paid",
+   "shown_when": "Yes",
+   "questions": [
+    "Per provider card ('Provider 1 - Little Stars Daycare'): person or business?; name; taxpayer number (+ tick boxes: tax-exempt organization / abroad with no U.S. number); address block; what you paid in 2026",
+    "Did this person work in your home as your employee?",
+    "Is the provider your spouse, the child's parent, your dependent or your child under 19?"
+   ],
+   "notes": "Running line compares with step 2."
+  },
+  {
+   "step": 4,
+   "section": "Help from your employer",
+   "shown_when": "W-2 box 10 > 0, or user answers Yes to 'Did your employer help pay for care?'",
+   "questions": [
+    "(read-only) W-2 box 10 per employer",
+    "Did you lose or carry over any of the account money? -> amount",
+    "Less common (closed): already taxed in box 1; 2025 money spent in early 2026; plan's own lower limit; plan run by your own business; employer notice that the plan failed its testing"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 5,
+   "section": "Married filing separately",
+   "shown_when": "filing status is married filing separately",
+   "questions": [
+    "Did the person cared for live in your home more than half of 2026, and did you pay more than half the cost of the home? (the living-apart fact is shown from Filing status)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Less common situations (closed)",
+   "shown_when": "user opens",
+   "questions": [
+    "Were you (or your spouse) a full-time student or unable to care for yourself for part of 2026? -> months, earnings in those months",
+    "Did you pay a 2025 care bill in 2026? -> amount -> numbers from the 2025 return (prefilled if on file)",
+    "Earned income not on a W-2 (for example some disability pay)",
+    "Combat pay to count for this credit only (only when W-2 box 12 code Q exists)"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole form in the sidebar",
+   "hide_when": "no dependents, no spouse on the return and no Form W-2 box 10 amount",
+   "fact_source": "Dependents list, Filing status, Forms W-2 (all already read by this component)"
+  },
+  {
+   "what": "Spouse-tab copy",
+   "hide_when": "return is not married filing separately",
+   "fact_source": "Filing status (component comment: spouse copy is for the MFS leg only)"
+  },
+  {
+   "what": "Disability question per person",
+   "hide_when": "picked dependent is under 13 at the time of care",
+   "fact_source": "dependent date of birth (ageAtYearEnd already computed)"
+  },
+  {
+   "what": "Custodial-parent tick box and second date of birth",
+   "hide_when": "person was picked from the dependents list",
+   "fact_source": "dependents on the return"
+  },
+  {
+   "what": "'More than three ...' questions",
+   "hide_when": "always",
+   "fact_source": "row count"
+  },
+  {
+   "what": "Spouse student/disabled questions, spouse prior-year boxes",
+   "hide_when": "not married filing jointly",
+   "fact_source": "Filing status (isMfj already used)"
+  },
+  {
+   "what": "Combat pay for the credit",
+   "hide_when": "no Form W-2 box 12 code Q",
+   "fact_source": "Forms W-2"
+  },
+  {
+   "what": "Own-business plan questions",
+   "hide_when": "no Schedule C / F / partnership K-1 on the return",
+   "fact_source": "business-income, farm-income, K-1 statements (ownBusinessOptions already built)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Dependent's name, SSN, date of birth",
+   "also_asked_on": "Dependent form (dependent tab)",
+   "recommended_owner": "Dependent form; this form picks from it"
+  },
+  {
+   "question": "Lived apart for the last six months of the year / filing separately",
+   "also_asked_on": "Filing status (the note already links to it)",
+   "recommended_owner": "Filing status"
+  },
+  {
+   "question": "Household employee",
+   "also_asked_on": "Household employees (Schedule H)",
+   "recommended_owner": "Schedule H form; link from the provider row and offer to copy the provider there"
+  },
+  {
+   "question": "Combat pay election",
+   "also_asked_on": "Combat pay (earned income credit election) - a separate 'credit only' amount is asked here",
+   "recommended_owner": "Combat pay screen should hold both choices"
+  },
+  {
+   "question": "Student / disabled status",
+   "also_asked_on": "Education credits, Earned income credit, Standard deduction (blind/disabled) - not checked in detail",
+   "recommended_owner": "Identification, if confirmed"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "People cared for",
+   "from": "Dependents on the return (and spouse)",
+   "how_shown": "Tick list with ages"
+  },
+  {
+   "field": "Employer benefits",
+   "from": "Form W-2 box 10 (already done)",
+   "how_shown": "Read-only per employer with link"
+  },
+  {
+   "field": "Providers",
+   "from": "last year's Form 2441 providers when prepared here",
+   "how_shown": "'Add last year's providers' button, as Rental does for properties"
+  },
+  {
+   "field": "2025 return numbers for the prior-year credit",
+   "from": "last year's return here, or the uploaded Last year 1040",
+   "how_shown": "Read-only with 'change'"
+  },
+  {
+   "field": "Earned income",
+   "from": "Forms W-2 / business forms",
+   "how_shown": "not asked"
+  }
+ ],
+ "speed": {
+  "typical_user": "Two working parents, two children under 13, one daycare, a $5,000 dependent care FSA on a W-2",
+  "today": "Estimate: gate + 2 picker clicks + 2 amounts + 2 disability radios + provider (1 radio, name, EIN, address, amount, 2 radios) + employer question = about 10 clicks and 6 typed fields over ~2.5 windows; 14 typed fields if the children are not picked",
+  "after": "Estimate: 3 clicks (gate, two ticks) + 2 amounts + provider 4 fields and 3 clicks, about 1.5 windows",
+  "biggest_saving": "Starting from the household list and dropping questions the ages already answer."
+ },
+ "placement": "move to Deductions (it is a credit, with an income side-effect) - or a 'Family' group beside Child Tax Credit settings; keep one copy per return (hide the spouse-tab copy unless filing separately).",
+ "quick_wins": [
+  "Apply the shared form styles (cards, radios, widths).",
+  "Fix the blank person-card title.",
+  "Remove the red zero pill and the 'Screening' heading.",
+  "Remove the duplicate Add buttons and the two 'More than three' questions.",
+  "Hide the disability question for picked dependents under 13."
+ ],
+ "bigger_changes": [
+  "Household tick list instead of typed people.",
+  "Running totals and people-vs-providers check.",
+  "Prior-year credit numbers from last year's return.",
+  "Move out of Incomes; single copy per return."
+ ],
+ "open_questions_for_owner": [
+  "Should the spouse-tab copy be hidden on joint returns (the code says it is only for the separate-return leg)?",
+  "May the two special provider words (Tax-Exempt / LAFCP) become tick boxes?",
+  "Should a provider marked as a household employee be offered to Schedule H automatically?"
+ ],
+ "possible_defects": [
+  "Person card title is blank: `(first || '') + ' ' + (last || '') || 'Person N'` yields ' ' (truthy), so the 'Person N' fallback never shows (us-tax-ui/src/app/forms/form-childcare-expenses.component.html persons h4; seen in screens/incomes/childcare-expenses.expanded.png).",
+  "Component styles do not apply at all (no cards, browser radios) - see visual finding VI-2; likely a missing .form-view wrapper or class mismatch.",
+  "Spouse copy asks 'Did your spouse pay for the care of ... a disabled spouse' - the wrong person.",
+  "Red pill for a zero amount reads as an error."
+ ],
+ "standard_suggestions": [
+  "A 'pick from your household' pattern for any form that needs a person already on the return (dependents, spouse).",
+  "A rule for special-value tick boxes instead of typed code words.",
+  "State that header pills about statements are not used; statement facts go in the section they affect (S9)."
+ ],
+ "tax_wording_cautions": [
+  "'Under 13' is measured when the care was given, not at year end - a child who turned 13 in 2026 qualifies for part of the year; the hide rule for the disability question must not drop that child.",
+  "'Unable to care for themselves' must keep the Form 2441 sense (physically or mentally not able to care for oneself) and, for a non-child, living with the filer more than half the year.",
+  "Expense limits and the employer-benefit exclusion ($7,500 / $3,750 shown in the 2026 template) should come from reference data.",
+  "The provider relatives question must keep all four classes from the Form 2441 instructions."
+ ],
+ "not_checked": [
+  "'Less common situations', the filing-separately section, the dependent picker and the W-2 benefits panel: from code, not seen (capture did not open them; test account has no dependents or box 10).",
+  "Help texts in data/childcare-expenses-help.ts not read beyond the subtitle.",
+  "Component scss (251 lines) not analysed line by line - the rendered result was judged from the screenshot.",
+  "words_all_open is an estimate."
+ ]
+}

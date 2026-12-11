@@ -1,0 +1,428 @@
+{
+ "tab": "taxpayer",
+ "form_id": "estimated-tax-payments-taxpayer",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Estimated tax payments",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-estimated-tax-payments.component.ts:60",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "estimated-tax-payments-spouse",
+  "differences": "Same component; no 'Former spouse' box (:179 hides it); on a joint return a note says the amounts are combined. Spouse page is 1,438 px against 1,486 (image size; screenshot not opened). A dependent copy also exists (estimated-tax-payments-dependent, another batch)."
+ },
+ "purpose_plain": "Records tax you already sent the IRS yourself during the year, so it is counted as paid.",
+ "who_needs_it": "People with income that has no tax taken out - self-employed, landlords, investors, many retirees - and anyone who applied last year's refund to this year. Occasional (estimate: about 1 filer in 8). The last two boxes are rare to very rare.",
+ "today": {
+  "summary": "A 44-word intro, then four boxes. 'Payments for 2026': four money boxes stacked in one 298 px column ('Paid for January 1 - March 31' ...), a sub-heading 'Other payments' with an 'Add another payment' link, and a note about the January payment. '2025 refund applied to 2026': two money boxes. 'Former spouse': one SSN box with a 20-word conditional label. 'When tax was withheld': a Yes/No that opens a three-way choice and four more money boxes. A 'date paid' box appears to the right of an amount only after an amount is typed (from code). Reset / Save are at the bottom, 1,486 px down.",
+  "sections": [
+   {
+    "title": "Payments for 2026",
+    "gate": "always",
+    "questions": 4,
+    "remark": "4 amounts (+4 dates after typing, + repeatable date/amount rows). 'Use $X for all four periods' link appears after the first amount. 'Total paid' appears once above 0."
+   },
+   {
+    "title": "2025 refund applied to 2026",
+    "gate": "always",
+    "questions": 2,
+    "remark": "Second box 'From a corrected 2025 return (Form 1040-X)' wraps mid-number; a date box appears when it is above 0."
+   },
+   {
+    "title": "Paid jointly with your spouse",
+    "gate": "married filing separately only (from code, not seen)",
+    "questions": 7,
+    "remark": "Yes/No, 4 amounts, applied refund, 'Your agreed share (%)'."
+   },
+   {
+    "title": "Former spouse",
+    "gate": "always on the family-head tab",
+    "questions": 1,
+    "remark": "One SSN box; shown to never-married filers too."
+   },
+   {
+    "title": "When tax was withheld",
+    "gate": "always",
+    "questions": 6,
+    "remark": "Yes/No, then a 3-option radio and 4 amounts. A Form 2210 option."
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 8,
+   "questions_all_open": 16,
+   "help_icons": 14,
+   "notes": 2,
+   "words_all_open": 200,
+   "height_default_px": 1486,
+   "height_expanded_px": 1764,
+   "first_question_y_px": 340
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 3,
+  "sections": 3,
+  "flow": 3,
+  "speed": 3,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Four related amounts in a single 298 px column with 645 px empty beside them; the same four periods are laid out 3+1 across in the last box; dates jump in at the right after typing.",
+  "language": "Mostly plain; weak spots are the period labels, 'Other payments', the SSN label and the withholding questions.",
+  "sections": "Main box is right; two one-topic boxes for very rare cases have the same weight as the main one.",
+  "flow": "Common first, rare last - good; but the page opens straight into four empty boxes with no way to say 'none'.",
+  "speed": "'Use $X for all four periods' and the prefilled 2025 refund help; dates only when late is sensible.",
+  "relevance": "'Former spouse' and 'When tax was withheld' are shown to everyone; the screen itself is listed for everyone.",
+  "consistency": "Shared frame; private Remove pill and link-style Add differ from Foreign assets and Form 4852 buttons."
+ },
+ "findings": [
+  {
+   "area": "layout",
+   "issue": "The four payments are four rows of one 298 px box each (75 px per row); 645 px to the right is empty until an amount is typed, when 'Date paid, if after April 15, 2026' appears there (from code). In the last box the same four periods are three across and one below.",
+   "evidence": "screens/applications/estimated-tax-payments-taxpayer.expanded.png tiles t0, t1; metrics controlWidths 298 x11; findings/visual_shell.md VS-38",
+   "recommendation": "One small table: Payment | Due | Amount | Date paid (if late) - four rows, always visible, same layout wherever four periods are shown.",
+   "standard": "S2,S15,S19",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Labels name the earning period: 'Paid for January 1 - March 31', 'Paid for April 1 - May 31', 'Paid for June 1 - August 31', 'Paid for September 1 - December 31'. A user copying from a bank record or IRS account sees payment dates (April 15, June 15, September 15, January 15), not periods.",
+   "evidence": "component :75; data/estimated-tax-payments-help.ts:43-47",
+   "recommendation": "'1st payment - due April 15, 2026', '2nd payment - due June 15, 2026' and so on; the period goes in help.",
+   "standard": "S11,S14",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Former spouse' is a whole box, with a Clear button, for one field: 'If you paid 2026 estimated tax jointly with a spouse you divorced in 2026: their SSN'. It is shown to every family head, married or never married.",
+   "evidence": "screens/applications/estimated-tax-payments-taxpayer.expanded.png tile t0 (y about 1168-1310); component :179-199",
+   "recommendation": "Move to 'Less common' at the end as a Yes/No ('Did you pay any of this together with a spouse you divorced in 2026?') that opens the SSN box.",
+   "standard": "S6,S7,S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'When tax was withheld' ('Was most of your 2026 tax withholding taken out early in the year?') is an option that only matters when an underpayment penalty is being worked out. It is shown to everyone, including people with a refund.",
+   "evidence": "component :201-225; metrics gates",
+   "recommendation": "Show only when the last computed return has an underpayment penalty and the person has withholding; otherwise leave it out. Place it with the penalty questions, not with payments.",
+   "standard": "S7,S6",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "'Count which withholding on the dates it was withheld?' with options 'Wages (Forms W-2)', 'Other withholding (Forms 1099-R, other Forms 1099, Forms W-2G)', 'Both'. The question cannot be understood without knowing Form 2210.",
+   "evidence": "screens/applications/estimated-tax-payments-taxpayer.expanded.png tile t1; component :209-217",
+   "recommendation": "'Which tax taken out of your income should we count by the date it was taken?' - Pay (wages) / Pensions and other / Both; say why ('this can lower a late-payment penalty').",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Sub-heading 'Other payments' (extra estimated payments) has the same words as the sidebar screen 'Other payments / credits', which is something else.",
+   "evidence": "component :86; shell.component.ts:1147",
+   "recommendation": "'More than four payments?' with the Add link.",
+   "standard": "S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "'From a corrected 2025 return (Form 1040-X)' breaks as '(Form 1040-' / 'X)' in its 298 px column, so this row is 17 px taller than the row above.",
+   "evidence": "screens/applications/estimated-tax-payments-taxpayer.expanded.png tile t0 (y about 1027-1045)",
+   "recommendation": "Shorter label ('From a corrected 2025 return') with the form number in help.",
+   "standard": "S14",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The sidebar lists this screen for everyone and it opens with four empty money boxes. The opening question was removed on purpose (component comment, V461), so a person who paid nothing has nothing to click to say so.",
+   "evidence": "component header comment :48-50",
+   "recommendation": "Keep no question on the page, but list the screen only when the user ticked 'I paid estimated tax' on Select tax scenarios, last year's return shows a refund applied (line 36) or estimated payments, or there is self-employment / rental / K-1 income; otherwise keep it under a 'less common' list.",
+   "standard": "S5,S7",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: 'From the 2025 return (its line 36)' is filled from last year's return or upload with 'Filled in from your 2025 return (line 36). Check it against the IRS online account.'; Schedule K-1 (Form 1041) credits are listed as 'Added ... - don't enter it again'.",
+   "evidence": "component :104-109, :122-123 (from code; not visible in the capture)",
+   "recommendation": "Keep; show the filled amount as read-only with 'change', per the standard.",
+   "standard": "S9",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Date placeholder is 'YYYY-MM-DD'; money is left-aligned with placeholder '0.00' and no $; the repeat row has a red 'Remove' pill at the far right of the box, about 300 px from its two fields, while 'Add another payment' is a green underlined link (Foreign assets and Form 4852 use bordered buttons).",
+   "evidence": "screens/applications/estimated-tax-payments-taxpayer.expanded.png tile t0 (y about 700-790)",
+   "recommendation": "Shared date and money fields; one Add / Remove pattern.",
+   "standard": "S12,S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Note under the payments: 'The payment due January 15, 2027 isn't needed if the 2026 return is filed by February 1, 2027 and the whole balance is paid with it.' It does not change what is typed and reads as advice about the future while the user records the past.",
+   "evidence": "component :101-102",
+   "recommendation": "Move to the help of the 4th payment.",
+   "standard": "S21",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "The former spouse's SSN box turns into a password box after the first character and is entered once.",
+   "evidence": "component :194-195; findings/personal.md:144-147",
+   "recommendation": "Show the digits while typing, mask on leaving, show/hide toggle.",
+   "standard": "S15",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "speed",
+   "issue": "There is no feedback on what the payments do: only 'Total paid: $X'; no hint whether a penalty is in play, although the intro says 'the dates they were paid decide whether there is a penalty'.",
+   "evidence": "component :103",
+   "recommendation": "Result line: 'Counted as paid: $6,000 (4 payments) + $500 refund applied = $6,500'.",
+   "standard": "S13",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Paid for January 1 - March 31",
+   "proposed": "1st payment (due April 15, 2026)",
+   "why": "Matches what the user's record shows."
+  },
+  {
+   "current": "Date paid, if after April 15, 2026",
+   "proposed": "Date paid - only if you paid late",
+   "why": "Shorter; due date is already in the row."
+  },
+  {
+   "current": "Other payments",
+   "proposed": "More than four payments?",
+   "why": "Avoids the clash with 'Other payments / credits'."
+  },
+  {
+   "current": "From the 2025 return (its line 36)",
+   "proposed": "2025 refund you chose to keep for 2026",
+   "why": "Plain; line number in help."
+  },
+  {
+   "current": "From a corrected 2025 return (Form 1040-X)",
+   "proposed": "From a corrected 2025 return",
+   "why": "Stops the wrap."
+  },
+  {
+   "current": "Date of the 2025 tax payment it came from, if after April 15, 2026",
+   "proposed": "When did you make the 2025 payment that created this credit? (only if after April 15, 2026)",
+   "why": "Question form."
+  },
+  {
+   "current": "If you paid 2026 estimated tax jointly with a spouse you divorced in 2026: their SSN",
+   "proposed": "Your former spouse's Social Security number",
+   "why": "The condition becomes a Yes/No before it."
+  },
+  {
+   "current": "Was most of your 2026 tax withholding taken out early in the year?",
+   "proposed": "Was most of the tax taken out of your pay or pension in the first months of 2026?",
+   "why": "'Withholding' explained."
+  },
+  {
+   "current": "Count which withholding on the dates it was withheld?",
+   "proposed": "Which should we count by the date it was taken?",
+   "why": "Plain."
+  },
+  {
+   "current": "Your agreed share (%)",
+   "proposed": "Your share of the joint payments (%)",
+   "why": "Says share of what."
+  },
+  {
+   "current": "2025 joint return refund applied",
+   "proposed": "2025 joint refund kept for 2026",
+   "why": "Plain."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Payments you sent the IRS during the year for 2026 tax, and any 2025 refund applied to 2026. They count as tax already paid, and the dates they were paid decide whether there is a penalty for paying too little too late.",
+   "action": "shorten",
+   "proposed": "Tax you sent the IRS yourself for 2026 (usually four payments). It counts as already paid."
+  },
+  {
+   "current": "The payment due January 15, 2027 isn't needed if the 2026 return is filed by February 1, 2027 and the whole balance is paid with it.",
+   "action": "move to help",
+   "proposed": ""
+  },
+  {
+   "current": "Filled in from your 2025 return (line 36). Check it against the IRS online account.",
+   "action": "keep",
+   "proposed": "From your 2025 return. Check it against your IRS online account."
+  },
+  {
+   "current": "Added for you as paid January 15, 2027 - don't enter it again: Schedule K-1 (Form 1041), <estate>, box 13 code A (credit for estimated taxes): $X",
+   "action": "shorten",
+   "proposed": "Already counted: $X paid for you by <estate> (from its Schedule K-1). Don't enter it again."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Tax you already paid (estimated payments)",
+  "page_title": "Estimated tax payments",
+  "one_line_purpose": "Tax you sent the IRS yourself during 2026. Skip this if all your tax was taken out of your pay."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Your 2026 payments",
+   "shown_when": "always",
+   "questions": [
+    "1st payment (due April 15, 2026): amount; date paid only if late",
+    "2nd payment (due June 15, 2026): amount; date",
+    "3rd payment (due September 15, 2026): amount; date",
+    "4th payment (due January 15, 2027): amount; date",
+    "Add another payment (date, amount)"
+   ],
+   "notes": "One four-row table in the reading column; 'Same amount each time' fills rows 2-4; running total under the table."
+  },
+  {
+   "step": 2,
+   "section": "2025 refund kept for 2026",
+   "shown_when": "always; pre-filled when last year's return is known",
+   "questions": [
+    "2025 refund you chose to keep for 2026 (amount)"
+   ],
+   "notes": "Read-only with 'change' when filled from last year's return."
+  },
+  {
+   "step": 3,
+   "section": "Paid together with your spouse",
+   "shown_when": "married and filing separate returns",
+   "questions": [
+    "Did you and your spouse pay any 2026 estimated tax together? Yes / No",
+    "(Yes) the four joint amounts, the joint refund kept, your share (%)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "Less common",
+   "shown_when": "collapsed link at the end",
+   "questions": [
+    "Credit from a corrected 2025 return (amount; date of the payment if after April 15, 2026)",
+    "Did you pay any of this together with a spouse you divorced in 2026? Yes / No -> former spouse's Social Security number"
+   ],
+   "notes": "Never open by default."
+  },
+  {
+   "step": 5,
+   "section": "Result",
+   "shown_when": "any amount entered",
+   "questions": [
+    "Counted as paid: $X"
+   ],
+   "notes": "The withholding-by-date choice moves to the penalty step of 'Your refund or payment'."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole screen (sidebar item)",
+   "hide_when": "No sign of estimated payments: no scenario tick, no line 36 / line 26 on last year's return, no business, rental or K-1 income",
+   "fact_source": "Select tax scenarios; prior-year-1040 / prior return; statements and income forms"
+  },
+  {
+   "what": "Former spouse",
+   "hide_when": "Until the user says they divorced in 2026 and paid jointly",
+   "fact_source": "Filing status (marital status; the component already loads marriedForYear)"
+  },
+  {
+   "what": "When tax was withheld",
+   "hide_when": "No underpayment penalty on the computed return, or no withholding",
+   "fact_source": "computed return (amount owed / penalty), statements"
+  },
+  {
+   "what": "Paid jointly with your spouse",
+   "hide_when": "Not married filing separately",
+   "fact_source": "Filing status (already applied: showJoint)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "2025 refund applied to 2026 (last year's line 36)",
+   "also_asked_on": "Last year 1040 upload / prior-year return",
+   "recommended_owner": "Last year's return; shown here read-only"
+  },
+  {
+   "question": "Former spouse's SSN",
+   "also_asked_on": "Filing status may hold a former or separated spouse's details (not verified)",
+   "recommended_owner": "Here, but only on demand"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "2025 refund applied",
+   "from": "Last year's return or uploaded 2025 Form 1040",
+   "how_shown": "Filled; source named; 'change'"
+  },
+  {
+   "field": "Estate / trust payments",
+   "from": "Schedule K-1 (Form 1041) box 13 code A",
+   "how_shown": "Listed as already counted"
+  },
+  {
+   "field": "Rows 2-4",
+   "from": "Row 1 amount",
+   "how_shown": "'Same amount each time' button"
+  }
+ ],
+ "speed": {
+  "typical_user": "Self-employed person who paid four equal payments on time",
+  "today": "Estimate: 1 amount typed, 1 click on 'Use $X for all four periods', scroll about 1.5 screens to Save, 1 click.",
+  "after": "Estimate: 1 amount, 1 click, Save in the sticky bar - no scrolling.",
+  "biggest_saving": "The roughly 7 in 8 filers with no payments (estimate) never meet the screen; late payers get all dates in one table."
+ },
+ "placement": "move to a 'Payments and refund' group (with Extension, Refund/amount owed) - it is tax already paid, not an 'application'.",
+ "quick_wins": [
+  "Relabel the four payments by number and due date.",
+  "Rename the 'Other payments' sub-heading.",
+  "Shorten the 1040-X label.",
+  "Move the January note to help.",
+  "Put 'Former spouse' behind a Yes/No in 'less common'."
+ ],
+ "bigger_changes": [
+  "Four-row payments table with always-visible date column.",
+  "Move the withholding-by-date choice to the penalty step.",
+  "List the screen only when relevant."
+ ],
+ "open_questions_for_owner": [
+  "The opening 'did you make payments?' question was removed (V461). Is it acceptable to list the screen only for filers likely to have payments, with a way to reach it from 'less common'?",
+  "May 'When tax was withheld' move to the penalty part of the refund / amount owed screen?"
+ ],
+ "possible_defects": [
+  "Label wrap 'Form 1040-' / 'X)' (seen).",
+  "The date-paid box exists only while the amount is above 0 - clearing an amount hides a typed date (from code :80; whether the date is cleared on save was not checked)."
+ ],
+ "standard_suggestions": [
+  "A rule for 'four periods of the year' inputs: always one four-row table.",
+  "A rule that a sub-heading must not reuse another screen's name."
+ ],
+ "tax_wording_cautions": [
+  "The four Form 1040-ES due dates must come from tax-year.ts (weekend / holiday shifts).",
+  "'2025 refund kept for 2026' must mean the overpayment credited on last year's line 36, not any refund received.",
+  "The period labels on the withholding boxes follow Form 2210 (through April 15, June 15, September 15) and differ from the payment periods - keep them exact."
+ ],
+ "not_checked": [
+  "The married-filing-separately 'Paid jointly' box was not captured (from code).",
+  "Whether 'Total paid' includes the applied refund.",
+  "Help texts not opened.",
+  "words_all_open is an estimate.",
+  "The 'about 1 in 8' share of filers is my estimate, not app data."
+ ]
+}

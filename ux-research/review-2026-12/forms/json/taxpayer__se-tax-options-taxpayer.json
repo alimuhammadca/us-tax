@@ -1,0 +1,464 @@
+{
+ "tab": "taxpayer",
+ "form_id": "se-tax-options-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Self-employment tax options",
+ "component_file": "us-tax-ui/src/app/forms/form-se-tax-options.component.ts:124 (template 124-211; sections 64-110; help data/se-tax-options-help.ts)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "se-tax-options-spouse",
+  "differences": "Same component with 'your spouse' wording (screens/spouse/se-tax-options-spouse.default.png looked at: same layout)."
+ },
+ "purpose_plain": "Special cases that change the Social Security and Medicare tax on self-employment: ministers and church workers, approved religious exemptions, coverage under another country's system, and a choice to pay tax on a higher amount to earn Social Security credits.",
+ "who_needs_it": "Ministers, church employees whose church opted out, members of exempt religious groups, people covered by a foreign social security agreement, and low-profit self-employed people who want Social Security credits. Rare; nobody without self-employment or church pay needs it.",
+ "today": {
+  "summary": "A gate that cannot be answered from its own words ('Do any special self-employment tax situations apply to you? *') and, below it, a card that is always open: 'Carried over from last year' with three amounts about at-risk losses and section 179 - nothing to do with the title. Yes adds four cards: Church and clergy (11 fields), Other self-employment items, Exemptions, Optional methods. The all-Yes state is 2,587 px (3.2 screens) with 25 controls.",
+  "sections": [
+   {
+    "title": "Special situations",
+    "gate": "always",
+    "questions": 1,
+    "remark": "The subtitle (30 words) carries the meaning; it says 'most people answer No'."
+   },
+   {
+    "title": "Church and clergy",
+    "gate": "gate = Yes",
+    "questions": 11,
+    "remark": "Opens with an amount ('Wages from a church that opted out ...') before the minister Yes/No."
+   },
+   {
+    "title": "Other self-employment items",
+    "gate": "gate = Yes",
+    "questions": 3,
+    "remark": "Notary profit, pay from a foreign government, a Conservation Reserve Program question."
+   },
+   {
+    "title": "Exemptions",
+    "gate": "gate = Yes",
+    "questions": 3,
+    "remark": "Form 4029, foreign agreement, country (bordered dropdown among borderless boxes)."
+   },
+   {
+    "title": "Optional methods",
+    "gate": "gate = Yes",
+    "questions": 4,
+    "remark": "'Use the farm optional method?' / 'Use the nonfarm optional method?' - no reason given on screen."
+   },
+   {
+    "title": "Carried over from last year",
+    "gate": "always (even before the gate is answered)",
+    "questions": 3,
+    "remark": "Business and farm at-risk losses and section 179 carryover; duplicated on Business income / Farm income."
+   }
+  ],
+  "counts": {
+   "sections": 6,
+   "questions_default": 4,
+   "questions_all_open": 25,
+   "help_icons": 25,
+   "notes": 4,
+   "words_all_open": 455,
+   "height_default_px": 856,
+   "height_expanded_px": 2587,
+   "first_question_y_px": 346
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Short and tidy; full-width, 3-line wrapped labels, a W-2 pick list whose empty message hangs under the first column.",
+  "language": "Title and gate are abstractions; 'farm optional method', 'nonfarm optional method', 'Form 4029', 'Form 4361', 'fair rental value (furnished, plus utilities)'.",
+  "sections": "Five unrelated topics under one vague name; the always-open carryover card belongs to other forms.",
+  "flow": "Amount before the Yes/No that decides it; the most common case for this screen (minister) is not the first thing asked.",
+  "speed": "Few fields; for nearly everyone the cost is reading a screen that does not apply and three carryover boxes that look required.",
+  "relevance": "Shown to every person, including those with no self-employment; carryovers shown regardless of the gate; Conservation Reserve Program and farm method shown with no farm.",
+  "consistency": "Shared look and bar; standard departures as elsewhere."
+ },
+ "findings": [
+  {
+   "area": "layout",
+   "issue": "The white page card is 1,057 px wide and the form inside it 993 px, with no maximum width; a Yes/No question's help icon sits at the far right edge, up to 940 px away from the question it explains.",
+   "evidence": "data/metrics (card.w 1057, formView.w 993, maxWidth none); tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png, expanded.t1.png, t2.png",
+   "recommendation": "Put the content in one reading column of about 800 px and place the help icon directly after the label text.",
+   "standard": "S2, S14",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "consistency",
+   "issue": "Text and amount boxes are pale grey fills with no border (298 px wide whatever goes in them), while dropdowns and the date button have a 1 px border and white fill - two kits on one screen. Yes/No is a pair of small radio buttons.",
+   "evidence": "data/metrics (control borderWidth 0px); tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png, expanded.t1.png, t2.png",
+   "recommendation": "Use one box style (1 px border, white, 40 px) for text, amount, select and date; size money boxes to about 160 px; make Yes/No the two-button choice.",
+   "standard": "S15, S16, S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "Reset and Save sit at the very end of the page (not sticky); on the long state the user must scroll to the bottom to save, and nothing shows where they are. 'Reset' (wipes the whole screen) is the same size as Save and sits where 'Back' would be expected.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png, expanded.t1.png, t2.png; form-actions bar",
+   "recommendation": "Sticky footer with Back / Save / Save and continue; move 'Reset this screen' into a quiet overflow action with its confirmation.",
+   "standard": "S4, S24",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "The screen is in every person's Incomes list and its default state shows three amount boxes ('Business (Schedule C) loss carried over because of the at-risk rules', 'Farm (Schedule F) loss carried over ...', 'Section 179 deduction carried over (last year's Form 4562 line 13)') to people with no business.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png",
+   "recommendation": "Show the form only when the person has self-employment income, church wages or a minister scenario; move the three carryovers to the business / farm / assets screens (or Prior-year carryovers) where they are filled from last year.",
+   "standard": "S7, S8",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Gate: 'Do any special self-employment tax situations apply to you? *' under the title 'Special situations'. The user has to read the 30-word subtitle to learn what 'special' means.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png",
+   "recommendation": "Tick list of the five real situations with 'None of these'.",
+   "standard": "S5, S14, S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "'Carried over from last year' sits inside a form about self-employment tax, always open, with the note 'An amount entered on the business or farm itself (Business income, Farm income) is used for it instead.'",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png (y 524-655)",
+   "recommendation": "Remove from this form; one owner per carryover.",
+   "standard": "S8, S10",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "'Church and clergy' starts with an amount, 'Wages from a church that opted out of Social Security and Medicare tax (not as a minister)', then asks 'Are you a minister, a member of a religious order or a Christian Science practitioner?'.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.expanded.t1.png (y 557-700)",
+   "recommendation": "Ask the two Yes/No first (minister? church employee of an opted-out church?), then the amounts each opens.",
+   "standard": "S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Use the farm optional method?' and 'Use the nonfarm optional method?' give no hint of what is chosen or why; the blue italic note above reads 'From your returns figured here: $400 or more of self-employment earnings in 0 of the last 3 years; the nonfarm method used in 0 earlier years. Years filed elsewhere aren't counted.'",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.expanded.t2.png (y 540-680)",
+   "recommendation": "Ask 'Do you want to pay self-employment tax on a higher amount than your profit, to earn Social Security credits?' and show it only when profit is low enough for the method to apply; let the app pick farm or nonfarm from the kind of business.",
+   "standard": "S14, S20, S7",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "'With Conservation Reserve Program payments: were you already getting Social Security retirement or disability benefits when they were paid?' is asked of everyone who answers Yes to the gate; 'Pay from a foreign government or international organization for work in the United States' is employee pay, not self-employment.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.expanded.t2.png (y 26); us-tax-ui/src/app/forms/form-se-tax-options.component.ts:89-92",
+   "recommendation": "Show the first only when Farm income has Conservation Reserve Program payments; decide whether the second belongs on Employment.",
+   "standard": "S7, S11",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "In 'Church and clergy' the W-2 pick ('Ministerial wages - the Forms W-2 with no Social Security or Medicare wages (boxes 3 and 5 blank)') takes one column with a 3-line label and an empty-state sentence below it, beside two amount boxes; the next rows then start at different heights.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.expanded.t1.png (y 737-845)",
+   "recommendation": "Full-width row for the pick list; amounts below it.",
+   "standard": "S2, S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: carryovers and optional-method history are filled from earlier returns done here, with notes; ministerial W-2s are picked from entered statements (from code, partly seen in the blue note).",
+   "evidence": "us-tax-ui/src/app/forms/form-se-tax-options.component.ts:136-143 (line numbers within the class section)",
+   "recommendation": "Keep the data; state it as facts with 'change'.",
+   "standard": "S5",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Title 'Self-employment tax options' suggests choices for everyone who is self-employed; the content is mostly about clergy.",
+   "evidence": "tiles/forms/incomes_1/se-tax-options-taxpayer.default.t1.png (sidebar)",
+   "recommendation": "Rename; see proposed_name.",
+   "standard": "S1",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Help icons click-only (code reading); the checkbox list has no group label.",
+   "evidence": "us-tax-ui/src/app/forms/form-se-tax-options.component.ts:176-186",
+   "recommendation": "Real buttons; fieldset/legend for the pick list.",
+   "standard": "S25",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Do any special self-employment tax situations apply to you? *",
+   "proposed": "Do any of these describe you? (tick list) Minister, member of a religious order or Christian Science practitioner / Employee of a church that does not pay Social Security tax / Member of a religious group with an approved exemption (Form 4029) / Covered by another country's social security system / None of these",
+   "why": "Says what 'special' means."
+  },
+  {
+   "current": "Wages from a church that opted out of Social Security and Medicare tax (not as a minister)",
+   "proposed": "Wages from a church or church organization that does not withhold Social Security and Medicare tax",
+   "why": "Plain; minister case handled by its own question."
+  },
+  {
+   "current": "Ministerial wages - the Forms W-2 with no Social Security or Medicare wages (boxes 3 and 5 blank)",
+   "proposed": "Which of your Forms W-2 are for your work as a minister?",
+   "why": "Question form; box detail in help."
+  },
+  {
+   "current": "The home's fair rental value (furnished, plus utilities)",
+   "proposed": "What the home would rent for, furnished, including utilities",
+   "why": "Plain."
+  },
+  {
+   "current": "Reasonable pay for the ministry work - only if known",
+   "proposed": "Reasonable pay for your ministry work (optional)",
+   "why": "Standard 'optional' mark."
+  },
+  {
+   "current": "Did the IRS approve your Form 4361 (exemption for ministry earnings)?",
+   "proposed": "Has the IRS approved your request to be exempt from self-employment tax on ministry earnings (Form 4361)?",
+   "why": "Meaning first, number second."
+  },
+  {
+   "current": "Did the IRS approve your Form 4029 (religious sect exemption)?",
+   "proposed": "Has the IRS approved your religious group's exemption from Social Security and Medicare taxes (Form 4029)?",
+   "why": "Same."
+  },
+  {
+   "current": "Net profit as a notary public (in your Business income)",
+   "proposed": "Part of your business profit that is notary public fees",
+   "why": "Says it is a part."
+  },
+  {
+   "current": "Use the nonfarm optional method?",
+   "proposed": "Pay self-employment tax on a higher amount than your profit, to earn Social Security credits?",
+   "why": "Says what the choice does."
+  },
+  {
+   "current": "Earlier years the nonfarm method was used (5 allowed in all)",
+   "proposed": "In how many earlier years did you make this choice? (5 years allowed in total)",
+   "why": "Question form."
+  },
+  {
+   "current": "Section 179 deduction carried over (last year's Form 4562 line 13)",
+   "proposed": "Equipment write-off you could not use last year (from last year's Form 4562, line 13)",
+   "why": "Plain; belongs on Depreciable assets."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Special cases that change your self-employment tax: church and clergy pay, notary fees, Conservation Reserve Program payments, exemptions, foreign agreements and the optional methods - most people answer No - and the business and farm amounts carried over from last year.",
+   "action": "shorten",
+   "proposed": "For ministers, church workers and a few other special cases. Most people can skip this."
+  },
+  {
+   "current": "An amount entered on the business or farm itself (Business income, Farm income) is used for it instead.",
+   "action": "cut",
+   "proposed": "(the carryover card leaves this form)"
+  },
+  {
+   "current": "From your returns figured here: $400 or more of self-employment earnings in 0 of the last 3 years; the nonfarm method used in 0 earlier years. Years filed elsewhere aren't counted.",
+   "action": "shorten",
+   "proposed": "From your earlier returns here: self-employment earnings of $400 or more in 0 of the last 3 years. Add years you filed elsewhere."
+  },
+  {
+   "current": "No Form W-2 without Social Security or Medicare wages is entered for you - enter it under Statements.",
+   "action": "keep",
+   "proposed": "None of your Forms W-2 has boxes 3 and 5 empty. Add your church's Form W-2 under Statements."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Ministers and special self-employment tax cases",
+  "page_title": "Ministers, church workers and special self-employment tax cases",
+  "one_line_purpose": "Only for clergy, church employees, approved religious exemptions, foreign social security coverage, or choosing to earn Social Security credits on low profit (Schedule SE)."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Does any of this apply?",
+   "shown_when": "Form shown only with self-employment income, a church W-2 or a minister scenario",
+   "questions": [
+    "Do any of these describe you? Minister, member of a religious order or Christian Science practitioner / Employee of a church that does not pay Social Security tax / Approved religious exemption (Form 4029) / Covered by another country's social security / None of these"
+   ],
+   "notes": "'None of these' ends the form."
+  },
+  {
+   "step": 2,
+   "section": "Minister",
+   "shown_when": "Minister ticked",
+   "questions": [
+    "Which of your Forms W-2 are for your work as a minister?",
+    "Does the church provide your home (a parsonage)? - Yes: what the home would rent for",
+    "Housing allowance the church set for you; amount you actually spent on the home",
+    "Meals and lodging provided for the church's convenience",
+    "Ministry costs you were not paid back for",
+    "Has the IRS approved your exemption on ministry earnings (Form 4361)?"
+   ],
+   "notes": "'Reasonable pay' behind an optional link."
+  },
+  {
+   "step": 3,
+   "section": "Church employee",
+   "shown_when": "Ticked",
+   "questions": [
+    "Wages from the church (prefilled from the Form W-2 with boxes 3 and 5 empty)"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "Exemption or foreign coverage",
+   "shown_when": "Ticked",
+   "questions": [
+    "Has the IRS approved the Form 4029 exemption?",
+    "Is your self-employment covered by another country's social security under an agreement with the United States? - Yes: country"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 5,
+   "section": "Earn Social Security credits on low profit",
+   "shown_when": "Shown as a one-line offer only when profit is under the method's limit",
+   "questions": [
+    "Pay self-employment tax on a higher amount than your profit, to earn Social Security credits?",
+    "$400 or more of self-employment earnings in at least 2 of the 3 years before 2026? (prefilled)",
+    "Earlier years you made this choice (prefilled)"
+   ],
+   "notes": "The app chooses farm or nonfarm from the business."
+  },
+  {
+   "step": 6,
+   "section": "Other / less common situations",
+   "shown_when": "Closed",
+   "questions": [
+    "Part of your business profit that is notary public fees",
+    "Conservation Reserve Program payments while on Social Security benefits (only with such payments on Farm income)"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "The whole form",
+   "hide_when": "No Business income, Farm income, partnership self-employment earnings, church W-2 or minister scenario",
+   "fact_source": "business-income / farm-income gates; Schedule K-1 box 14; W-2 with boxes 3 and 5 empty; tax-scenarios-select"
+  },
+  {
+   "what": "'Carried over from last year' card",
+   "hide_when": "Always on this form",
+   "fact_source": "Owned by Business income (per business), Farm income, Depreciable assets / Prior-year carryovers"
+  },
+  {
+   "what": "Farm optional method",
+   "hide_when": "No farm",
+   "fact_source": "farm-income form"
+  },
+  {
+   "what": "Optional-method questions",
+   "hide_when": "Net profit above the method's ceiling",
+   "fact_source": "Computed profit of the businesses"
+  },
+  {
+   "what": "Conservation Reserve Program question",
+   "hide_when": "No such payments entered",
+   "fact_source": "farm-income / farm-rental amounts"
+  },
+  {
+   "what": "Notary profit",
+   "hide_when": "No business",
+   "fact_source": "business-income form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Business (Schedule C) loss carried over because of the at-risk rules",
+   "also_asked_on": "Business income ('Loss carried over from last year because of the at-risk rules')",
+   "recommended_owner": "Business income, per business"
+  },
+  {
+   "question": "Farm (Schedule F) loss carried over because of the at-risk rules",
+   "also_asked_on": "Farm income (not checked in this batch)",
+   "recommended_owner": "Farm income"
+  },
+  {
+   "question": "Section 179 deduction carried over",
+   "also_asked_on": "Depreciable assets / Prior-year carryovers (not checked in this batch)",
+   "recommended_owner": "Depreciable assets"
+  },
+  {
+   "question": "Form 4361 approved",
+   "also_asked_on": "Business income ('Is this income from your ministry, covered by an approved Form 4361?')",
+   "recommended_owner": "This form"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Church wages",
+   "from": "Form W-2 with boxes 3 and 5 empty",
+   "how_shown": "Read-only line"
+  },
+  {
+   "field": "2-of-3-years test and earlier uses of the method",
+   "from": "Earlier returns done here (already read)",
+   "how_shown": "Stated as facts with 'change'"
+  },
+  {
+   "field": "Carryovers",
+   "from": "Last year's return (already filled)",
+   "how_shown": "On the owning forms"
+  }
+ ],
+ "speed": {
+  "typical_user": "A self-employed person with none of these situations (the usual visitor) - estimate.",
+  "today": "Reads a 30-word subtitle, answers 1 Yes/No, sees 3 empty amount boxes that look as if they need an answer; 1 screen.",
+  "after": "Never sees the form unless a trigger exists; a minister ticks one line and gets 7 questions.",
+  "biggest_saving": "Removing the form from the list for people it cannot apply to."
+ },
+ "placement": "split: carryovers to their owning forms; the rest becomes a rare, trigger-shown form ('Ministers and special self-employment tax cases'), or a less-common block at the end of Business income.",
+ "quick_wins": [
+  "Rename the form and the gate card.",
+  "Turn the gate into a tick list.",
+  "Put the minister Yes/No before the church-wages amount.",
+  "Hide the carryover card when the person has no business or farm."
+ ],
+ "bigger_changes": [
+  "Remove the carryover card from this form.",
+  "Trigger-based visibility.",
+  "One plain optional-method question shown only when it can apply."
+ ],
+ "open_questions_for_owner": [
+  "May the three carryovers live only on Business income / Farm income / Depreciable assets?",
+  "Is 'Pay from a foreign government or international organization for work in the United States' better placed on Employment?"
+ ],
+ "possible_defects": [
+  "'Carried over from last year' renders before the gate is answered and when it is No (by design in code: always:true) - reads as a required section.",
+  "Country dropdown is bordered while neighbouring boxes are borderless (expanded.t2.png y 357-395)."
+ ],
+ "standard_suggestions": [
+  "Rule: a form's always-visible content must match its title; carryovers live with the thing carried.",
+  "Rule: an election question states what the choice does and is offered only when the app can tell it is available."
+ ],
+ "tax_wording_cautions": [
+  "Optional methods have separate farm and nonfarm tests and limits (Schedule SE Part II); a single plain question must still let a person with both a farm and a business choose each.",
+  "Pay from a foreign government for work in the U.S. is reported on Schedule SE by U.S. citizens (Schedule SE instructions) even though it is employee pay - do not move it without checking where the compute reads it.",
+  "'Church that does not pay Social Security tax' must match the Form 8274 election wording (church employee income of $108.28 or more).",
+  "Form 4361 and Form 4029 wording must not suggest the user can claim the exemption without IRS approval."
+ ],
+ "not_checked": [
+  "States with entered W-2s, prior-year notes and the retired-amounts note - from code only.",
+  "yamls/se-tax-options-taxpayer.yaml not compared; help texts not read beyond the subtitle.",
+  "Whether Prior-year carryovers already asks the same three amounts (other batch)."
+ ]
+}

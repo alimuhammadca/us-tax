@@ -1,0 +1,396 @@
+{
+ "tab": "dependent",
+ "form_id": "kiddie-income-dependent",
+ "sidebar_section": "Incomes (dependent tab)",
+ "sidebar_label": "Kiddie income",
+ "component_file": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:53 (template 53-175)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "A few extra facts the app needs when a child has more than $2,700 of investment income, because part of it is then taxed at the parents' rate on the child's own return.",
+ "who_needs_it": "Only a child under 19 (or a student under 24) who files their own return and has more than $2,700 of interest, dividends or gains - rare. Most of the questions inside apply to almost none of them.",
+ "today": {
+  "summary": "Reuses the family-head component form-kiddie-income-taxpayer (a legacy family-head route still exists; on a dependent's tab it adds the 'Foreign accounts and trusts' card). Wording is correctly addressed: the child by name, 'you' = the parent. It opens with four cards and six questions at once, 1,406 px: 'Kiddie tax' (one question: 'Was at least one of Sample's parents alive at the end of 2026?'), 'Foreign accounts and trusts' (three legal Yes/No), 'Itemized deductions' (one money box) and 'Earned income rules' (a business-or-farm question and two money boxes), then a loose line linking to 'Child's int. & dividends'. Nothing gates the screen, and nothing says whether the child's income is anywhere near $2,700.",
+  "sections": [
+   {
+    "title": "Kiddie tax",
+    "gate": "always",
+    "questions": 1,
+    "remark": "rare question first; age notes from the dependent's record"
+   },
+   {
+    "title": "Foreign accounts and trusts",
+    "gate": "dependent tab only",
+    "questions": 3,
+    "remark": "Schedule B Part III, 'needed when interest or ordinary dividends are over $1,500'"
+   },
+   {
+    "title": "Support",
+    "gate": "age 18, or 19-23 student, or age unknown",
+    "questions": 1,
+    "remark": "from code, not seen"
+   },
+   {
+    "title": "Itemized deductions",
+    "gate": "parent alive not No",
+    "questions": 1,
+    "remark": "'Only if Sample itemizes'"
+   },
+   {
+    "title": "Earned income rules",
+    "gate": "parent alive not No",
+    "questions": 3,
+    "remark": "business or farm; disability trust"
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 6,
+   "questions_all_open": 8,
+   "help_icons": 10,
+   "notes": 4,
+   "words_all_open": 270,
+   "height_default_px": 1406,
+   "height_expanded_px": 1468,
+   "first_question_y_px": 451
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 2,
+  "flow": 1,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Regular cards; full width; money boxes 460 px here vs 298 px on neighbouring screens; first question at about y=451.",
+  "language": "'Kiddie income' / 'Kiddie tax' are slang; legal sentences about foreign accounts and 'grantor of, or transferor to, a foreign trust'; 'Earned income rules' says nothing.",
+  "sections": "Four always-open cards for four unrelated rare situations; 'Foreign accounts and trusts' is a Schedule B matter, not a kiddie-tax one.",
+  "flow": "Opens with the rarest question (are both parents dead), then foreign trusts; the common facts are worked out silently and never shown.",
+  "speed": "Little typing, but 6 questions shown where a typical child needs 0-1.",
+  "relevance": "Not gated by own return, by age (only a note) or by the amount of investment income; business / farm questions for a child with no business screen.",
+  "consistency": "Shared look; a loose sentence with a link sits outside any card above the buttons."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "This screen is for the dependent's OWN tax return, yet it is listed for every saved dependent - including one for whom no own return is being prepared. In the screenshots the sidebar's Tax Return section says 'Dependent is claimed on the parents' return' while this screen sits a few lines above it. The intro itself says 'We figure this on Sample's own return, on Form 8615'.",
+   "evidence": "us-tax-ui/src/app/shell/shell.component.ts:1583-1634 (dependent lists depend only on dependentId); screenshots: sidebar of any dependent__*.expanded.png",
+   "recommendation": "Show it only after the user has said <name> needs their own return (the app already has that fact); otherwise leave it out of the sidebar and checklist.",
+   "standard": "S7 S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The whole screen matters only when the child's investment income is over $2,700, which the app can total from the child's statements - the intro says so ('When Sample has more than $2,700 of investment income ...') and the first card says 'We work out Sample's unearned income, the parents' taxable income and any other children's amounts from the returns.' Yet all four cards are shown whatever the amount, and the amount is not displayed.",
+   "evidence": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:59,69-70; dependent__kiddie-income-dependent.default.png",
+   "recommendation": "Start with the number: 'Sample's investment income so far: $X. The extra tax applies above $2,700.' Under the limit: 'Nothing to do here.'",
+   "standard": "S5 S7 S13",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "relevance",
+   "issue": "Age is read from the dependent's record but only produces a note ('Sample is 25 at the end of 2026, so Form 8615 doesn't apply. If the date of birth is wrong, fix it on the dependent's record.'); the cards stay and the sidebar item stays.",
+   "evidence": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:71-75",
+   "recommendation": "Hide the screen and its sidebar item when age (and student status) rule it out.",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "The first question is 'Was at least one of Sample's parents alive at the end of 2026?' - asked of a parent who is signed in and filling the form. The second card is three legal questions about foreign bank accounts and foreign trusts.",
+   "evidence": "dependent__kiddie-income-dependent.default.png y=430-795; findings/incomes.md IN-10",
+   "recommendation": "Assume Yes when a parent is the filer and keep the question in 'Less common situations'; move foreign accounts to where interest and dividends are handled.",
+   "standard": "S5 S11 S6",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "'Foreign accounts and trusts' (Schedule B Part III) is on this screen only because the dependent's tab has no Interest or Dividend screen; its note says it is 'needed when Sample's interest or ordinary dividends are over $1,500' but the three questions show regardless.",
+   "evidence": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:80-93",
+   "recommendation": "Show only when the child's interest or ordinary dividends on statements exceed $1,500, as one question ('Did Sample have a bank or investment account outside the U.S.?') with the follow-ups behind Yes.",
+   "standard": "S7 S6",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Names and terms: sidebar and title 'Kiddie income', card 'Kiddie tax', 'unearned income', 'Only if Sample itemizes: deductions directly connected with the unearned income', 'do both capital (equipment, inventory, property) and Sample's own work produce its income?', 'the grantor of, or transferor to, a foreign trust', 'FinCEN Form 114 (FBAR)'.",
+   "evidence": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:57,66,87-91,111,125",
+   "recommendation": "Plain names (see rewrites); legal wording kept in help.",
+   "standard": "S14 S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'If Sample has a business or farm: ...' and 'A reasonable amount to pay someone for Sample's work in the business' are asked although a dependent's tab has no business or farm screen at all; 'Only if Sample itemizes' although the dependent's tab has no itemized-deductions screen.",
+   "evidence": "us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:105-131; dependent sidebar lists (shell.component.ts:1169-1188)",
+   "recommendation": "Remove from the default view; one closed 'Less common situations' block, or drop until the dependent can enter a business.",
+   "standard": "S7 S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "A closing sentence with a link sits outside any card, between the last card and the buttons: 'Instead, you may be able to report Sample's interest and dividends on your own return: Child's int. & dividends -> (Form 8814, Parents' Election To Report Child's Interest and Dividends).'",
+   "evidence": "dependent__kiddie-income-dependent.expanded.png y=1372-1390; us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:146-148",
+   "recommendation": "Put the alternative at the top, next to the amount, as the first choice the parent makes.",
+   "standard": "S11 S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Money boxes are 460 px wide in a two-column grid here and 298 px in three columns on Child's interest and dividends and Income adjustments.",
+   "evidence": "metrics controlWidths 460 x3; us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:179 (.kid-row two columns)",
+   "recommendation": "Money 160 px everywhere.",
+   "standard": "S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "Buttons are 'Reset' (left) and 'Save' (right) only. There is no Back / Next on a dependent's tab, the bar is not sticky, and after Save nothing says what is next for this child.",
+   "evidence": "screenshot bottom bar; us-tax-ui/src/app/shell/shell.component.ts:2757-2758 (the dependent tab's order is the single screen 'dependent')",
+   "recommendation": "Same sticky footer as every other input form: Back / Save / Save and continue, following the dependent tab's own short list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Kiddie income",
+   "proposed": "Tax on Sample's investment income",
+   "why": "Slang; and it is not 'income'."
+  },
+  {
+   "current": "Kiddie tax",
+   "proposed": "Does the parents' tax rate apply?",
+   "why": "Plain."
+  },
+  {
+   "current": "We work out Sample's unearned income, the parents' taxable income and any other children's amounts from the returns.",
+   "proposed": "We add up Sample's interest, dividends and gains from Sample's statements and take your taxable income from your return.",
+   "why": "'Unearned income' explained; 'you' for the parent."
+  },
+  {
+   "current": "Was at least one of Sample's parents alive at the end of 2026?",
+   "proposed": "Had both of Sample's parents died before the end of 2026? (less common)",
+   "why": "Same fact, asked only as an exception."
+  },
+  {
+   "current": "At any time during 2026, did Sample have a financial interest in, or signature authority over, a financial account in a foreign country?",
+   "proposed": "Did Sample own, or could Sample sign for, a bank or investment account outside the U.S. in 2026?",
+   "why": "Plain; legal text in help."
+  },
+  {
+   "current": "Is Sample required to file FinCEN Form 114 (FBAR) to report that account?",
+   "proposed": "Were Sample's foreign accounts worth more than $10,000 in total at any time in 2026? (then an FBAR report is required)",
+   "why": "Says what decides it - check wording."
+  },
+  {
+   "current": "During 2026, did Sample receive a distribution from, or was Sample the grantor of, or transferor to, a foreign trust?",
+   "proposed": "In 2026, did Sample get money from a foreign trust, or set one up or put money into one?",
+   "why": "Plain."
+  },
+  {
+   "current": "Only if Sample itemizes: deductions directly connected with the unearned income",
+   "proposed": "Costs Sample paid to earn this investment income (only if Sample itemizes deductions)",
+   "why": "Order: what, then condition."
+  },
+  {
+   "current": "Earned income rules",
+   "proposed": "If Sample runs a business or has a disability trust",
+   "why": "Title that says what is inside."
+  },
+  {
+   "current": "Was Sample's earned income (pay for work) more than half of Sample's own support for 2026?",
+   "proposed": "Did Sample's own pay cover more than half of Sample's living costs in 2026?",
+   "why": "'Support' explained."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "When Sample has more than $2,700 of investment income, part of it can be taxed at the parents' rate instead of Sample's own. We figure this on Sample's own return, on Form 8615 (Tax for Certain Children Who Have Unearned Income), from Sample's statements and your return. Answer the questions below.",
+   "action": "shorten",
+   "proposed": "If Sample has more than $2,700 of interest, dividends or gains, part of it is taxed at your rate. We work it out from Sample's statements and your return."
+  },
+  {
+   "current": "Schedule B Part III on Sample's own return, needed when Sample's interest or ordinary dividends are over $1,500.",
+   "action": "move to help",
+   "proposed": ""
+  },
+  {
+   "current": "Sample is 25 at the end of 2026, so Form 8615 doesn't apply. If the date of birth is wrong, fix it on the dependent's record.",
+   "action": "cut",
+   "proposed": "(screen hidden; the line appears once on the dependent's summary)"
+  },
+  {
+   "current": "Instead, you may be able to report Sample's interest and dividends on your own return: Child's int. & dividends (Form 8814 ...).",
+   "action": "merge",
+   "proposed": "Moves to the top as the first choice."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Tax on <name>'s investment income",
+  "page_title": "Tax on Sample's investment income",
+  "one_line_purpose": "Only if Sample has more than $2,700 of interest, dividends or gains - part of it is taxed at your rate."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "What we found",
+   "shown_when": "always (screen exists only when the own return is on and the age fits)",
+   "questions": [
+    "(no question) 'Sample's investment income from statements: $3,400. The amount above $2,700 is taxed at your rate - we work it out.' / 'Under $2,700 - nothing to do here.'",
+    "(link) 'Sample's only income is interest and dividends under $13,500? You could report it on your return instead.'"
+   ],
+   "notes": "S9, S13. For most children the screen ends here."
+  },
+  {
+   "step": 2,
+   "section": "Support",
+   "shown_when": "only age 18, or 19-23 and a full-time student",
+   "questions": [
+    "Did Sample's own pay cover more than half of Sample's living costs in 2026? (Yes / No)"
+   ],
+   "notes": "Already gated by age in the code (showSupport)."
+  },
+  {
+   "step": 3,
+   "section": "Accounts outside the U.S.",
+   "shown_when": "only when Sample's interest or ordinary dividends on statements are over $1,500",
+   "questions": [
+    "Did Sample own, or could Sample sign for, a bank or investment account outside the U.S. in 2026? -> FBAR follow-up",
+    "Did Sample get money from, set up or fund a foreign trust in 2026?"
+   ],
+   "notes": "Belongs with interest and dividends; kept here only while the dependent tab has no such screen."
+  },
+  {
+   "step": 4,
+   "section": "Less common situations",
+   "shown_when": "closed disclosure",
+   "questions": [
+    "Both of Sample's parents had died before the end of 2026",
+    "Sample itemizes deductions: costs paid to earn the investment income (money)",
+    "Sample has a business or farm where both equipment and Sample's work produce the income -> a reasonable pay for Sample's work (money)",
+    "Taxable payments from a qualified disability trust (money)"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "the whole screen",
+   "hide_when": "the app is not preparing this dependent's own return",
+   "fact_source": "MultiReturnService.returns() has no 'dependent_own' row for this dependent (form-dependent.component.ts:506 ownReturnOn; the sidebar already prints 'Dependent is claimed on the parents' return')"
+  },
+  {
+   "what": "the whole screen",
+   "hide_when": "child is 24+, or 19-23 and not a full-time student",
+   "fact_source": "date of birth + isFullTimeStudent on the dependent's record (already read, us-tax-ui/src/app/forms/form-kiddie-income-taxpayer.component.ts:71-75)"
+  },
+  {
+   "what": "everything below 'What we found'",
+   "hide_when": "the child's investment income on statements is $2,700 or less",
+   "fact_source": "the child's Forms 1099-INT / DIV / B / K-1 matched by SSN (same matching as Child's interest and dividends)"
+  },
+  {
+   "what": "'Foreign accounts and trusts'",
+   "hide_when": "the child's interest and ordinary dividends are $1,500 or less",
+   "fact_source": "the child's statements"
+  },
+  {
+   "what": "'Was at least one of Sample's parents alive'",
+   "hide_when": "a parent is the filer (always, in this app) - keep under Less common",
+   "fact_source": "the household itself"
+  },
+  {
+   "what": "business / farm questions",
+   "hide_when": "the dependent has no business screen (always today)",
+   "fact_source": "dependent sidebar has no Business income"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Full-time student / age",
+   "also_asked_on": "dependent",
+   "recommended_owner": "dependent (already read from there - good)"
+  },
+  {
+   "question": "Support (own pay more than half)",
+   "also_asked_on": "dependent asks 'Did X provide over half of their own support' - a different test (any funds vs earned income)",
+   "recommended_owner": "keep both, but word them so the difference is clear and show the Dependent answer beside this one"
+  },
+  {
+   "question": "Foreign accounts (Schedule B Part III)",
+   "also_asked_on": "interest-income / dividend-income on the family-head tab ask the same for the parents",
+   "recommended_owner": "per person; same wording and control on both"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Investment income total",
+   "from": "the child's statements",
+   "how_shown": "read-only line at the top with the statements named"
+  },
+  {
+   "field": "Parents' taxable income",
+   "from": "the parents' return (already taken automatically)",
+   "how_shown": "one read-only line 'from your return'"
+  }
+ ],
+ "speed": {
+  "typical_user": "A parent of a 15-year-old with $3,400 of dividends who files the child's own return (estimate).",
+  "today": "6 questions shown, about 4 clicks (parent alive, 2-3 foreign questions), 1.7 windows; no confirmation that anything applies.",
+  "after": "0-1 clicks: read the 'What we found' line and Save (estimate).",
+  "biggest_saving": "Showing the amount and hiding the four rare cards."
+ },
+ "placement": "merge into the '<name>'s own tax return' area as a short conditional screen (or a card on it); it should not be an always-listed income screen - it holds no income entry.",
+ "quick_wins": [
+  "Rename ('Tax on <name>'s investment income').",
+  "Hide when age rules it out (the note already knows).",
+  "Move 'parents alive' and the business / itemize / trust items into one closed 'Less common situations'.",
+  "Move the Form 8814 alternative to the top.",
+  "Money boxes 160 px."
+ ],
+ "bigger_changes": [
+  "Amount-first summary from the child's statements.",
+  "Gate by own return and by the $2,700 and $1,500 amounts.",
+  "Give the dependent's tab a proper place for Schedule B foreign-account questions."
+ ],
+ "open_questions_for_owner": [
+  "May the screen be hidden (not just noted) when the child's age or income rules the kiddie tax out?",
+  "Should foreign accounts for a dependent move to a small 'Interest and dividends' screen on the dependent's tab?"
+ ],
+ "possible_defects": [
+  "Listed and answerable when no own return is prepared (answers unused).",
+  "Age 24+ still lets every question be answered and saved (calculation-side handling not checked)."
+ ],
+ "standard_suggestions": [
+  "Add a relevance rule for whole screens: a screen that feeds a return that is not being prepared is not listed (applies to all own-return screens on a dependent's tab).",
+  "Amount-driven relevance: when a screen only matters above a dollar threshold that the app can total from statements, the screen states the total and hides the rest below the threshold."
+ ],
+ "tax_wording_cautions": [
+  "'Had both parents died' must match Form 8615's condition exactly (at least one parent alive at the end of the year).",
+  "The FBAR rewrite ($10,000 aggregate) is the FinCEN rule, not Schedule B wording - Schedule B line 7a asks about the requirement to file; keep the IRS sentence in help and verify.",
+  "'Investment income' for 'unearned income' is close but not identical (unearned income also includes taxable scholarships not on a W-2, some trust income, unemployment) - say 'income not from work' in help.",
+  "The $2,700 and $1,500 figures are the 2026 amounts used in the code/text; confirm against the 2026 Form 8615 and Schedule B instructions."
+ ],
+ "not_checked": [
+  "Not opened in a browser; keyboard order, focus and error states are from code only.",
+  "The 'Support' card was not rendered in the capture (age-dependent) - from code.",
+  "Help texts (data/kiddie-income-help.ts) not read in full.",
+  "The legacy family-head route 'kiddie-income-taxpayer' was not reviewed."
+ ]
+}

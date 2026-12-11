@@ -1,0 +1,471 @@
+{
+ "tab": "taxpayer",
+ "form_id": "msa-ltc-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Archer MSA / LTC (Form 8853)",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-msa-ltc.component.ts:126",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "msa-ltc-spouse",
+  "differences": "Same component with 'your spouse' wording. Default screenshot seen: identical layout. The Archer MSA card asks for 'The other spouse's family plan deductible, if any' on both copies."
+ },
+ "purpose_plain": "Tell us about an Archer or Medicare Advantage medical savings account, or long-term care insurance that paid you by the day, so we can work out what is deductible and what is taxed.",
+ "who_needs_it": "Very rare. Archer MSAs have not been opened since 2007; Medicare Advantage MSAs are a small niche; long-term care policies that pay a fixed daily amount (or early life-insurance payouts) are occasional among the elderly and their families. Well under 1 in 500 returns (estimate).",
+ "today": {
+  "summary": "The second item in every user's Incomes list. One gate of 35 words covers three unrelated things: \"Did you have an Archer MSA or Medicare Advantage MSA with money going in or out in 2026, or get long-term care or accelerated death benefits paid by the day or period? *\". Yes opens four cards at once - 'Archer MSA', 'Archer MSA withdrawals and excess', 'Medicare Advantage MSA', 'Long-term care and accelerated death benefits' - whichever of the three the person has. About 30 controls in three 298 px columns, 3,001 px tall with one extra insured.",
+  "sections": [
+   {
+    "title": "Archer MSA and long-term care",
+    "gate": "always",
+    "questions": 1,
+    "remark": "Gate; a note below points to Income adjustments and HSA. If a Form 1099-SA / 1099-LTC / W-2 code R is on file it says '... is entered - answer Yes.' but does not answer."
+   },
+   {
+    "title": "Archer MSA",
+    "gate": "gate = Yes",
+    "questions": 7,
+    "remark": "Coverage, deductible, contributions, pay, eligibility; 2 conditional."
+   },
+   {
+    "title": "Archer MSA withdrawals and excess",
+    "gate": "gate = Yes",
+    "questions": 6,
+    "remark": "1 conditional."
+   },
+   {
+    "title": "Medicare Advantage MSA",
+    "gate": "gate = Yes",
+    "questions": 3,
+    "remark": "3 conditional."
+   },
+   {
+    "title": "Long-term care and accelerated death benefits",
+    "gate": "gate = Yes",
+    "questions": 6,
+    "remark": "Per insured; 'Another insured or care period' repeat cards with the same 6-10 fields."
+   }
+  ],
+  "counts": {
+   "sections": 5,
+   "questions_default": 1,
+   "questions_all_open": 35,
+   "help_icons": 36,
+   "notes": 2,
+   "words_all_open": 470,
+   "height_default_px": 856,
+   "height_expanded_px": 3001,
+   "first_question_y_px": 404
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 2,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Gate is in the first window; cards are tidy; but full 993 px width, three 298 px columns with ragged 1- and 2-line labels, and four cards opened by one click.",
+  "language": "Sidebar name is two abbreviations and a form number; the gate is 35 words; labels such as 'Limit figured month by month - optional', 'Share of the tax-free limit', 'eligible individual', 'per diem' need the form instructions.",
+  "sections": "The four cards map to the form's sections, but three unrelated products share one page and one gate, and the first insured is fields in a card while further insured are cards in that card.",
+  "flow": "Within each card the order follows Form 8853. But contributions and withdrawals of the same account are two cards, and the question that decides everything (which product?) is never asked.",
+  "speed": "Statements are listed and Form 1099-LTC fills the insured (good). A person with only a long-term care policy still scrolls past 16 Archer / Medicare boxes.",
+  "relevance": "One Yes shows all four cards; the app has the statements (Form 1099-SA box 5 says Archer or MA MSA; Form 1099-LTC; W-2 code R) that tell which apply, and it sits in every user's list.",
+  "consistency": "Shared list-driven kit; same deviations from the standard as its siblings; SSN box has the show/hide eye (good)."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "One Yes opens four cards (Archer MSA, Archer MSA withdrawals and excess, Medicare Advantage MSA, Long-term care and accelerated death benefits) whichever product the person has.",
+   "evidence": "msa-ltc-taxpayer.expanded tiles 01-02; component template *ngFor sections",
+   "recommendation": "Replace the gate with 'Which of these did you have in 2026?' (three plain ticks) and open only the ticked part; pre-tick from the statements on file.",
+   "standard": "S5,S6,S7",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Gate (35 words): 'Did you have an Archer MSA or Medicare Advantage MSA with money going in or out in 2026, or get long-term care or accelerated death benefits paid by the day or period? *'.",
+   "evidence": "msa-ltc-taxpayer.default.png",
+   "recommendation": "Three short ticks, each with a one-line gloss: 'An Archer medical savings account (an older account, opened before 2008)'; 'A Medicare Advantage medical savings account'; 'Long-term care insurance, or life insurance paid early, that paid a set amount per day'.",
+   "standard": "S14,S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The item 'Archer MSA / LTC (Form 8853)' is the second link in every user's Incomes list (alphabetical), above Employment and Interest.",
+   "evidence": "all default screenshots (sidebar); shell.component.ts:1033",
+   "recommendation": "List it only when a Form 1099-SA with the Archer or Medicare Advantage box, a Form 1099-LTC, a Form W-2 box 12 code R, or last year's form is on file, or the scenario was ticked; otherwise reachable from 'Other / less common' on the HSA screen.",
+   "standard": "S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "When a statement is on file the gate stays blank and a blue italic line says 'Your Form 1099-LTC ... is entered - answer Yes.'",
+   "evidence": "component template auto-answer-note",
+   "recommendation": "Answer it: 'We found your Form 1099-LTC from <payer>, so this applies - change'.",
+   "standard": "S5,S9",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "An Archer MSA is split into 'Archer MSA' (money in) and 'Archer MSA withdrawals and excess' (money out) as two equal cards with two Clear buttons; a person with only withdrawals sees the contribution card first.",
+   "evidence": "tile 01; component SECTIONS",
+   "recommendation": "One card 'Your Archer account' with two sub-groups, each behind 'Did money go in in 2026?' / 'Did money come out in 2026?' (pre-answered from W-2 code R and Form 1099-SA).",
+   "standard": "S6,S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Were you an eligible individual on the first day of every month of 2026?', 'Limit figured month by month - optional', 'Employer contributions - only to correct the Form W-2 amount', 'Rolled over within 60 days, or excess taken out'.",
+   "evidence": "tile 01; component :76-99",
+   "recommendation": "See label_rewrites; move 'limit figured month by month' and corrections of the Form W-2 amount to less common.",
+   "standard": "S6,S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Long-term care card: 'Did anyone else receive per diem payments or accelerated death benefits for this insured?' / 'Share of the tax-free limit' / 'Per diem payments from qualified contracts' / 'Accelerated death benefits while chronically ill'.",
+   "evidence": "tile 02; component :63-74",
+   "recommendation": "Plain wording ('paid a set amount per day'), with the Form 1099-LTC box named in muted text after the label ('box 1').",
+   "standard": "S14,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "The first insured person's fields sit directly in the section card; further people are white cards under an upper-case heading 'ANOTHER INSURED OR CARE PERIOD' inside that card, titled 'Insured or period 2'.",
+   "evidence": "tile 02",
+   "recommendation": "Every insured person is one item of the same list ('Insured person 1 - <name>'), Add at the bottom.",
+   "standard": "S10,S12",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "speed",
+   "issue": "No result line: after typing daily payments, days and costs the user cannot see how much is tax-free and how much is taxed; same for the Archer deduction.",
+   "evidence": "component (no computed note); tiles",
+   "recommendation": "Show 'Tax-free: $X - Taxable: $Y' per insured person and 'Deduction: $X' for the Archer account.",
+   "standard": "S13",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "Three 298 px columns across 943 px; 'Employer contributions - only to correct the Form W-2 amount' and other 2-line labels push their boxes lower than neighbours; yes/no questions break the grid to full width between rows of boxes.",
+   "evidence": "tile 01-02",
+   "recommendation": "Single reading column; 160 px money boxes; label above.",
+   "standard": "S2,S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "validation",
+   "issue": "The yes/no gate has a note under it about a different form: 'The Archer MSA deduction figured here replaces an amount typed on Income adjustments. A health savings account goes on HSA.' - shown before the user said anything.",
+   "evidence": "tile 01",
+   "recommendation": "Show the HSA pointer as the 'none of these' route of the tick list ('Looking for a health savings account (HSA)? It is on another screen'); drop the first sentence by removing the duplicate box on Income adjustments.",
+   "standard": "S8,S21",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Page title 'Archer MSA / LTC (E2E)' and section 'Archer MSA and long-term care'; 'LTC' is never spelled out in the sidebar.",
+   "evidence": "msa-ltc-taxpayer.default.png",
+   "recommendation": "Title 'Medical savings accounts and long-term care insurance'.",
+   "standard": "S1,S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "defect",
+   "issue": "Stored field names with fixed years are still in use for questions that now say 2025 / 2026: maMsaHeldOn20241231, maMsaValue20241231, maMsaHdhpDeductibleJan2025 (labels use PRIOR_TAX_YEAR / TAX_YEAR).",
+   "evidence": "component :48-51, :102-105",
+   "recommendation": "Rename when the fields are next touched (see findings/field_names.md); no user impact today.",
+   "standard": "",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Archer MSA / LTC (Form 8853)",
+   "proposed": "Medical savings accounts and long-term care insurance",
+   "why": "No abbreviations."
+  },
+  {
+   "current": "Your high-deductible health plan (HDHP) coverage: Self-only / Family",
+   "proposed": "Who did your high-deductible health plan cover? - Only me / My family",
+   "why": "Question form."
+  },
+  {
+   "current": "Own contributions for 2026",
+   "proposed": "Money you put into the account for 2026",
+   "why": "Plain."
+  },
+  {
+   "current": "Pay (or self-employment earnings) from the business with the plan",
+   "proposed": "Your pay in 2026 from the employer (or your own business) that provides the health plan",
+   "why": "Says whose pay."
+  },
+  {
+   "current": "Were you an eligible individual on the first day of every month of 2026?",
+   "proposed": "Did you have the high-deductible plan (and no other health cover) for all 12 months of 2026?",
+   "why": "Explains 'eligible individual'; details in help."
+  },
+  {
+   "current": "Limit figured month by month - optional",
+   "proposed": "(less common) Your own month-by-month limit, if you worked it out",
+   "why": "Rare override."
+  },
+  {
+   "current": "Withdrawals used for medical costs",
+   "proposed": "How much of the money you took out paid medical bills not covered by insurance?",
+   "why": "Question; 'unreimbursed' kept in meaning."
+  },
+  {
+   "current": "Rolled over within 60 days, or excess taken out",
+   "proposed": "Money you took out and put into another medical savings account within 60 days, or took out to fix an over-contribution",
+   "why": "Two things named."
+  },
+  {
+   "current": "Was any of the money not used for medical costs paid out after the account holder died, became disabled or turned 65?",
+   "proposed": "Was any of the non-medical money taken out after the account owner died, became disabled or turned 65? (no 20% penalty then)",
+   "why": "Says why it is asked."
+  },
+  {
+   "current": "Did anyone else receive per diem payments or accelerated death benefits for this insured?",
+   "proposed": "Did another person also get daily payments for the same insured person?",
+   "why": "Plain."
+  },
+  {
+   "current": "Share of the tax-free limit",
+   "proposed": "Your agreed share of the yearly tax-free amount",
+   "why": "Clearer."
+  },
+  {
+   "current": "Per diem payments from qualified contracts",
+   "proposed": "Daily-rate payments from long-term care insurance (Form 1099-LTC box 1)",
+   "why": "Names the box."
+  },
+  {
+   "current": "Accelerated death benefits while chronically ill",
+   "proposed": "Life insurance paid early because the insured was chronically ill (Form 1099-LTC box 2)",
+   "why": "Plain."
+  },
+  {
+   "current": "Days in the care period",
+   "proposed": "Number of days of care these payments covered",
+   "why": "Plain."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about your Archer medical savings account or Medicare Advantage MSA, and about long-term care insurance or accelerated death benefits paid by the day or period. We figure the deduction, what is taxable and any extra tax, and fill in Form 8853 (Archer MSAs and Long-Term Care Insurance Contracts).",
+   "action": "shorten",
+   "proposed": "For an Archer or Medicare Advantage medical savings account, or long-term care insurance that paid you by the day. We work out what is deductible and what is taxed."
+  },
+  {
+   "current": "The Archer MSA deduction figured here replaces an amount typed on Income adjustments. A health savings account goes on HSA.",
+   "action": "shorten",
+   "proposed": "Looking for a health savings account (HSA)? It has its own screen."
+  },
+  {
+   "current": "Your Form 1099-LTC with \"reimbursed amount\" checked shows $X; it is used if the reimbursements are left blank. If anything else paid back the same care (for example Medicare, or an insurer paying the facility directly), enter the full total instead.",
+   "action": "shorten",
+   "proposed": "We will use $X from your Form 1099-LTC unless you enter a higher total (include what Medicare or other insurers paid)."
+  },
+  {
+   "current": "Filled in from your Form 1099-LTC: <fields>. Change anything that's wrong.",
+   "action": "keep",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Medical savings accounts and long-term care",
+  "page_title": "Medical savings accounts and long-term care insurance (Form 8853)",
+  "one_line_purpose": "Only for an Archer or Medicare Advantage medical savings account, or long-term care insurance that paid a set amount per day."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Which of these did you have in 2026?",
+   "shown_when": "always (pre-ticked from statements, with the statement named)",
+   "questions": [
+    "An Archer medical savings account (opened before 2008)",
+    "A Medicare Advantage medical savings account",
+    "Long-term care insurance, or life insurance paid early, that paid a set amount per day",
+    "None of these"
+   ],
+   "notes": "'None' closes the form. Link: 'Health savings account (HSA) is on another screen'."
+  },
+  {
+   "step": 2,
+   "section": "Your Archer account",
+   "shown_when": "Archer ticked",
+   "questions": [
+    "Did you or your employer put money in for 2026? > who the plan covered; the plan's yearly deductible; money you put in; your pay from that employer; covered all 12 months? > months covered",
+    "Did you take money out in 2026? (Form 1099-SA listed) > how much paid medical bills; put into another account within 60 days; any non-medical money taken out after death, disability or 65?"
+   ],
+   "notes": "Result: 'Deduction $X - Taxable $Y - Penalty $Z'."
+  },
+  {
+   "step": 3,
+   "section": "Your Medicare Advantage account",
+   "shown_when": "Medicare Advantage ticked",
+   "questions": [
+    "How much of the money taken out paid the account owner's medical bills?",
+    "Was any non-medical money taken out after the owner died or became disabled? > how much",
+    "Did you have the account on December 31, 2025? > its value then; the plan's deductible on January 1, 2026"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "Long-term care payments",
+   "shown_when": "long-term care ticked",
+   "questions": [
+    "Per insured person (item cards): name; Social Security number; was the person terminally ill?; daily-rate payments (box 1); life insurance paid early (box 2); days of care covered; cost of the care; amounts paid back by insurance or Medicare; did another person also get payments for this person? > your agreed share"
+   ],
+   "notes": "Filled from Form 1099-LTC. Result per person: 'Tax-free $X - Taxable $Y'. Add another insured person or care period."
+  },
+  {
+   "step": 5,
+   "section": "Less common",
+   "shown_when": "closed disclosure inside the Archer part",
+   "questions": [
+    "Too much put in: amount taken back by the due date; excess from earlier years still in the account; account value on December 31, 2026",
+    "Your own month-by-month limit",
+    "Correct the employer amount shown on Form W-2",
+    "Your spouse's family plan deductible"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole form (sidebar item)",
+   "hide_when": "No Form 1099-SA with the Archer / Medicare Advantage box, no Form 1099-LTC, no Form W-2 box 12 code R, nothing last year and scenario not ticked",
+   "fact_source": "statements (utils/msa-ltc-screen.ts already lists them); prior-year form; tax-scenarios-select"
+  },
+  {
+   "what": "Archer cards",
+   "hide_when": "Archer not ticked",
+   "fact_source": "tick on this form; Form 1099-SA box 5; W-2 code R"
+  },
+  {
+   "what": "Medicare Advantage card",
+   "hide_when": "Not ticked; person not on Medicare (under 65 and no disability) could soft-hide",
+   "fact_source": "tick; Form 1099-SA box 5; Identification date of birth"
+  },
+  {
+   "what": "Long-term care card",
+   "hide_when": "Not ticked",
+   "fact_source": "tick; Form 1099-LTC on file"
+  },
+  {
+   "what": "The other spouse's family plan deductible",
+   "hide_when": "Not married filing jointly / separately, or coverage is self-only (already so)",
+   "fact_source": "filing-status; this form"
+  },
+  {
+   "what": "Excess-contribution fields",
+   "hide_when": "Until asked for under less common",
+   "fact_source": "this form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Archer MSA deduction amount",
+   "also_asked_on": "Income adjustments (a typed Archer MSA amount that this form replaces)",
+   "recommended_owner": "This form; remove the typed box there or show the result read-only"
+  },
+  {
+   "question": "Employer contributions to the Archer MSA",
+   "also_asked_on": "Form W-2 box 12 code R (statement)",
+   "recommended_owner": "The statement; correction only under less common"
+  },
+  {
+   "question": "Withdrawals (gross distribution)",
+   "also_asked_on": "Form 1099-SA statement",
+   "recommended_owner": "The statement"
+  },
+  {
+   "question": "Insured's name, SSN, terminally ill / chronically ill, per-diem vs reimbursed",
+   "also_asked_on": "Form 1099-LTC statement (already filled from it)",
+   "recommended_owner": "The statement"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Which product applies",
+   "from": "Form 1099-SA box 5, Form 1099-LTC, Form W-2 code R",
+   "how_shown": "Pre-ticked with the statement named"
+  },
+  {
+   "field": "Employer contributions",
+   "from": "Form W-2 box 12 code R",
+   "how_shown": "Read-only line 'from your Form W-2'"
+  },
+  {
+   "field": "Insured person, payments, terminally ill",
+   "from": "Form 1099-LTC (already done)",
+   "how_shown": "Filled, with 'from Form 1099-LTC - change'"
+  },
+  {
+   "field": "Medicare Advantage account value on December 31, 2025",
+   "from": "Form 5498-SA for 2025 / last year's entry",
+   "how_shown": "Amount with source"
+  }
+ ],
+ "speed": {
+  "typical_user": "An adult child reporting a parent's (or their own) long-term care policy that paid a daily amount, with one Form 1099-LTC (estimate)",
+  "today": "1 gate click, scroll past 3 cards (about 2 screens, 16 boxes that do not apply), then 3-4 amounts and 2 yes/no (estimate)",
+  "after": "0-1 clicks (pre-ticked), 3-4 amounts, 2 yes/no on one screen (estimate)",
+  "biggest_saving": "Not seeing the Archer and Medicare Advantage cards at all."
+ },
+ "placement": "move to Deductions / health (next to HSA) and split by product: the long-term care part is income, the Archer part is a deduction. At minimum hide it unless a statement or scenario calls for it.",
+ "quick_wins": [
+  "Replace the gate with three ticks and open only the ticked part.",
+  "Answer the gate from statements instead of telling the user to answer Yes.",
+  "Rename the sidebar item and the page (no 'LTC').",
+  "Move excess-contribution and override boxes to a closed 'less common' block."
+ ],
+ "bigger_changes": [
+  "Hide the form from the default list.",
+  "Merge the two Archer cards; one list pattern for insured persons.",
+  "Result lines for deduction / tax-free / taxable.",
+  "Remove the duplicate Archer MSA box on Income adjustments."
+ ],
+ "open_questions_for_owner": [
+  "Should the long-term care part move next to 'Other incomes' (it starts from Form 1099-LTC) and the Archer / Medicare Advantage part next to HSA, instead of one screen named after the form?",
+  "May this form be hidden unless a statement, last year's data or a scenario points to it?"
+ ],
+ "possible_defects": [
+  "With a statement on file the gate is not answered; it only tells the user 'answer Yes' (component template) - a missed auto-answer rather than a bug.",
+  "Year-stamped stored keys (maMsaHeldOn20241231 ...) hold 2025 / 2026 facts."
+ ],
+ "standard_suggestions": [
+  "S5 should allow a 'which of these?' tick list when one form covers several unrelated things, and say such forms should preferably be split.",
+  "Add: when the app can answer a gate from a statement it must answer it, not instruct the user."
+ ],
+ "tax_wording_cautions": [
+  "'Covered all 12 months' simplifies 'eligible individual on the first day of each month' (HDHP coverage, no other disqualifying coverage, not on Medicare, small employer or self-employed) - help must carry the conditions.",
+  "The 20% additional tax on Archer withdrawals and the 50% on Medicare Advantage withdrawals are 'additional taxes'; if called penalties on screen, keep the IRS term in help.",
+  "Per-diem limit is per insured and shared among all payees; 'your agreed share' must stay tied to that limit.",
+  "Reimbursement-type long-term care payments are not reported on this form; the tick wording 'paid a set amount per day' must not pull them in."
+ ],
+ "not_checked": [
+  "Statement lists and the Form 1099-LTC fill notes: from code, not seen (no such statements in the test account).",
+  "Help texts in data/msa-ltc-help.ts not read one by one.",
+  "Tile 03 (rest of the extra insured card and the footer) spot-checked only.",
+  "yamls/8853-msa-ltc-taxpayer.yaml not compared field by field."
+ ]
+}

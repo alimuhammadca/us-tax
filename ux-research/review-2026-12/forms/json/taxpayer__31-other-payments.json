@@ -1,0 +1,370 @@
+{
+ "tab": "taxpayer",
+ "form_id": "31-other-payments",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Other payments / credits",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-other-payments.component.ts:44",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "31-other-payments-spouse",
+  "differences": "Same component. On a joint return a note says 'On a joint return these are added to <name>'s. Enter only your spouse's own.' Spouse page is the same height (1,567 px image; not opened)."
+ },
+ "purpose_plain": "A catch-all for a few unusual payments and refundable credits that no other screen collects.",
+ "who_needs_it": "Almost nobody: people who paid with a Form 2350 extension (waiting to qualify for the foreign-income exclusion), owners of foreign companies still paying the 2017 'section 965' tax in installments, and two IRS write-in cases. Very rare. Listed for everyone.",
+ "today": {
+  "summary": "A 54-word intro that names five technical items, then six boxes over 1,425 px. Three boxes have no input and say 'None on the last computed return. It is figured on <another screen>.' (fuel tax credit, section 1341 credit, elective payment). Two boxes hold one money box each ('Amount paid with Form 2350', 'Net 965 tax liability still to be paid in later years'). The last, 'Other refundable credits (line 13z)', has an 'Add a write-in' button that opens a card inside the box with a pick list of two options and an amount. 653 px separate the two money boxes.",
+  "sections": [
+   {
+    "title": "Extension payment with Form 2350 (line 10)",
+    "gate": "always",
+    "questions": 1,
+    "remark": "One amount; a note sends Form 4868 payments to Extension of time."
+   },
+   {
+    "title": "Credit for federal tax on fuels (line 12)",
+    "gate": "always",
+    "questions": 0,
+    "remark": "Read-only sentence + link to Fuel tax credit."
+   },
+   {
+    "title": "Section 1341 credit for a repayment (line 13b)",
+    "gate": "always",
+    "questions": 0,
+    "remark": "Read-only sentence + two links."
+   },
+   {
+    "title": "Elective payment from a business credit (line 13c)",
+    "gate": "always",
+    "questions": 0,
+    "remark": "Read-only sentence + three links to energy-credit screens."
+   },
+   {
+    "title": "Net 965 tax paid in installments (line 13d)",
+    "gate": "always",
+    "questions": 1,
+    "remark": "One amount; a note sends section 965(i) tax to Other tax items."
+   },
+   {
+    "title": "Other refundable credits (line 13z)",
+    "gate": "always",
+    "questions": 2,
+    "remark": "Repeatable 'Write-in N' card: select ('960(c) - excess limitation account ...' / 'Form 8689 - U.S. tax allocable to the U.S. Virgin Islands') + amount."
+   }
+  ],
+  "counts": {
+   "sections": 6,
+   "questions_default": 2,
+   "questions_all_open": 4,
+   "help_icons": 6,
+   "notes": 6,
+   "words_all_open": 215,
+   "height_default_px": 1425,
+   "height_expanded_px": 1559,
+   "first_question_y_px": 360
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 1,
+  "sections": 2,
+  "flow": 2,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "1,425 px for two money boxes; six full-width boxes 48 px apart; a card inside a box.",
+  "language": "Every title is a tax-form address: 'Section 1341', 'Net 965 tax', 'line 13z', 'Elective payment', 'Write-in'.",
+  "sections": "Sections mirror Schedule 3 lines, not anything the user knows; half are status lines.",
+  "flow": "Ordered by line number; an extension payment is split between this screen and Extension of time.",
+  "speed": "Little to type; the cost is reading six boxes to learn none applies.",
+  "relevance": "Nothing here applies to an ordinary filer, yet it is listed for all and three boxes only report other screens.",
+  "consistency": "Shared frame; Remove is a grey pill here and a red pill on sibling screens."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "Every filer gets this screen. All six boxes are for very rare cases, and three of them have no input: 'None on the last computed return. It is figured on Fuel tax credit.', 'None on the last computed return. Enter a repayment on Standard or itemized deductions (Social Security: Social Security benefits).', 'None on the last computed return. It is figured on Form 3800 from Clean hydrogen production credit, Carbon oxide sequestration credit and Advanced manufacturing production credit.'",
+   "evidence": "screens/applications/31-other-payments.default.png tile t0 (y 556-970); metrics counts.controls 2",
+   "recommendation": "Remove the three status boxes (their screens own the topic). List what remains only on demand.",
+   "standard": "S7,S10",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Box titles: 'Extension payment with Form 2350 (line 10)', 'Credit for federal tax on fuels (line 12)', 'Section 1341 credit for a repayment (line 13b)', 'Elective payment from a business credit (line 13c)', 'Net 965 tax paid in installments (line 13d)', 'Other refundable credits (line 13z)'; field 'Write-in'; card 'Write-in 1'; button 'Add a write-in'.",
+   "evidence": "screens/applications/31-other-payments.expanded.png tile t0",
+   "recommendation": "Titles as situations ('You paid with a Form 2350 extension request', 'You are paying the 2017 foreign-earnings tax in installments'), numbers in help.",
+   "standard": "S14,S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Intro (54 words): 'Payments and refundable credits that no other screen asks about: an extension payment made with Form 2350, the fuel tax credit, a business credit taken as a payment, a 965 tax paid in installments, and a few IRS write-ins. They reduce what you owe or add to the refund. Leave a line blank if it doesn't apply.'",
+   "evidence": "data/other-payments-help.ts:43-47",
+   "recommendation": "'A few unusual payments. Most people have none - you can skip this.'",
+   "standard": "S1,S20,S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "Extension payments are split: Form 4868 on 'Extension of time', Form 2350 here, each pointing at the other ('A Form 4868 payment goes on Extension of time').",
+   "evidence": "component :64-65",
+   "recommendation": "One extension screen that asks which form was used.",
+   "standard": "S8,S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Two money boxes on a 1,425 px page; the first window shows one of them; 653 px lie between the two (metrics controlVGaps 653). Each box is 993 px wide for a 298 px field or one sentence.",
+   "evidence": "screens/applications/31-other-payments.default.png; data/metrics/31-other-payments.default.json",
+   "recommendation": "With the status boxes gone the page fits one window: one short list of 'Did any of these happen?' ticks that open a field.",
+   "standard": "S2,S3,S6",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "A write-in is a bordered card ('Write-in 1' with 'Clear' and 'Remove') inside the bordered box 'Other refundable credits (line 13z)', which has its own 'Clear' - three Clear / Remove pills within 60 px. 'Remove' is grey here; on Foreign assets and Form 4852 it is red.",
+   "evidence": "screens/applications/31-other-payments.expanded.png tile t0 (y 1250-1400); component :103-125",
+   "recommendation": "A plain row (what, amount, remove) without a nested card; one Remove style.",
+   "standard": "S10,S12",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The write-in pick list offers '960(c) - excess limitation account (section 960(c)(5))' and 'Form 8689 - U.S. tax allocable to the U.S. Virgin Islands' under the label 'Write-in'.",
+   "evidence": "data/other-payments-help.ts:35-38",
+   "recommendation": "Label 'Which one?'; options in plain words first ('Tax paid to the U.S. Virgin Islands (Form 8689)').",
+   "standard": "S14,S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "A useful idea is hidden here: the three status lines show amounts worked out elsewhere ('Figured on the last computed return: $X'). Nowhere does the app show one list of everything counted as paid (tax taken out of pay, estimated payments, extension payment, refundable credits).",
+   "evidence": "component :227-241",
+   "recommendation": "A read-only 'What counts as paid so far' summary in the refund / payment step, each line linking to its screen.",
+   "standard": "S13",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "The sidebar label 'Other payments / credits' uses a slash and names two things; the form id is '31-other-payments' (a line-number prefix from an older form layout; not user-visible).",
+   "evidence": "shell.component.ts:1147",
+   "recommendation": "If kept: 'Unusual payments'.",
+   "standard": "S14",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Other payments / credits",
+   "proposed": "Unusual payments",
+   "why": "One idea; signals rarity."
+  },
+  {
+   "current": "Extension payment with Form 2350 (line 10)",
+   "proposed": "Paid with a Form 2350 extension request",
+   "why": "Situation first."
+  },
+  {
+   "current": "Amount paid with Form 2350",
+   "proposed": "How much did you pay with it?",
+   "why": "Question."
+  },
+  {
+   "current": "Net 965 tax paid in installments (line 13d)",
+   "proposed": "2017 foreign-earnings tax (section 965) still being paid in installments",
+   "why": "Says what it is."
+  },
+  {
+   "current": "Net 965 tax liability still to be paid in later years",
+   "proposed": "Amount still to pay in later years",
+   "why": "Shorter."
+  },
+  {
+   "current": "Other refundable credits (line 13z)",
+   "proposed": "Other rare credits",
+   "why": "Plain."
+  },
+  {
+   "current": "Write-in",
+   "proposed": "Which one?",
+   "why": "Plain."
+  },
+  {
+   "current": "Add a write-in",
+   "proposed": "Add one",
+   "why": "Plain."
+  },
+  {
+   "current": "Section 1341 credit for a repayment (line 13b)",
+   "proposed": "(remove - owned by Standard or itemized deductions)",
+   "why": "Status only."
+  },
+  {
+   "current": "Elective payment from a business credit (line 13c)",
+   "proposed": "(remove - owned by the energy credit screens)",
+   "why": "Status only."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Payments and refundable credits that no other screen asks about: an extension payment made with Form 2350, the fuel tax credit, a business credit taken as a payment, a 965 tax paid in installments, and a few IRS write-ins. They reduce what you owe or add to the refund. Leave a line blank if it doesn't apply.",
+   "action": "shorten",
+   "proposed": "A few unusual payments. Most people have none."
+  },
+  {
+   "current": "None on the last computed return. It is figured on Fuel tax credit.",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "None on the last computed return. Enter a repayment on Standard or itemized deductions (Social Security: Social Security benefits).",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "None on the last computed return. It is figured on Form 3800 from Clean hydrogen production credit, Carbon oxide sequestration credit and Advanced manufacturing production credit.",
+   "action": "cut",
+   "proposed": ""
+  },
+  {
+   "current": "A section 965(i) tax that became due this year is a tax, entered on Other tax items.",
+   "action": "move to help",
+   "proposed": ""
+  },
+  {
+   "current": "On a joint return your spouse's own amounts, entered on their copy, are added to these.",
+   "action": "keep",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "(no item of its own) - 'Unusual payments' inside the refund / payment step",
+  "page_title": "Unusual payments",
+  "one_line_purpose": "Rare payments the app can't find anywhere else. Most people skip this."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Any of these?",
+   "shown_when": "reached from 'less common' in the payments step",
+   "questions": [
+    "Tick any that apply: I paid with a Form 2350 extension request / I am paying the 2017 foreign-earnings (section 965) tax in installments / I paid tax to the U.S. Virgin Islands (Form 8689) / I have a section 960(c) credit"
+   ],
+   "notes": "Nothing ticked = nothing shown."
+  },
+  {
+   "step": 2,
+   "section": "Amounts",
+   "shown_when": "an item is ticked",
+   "questions": [
+    "One amount box per ticked item"
+   ],
+   "notes": "The Form 2350 amount would sit better on the extension screen."
+  },
+  {
+   "step": 3,
+   "section": "What counts as paid so far (read-only)",
+   "shown_when": "always, in the refund / payment step",
+   "questions": [
+    "Tax taken out of pay and pensions $X; estimated payments $X; extension payment $X; fuel credit, repayment credit, credits paid as a refund $X - each with a link"
+   ],
+   "notes": "Replaces today's three status boxes with something every filer can use."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole screen (sidebar item)",
+   "hide_when": "Always, unless one of its amounts is already saved",
+   "fact_source": "this form's saved values"
+  },
+  {
+   "what": "Fuel, section 1341 and elective-payment boxes",
+   "hide_when": "Always (owned by other screens)",
+   "fact_source": "fuel-tax-credit-*, standard-deductions-*, clean-hydrogen / carbon-oxide / advanced-manufacturing credit screens; computed Schedule 3"
+  },
+  {
+   "what": "Section 965 item",
+   "hide_when": "No foreign-company (section 965 / 962) entries anywhere",
+   "fact_source": "16-tax-taxpayer (Other tax items)"
+  },
+  {
+   "what": "Virgin Islands / 960(c) items",
+   "hide_when": "No territory or foreign-tax-credit entries",
+   "fact_source": "possession-residence-exclusion-*, foreign-tax-credit-*"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Extension payment",
+   "also_asked_on": "Extension of time (Form 4868 payment)",
+   "recommended_owner": "Extension screen for both forms"
+  },
+  {
+   "question": "Section 965 amounts",
+   "also_asked_on": "Other tax items (965(i) tax), Refund and amount owed ('Section 965 tax included in last year's tax')",
+   "recommended_owner": "One foreign-company place (Other tax items)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Fuel credit, repayment credit, elective payment",
+   "from": "Computed return",
+   "how_shown": "In the read-only 'counts as paid' summary"
+  },
+  {
+   "field": "Net 965 liability",
+   "from": "Last year's value in the app, when there is one",
+   "how_shown": "Filled with 'from last year - change' (not available today as far as I saw)"
+  }
+ ],
+ "speed": {
+  "typical_user": "Ordinary filer (none of this applies)",
+  "today": "Estimate: open, read six box titles (about 215 words), scroll 1.6 screens, leave - 0 typed.",
+  "after": "0 - not listed.",
+  "biggest_saving": "Removing a screen that only says 'none' to nearly everyone."
+ },
+ "placement": "split: Form 2350 payment -> extension screen; section 965 installment -> Other tax items (foreign companies); write-ins -> 'less common' in the refund / payment step; the three status boxes -> removed. Nothing left needs a sidebar item.",
+ "quick_wins": [
+  "Remove the three read-only boxes.",
+  "Shorten the intro to one line.",
+  "Plain titles.",
+  "Un-nest the write-in card; one Remove style."
+ ],
+ "bigger_changes": [
+  "Dissolve the screen as described under placement.",
+  "Add a 'what counts as paid so far' summary to the refund / payment step."
+ ],
+ "open_questions_for_owner": [
+  "May this screen be dissolved (Form 2350 to the extension screen, section 965 to Other tax items, write-ins to 'less common')?",
+  "Is a read-only 'what counts as paid so far' list wanted in the refund / payment step?"
+ ],
+ "possible_defects": [
+  "'Remove' on a write-in uses the grey Clear style (class section-clear, component :109) while sibling screens use a red Remove pill."
+ ],
+ "standard_suggestions": [
+  "A rule against catch-all screens organised by form line: each rare item belongs to the topic screen it relates to, or to one 'less common' list.",
+  "A rule: a box that only reports another screen's result is not allowed on an input screen (use a summary page)."
+ ],
+ "tax_wording_cautions": [
+  "'2017 foreign-earnings tax' is my plain name for the section 965 transition tax - keep 'section 965' visible beside it.",
+  "Form 2350 and Form 4868 payments go on the same Schedule 3 line but are different extensions - keep both names if merged.",
+  "Line 13z write-ins are limited to the IRS list; do not offer free text."
+ ],
+ "not_checked": [
+  "Help texts (data/other-payments-help.ts) not read beyond the subtitle and the write-in list.",
+  "Whether a saved amount exists is what should keep the screen listed - logic not checked.",
+  "Spouse screenshot not opened.",
+  "words_all_open is an estimate."
+ ]
+}

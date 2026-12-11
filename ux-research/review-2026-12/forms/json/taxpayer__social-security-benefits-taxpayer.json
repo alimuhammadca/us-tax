@@ -1,0 +1,156 @@
+{
+ "tab": "taxpayer",
+ "form_id": "social-security-benefits-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Social Security benefits",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-social-security-benefits-taxpayer.component.ts:88",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "social-security-benefits-spouse",
+  "differences": "Separate file (form-social-security-benefits-spouse.component.ts) that has drifted: its statements section is titled '<Spouse's> Social Security statements' and does NOT ask 'Did you get a Form SSA-1099?' / 'Have you entered it under Statements?' (nor the RRB pair); section order and rendering differ (terrorist-attack section hand-written, treaty sections from a list). Expanded capture 2,340 px vs 3,137 px. 'Filing separately' and the lived-with-spouse fact appear on both copies. The back-payment rows on either copy have a 'Whose benefits' selector listing both spouses, so a back payment can be entered on either tab."
+ },
+ "purpose_plain": "Confirm the Social Security or railroad retirement benefits you got in 2026 so we can work out how much of them, if any, is taxed.",
+ "who_needs_it": "Anyone who got a Form SSA-1099 or RRB-1099: retirees, people on disability, survivors (common among older filers, occasional overall). The extra sections apply to very few: back payments for earlier years (occasional), repayments over $3,000, foreign benefits, citizens living abroad (rare to very rare).",
+ "today": {
+  "summary": "Title, a two-line intro ('Up to 85% of them can be taxed ...') and a card with one starred Yes/No at y = 346; with a statement on file it is answered Yes with the reason. Yes opens 'Social Security statements' - with nothing on file: two red pills 'Forms SSA-1099: 0' / 'Forms RRB-1099: 0', two green 'Add' links and five Yes/No questions about whether forms were received and entered. Then five more cards, all open: 'Filing separately', 'Back payments for earlier years' (3 chained Yes/No laid out side by side), 'Disability payments for terrorist-attack or military-action injuries (rare)' (a 943 px money box), 'Social security from Canada or Germany', 'Living abroad as a U.S. citizen', and, when a back payment is chosen, 'Back payment by year' with 10-11 fields per year. Section intros are printed in pale grey. Expanded height 3,137 px, 29 help icons.",
+  "sections": [
+   {"title": "Social Security benefits", "gate": "always", "questions": 1, "remark": "Gate; auto-answered Yes from a Form SSA-1099 / RRB-1099 with this person's SSN - good."},
+   {"title": "Social Security statements", "gate": "gate = Yes", "questions": 5, "remark": "With statements on file: a linked list with amounts and three confirmation lines (good). With none: red count pills and five Yes/No ('Did you get a Form SSA-1099?', 'Have you entered it under Statements?', same for RRB, 'Have you entered every ... you got? *')."},
+   {"title": "Filing separately", "gate": "gate = Yes and filing status is married filing separately or not yet known; replaced by a one-line note when Filing status already has the answer", "questions": 1, "remark": "Shown in the capture because the test account's filing status was not set."},
+   {"title": "Back payments for earlier years", "gate": "gate = Yes", "questions": 3, "remark": "Three dependent Yes/No shown in three columns on one row."},
+   {"title": "Disability payments for terrorist-attack or military-action injuries (rare)", "gate": "gate = Yes", "questions": 1, "remark": "Always open; one money box 943 px wide."},
+   {"title": "Social security from Canada or Germany", "gate": "gate = Yes", "questions": 4, "remark": "Always open; Yes reveals country, amount in foreign currency, optional U.S. dollar amount."},
+   {"title": "Living abroad as a U.S. citizen", "gate": "gate = Yes", "questions": 5, "remark": "Always open; lists eight countries in the intro."},
+   {"title": "Benefits repaid for an earlier year", "gate": "net repayment over $3,000 detected from the statements", "questions": 6, "remark": "From code, not seen. Appears only when needed - good; asks six figures from last year's return."},
+   {"title": "Back payment by year", "gate": "back payment = Yes", "questions": 11, "remark": "Placed three cards below its gate; item card inside a section card; 'Earlier year 1' with Clear + Remove."}
+  ],
+  "counts": {"sections": 8, "questions_default": 1, "questions_all_open": 28, "help_icons": 29, "notes": 9, "words_all_open": 560, "height_default_px": 856, "height_expanded_px": 3137, "first_question_y_px": 346}
+ },
+ "scores": {"layout": 3, "language": 4, "sections": 3, "flow": 3, "speed": 4, "relevance": 2, "consistency": 3},
+ "score_reasons": {
+  "layout": "Shared card kit, gate in the first window. Section intros are pale grey on white (hard to read in social-security-benefits-taxpayer.expanded.png y 557-603, 1134, 1347); a 943 px money box; three chained questions side by side; 48 px gaps make 3,137 px for 28 controls.",
+  "language": "The plainest wording in the batch: 'Did your 2026 benefits include a back payment for an earlier year?', 'Amount for that year', 'That year's income, not counting Social Security'. Weak spots: 'figure the tax', 'The same in U.S. dollars - only to use the payment-date rates instead', the long terrorist-attack title.",
+  "sections": "Clear noun titles; but the back-payment gate and its rows are separated by three unrelated cards, and three rare cards have equal weight with the common ones.",
+  "flow": "Gate -> statements -> extras is right. Inside statements, five questions precede nothing; back-payment rows come after 'Living abroad'.",
+  "speed": "With statements on file the typical user answers nothing more than the gate (already answered). Without statements, five Yes/No stand between the user and the 'Add a Form SSA-1099' action.",
+  "relevance": "Four rare cards (separate filing when status unknown, terrorist-attack disability, Canada / Germany, living abroad) are open for every beneficiary; only the repayment card is truly conditional.",
+  "consistency": "Shared kit, but the family-head and spouse copies differ in questions and height; red 'count' pills exist only here and on a few hand-built screens; item card has Clear + Remove."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "Three rare cards are open for everyone who got benefits: 'Disability payments for terrorist-attack or military-action injuries (rare)', 'Social security from Canada or Germany', 'Living abroad as a U.S. citizen' (intro lists Canada, Egypt, Germany, Ireland, Israel, Italy, Romania, United Kingdom).", "evidence": "social-security-benefits-taxpayer.expanded.png tile 1 y 150-920", "recommendation": "One closed 'Less common situations' list at the end with three ticks; each tick opens its questions.", "standard": "S6, S7", "severity": "High", "effort": "S"},
+  {"area": "speed", "issue": "With no statement on file the user meets red pills 'Forms SSA-1099: 0' 'Forms RRB-1099: 0' and then 'Did you get a Form SSA-1099?', 'Have you entered it under Statements?', 'Did you get a Form RRB-1099?', 'Have you entered it under Statements?', 'Have you entered every Form SSA-1099 and Form RRB-1099 you got? *' - the app knows the answer to three of the five (nothing is entered).", "evidence": "social-security-benefits-taxpayer.expanded.png y 625-1000; findings/incomes.md IN-6", "recommendation": "Empty state: 'No benefit statement entered yet.' with two buttons 'Add Form SSA-1099' / 'Add Form RRB-1099 (railroad)'. Drop all five questions (the spouse copy already lives without four of them).", "standard": "S5, S8, S26", "severity": "High", "effort": "S"},
+  {"area": "accessibility", "issue": "Section intros are light grey text on white: 'Add each Form SSA-1099 ... We take the amounts from them.', 'Supplemental Security Income (SSI) isn't taxed ...', 'On a separate return, more of your benefits are taxed ...'.", "evidence": "social-security-benefits-taxpayer.expanded.png y 557-603, 1134, 1347 (contrast judged by eye, not measured)", "recommendation": "Use the standard note colour with at least 4.5:1 contrast.", "standard": "S22", "severity": "Medium", "effort": "S"},
+  {"area": "flow", "issue": "'Back payments for earlier years' holds the three gate questions; the rows they open ('Back payment by year') appear at the bottom of the page after 'Disability payments ...', 'Social security from Canada or Germany' and 'Living abroad as a U.S. citizen'.", "evidence": "tile 0 y 1285; tile 1 y 970", "recommendation": "Put the year rows directly under the questions that open them, in the same section.", "standard": "S6, S11", "severity": "Medium", "effort": "S"},
+  {"area": "layout", "issue": "The three back-payment questions depend on each other but are laid out left to right in one row, so the third ('Does your Social Security or Railroad Retirement Board notice show how much is for each year?') appears beside its parent rather than under it.", "evidence": "tile 0 y 1393; tile 1 y 5-60", "recommendation": "One question per row in reading order; the next appears only after a Yes.", "standard": "S6, S11, S2", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "'Do you want to figure that part using the earlier year's income?' asks the user to choose a method they cannot judge; the section intro says only 'This can lower your tax.'", "evidence": "form-social-security-benefits-taxpayer.component.ts:710-713", "recommendation": "Do not ask: work it out both ways once the year rows are filled and use the lower tax, saying which was used. If the choice must stay, word it 'Use the method that taxes the back payment as if you got it in the earlier year?'.", "standard": "S13, S20, S26", "severity": "Medium", "effort": "M"},
+  {"area": "speed", "issue": "Each 'Earlier year' row asks eight figures from that year's return (other income, tax-exempt interest, adjustments, benefits, taxable benefits, income left out, filing status, lived with spouse). For last year the app may hold the uploaded prior-year Form 1040.", "evidence": "tile 1 y 1090-1400; template lump-sum rows; lumpSumFilledNote exists in code", "recommendation": "Fill the row from the prior-year return when the year matches and say so; for older years keep the labels with their line numbers (they are good).", "standard": "S9, S26", "severity": "Medium", "effort": "M"},
+  {"area": "relevance", "issue": "'Whose benefits *' with a 'Select owner' list appears in each year row on the family-head tab; the form is already per person.", "evidence": "tile 1 y 1127-1180", "recommendation": "Remove the selector; a row on your tab is yours, on the spouse tab your spouse's.", "standard": "S8, S26", "severity": "Medium", "effort": "M"},
+  {"area": "validation", "issue": "'Year the payment is for *' is a number box prefilled '2025' (placeholder look); a row could take any number.", "evidence": "tile 1 y 1175", "recommendation": "A short list of years (2025 back to about 2019) or a 4-digit field with a range check.", "standard": "S15, S23", "severity": "Low", "effort": "S"},
+  {"area": "layout", "issue": "The terrorist-attack amount is a 943 px wide money box; the U.S. dollar override 'The same in U.S. dollars - only to use the payment-date rates instead' wraps under the first row on its own.", "evidence": "tile 1 y 255-295, 567-640", "recommendation": "Money fields 160 px; hide the override behind 'use my own exchange rate'.", "standard": "S15, S6", "severity": "Low", "effort": "S"},
+  {"area": "relevance", "issue": "'Filing separately' card is shown while the filing status is unknown, asking 'Did you live with your spouse at any time in 2026?' of people who may be single.", "evidence": "tile 0 y 1070-1235; template condition isMfs || filingStatusUnknown", "recommendation": "When filing status is not yet set, show one line 'Set your filing status first' with a link, not the question.", "standard": "S7, S8", "severity": "Medium", "effort": "S"},
+  {"area": "other", "issue": "No result: the intro says 'Up to 85% of them can be taxed' but the form never shows the benefit total or the taxed part.", "evidence": "screenshot; template has per-statement amounts but no total", "recommendation": "Total line under the statements ('Benefits in 2026: $21,600') and, after Compute, 'Taxed part: $4,300'.", "standard": "S13", "severity": "Medium", "effort": "M"},
+  {"area": "consistency", "issue": "Spouse copy is a different file with different questions (no 'Did you get a Form SSA-1099?' pair) and a different height.", "evidence": "findings/incomes.md IN-23; spouse capture 2,340 px", "recommendation": "One component for both people.", "standard": "S1", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Gate: 'Did you get Social Security or railroad retirement benefits in 2026 (including social security from Canada or Germany)? *' - the bracket makes every retiree read about two foreign systems.", "evidence": "screenshot y 384", "recommendation": "Drop the bracket; cover it in 'Less common' and in help.", "standard": "S14, S20", "severity": "Low", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you get Social Security or railroad retirement benefits in 2026 (including social security from Canada or Germany)? *", "proposed": "Did you get Social Security or railroad retirement benefits in 2026?", "why": "Foreign systems move to 'Less common'."},
+  {"current": "Forms SSA-1099: 0 / Forms RRB-1099: 0 (red pills)", "proposed": "No benefit statement entered yet.", "why": "A count of zero in red reads as an error."},
+  {"current": "Have you entered every Form SSA-1099 and Form RRB-1099 you got? *", "proposed": "(remove)", "why": "Cannot be checked and blocks nothing useful; the statement list shows what is entered."},
+  {"current": "Did your 2026 benefits include a back payment for an earlier year?", "proposed": "Did your 2026 benefits include a back payment for an earlier year? (box 3 of Form SSA-1099 lists it)", "why": "Keep; add where to look."},
+  {"current": "Do you want to figure that part using the earlier year's income?", "proposed": "(not asked - we use whichever way gives the lower tax)", "why": "A method choice the user cannot judge."},
+  {"current": "Does your Social Security or Railroad Retirement Board notice show how much is for each year?", "proposed": "Does your statement show how much was for each earlier year?", "why": "Shorter."},
+  {"current": "Disability payments for terrorist-attack or military-action injuries (rare)", "proposed": "Part of my benefits is disability pay for injuries from a terrorist attack or military action", "why": "A tick in 'Less common'."},
+  {"current": "The same in U.S. dollars - only to use the payment-date rates instead", "proposed": "Amount in U.S. dollars (optional - only if you want to use your own exchange rates)", "why": "Clearer condition."},
+  {"current": "2026 benefits after repayments, in Canadian dollars or euros", "proposed": "Benefits you got in 2026, in Canadian dollars / euros (after anything you paid back)", "why": "Currency follows the country chosen."},
+  {"current": "Are you a U.S. citizen who lived outside the United States in 2026?", "proposed": "I am a U.S. citizen and lived in another country in 2026", "why": "A tick in 'Less common'."},
+  {"current": "Whose benefits * / Select owner", "proposed": "(remove)", "why": "The tab already says whose."},
+  {"current": "Income left out that year: foreign earned income (Form 2555), adoption benefits (Form 8839), American Samoa (Form 4563) or Puerto Rico", "proposed": "Income you left out that year (foreign earned income, employer adoption benefits, American Samoa or Puerto Rico income) - usually 0", "why": "Form numbers to muted text; tells most users it is zero."},
+  {"current": "Net benefits on the 2025 Form SSA-1099 (box 5)", "proposed": "Your 2025 benefits (2025 Form SSA-1099, box 5)", "why": "Plain first, source second."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Tell us about the Social Security and railroad retirement benefits you got in 2026. Up to 85% of them can be taxed, depending on the other income on the return.", "action": "shorten", "proposed": "We take your benefits from your Form SSA-1099. Part of them may be taxed, depending on your other income."},
+  {"current": "Add each Form SSA-1099 (Social Security Benefit Statement) and Form RRB-1099 (Payments by the Railroad Retirement Board) you got. We take the amounts from them.", "action": "shorten", "proposed": "Add each benefit statement you got. (Shown only in the empty state.)"},
+  {"current": "Supplemental Security Income (SSI) isn't taxed and isn't on Form SSA-1099, so leave it out.", "action": "keep", "proposed": "SSI payments are not taxed - leave them out."},
+  {"current": "We answered Yes because a Form SSA-1099 or RRB-1099 with your SSN is entered.", "action": "keep", "proposed": "Open because you entered a Form SSA-1099."},
+  {"current": "If part of your 2026 benefits was a back payment for an earlier year, you can choose to figure the tax on that part as if you got it in that year. This can lower your tax.", "action": "shorten", "proposed": "A back payment can be taxed as if you got it in the earlier year when that is lower. We check both."},
+  {"current": "Add one row for each earlier year the payment covers. The amounts are on the Social Security or Railroad Retirement Board notice; the other figures are on that year's return.", "action": "keep", "proposed": "Add each earlier year. The amount is on your statement; the rest is on that year's tax return."},
+  {"current": "A U.S. citizen living in Canada, Egypt, Germany, Ireland, Israel, Italy, Romania or the United Kingdom doesn't pay U.S. tax on their Social Security benefits.", "action": "move to help", "proposed": "Shown only after the tick; the country list becomes the pick-list."},
+  {"current": "You paid back more than $3,000 beyond what you got in 2026. The tax on it comes back as a deduction or as a credit; we figure both and use the one that saves more. We need these figures from the 2025 return.", "action": "shorten", "proposed": "You paid back more than you got in 2026. You get that tax back; we use whichever way saves more. We need a few numbers from your 2025 return."}
+ ],
+ "proposed_name": {"sidebar": "Social Security benefits", "page_title": "Social Security and railroad retirement benefits", "one_line_purpose": "Check the benefit statements you entered. Most people have nothing else to do here."},
+ "proposed_structure": [
+  {"step": 1, "section": "Your benefit statements", "shown_when": "always", "questions": ["(statements on file - no question) list: Form SSA-1099 - $21,600 - open; total line; 'Add another statement'", "(none on file) Did you get Social Security or railroad retirement benefits in 2026? - Yes shows 'Add Form SSA-1099' / 'Add Form RRB-1099 (railroad)'"], "notes": "Total: 'Benefits in 2026: $21,600'. After Compute: 'Taxed part: $4,300'. One muted line: 'SSI payments are not taxed - leave them out.'"},
+  {"step": 2, "section": "Lived with your spouse (only for married filing separately)", "shown_when": "filing status = married filing separately AND Filing status has no lived-apart answer", "questions": ["Did you live with your spouse at any time in 2026?"], "notes": "Otherwise a read-only line 'From Filing status: lived apart all year - change'. Nothing shown for other statuses; if status is not set, a link to set it."},
+  {"step": 3, "section": "Back payment for an earlier year", "shown_when": "benefits exist; pre-opened when the SSA-1099 description shows amounts for earlier years (if the statement entry captures box 3 detail)", "questions": ["Did your 2026 benefits include a back payment for an earlier year?", "(Yes) Does your statement show how much was for each earlier year?", "(Yes) per year card: Which year? / Amount for that year / That year's income, not counting Social Security / tax-exempt interest / adjustments to income / benefits on that return / taxable benefits on that return / income left out (usually 0) / filing status / (if separate) lived with spouse that year"], "notes": "Year cards sit right under the questions. Prior-year card prefilled from the uploaded 2025 return. Result line: 'Using the earlier-year method saves $X' or 'No saving - we used the normal method'."},
+  {"step": 4, "section": "Benefits you paid back for an earlier year", "shown_when": "statements show a net repayment over $3,000 (already coded)", "questions": ["Your 2025 benefits (box 5)", "Taxable benefits on your 2025 return", "Taxable income on your 2025 return", "Tax-exempt interest on your 2025 return", "Filing status on your 2025 return", "(if separate) Did you live apart from your spouse all of 2025?"], "notes": "Prefill all six from the uploaded 2025 return when present."},
+  {"step": 5, "section": "Less common situations (closed; tick any that apply)", "shown_when": "benefits exist", "questions": ["I got social security from Canada or Germany -> Which country? / Amount in that currency / (optional) amount in U.S. dollars", "I am a U.S. citizen and lived in another country in 2026 -> Which country? / (Italy) Are you also a citizen of Italy? / Did you live there all of 2026? / Benefits received while you lived there", "Part of my benefits is disability pay for injuries from a terrorist attack or military action -> Amount (part of box 5)"], "notes": "A foreign-benefit tick must also work when there is no U.S. statement (the opening question then counts as Yes)."}
+ ],
+ "hide_rules": [
+  {"what": "Opening question", "hide_when": "a Form SSA-1099 / RRB-1099 with this person's SSN is on file (already auto-answered; show the list instead)", "fact_source": "statement entries ssa-1099 / rrb-1099"},
+  {"what": "'Did you get a Form ...' / 'Have you entered it' / 'entered every' questions", "hide_when": "always (remove); the statement count answers them", "fact_source": "statement entries"},
+  {"what": "Lived with your spouse", "hide_when": "filing status is not married filing separately, or Filing status already has the lived-apart answer (partly coded)", "fact_source": "filing-status form"},
+  {"what": "Year rows", "hide_when": "back payment not Yes (already coded)", "fact_source": "this form"},
+  {"what": "Repaid-benefits section", "hide_when": "no net repayment over $3,000 on the statements (already coded)", "fact_source": "SSA-1099 box 4 / box 5"},
+  {"what": "Canada / Germany, living abroad, terrorist-attack disability", "hide_when": "their tick is not set", "fact_source": "this form; a foreign address on the Address form could pre-tick 'lived in another country'"},
+  {"what": "'Whose benefits' selector", "hide_when": "always", "fact_source": "person tab"}
+ ],
+ "ask_once": [
+  {"question": "Did you live with your spouse at any time in 2026?", "also_asked_on": "Filing status (lived apart); the form already defers to it when answered", "recommended_owner": "Filing status"},
+  {"question": "Benefit amounts", "also_asked_on": "Form SSA-1099 / RRB-1099 statements", "recommended_owner": "the statements"},
+  {"question": "Last year's filing status, taxable income, tax-exempt interest, taxable benefits", "also_asked_on": "Last year 1040 upload (Personal)", "recommended_owner": "the prior-year return import"},
+  {"question": "U.S. citizen living abroad / country of residence", "also_asked_on": "Address; Foreign income; Tax treaty positions", "recommended_owner": "Address (country), read here"}
+ ],
+ "prefill": [
+  {"field": "Benefit list and total", "from": "Form SSA-1099 box 5, Form RRB-1099 net amount", "how_shown": "read-only rows with links (already done) plus a total"},
+  {"field": "2025 figures for the repayment section and the 2025 back-payment row", "from": "uploaded 2025 Form 1040 (lines 2a, 6a, 6b, 9, 10, 15, filing status)", "how_shown": "filled, 'from your 2025 return - change' (a filled note already exists in code)"},
+  {"field": "Year the payment is for", "from": "default to last year", "how_shown": "preselected in a short list"},
+  {"field": "Lived with spouse", "from": "Filing status", "how_shown": "read-only line with 'change' link (already done when answered)"}
+ ],
+ "speed": {"typical_user": "A retiree with one Form SSA-1099 already entered, filing jointly or single (estimate of the typical case).", "today": "0 typed, 0-1 clicks; but scrolls about 3 screens past four rare cards to be sure nothing is missed, reading about 300 words (estimate). Without a statement: 5 extra Yes/No clicks.", "after": "0 typed, 0 clicks; one window showing the statement, the total and two closed items (estimate).", "biggest_saving": "Closing the three rare cards and removing the five statement questions."},
+ "placement": "stay in Incomes. Show it near the top for people aged 62+ or with an SSA-1099 on file; for others keep it available but lower.",
+ "quick_wins": [
+  "Remove the five 'did you get / have you entered' questions and the red zero pills; show an empty state with two Add buttons.",
+  "Move 'Back payment by year' directly under its gate questions and stack the three questions vertically.",
+  "Collapse the three rare cards into a 'Less common situations' tick list.",
+  "Darken the section intro text.",
+  "Remove 'Whose benefits' from year rows.",
+  "Shorten the gate (drop the Canada / Germany bracket)."
+ ],
+ "bigger_changes": [
+  "Add a total line and, after Compute, the taxed part.",
+  "Decide the back-payment method automatically and report the saving.",
+  "Prefill prior-year figures from the uploaded 2025 return.",
+  "Merge the spouse file into one component."
+ ],
+ "open_questions_for_owner": [
+  "May the app choose the back-payment (lump-sum) method automatically when it lowers the tax, instead of asking? The IRS worksheets let the taxpayer choose; choosing the lower result seems safe but is a product decision.",
+  "May 'Have you entered every Form SSA-1099 and Form RRB-1099 you got? *' (a required confirmation) be removed?",
+  "Should the SSA-1099 statement screen capture the box 3 breakdown by year so the back-payment rows can be started from it?"
+ ],
+ "possible_defects": [
+  "With no filing status set, the 'Filing separately' card shows to every beneficiary (condition includes filingStatusUnknown).",
+  "'Back payment by year' renders far from its gate, after two unrelated cards.",
+  "Section intro text appears lighter than other notes on this screen (possible contrast failure; not measured).",
+  "A back-payment row has an owner selector, so the same back payment could be entered on both the family-head and spouse tabs (from code; whether the backend dedupes was not checked).",
+  "Spouse copy lacks questions the family-head copy asks (drift)."
+ ],
+ "standard_suggestions": [
+  "Empty state for a statement-driven form: say what is missing and offer the Add button(s); never ask whether a statement was received or entered.",
+  "A question that opens rows must be immediately followed by those rows.",
+  "When the user is offered a choice between two computation methods, default to 'use the better one' and show the difference."
+ ],
+ "tax_wording_cautions": [
+  "The back-payment (lump-sum election) method is an election in Publication 915; if automated, the return must still mark the election the way the instructions require (the 'D' / lump-sum box next to line 6).",
+  "Railroad retirement: only the Social Security equivalent part (Form RRB-1099) belongs here; other railroad pensions (RRB-1099-R) are pension income - keep the form names exact.",
+  "Canada / Germany benefits are treated as U.S. Social Security only for U.S. residents; wording must keep 'when you live in the United States'.",
+  "The treaty country list for citizens abroad and the Italy citizenship condition come from Publication 915 and must not be shortened.",
+  "Married filing separately: the harsher rule applies if the spouses lived together at ANY time in the year."
+ ],
+ "not_checked": [
+  "State with statements on file (linked list, confirmation lines) and the 'Benefits repaid for an earlier year' section were read from code; the capture had no statements.",
+  "Third tile of the expanded capture (rest of the year row and footer) not viewed.",
+  "Help texts in data/social-security-help.ts not read.",
+  "Whether the SSA-1099 statement stores box 3 detail.",
+  "Contrast of the pale intro text not measured."
+ ]
+}

@@ -1,0 +1,457 @@
+{
+ "tab": "taxpayer",
+ "form_id": "prior-year-carryovers",
+ "sidebar_section": "Get started",
+ "sidebar_label": "Prior-year carryovers",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-prior-year-carryovers.component.ts:39 (shell.component.ts:456, sidebar item :1574)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "prior-year-carryovers (same id, person='spouse')",
+  "differences": "Same list; text says 'your spouse's 2025 return'; links open the spouse's copy of each form; the Form 8990 row shows 'Entered once for the household, on the Family Head tab' instead of a link. From code, not seen."
+ },
+ "purpose_plain": "A signpost page: it lists the losses, deductions and credits that could be left over from last year's return and links to the screen where each one is typed in.",
+ "who_needs_it": "Only people whose 2025 return left something unused: a capital loss over $3,000 (occasional), rental/passive losses (occasional among landlords), charity over the limit, foreign tax credit, business items (rare), AMT versions (very rare). Most wage earners need none of it.",
+ "today": {
+  "summary": "Step 2 of Get started, shown to every user straight after the upload page. A title, a three-line grey intro, a progress bar reading '0 of 15 reviewed', then four groups (Losses carrying forward 7 rows, Deductions 3, Credits 3, AMT 2). Each row is a hollow circle, a bold expert name ('Suspended at-risk business loss', 'Business interest disallowed under §163(j)'), a grey source line ('From your 2025 Form 6198 (per business)'), a help '?', and a green text link on the far right naming another screen ('QBI deduction ->'). A four-sentence footnote about spouses closes the page, then Prev / Next. The page holds no data: the circles are remembered only until the page is left.",
+  "sections": [
+   {
+    "title": "Losses carrying forward",
+    "gate": "always",
+    "questions": 7,
+    "remark": "Capital loss, NOL, passive rental, passive K-1, farm rental, at-risk, QBI loss."
+   },
+   {
+    "title": "Deductions carrying forward",
+    "gate": "always",
+    "questions": 3,
+    "remark": "Charity over the limit, §163(j) interest, home-office."
+   },
+   {
+    "title": "Credits carrying forward",
+    "gate": "always",
+    "questions": 3,
+    "remark": "Foreign tax credit, general business credit, prior-year minimum tax credit."
+   },
+   {
+    "title": "Alternative Minimum Tax (AMT) carryovers",
+    "gate": "always",
+    "questions": 2,
+    "remark": "'Enter these only if you filed Form 6251 for 2025 and your AMT figures differ from the regular ones.'"
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 15,
+   "questions_all_open": 15,
+   "help_icons": 15,
+   "notes": 6,
+   "words_all_open": 450,
+   "height_default_px": 1759,
+   "height_expanded_px": 1759,
+   "first_question_y_px": 406
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 1,
+  "consistency": 2
+ },
+ "score_reasons": {
+  "layout": "Tidy rows inside a 60rem column (the only Get started page with a max width). But the row label is on the left edge and its only action is a green text link about 700 px to the right; the circle looks like a radio but is a 'reviewed' toggle.",
+  "language": "Row names are tax-professional terms; every source line is a form and line number. A non-expert cannot tell whether any row is theirs. Help texts are accurate but 60-110 words of IRS prose each.",
+  "sections": "Four groups are logical to an accountant. The AMT group is a duplicate of rows above for a tiny audience and should not be at the same level.",
+  "flow": "Second screen of the whole product for every user, before the app has asked anything about them. Clicking a link leaves the wizard for a long form elsewhere with no promise of a way back to this list (a 'Back to' bar exists only from code).",
+  "speed": "The page asks the user to read 15 expert rows to conclude 'none'. A user with a capital loss must click through to Capital gain/loss, open the right gate there, and type amounts the app may already know from last year's PDF.",
+  "relevance": "All 15 rows shown to everyone: farm rental, §163(j), at-risk and AMT rows to a W-2 employee. No 'None of these' exit. The app knows nothing yet at this step, so it cannot hide anything - the step is in the wrong place.",
+  "consistency": "Own progress bar style (indigo) vs the checklist's green bar; 'reviewed' counter that resets; green links unlike any other link colour in the app; h3 used for group titles; private styles (S1, S10)."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "Every new user meets, as the second screen of the product, rows such as 'Net operating loss (NOL) carryforward', 'Unused passive losses on a K-1 activity', 'Business interest disallowed under §163(j)', 'AMT suspended passive loss'.",
+   "evidence": "tiles/forms/start_personal/prior-year-carryovers.default.t1.png; component lines 136-209",
+   "recommendation": "Remove this page from the opening steps. Ask one plain question later ('Was anything left over from last year's return?') only when the user's situation makes it possible, and show only the rows that match their answers so far.",
+   "standard": "S5, S6, S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Row names and source lines are written for preparers: 'Suspended at-risk business loss - From your 2025 Form 6198 (per business)'; 'Qualified business (QBI) loss carryforward - From your 2025 Form 8995, lines 16 and 17 (or Form 8995-A)'.",
+   "evidence": "component lines 141-206",
+   "recommendation": "Lead with the situation in plain words ('You lost more than $3,000 on investments last year'), keep the form and line as a muted 'where to find it' line.",
+   "standard": "S14, S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "No way to say 'none of these apply'. The bar reads '0 of 15 reviewed'; the only ways to raise it are to click 15 circles or open 15 forms. Pressing Next with 0 reviewed is allowed but the page looks unfinished, and the step pill never gets a tick whatever the user does.",
+   "evidence": "screenshot ('0 of 15 reviewed'); get-started-steps.component.ts isDone() has no case for prior-year-carryovers (shell_journey SH-11)",
+   "recommendation": "Replace the counter with a single answer: 'Nothing was left over from last year' / 'Yes, something was'. Save that answer; tick the step from it.",
+   "standard": "S5, S24",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "defect",
+   "issue": "The 'reviewed' marks live only in memory: leave the page (which every link does) and come back, and the bar is back to '0 of 15 reviewed'.",
+   "evidence": "component line 129 (signal, never saved) and line 230-235",
+   "recommendation": "Either save the marks with the return or remove them; a progress aid that resets is worse than none.",
+   "standard": "S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "The page says 'this page only takes you there' - every amount must be found on last year's paper and typed on another form. Where the 2025 return was prepared in TaxBeans the app already carries these automatically (21 carryforward bridges), and the page does not say so, so those users may type them a second time.",
+   "evidence": "component intro lines 47-51; CLAUDE.md carryforward bridges",
+   "recommendation": "When last year's return is in the app, replace the list with a read-only summary 'We carried these over for you' with amounts. When a PDF was uploaded, read the carryover lines (Schedule D lines 16/21, Form 8582, Form 1116 Schedule B) and offer them for confirmation.",
+   "standard": "S8, S9, S26",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "layout",
+   "issue": "Each row's action is a green text link at the far right ('Standard/itemized deductions ->'), 500-700 px from the label it belongs to; the link names a destination screen the user has never seen. The left circle looks like a radio button but toggles 'reviewed'.",
+   "evidence": "tile t1: label x=414, link right edge x=1316",
+   "recommendation": "Turn each row into a Yes/No question; on Yes show the amount boxes right there (or a button 'Enter it' next to the question). Drop the circle.",
+   "standard": "S10, S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "A link drops the user into a long form (for example Capital gain/loss) where the carryover boxes sit behind that form's own gates; nothing on arrival points at the carryover box.",
+   "evidence": "component goTo() line 230 sets the form only",
+   "recommendation": "Ask for the carryover amounts on this page and store them in the owning form's fields, or open the owning form scrolled to and highlighting the carryover question.",
+   "standard": "S6, S26",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Link names do not match the sidebar: 'Other income' (sidebar 'Other incomes'), 'Rental income' ('Rental & royalty income'), 'Home office (actual)' ('Home office (Form 8829)'), 'QBI deduction' ('Qualified business income deduction'), 'Form 8990' ('Business interest limit (Form 8990)'), 'Standard/itemized deductions' ('Standard or itemized deductions').",
+   "evidence": "component 'where' values vs screens sidebar text",
+   "recommendation": "Take the names from the sidebar data so they cannot drift.",
+   "standard": "S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Spelling mix: the page says 'carryover', 'carryforward' and 'carrying forward' for the same idea ('Capital loss carryover', 'NOL carryforward', 'Losses carrying forward'); the footnote says 'the Family Head tab'.",
+   "evidence": "component lines 138-206, 75",
+   "recommendation": "One word in user text: 'left over from last year' in questions, 'carryover' as the single technical term in help. Replace 'Family Head' with the person's name.",
+   "standard": "S20",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "The AMT group repeats two rows above for people who filed Form 6251 with different AMT figures - a very rare case shown at the same weight as capital losses.",
+   "evidence": "tile t2",
+   "recommendation": "Move to a closed 'Less common' disclosure, shown only if the user said they paid alternative minimum tax or had incentive stock options.",
+   "standard": "S6, S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "Source lines and blurbs are #777/#666 at 12.8-13.6 px (about 4.5:1 or less); the footnote is 12.8 px grey over four lines; group titles are a second h3 under the page h3.",
+   "evidence": "component lines 97-112",
+   "recommendation": "Raise small text to at least 14 px and 4.5:1; use h4 for groups.",
+   "standard": "S19, S22",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "other",
+   "issue": "Missing carryovers a user might expect: adoption credit, residential energy credit (Form 5695), mortgage interest credit (Form 8396), DC homebuyer credit (Form 8859), investment interest (Form 4952), §179, Form 4797 nonrecaptured §1231 losses, excess business loss. Several of these have input screens in the app.",
+   "evidence": "component list vs sidebar forms (Form 8859, 4952, 8396 screens exist)",
+   "recommendation": "Whatever replaces this page should be generated from the list of carryover fields the app supports, so the list cannot fall behind.",
+   "standard": "",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Prior-year carryovers",
+   "proposed": "Left over from last year",
+   "why": "Plain; 'carryover' is the term to learn, not to start with."
+  },
+  {
+   "current": "Capital loss carryover - From your 2025 Schedule D, lines 16 and 21",
+   "proposed": "Did you lose more on investments in 2025 than you could deduct (more than $3,000)? (2025 Schedule D, lines 16 and 21)",
+   "why": "A question a non-expert can answer; form reference muted."
+  },
+  {
+   "current": "Net operating loss (NOL) carryforward",
+   "proposed": "Did a business or farm loss in an earlier year wipe out all your income, with some loss still unused?",
+   "why": "Describes the situation."
+  },
+  {
+   "current": "Unused passive rental losses",
+   "proposed": "Did you have rental losses you were not allowed to deduct in 2025?",
+   "why": "Plain."
+  },
+  {
+   "current": "Unused passive losses on a K-1 activity",
+   "proposed": "Did you have losses from a partnership or S corporation (Schedule K-1) that you could not deduct in 2025?",
+   "why": "Names the paper."
+  },
+  {
+   "current": "Suspended at-risk business loss",
+   "proposed": "Was part of a business loss disallowed in 2025 because it was more than you had invested (Form 6198)?",
+   "why": "Explains 'at risk'."
+  },
+  {
+   "current": "Qualified business (QBI) loss carryforward",
+   "proposed": "Did your business show an overall loss for the 20% business income deduction in 2025 (Form 8995, lines 16-17)?",
+   "why": "Plain."
+  },
+  {
+   "current": "Charitable donations over the limit",
+   "proposed": "Did you give more to charity in recent years than you were allowed to deduct?",
+   "why": "Carryover can come from up to 5 years back."
+  },
+  {
+   "current": "Business interest disallowed under §163(j)",
+   "proposed": "Was some business loan interest not deductible in 2025 because of the interest limit (Form 8990, line 31)?",
+   "why": "No section symbol."
+  },
+  {
+   "current": "Home-office expenses limited by income",
+   "proposed": "Did you have home-office costs in 2025 that you could not deduct because the business earned too little?",
+   "why": "Plain."
+  },
+  {
+   "current": "Prior-year minimum tax credit",
+   "proposed": "Did you pay alternative minimum tax (AMT) in an earlier year?",
+   "why": "The situation, not the credit name."
+  },
+  {
+   "current": "0 of 15 reviewed",
+   "proposed": "(remove)",
+   "why": "Counter resets and pressures users to open irrelevant rows."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Some amounts from your 2025 return carry into 2026: losses, deductions and credits that were over a limit last year. Go through the list and open each one that applies; skip the rest. Each amount is entered on its own form, so this page only takes you there.",
+   "action": "shorten",
+   "proposed": "Sometimes part of a loss, deduction or credit could not be used last year and can be used this year. Most people have none."
+  },
+  {
+   "current": "Each spouse's carryovers are entered on that spouse's tab. On a joint return the two are added together. If you and your spouse filed a joint return for 2025 and file separately for 2026, a carryover from the joint return goes only on the return of the spouse who had the loss or credit...",
+   "action": "move to help",
+   "proposed": "Show only to married users: 'Enter each amount under the spouse who had the loss or credit.' The joint-then-separate rule goes to help."
+  },
+  {
+   "current": "Separate AMT versions of the above. Enter these only if you filed Form 6251 for 2025 and your AMT figures differ from the regular ones.",
+   "action": "move to help",
+   "proposed": "Inside 'Less common': 'Only if you filed Form 6251 for 2025 with different amounts for the alternative minimum tax.'"
+  },
+  {
+   "current": "If your 2025 capital losses were more than the $3,000 limit ($1,500 if married filing separately), the unused part carries over to 2026. You have a carryover if your 2025 Schedule D, line 21, is a loss that is smaller than the loss on line 16...",
+   "action": "shorten",
+   "proposed": "What: investment losses over $3,000 ($1,500 if married filing separately) that you could not deduct in 2025. Where: your 2025 Schedule D - line 21 shows a smaller loss than line 16. Don't have it? Your broker's year-end statement or last year's preparer can tell you. Example: lost $8,000, deducted $3,000, $5,000 is left over."
+  },
+  {
+   "current": "Help texts for the other 14 rows (60-110 words each, citing Pub. 536, Form 8582 worksheets, section 163(j))",
+   "action": "shorten",
+   "proposed": "Same three-part pattern: what it is, where to find it on last year's return, what if you don't have it - under 80 words with one example."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Left over from last year",
+  "page_title": "Left over from last year (carryovers)",
+  "one_line_purpose": "Losses, deductions or credits you could not fully use on your 2025 return."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "What we already know",
+   "shown_when": "2025 return was prepared in TaxBeans, or carryover lines were read from the uploaded PDF",
+   "questions": [
+    "(read-only) Carried over from your 2025 return: Capital loss $x; Rental loss (123 Main St) $y ... - change"
+   ],
+   "notes": "S8/S9: values shown with source; no questions asked. Page ends here for these users."
+  },
+  {
+   "step": 2,
+   "section": "One question",
+   "shown_when": "nothing is known from last year AND the user's answers so far make a carryover possible (see hide rules)",
+   "questions": [
+    "Was any loss, deduction or credit left over from your 2025 return? - Yes / No / Not sure"
+   ],
+   "notes": "'No' ends the page. 'Not sure' shows a three-line guide: look for Schedule D, Form 8582, Form 1116, Form 8995 in last year's return."
+  },
+  {
+   "step": 3,
+   "section": "Which ones",
+   "shown_when": "Yes or Not sure",
+   "questions": [
+    "Investment losses over $3,000 you could not deduct?",
+    "Rental losses you could not deduct?",
+    "Charity gifts over the limit?",
+    "Foreign tax you could not take as a credit?",
+    "(only if the user has a business, farm, K-1 or rental this year or said so) business, farm, K-1, home-office, business-interest and business-credit questions"
+   ],
+   "notes": "Each is a Yes/No row. Only rows matching the user's situation are listed; the rest sit under 'Other / less common situations' (closed)."
+  },
+  {
+   "step": 4,
+   "section": "Amounts",
+   "shown_when": "a row is answered Yes",
+   "questions": [
+    "Short-term loss left over ($)",
+    "Long-term loss left over ($)",
+    "(per rental property) loss left over ($)",
+    "..."
+   ],
+   "notes": "Amount boxes open under the row and are saved into the owning form's existing fields, with 'also shown on Capital gains and losses'. No navigation away."
+  },
+  {
+   "step": 5,
+   "section": "Other / less common situations",
+   "shown_when": "closed disclosure at the end",
+   "questions": [
+    "Net operating loss from an earlier year",
+    "At-risk loss (Form 6198)",
+    "Alternative minimum tax versions (Form 6251 filers)",
+    "Prior-year minimum tax credit"
+   ],
+   "notes": "Never open by default."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole page as a start-up step",
+   "hide_when": "First-time filer (answered 'No, I'll type my details' and says they did not file for 2025)",
+   "fact_source": "prior-year-1040 status = skipped plus a 'did you file last year?' answer (new)"
+  },
+  {
+   "what": "Passive rental / farm-rental rows",
+   "hide_when": "No rental or farm scenario ticked and no rental/farm form started",
+   "fact_source": "TaxScenarioService.selectedIds; saved rental-income / farm-rental forms"
+  },
+  {
+   "what": "At-risk, QBI loss, §163(j), home-office, general business credit rows",
+   "hide_when": "No self-employment/business scenario ticked, no Schedule C/F/K-1 data",
+   "fact_source": "tax scenarios 'business' category; business-income form; K-1 statements"
+  },
+  {
+   "what": "Charitable carryover row",
+   "hide_when": "User takes the standard deduction and uploaded return had no Schedule A",
+   "fact_source": "standard-deductions form; uploaded 1040 pages"
+  },
+  {
+   "what": "AMT group",
+   "hide_when": "User did not file Form 6251 for 2025",
+   "fact_source": "Uploaded PDF pages, or one question inside 'less common'"
+  },
+  {
+   "what": "Form 8990 row on the spouse tab",
+   "hide_when": "Always on the spouse tab (household-level form)",
+   "fact_source": "component 'household' flag - today it shows a grey sentence instead"
+  },
+  {
+   "what": "The joint/separate footnote",
+   "hide_when": "User is not married",
+   "fact_source": "filing-status form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Capital loss carryover amounts",
+   "also_asked_on": "Capital gain/loss form (carryover gate)",
+   "recommended_owner": "Capital gain/loss owns the value; this page may collect it but must write to the same fields"
+  },
+  {
+   "question": "Passive loss carryovers",
+   "also_asked_on": "Rental & royalty income, Suspended passive losses (Form 8582), Farm rental",
+   "recommended_owner": "The activity's own form"
+  },
+  {
+   "question": "Prior-year minimum tax credit / did you pay AMT",
+   "also_asked_on": "Prior-year minimum tax credit (Form 8801) form; the AMT-credit card in the tax scenarios category 'Tax payments, credits & filing' (description cites Form 8801)",
+   "recommended_owner": "Form 8801 screen"
+  },
+  {
+   "question": "Charitable carryover",
+   "also_asked_on": "Standard or itemized deductions",
+   "recommended_owner": "Standard or itemized deductions"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "All carryover amounts",
+   "from": "Last year's return in TaxBeans (existing carryforward bridges)",
+   "how_shown": "Read-only list with amounts and 'from your 2025 return in TaxBeans - change'"
+  },
+  {
+   "field": "Capital loss carryover",
+   "from": "Uploaded 2025 PDF: Schedule D lines 16 and 21 plus Form 1040 line 15",
+   "how_shown": "Offered for confirmation: 'We worked out $5,000 from your 2025 Schedule D - is that right?'"
+  },
+  {
+   "field": "Which rows to ask",
+   "from": "Tax scenarios ticked, forms already started, statements on file (K-1, 1099-B)",
+   "how_shown": "Only matching rows listed"
+  }
+ ],
+ "speed": {
+  "typical_user": "W-2 employee with no carryovers (the majority)",
+  "today": "Reads 15 expert rows over 2.2 screens (about 450 words - estimate), then Next; 0 typed",
+  "after": "Never sees the page, or answers one Yes/No (1 click)",
+  "biggest_saving": "Removing the page from the default path saves every ordinary user two screens of reading they cannot evaluate."
+ },
+ "placement": "move to the end of Incomes/Deductions as a conditional step ('Left over from last year'), or merge each question into its owning form's first question - it is not a start-up step; reason: it needs facts the app only has after the user has said what applies to them",
+ "quick_wins": [
+  "Add a 'None of these apply to me' button at the top that ticks the step and moves on.",
+  "Save or remove the 'reviewed' marks; drop '0 of 15 reviewed'.",
+  "Make the step pill tick when the page is answered.",
+  "Use the sidebar's own labels for the links.",
+  "Close the AMT group behind 'Less common'."
+ ],
+ "bigger_changes": [
+  "Take the page out of the opening steps; ask one conditional question later.",
+  "Collect the amounts on this page and write them to the owning forms (no navigation away).",
+  "Show carried-over amounts read-only when last year's return is in the app or was uploaded."
+ ],
+ "open_questions_for_owner": [
+  "Is the goal of this page discovery (so nobody misses a carryover) or data entry? If discovery, one plain question plus situation-based rows does it with far less reading.",
+  "May carryover amounts be entered here and stored in the owning forms' fields (two entry points, one value)?",
+  "For users whose 2025 return is in TaxBeans, should this page disappear entirely?"
+ ],
+ "possible_defects": [
+  "Step 2 pill can never show a tick (no case in isDone) - already noted as SH-11.",
+  "'Reviewed' marks reset whenever the page is left, including by its own links.",
+  "The link labels 'Other income', 'Rental income', 'Home office (actual)', 'Form 8990' do not match the sidebar labels they send the user to.",
+  "List omits carryovers the app has screens for (Form 8859, Form 4952, Form 8396, residential energy, adoption) - a user relying on this page as the complete list would miss them."
+ ],
+ "standard_suggestions": [
+  "Add a rule for signpost pages: a page that only links elsewhere is not allowed in a guided sequence; ask and store the answer in place.",
+  "Add a rule: progress marks shown to the user must be saved with the return.",
+  "Add to S7: a start-up step may not list situations the app cannot yet know to be possible for this person."
+ ],
+ "tax_wording_cautions": [
+  "'More than $3,000' for the capital loss test is a simplification: the IRS test is Schedule D line 21 smaller than line 16, or Form 1040 line 15 below zero. Keep the exact test in help.",
+  "Charitable carryovers run up to 5 years, so 'last year' wording must not exclude 2021-2024 amounts.",
+  "NOL plain wording must not suggest a single bad year qualifies automatically; the Form 172 computation decides.",
+  "A joint-return carryover split between spouses filing separately follows who had the loss; keep that rule reachable for married users."
+ ],
+ "not_checked": [
+  "Spouse copy: from code, not seen.",
+  "What each target form looks like on arrival (belongs to other batches).",
+  "Whether the 'Back to' bar appears after following a link (from code only).",
+  "1366 and 1920 widths (no captures for this page).",
+  "first_question_y_px is measured from the top of the content area (below the 57 px top bar), like data/metrics; y values quoted in findings from screenshots include the top bar."
+ ]
+}

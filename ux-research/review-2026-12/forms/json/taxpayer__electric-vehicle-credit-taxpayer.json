@@ -1,0 +1,107 @@
+{
+ "tab": "taxpayer",
+ "form_id": "electric-vehicle-credit-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Electric vehicle credit (Form 8834)",
+ "component_file": "us-tax-ui/src/app/forms/form-electric-vehicle-credit.component.ts:33 (template 33-93, gate wording :147)",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "electric-vehicle-credit-spouse",
+  "differences": "Same component with 'your spouse' wording ('Does Form 8582-CR allow your spouse a qualified electric vehicle passive activity credit for 2026?', intro ends 'Enter your spouse's released credit here.'). Seen. A second sidebar entry for a credit almost nobody has."
+ },
+ "purpose_plain": "A leftover credit from an electric vehicle bought before 2007 through a business or rental you did not run yourself. If part of that old credit was held back in earlier years and can be used now, enter it here. Almost nobody has one.",
+ "who_needs_it": "Only someone still carrying an unused pre-2007 electric vehicle credit from a passive activity - very rare (close to nobody). People who bought an electric car recently need 'Clean vehicle credit' instead.",
+ "today": {
+  "summary": "The sidebar says 'Electric vehicle credit (Form 8834)', which every recent electric-car buyer will click. The page then explains in two dense lines that it is 'An old credit for electric vehicles placed in service before 2007, held back because it came from a passive activity and released in 2026 on Form 8582-CR (Passive Activity Credit Limitations). Most people have none'. One box, 'Released credit', asks 'Does Form 8582-CR allow you a qualified electric vehicle passive activity credit for 2026?' (first question y=346) with a pale pointer to Clean vehicle credit. Yes shows two amounts side by side that are alternatives joined by the word 'Or:' in the second label. The whole page is one screen (856 px), 3 controls, 3 help icons.",
+  "sections": [
+   {"title": "Released credit", "gate": "always; the two amounts appear after Yes", "questions": 3, "remark": "Gate names a form the user has never heard of. The amounts are 'Credit not allowed last year (last year's Form 8582-CR)' and 'Or: credit allowed for 2026 on Form 8582-CR, if figured yourself (Form 8834 line 1)'. The pointer to Clean vehicle credit disappears once Yes is chosen."}
+  ],
+  "counts": {"sections": 1, "questions_default": 1, "questions_all_open": 3, "help_icons": 3, "notes": 2, "words_all_open": 104, "height_default_px": 856, "height_expanded_px": 856, "first_question_y_px": 346}
+ },
+ "scores": {"layout": 4, "language": 1, "sections": 4, "flow": 3, "speed": 4, "relevance": 1, "consistency": 3},
+ "score_reasons": {
+  "layout": "Short and uncluttered; everything in the first window. Minus points for the full-width box, two 298 px money boxes with two-line labels, and the pointer to the right form being the palest text on the page.",
+  "language": "The worst wording in the batch: the question is built from two form numbers and a legal phrase ('qualified electric vehicle passive activity credit'); labels are 'last year's Form 8582-CR' and 'Form 8834 line 1'. The honest sentence 'Most people have none' is buried in the intro.",
+  "sections": "One section for one topic - fine, though it is a single-question card with a Clear button.",
+  "flow": "Gate then amounts. The either/or between the two amounts is expressed only by 'Or:' at the start of a label.",
+  "speed": "Three inputs at most; nothing to save.",
+  "relevance": "A near-extinct credit is listed for every filer and spouse under a name that collides with the credit people actually look for.",
+  "consistency": "Shared frame and bar. The gate is not a 'Did you ... in 2026?' fact; the title of the section ('Released credit') and of the page do not match the sidebar wording pattern of 'Clean vehicle credit'; the redirect link vanishes after Yes."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "'Electric vehicle credit (Form 8834)' sits in every filer's list two rows from 'Clean vehicle credit (Form 8936)'. Someone who bought an electric car in 2026 is likely to open this one first and meet 'placed in service before 2007' and 'Form 8582-CR'.", "evidence": "shell.component.ts:1089-1090; sidebar in electric-vehicle-credit-taxpayer.expanded.t1.png; findings/deductions.md", "recommendation": "Remove from the default list. Reach it from a line inside Clean vehicle credit ('Have an unused credit from an electric vehicle bought before 2007?') or from a 'Credits carried over from earlier years' screen.", "standard": "S7, S6", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "Gate: 'Does Form 8582-CR allow you a qualified electric vehicle passive activity credit for 2026?' - asks the user to consult another IRS form the app (by its own intro) works out.", "evidence": "form-electric-vehicle-credit.component.ts:147; expanded.t1.png y=384", "recommendation": "Ask the fact: 'Do you have an unused credit for an electric vehicle that a business or rental you did not run yourself bought before 2007?'", "standard": "S5, S20, S14", "severity": "High", "effort": "S"},
+  {"area": "language", "issue": "The two amount labels: 'Credit not allowed last year (last year's Form 8582-CR)' and 'Or: credit allowed for 2026 on Form 8582-CR, if figured yourself (Form 8834 line 1)'. Two alternatives shown as two equal boxes; a user may fill both.", "evidence": "form-electric-vehicle-credit.component.ts:72, 80; expanded.t1.png y=446-515", "recommendation": "Ask one amount ('Unused credit left from earlier years') and put the second behind a link 'I already worked out how much I can use this year'. Say what happens when both are filled.", "standard": "S6, S11, S14", "severity": "Medium", "effort": "S"},
+  {"area": "prefill", "issue": "The carried-over amount is typed every year even when last year's return was prepared here.", "evidence": "template :70-77; no prior-year read in the component (grep for 8582 / passive shows only labels)", "recommendation": "Bring the unused amount forward from the 2025 return and show it as a fact; then the form needs no input at all.", "standard": "S9, S5, S26", "severity": "Medium", "effort": "M"},
+  {"area": "reveal", "issue": "'A vehicle placed in service after 2022 goes on Clean vehicle credit.' is pale grey, shown only while the gate is unanswered or No, and gone after Yes - when a confused clean-vehicle buyer most needs it.", "evidence": "template :64-67; default vs expanded screenshots", "recommendation": "Make it the first line of the page, normal contrast, as a button-like link: 'Bought an electric car recently? Go to Clean vehicle credit.'", "standard": "S21, S22", "severity": "Medium", "effort": "S"},
+  {"area": "other", "issue": "No result and no explanation of what limits the amount: the user types a carried-over credit and never learns how much is used in 2026.", "evidence": "template has no result line", "recommendation": "Result line after compute: 'Used this year: $x. Still carried forward: $y.'", "standard": "S13", "severity": "Low", "effort": "M"},
+  {"area": "language", "issue": "Intro: 'An old credit for electric vehicles placed in service before 2007, held back because it came from a passive activity and released in 2026 on Form 8582-CR (Passive Activity Credit Limitations). Most people have none - a vehicle bought recently is on Clean vehicle credit (Form 8936).'", "evidence": "expanded.t1.png y=262-300", "recommendation": "Lead with who it is not for: 'Most people do not need this page. It is only for an unused credit from an electric vehicle bought before 2007.'", "standard": "S1, S21", "severity": "Medium", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Electric vehicle credit (Form 8834)", "proposed": "Old electric vehicle credit (before 2007)", "why": "Stops the collision with Clean vehicle credit."},
+  {"current": "Does Form 8582-CR allow you a qualified electric vehicle passive activity credit for 2026?", "proposed": "Do you have an unused credit for an electric vehicle that a business or rental you did not run yourself bought before 2007?", "why": "A fact the rare holder knows; no form numbers."},
+  {"current": "Credit not allowed last year (last year's Form 8582-CR)", "proposed": "Unused credit left over from earlier years (see your 2025 Form 8582-CR)", "why": "Plain first, source second."},
+  {"current": "Or: credit allowed for 2026 on Form 8582-CR, if figured yourself (Form 8834 line 1)", "proposed": "Amount you can use in 2026, if you have already worked it out (optional)", "why": "Marks it as the optional alternative."},
+  {"current": "Released credit", "proposed": "(no section title needed)", "why": "One short block; 'released' is jargon."},
+  {"current": "A vehicle placed in service after 2022 goes on Clean vehicle credit.", "proposed": "Bought an electric car recently? Go to Clean vehicle credit.", "why": "'Placed in service' is tax language."}
+ ],
+ "note_help_rewrites": [
+  {"current": "An old credit for electric vehicles placed in service before 2007, held back because it came from a passive activity and released in 2026 on Form 8582-CR (Passive Activity Credit Limitations). Most people have none - a vehicle bought recently is on Clean vehicle credit (Form 8936).", "action": "shorten", "proposed": "Most people do not need this page. It is only for an unused credit from an electric vehicle bought before 2007 through a business or rental you did not run yourself."},
+  {"current": "A vehicle placed in service after 2022 goes on Clean vehicle credit.", "action": "keep", "proposed": "Bought an electric car recently? Go to Clean vehicle credit. (Always visible, first line.)"}
+ ],
+ "proposed_name": {"sidebar": "(not listed by default) Old electric vehicle credit (before 2007)", "page_title": "Unused credit for an electric vehicle bought before 2007  (Form 8834, small)", "one_line_purpose": "Only for a leftover credit from a pre-2007 electric vehicle - most people skip this."},
+ "proposed_structure": [
+  {"step": 1, "section": "Redirect line", "shown_when": "always, first line", "questions": [], "notes": "'Bought an electric car recently? Go to Clean vehicle credit.'"},
+  {"step": 2, "section": "Opening question (no card)", "shown_when": "no carried amount is known from the 2025 return; otherwise replaced by 'From your 2025 return: $x unused - change'", "questions": ["Do you have an unused credit for an electric vehicle that a business or rental you did not run yourself bought before 2007? (Yes / No)"], "notes": ""},
+  {"step": 3, "section": "The amount", "shown_when": "step 2 = Yes", "questions": ["Unused credit left over from earlier years", "(link) I already worked out how much I can use this year - opens: Amount you can use in 2026"], "notes": "Result after compute: 'Used this year: $x. Still carried forward: $y.'"}
+ ],
+ "hide_rules": [
+  {"what": "Whole form and spouse copy (sidebar)", "hide_when": "no unused amount came from the 2025 return and the user has not asked for it from Clean vehicle credit or a carried-over-credits screen", "fact_source": "prior-year return (verify whether the carryforward bridges include it); user choice"},
+  {"what": "Opening question", "hide_when": "a carried amount is known", "fact_source": "prior-year return"},
+  {"what": "Second amount ('if figured yourself')", "hide_when": "until the user asks", "fact_source": "user action"}
+ ],
+ "ask_once": [
+  {"question": "Passive activity credit not allowed last year", "also_asked_on": "Suspended passive losses (Form 8582) and any Form 8582-CR input; General business credit carryovers", "recommended_owner": "One 'Credits and losses carried over from earlier years' screen (also holding the District of Columbia homebuyer carryover and similar leftovers)"}
+ ],
+ "prefill": [
+  {"field": "Unused credit from earlier years", "from": "2025 return prepared here", "how_shown": "'From your 2025 return: $x - change'"}
+ ],
+ "speed": {"typical_user": "Estimate: almost every visitor is a recent electric-car buyer who opened the wrong page", "today": "Estimate: read two dense lines, answer No or find the pale link - 1-2 clicks, 20-30 seconds of confusion", "after": "Estimate: never sees the page; the rare holder answers 1 question and types 1 amount (or none when carried forward)", "biggest_saving": "Removing the entry from the default list."},
+ "placement": "merge into a 'Credits carried over from earlier years' screen (with the District of Columbia homebuyer carryover and other leftovers), or reach it from a link inside Clean vehicle credit; not a top-level item.",
+ "quick_wins": [
+  "Rename the sidebar entry so it cannot be mistaken for Clean vehicle credit.",
+  "Put the Clean vehicle redirect first, at normal contrast, always visible.",
+  "Reword the gate as a fact without form numbers.",
+  "Mark the second amount as an optional alternative."
+ ],
+ "bigger_changes": [
+  "Remove from the default sidebar; open from Clean vehicle credit or a carried-over-credits screen.",
+  "Carry the unused amount forward from last year's return and show the used / remaining result."
+ ],
+ "open_questions_for_owner": [
+  "May this page leave the sidebar and be reached only from Clean vehicle credit or a 'carried over from earlier years' page? Example: a 2026 electric-car buyer would see only 'Clean vehicle credit'.",
+  "When both amounts are filled, which one wins? The screen does not say."
+ ],
+ "possible_defects": [
+  "The redirect note to Clean vehicle credit disappears when the gate is Yes (template :64, condition m[gateKey] !== true) - seen by comparing default and expanded screenshots.",
+  "Both amount boxes can be filled although they are alternatives; no message (from code; compute precedence not checked).",
+  "Metrics count 2 notes in the default state and 1 in the expanded state for this reason."
+ ],
+ "standard_suggestions": [
+  "A rule for near-extinct credits and carryovers: one shared 'carried over from earlier years' screen, never individual sidebar items.",
+  "A rule that sidebar names must not collide: two entries may not differ only by a word a non-expert treats as a synonym (electric / clean vehicle).",
+  "Redirect notes ('you probably want X') sit at the top and never disappear."
+ ],
+ "tax_wording_cautions": [
+  "The cut-off: the screen's intro says vehicles placed in service before 2007, the redirect says after 2022; the plain wording must use the date from the Form 8834 instructions.",
+  "'A business or rental you did not run yourself' paraphrases 'passive activity'; keep the term in help.",
+  "The amount usable in 2026 is determined by Form 8582-CR; if the app does not compute that form for this credit, the first box alone cannot produce line 1 - verify before hiding the second box.",
+  "I did not check whether Form 8834 is still current for 2026."
+ ],
+ "not_checked": [
+  "Help popups and the rest of the TypeScript (save logic, precedence between the two amounts).",
+  "yamls/8834-electric-vehicle-credit-*.yaml not compared.",
+  "Whether a prior-year carryforward bridge exists for this credit.",
+  "Word count is an estimate from 583 measured characters."
+ ]
+}

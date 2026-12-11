@@ -1,0 +1,51 @@
+# Target standard for user input forms (draft 1, 2026-12-11)
+
+Every per-form recommendation must move the form TOWARD this one standard, so that all input forms end up consistent.
+Cite the rule ids (S1...) in findings. If a form needs something the standard lacks, put it in `standard_suggestions`.
+
+## Page
+- S1 One page frame for every input form: plain-words title (form number, if any, second and smaller), the person's name,
+  a one-sentence purpose ("what this is for / who needs it"), then content. No private page styles.
+- S2 Reading column with a maximum width (about 760-860 px of content at any laptop width); never full-width boxes.
+- S3 The first answerable question is inside the first window (above 500 px from the top at 1440x900).
+- S4 A sticky footer bar: Back / Save / Save and continue, same place on every form; long forms also show where you are
+  (section list or progress) while scrolling.
+## Relevance and gradual reveal
+- S5 A form opens with at most ONE applicability question ("Did you ... in 2026?") unless the app already knows the answer
+  (a statement on file, filing status, age, another form) - then it says what it knows and skips the question.
+- S6 Reveal gradually: a section's questions appear only after its own gate is answered Yes; rare situations sit behind a
+  single "Other / less common situations" disclosure at the end, never open by default.
+- S7 Never show a section that cannot apply to this person (age, filing status, no business, no dependents, ended credit).
+  Say nothing about it, or one line in "less common".
+- S8 Never ask twice: a fact owned by another form is shown read-only with a link ("from Filing status - change").
+- S9 Amounts that come from statements are shown as such (source named, editable only via an explicit "change").
+## Sections and questions
+- S10 Hierarchy has three levels only: section (card with a title) > sub-group (plain small heading, no nested card) >
+  question. No card inside a card. No section holding a single yes/no in a box with a Clear button.
+- S11 Order: common before rare; yes/no before amounts; the question that decides others comes first; follow the order of
+  the paper the user holds when copying from a document.
+- S12 Repeated items (employers, vehicles, children, properties): one row pattern everywhere - a titled item card
+  ("Employer 1 - Acme"), Add at the bottom, Remove with confirmation, collapsed summary line when not being edited.
+- S13 A running total / result line where the user would otherwise wonder ("Counted so far: $1,200").
+## Fields
+- S14 Label above the field, sentence case, a question or a plain noun phrase a non-expert understands without the form
+  number; form/line reference, if useful, goes in muted text after it or in help.
+- S15 Field width follows content: money 160 px, percent 96, date 160, ZIP 96, state 200, SSN 160, short text 320,
+  long text full column. Money right-aligned with $; dates as MM/DD/YYYY; SSN masked with show/hide.
+- S16 Visible boxes: 1 px border, white fill, 40 px high, one radius; text, select and date look like one kit.
+- S17 Yes/No is one control everywhere (two-button segmented choice), never tiny radios, never pre-selected.
+- S18 Required is marked one way; optional fields say "(optional)". Sensible defaults are pre-filled only when safe.
+- S19 Spacing scale 4/8/16/24/32: label-to-field 6-8, field-to-next-question 20-24, section-to-section 32.
+## Language
+- S20 Plain words, second person ("you", "your spouse", "your child <name>"), grade 8 or below, one word per idea
+  (glossary). No "taxpayer", "Family Head", "figure", "compute" in user text.
+- S21 A note is at most two lines and only when it changes what the user enters; everything else goes to help.
+  Help answers: what is this, where do I find it, what if I don't have it - in under 80 words, with an example.
+- S22 Text contrast at least 4.5:1, notes included.
+## Errors and saving
+- S23 Format errors show at the field on leaving it; missing-required shows on Save as a list that jumps to the field.
+  Saving partial work is always allowed. Messages say what to do.
+- S24 Feedback after Save says what was saved and what is still needed; destructive actions confirm and can be undone.
+## Speed
+- S25 Keyboard: Tab order follows reading order; Enter does not submit by accident; Yes/No answerable by keyboard.
+- S26 Count the cost: a typical user of this form should type only what is on their paper and nothing the app can work out.

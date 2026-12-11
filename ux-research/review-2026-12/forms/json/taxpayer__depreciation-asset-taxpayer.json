@@ -1,0 +1,546 @@
+{
+ "tab": "taxpayer",
+ "form_id": "depreciation-asset-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Depreciable assets (Form 4562)",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-depreciation-asset.component.ts:168",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "depreciation-asset-spouse",
+  "differences": "Same component with 'your spouse' wording ('Does your spouse have business, farm or rental property that is depreciated?'). Default screenshot seen: identical, including the open 'Amortized costs' card."
+ },
+ "purpose_plain": "List the equipment, vehicles and buildings you use for a business, farm or rental, so we can spread their cost over the years the tax rules allow.",
+ "who_needs_it": "Only people with a business, farm or rental that owns equipment, vehicles, buildings or bought intangibles. Occasional (most landlords and many self-employed); irrelevant to everyone else.",
+ "today": {
+  "summary": "The page opens with a gate card \"Do you have business, farm or rental property that is depreciated? *\" and, already open below it, a second card 'Amortized costs' with an 'Add an amortized cost' button. Yes adds 'Asset 1' with six upper-case sub-groups: THE ASSET, COST AND USE, HOW IT IS DEPRECIATED, SECTION 179 AND BONUS, VEHICLES AND LISTED PROPERTY and (sometimes) RECAPTURE IN AN EARLIER YEAR - about 20 controls before conditionals, 39 at most. The user must pick 'Recovery period', 'Method' and 'Convention' from lists. The two-asset capture is 4,034 px (5 screens).",
+  "sections": [
+   {
+    "title": "Depreciable assets",
+    "gate": "always",
+    "questions": 1,
+    "remark": "Gate; on Yes can add 'Elect to group the assets placed in service in 2026 into general asset accounts?' and (married filing separately) 'Your share of the section 179 limit (%)' before any asset."
+   },
+   {
+    "title": "Asset 1 > The asset",
+    "gate": "gate = Yes",
+    "questions": 6,
+    "remark": "Name, used for, which business, date placed in service, traded-property tick, date disposed."
+   },
+   {
+    "title": "Asset 1 > Cost and use",
+    "gate": "gate = Yes",
+    "questions": 2,
+    "remark": "Up to 4."
+   },
+   {
+    "title": "Asset 1 > How it is depreciated",
+    "gate": "gate = Yes",
+    "questions": 5,
+    "remark": "Recovery period, Method, Convention, ADS period, Special kind of property."
+   },
+   {
+    "title": "Asset 1 > Section 179 and bonus",
+    "gate": "gate = Yes",
+    "questions": 2,
+    "remark": "Up to 4."
+   },
+   {
+    "title": "Asset 1 > Vehicles and listed property",
+    "gate": "gate = Yes (3 ticks always shown)",
+    "questions": 3,
+    "remark": "Up to 12 after a tick."
+   },
+   {
+    "title": "Asset 1 > Recapture in an earlier year",
+    "gate": "placed in service earlier and listed or section 179",
+    "questions": 1,
+    "remark": ""
+   },
+   {
+    "title": "Amortized costs",
+    "gate": "always (outside the gate)",
+    "questions": 0,
+    "remark": "8 fields per added cost."
+   }
+  ],
+  "counts": {
+   "sections": 4,
+   "questions_default": 1,
+   "questions_all_open": 58,
+   "help_icons": 58,
+   "notes": 4,
+   "words_all_open": 550,
+   "height_default_px": 856,
+   "height_expanded_px": 4034,
+   "first_question_y_px": 384
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 1,
+  "sections": 3,
+  "flow": 2,
+  "speed": 2,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Gate is in the first window; but 993 px wide, three 298 px columns, a 4-line label beside 1-line labels, tick-boxes and selects in a different box style, and 'Amortized costs' open under an unanswered gate.",
+  "language": "The labels are the Form 4562 column heads: 'Recovery period', 'Method', 'Convention', 'ADS recovery period - class life (years)', 'Section 179 expense elected', 'Listed property', 'Special kind of property'. The gate itself uses 'depreciated'.",
+  "sections": "Six groups per asset are logical and consistently titled; a seventh always-open card (amortized costs) is outside the gate; elections are asked in the gate card.",
+  "flow": "Asset identity and cost first is right; but the three technical selects come before the easier section 179 / bonus choice, vehicle ticks come last although they decide the rules, and two elections precede the first asset.",
+  "speed": "Last year's assets carry over with one button (good) and the business is picked from the user's own list (good). But the app asks period, method and convention for each asset, which follow from the kind of asset and date in nearly all cases.",
+  "relevance": "Three vehicle ticks, 'Special kind of property', 'ADS recovery period', the traded-property tick and 'Date disposed of' are shown for every asset, including a desk or a roof.",
+  "consistency": "Shared list-driven kit, same as Farm income and Rental; same deviations from the standard (width, radios, date format, card-in-page length)."
+ },
+ "findings": [
+  {
+   "area": "speed",
+   "issue": "For every asset the user must choose 'Recovery period' (3 ... 50 years), 'Method' (200% declining balance / 150% / Straight line / ADS) and 'Convention' (Half-year / Mid-quarter / Mid-month (buildings)).",
+   "evidence": "depreciation-asset-taxpayer.expanded tile 01; component :63-68, :116-118",
+   "recommendation": "Ask 'What kind of thing is it?' (computer or office equipment, machinery, car or light truck, furniture, residential rental building, other building, land improvement, farm equipment ...) and set the three values from it; show them as one read-only line with 'change' for experts.",
+   "standard": "S5,S14,S26",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Gate: 'Do you have business, farm or rental property that is depreciated? *'. A new landlord or freelancer does not know whether their things 'are depreciated'.",
+   "evidence": "depreciation-asset-taxpayer.default.png; component template",
+   "recommendation": "'Did you buy or still own equipment, vehicles, furniture or buildings used for your business, farm or rental (things that last more than a year)?'",
+   "standard": "S14,S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The form is offered to everyone; it has meaning only with a business, farm or rental. The 'Which business, farm or rental' select then says 'None entered yet - add it on <screen>'.",
+   "evidence": "component :101; template pointer-note",
+   "recommendation": "Hide the form unless Business income, Farm income, Rental or Farm rental has an entry (or last year had assets). Better: reach it from inside the business / rental ('Equipment and buildings for this rental').",
+   "standard": "S5,S7",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "defect",
+   "issue": "'Amortized costs' card is open below the gate before it is answered and stays after No; 48 px under the gate card.",
+   "evidence": "depreciation-asset-taxpayer.default.png; component template (section outside *ngIf)",
+   "recommendation": "Put it behind its own question at the end: 'Did you have start-up costs or buy goodwill, a customer list or similar?'",
+   "standard": "S6,S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "On Yes, before the first asset, the gate card adds 'Elect to group the assets placed in service in 2026 into general asset accounts?' and for separate filers 'Your share of the section 179 limit (%)'.",
+   "evidence": "component template lines after the gate; findings/incomes.md IN-10",
+   "recommendation": "Move both to 'Less common choices' after the asset list.",
+   "standard": "S6,S11",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Each asset shows three ticks 'Listed property (a vehicle, aircraft, or entertainment equipment)', 'Passenger automobile (6,000 pounds or less - the yearly caps apply)', 'Heavy SUV (6,001-14,000 pounds - section 179 up to $32,000)' whatever the asset is; ticking opens up to 9 more questions.",
+   "evidence": "tile 01-02; component :132-148",
+   "recommendation": "Derive from the kind of asset: only 'car or light truck' / 'heavy SUV, van or pickup' kinds open the vehicle questions.",
+   "standard": "S7,S11",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "'Claim the special depreciation allowance (bonus) - untick to elect out for this class' is a pre-ticked checkbox; 'Section 179 expense elected' is a money box.",
+   "evidence": "tile 01; component :125-126",
+   "recommendation": "One question: 'How do you want to deduct it? - As much as allowed this year (usual) / Spread over the years / Let me set the amounts'. Show the resulting first-year deduction.",
+   "standard": "S13,S14,S17,S18",
+   "severity": "High",
+   "effort": "M"
+  },
+  {
+   "area": "layout",
+   "issue": "'Part of its use that is leasing it to, or providing it as pay to, someone who owns more than 5% of the business or a relative of theirs (%) - blank if none' wraps to 4 lines in a 298 px column beside two 1-line labels; its box sits 51 px lower.",
+   "evidence": "tile 02; metrics longest_label",
+   "recommendation": "Make it a Yes/No in the less-common part ('Is it leased to, or used as pay for, an owner of more than 5% or their relative?') with the percent as follow-up.",
+   "standard": "S6,S14,S15",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "Percent boxes are 298 px with placeholder '100%'; years boxes '0'; dates 'YYYY-MM-DD'; selects white with a border beside grey borderless text boxes; ticks are a fourth control style with the label to the right.",
+   "evidence": "tile 01",
+   "recommendation": "Percent 96 px with a % suffix, dates MM/DD/YYYY, one box style; ticks become Yes/No or part of the kind list.",
+   "standard": "S15,S16,S17",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "speed",
+   "issue": "No result is shown: after entering an asset the user cannot see this year's depreciation or whether the section 179 amount is within the limit.",
+   "evidence": "component (no computed note); tile 01-02",
+   "recommendation": "Per asset: 'Deduction for 2026: about $X' and a total for the list.",
+   "standard": "S13",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "sections",
+   "issue": "Each asset is a full open card; two assets = 5 screens. A landlord with a building, a roof, appliances and flooring would scroll 10+ screens.",
+   "evidence": "metrics height 4,034 for 2 assets",
+   "recommendation": "Table of assets (name, used for, date, cost, 2026 deduction, Edit / Remove); one asset open at a time.",
+   "standard": "S12",
+   "severity": "High",
+   "effort": "L"
+  },
+  {
+   "area": "flow",
+   "issue": "'Date disposed of, if in 2026' and 'This is the carried-over part of a property I traded (keep the old schedule)' are in the first group of every asset.",
+   "evidence": "tile 01; component :103-107",
+   "recommendation": "Offer 'Sold, traded or stopped using it in 2026?' as an action on a carried-over asset row, not a field on every new asset.",
+   "standard": "S6,S11",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Dead-end note: 'Vehicles your business provides to employees (Form 4562 Part V Section C) aren't supported.'",
+   "evidence": "tile 02; component template pointer-note",
+   "recommendation": "Say what to do: 'If employees use the vehicle, this app cannot prepare that part - contact support', and only show it when relevant.",
+   "standard": "S21",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "validation",
+   "issue": "Two evidence questions ('Is there evidence to support the business use claimed?', 'Is the evidence written?') are plain Yes/No with no consequence shown; a No silently affects the deduction.",
+   "evidence": "tile 02; component :136-137",
+   "recommendation": "Explain at the control what No means ('Without records the IRS can disallow the deduction'), or move to a single acknowledgment.",
+   "standard": "S21,S23",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "accessibility",
+   "issue": "58 help icons for 58 controls: the icon no longer signals a hard field, and each is a tab stop.",
+   "evidence": "metrics help_icons 58",
+   "recommendation": "Help on the kind picker and the money fields only; inline one-line gloss elsewhere.",
+   "standard": "S21,S25",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Do you have business, farm or rental property that is depreciated? *",
+   "proposed": "Did you use equipment, vehicles, furniture or buildings that you own for your business, farm or rental in 2026?",
+   "why": "No tax verb."
+  },
+  {
+   "current": "The asset",
+   "proposed": "What is it? (for example 'Ford F-150 pickup')",
+   "why": "A question."
+  },
+  {
+   "current": "Used for / Which business, farm or rental",
+   "proposed": "Which business, farm or rental uses it?",
+   "why": "One pick from the user's own list."
+  },
+  {
+   "current": "Date placed in service",
+   "proposed": "Date you started using it for the business",
+   "why": "IRS term in help."
+  },
+  {
+   "current": "Cost or basis",
+   "proposed": "What it cost you (including sales tax, delivery and set-up)",
+   "why": "'Basis' is not known."
+  },
+  {
+   "current": "Business use in 2026 (%)",
+   "proposed": "How much of its use in 2026 was for the business? (%)",
+   "why": "Question form."
+  },
+  {
+   "current": "Recovery period / Method / Convention",
+   "proposed": "(set from the kind of asset; shown as 'Written off over 5 years, faster in the early years - change')",
+   "why": "Three expert selects become one line."
+  },
+  {
+   "current": "Section 179 expense elected",
+   "proposed": "Amount you choose to deduct right away (section 179)",
+   "why": "Says what the election is."
+  },
+  {
+   "current": "Claim the special depreciation allowance (bonus) - untick to elect out for this class",
+   "proposed": "Deduct the extra first-year amount the law allows (bonus depreciation)? Yes / No",
+   "why": "No pre-ticked box; plain."
+  },
+  {
+   "current": "Depreciation taken in earlier years (incl. section 179 and bonus)",
+   "proposed": "Total deducted for it in earlier years",
+   "why": "Shorter."
+  },
+  {
+   "current": "Listed property (a vehicle, aircraft, or entertainment equipment)",
+   "proposed": "(derive from kind)",
+   "why": "Not a user term."
+  },
+  {
+   "current": "Amortized costs",
+   "proposed": "Start-up costs and things like goodwill",
+   "why": "Plain title."
+  },
+  {
+   "current": "Code section",
+   "proposed": "What kind of cost is it? (start-up costs / goodwill, customer list or similar / other)",
+   "why": "No section numbers."
+  },
+  {
+   "current": "Period (months)",
+   "proposed": "Written off over how many months? (usually 180)",
+   "why": "States the usual value."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "List the business, farm and rental property you are writing off over several years, and any start-up or purchased intangible costs. We figure this year's depreciation and amortization on Form 4562 (Depreciation and Amortization) for each business, farm or rental.",
+   "action": "shorten",
+   "proposed": "List the equipment, vehicles and buildings your business, farm or rental uses. We work out how much of their cost you can deduct this year."
+  },
+  {
+   "current": "Start-up costs, section 197 intangibles (goodwill, a customer list, a covenant not to compete) and other costs written off over a set number of months.",
+   "action": "shorten",
+   "proposed": "Costs of starting a business, or goodwill and customer lists you bought. They are deducted over a set number of months."
+  },
+  {
+   "current": "Your 2025 list has N assets not disposed of. They stay on the return until fully depreciated or sold.",
+   "action": "keep",
+   "proposed": "You listed N items last year. They stay until fully deducted or sold - add them back?"
+  },
+  {
+   "current": "Vehicles your business provides to employees (Form 4562 Part V Section C) aren't supported.",
+   "action": "shorten",
+   "proposed": "See findings: say what to do and show only when relevant."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Equipment, vehicles and buildings",
+  "page_title": "Equipment, vehicles and buildings for your business (Form 4562)",
+  "one_line_purpose": "Things your business, farm or rental owns that last more than a year - we spread their cost for you."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Your list",
+   "shown_when": "form is listed only when a business, farm or rental exists; no gate question then",
+   "questions": [
+    "Table: item, used by, started using, cost, deduction for 2026; Edit / Remove / 'Sold or stopped using it'",
+    "Add an item",
+    "Bring back the N items from last year (one click; shown already added when the screen was blank)"
+   ],
+   "notes": "Empty state: 'Nothing listed yet. Add things that cost more than a small amount and last more than a year.' Total line: Deduction for 2026."
+  },
+  {
+   "step": 2,
+   "section": "The item",
+   "shown_when": "Add or Edit",
+   "questions": [
+    "What is it?",
+    "What kind of thing is it? (plain list)",
+    "Which business, farm or rental uses it?",
+    "Date you started using it for the business",
+    "What it cost you",
+    "How much of its use in 2026 was for the business? (%)"
+   ],
+   "notes": "Written-off-over line appears after the kind is chosen."
+  },
+  {
+   "step": 3,
+   "section": "How fast to deduct it",
+   "shown_when": "item started in 2026",
+   "questions": [
+    "How do you want to deduct it? As much as allowed this year (usual) / Spread over the years / Let me set the amounts",
+    "(set amounts) Amount to deduct right away (section 179); extra first-year amount Yes/No"
+   ],
+   "notes": "Result line: 'Deduction for 2026: about $X'."
+  },
+  {
+   "step": 4,
+   "section": "Earlier years",
+   "shown_when": "item started before 2026 and not carried over from the app",
+   "questions": [
+    "Total deducted for it in earlier years",
+    "Business use in the first year, if different (%)"
+   ],
+   "notes": "Prefilled when last year's return was done here."
+  },
+  {
+   "step": 5,
+   "section": "Vehicle questions",
+   "shown_when": "kind is car, truck, van or SUV",
+   "questions": [
+    "Business miles, commuting miles, other personal miles in 2026 (shared with the vehicle on Business / Farm income)",
+    "Do you have records of the business use?  Are they written?",
+    "Was it available for personal use off duty?  Do you have another vehicle for personal use?"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Start-up costs and things like goodwill",
+   "shown_when": "'Did you have start-up costs or buy goodwill, a customer list or similar?' = Yes",
+   "questions": [
+    "Per cost: what it was, kind, amount, date the write-off starts, months, used by, deducted in earlier years"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 7,
+   "section": "Less common choices",
+   "shown_when": "closed disclosure",
+   "questions": [
+    "Group this year's items into general asset accounts",
+    "Married filing separately: your share of the section 179 limit",
+    "Special kinds: qualified production property, fruit or nut plants, long production period, unit-of-production or pre-1987 methods",
+    "Traded-in property keeping the old schedule",
+    "Leased to or used as pay for a more-than-5% owner; aircraft",
+    "Recapture reported on this item in an earlier year"
+   ],
+   "notes": ""
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole form",
+   "hide_when": "No entry on Business income, Farm income, Rental & royalty income or Farm rental, and no assets last year",
+   "fact_source": "those four forms (activityList already reads them); prior-year form"
+  },
+  {
+   "what": "Gate question",
+   "hide_when": "A business / farm / rental exists (go straight to the list) or last year's list was carried in",
+   "fact_source": "same"
+  },
+  {
+   "what": "Vehicle ticks and questions",
+   "hide_when": "Kind of asset is not a vehicle",
+   "fact_source": "kind picked on this form"
+  },
+  {
+   "what": "Your share of the section 179 limit (%)",
+   "hide_when": "Not married filing separately (already so)",
+   "fact_source": "filing-status (isMfs)"
+  },
+  {
+   "what": "Elected the 40% (or 60%) rate on your 2025 return",
+   "hide_when": "Item not started in 2025 (already so)",
+   "fact_source": "date on this form"
+  },
+  {
+   "what": "Group into general asset accounts",
+   "hide_when": "No item started in 2026 (already so); otherwise only under less common",
+   "fact_source": "this form"
+  },
+  {
+   "what": "Amortized costs card",
+   "hide_when": "Until its own question is answered Yes",
+   "fact_source": "this form"
+  },
+  {
+   "what": "Date disposed of / traded-property tick",
+   "hide_when": "New item; show as actions on existing rows",
+   "fact_source": "this form"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Vehicle business / commuting / personal miles; date placed in service",
+   "also_asked_on": "Farm income > Vehicles; Business income > vehicles",
+   "recommended_owner": "One vehicle record; entered once, shown on both"
+  },
+  {
+   "question": "Depreciation amount",
+   "also_asked_on": "Typed 'Depreciation and section 179' boxes on Farm income, Business income, Rental (this form replaces them)",
+   "recommended_owner": "This form; the other screens show the result read-only"
+  },
+  {
+   "question": "Section 179 deduction carried over from last year",
+   "also_asked_on": "Self-employment tax options (holds last year's carryover)",
+   "recommended_owner": "This form, prefilled from last year"
+  },
+  {
+   "question": "Sale of an asset",
+   "also_asked_on": "Business property sales offers 'Add the sale of this asset' (good)",
+   "recommended_owner": "Keep: start from the asset row here"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Asset list with dates, cost, method and earlier-years depreciation",
+   "from": "Last year's Depreciable assets (already carried, one button)",
+   "how_shown": "Rows already in the table, marked 'from 2025'"
+  },
+  {
+   "field": "Recovery period, method, convention",
+   "from": "Kind of asset + date + type of activity (residential rental building 27.5 years, mid-month, straight line, and so on)",
+   "how_shown": "One read-only line with 'change'"
+  },
+  {
+   "field": "Which business, farm or rental",
+   "from": "Entries on those screens (already a pick-list); preselect when there is only one",
+   "how_shown": "Preselected"
+  },
+  {
+   "field": "Business use %",
+   "from": "Vehicle miles when entered",
+   "how_shown": "Calculated, shown with the miles"
+  }
+ ],
+ "speed": {
+  "typical_user": "A landlord adding one new appliance to a rental that already has a building on last year's list (estimate)",
+  "today": "Gate 1 click, 'Add the assets from 2025' 1 click, then for the appliance: 2 text/date/cost fields typed, 5 selects (used for, which rental, period, method, convention), 1 percent; scroll about 3 screens (estimate)",
+  "after": "Add item, name, kind (1 pick), date, cost; rental preselected; 4 typed fields, 2 clicks, 1 screen (estimate)",
+  "biggest_saving": "Not choosing recovery period, method and convention by hand."
+ },
+ "placement": "move: reach it from inside each business / farm / rental ('Equipment and buildings') and list it under a 'Business and rental' group, not alphabetically under Incomes (it is a deduction).",
+ "quick_wins": [
+  "Reword the gate.",
+  "Put 'Amortized costs' behind its own question.",
+  "Move the two elections below the asset list.",
+  "Preselect the business / rental when there is only one.",
+  "Percent boxes 96 px; dates MM/DD/YYYY."
+ ],
+ "bigger_changes": [
+  "Kind-of-asset picker that sets period, method and convention.",
+  "Asset table with one item open at a time and a 2026 deduction per row.",
+  "Single 'how fast to deduct' choice replacing the section 179 box and the bonus tick.",
+  "Shared vehicle record with Business / Farm income."
+ ],
+ "open_questions_for_owner": [
+  "Is it acceptable to set recovery period / method / convention from a kind list and keep the three selects only behind 'change'? (The IRS tables decide them; a wrong kind would give a wrong schedule.)",
+  "Should the form disappear from the sidebar and live only inside each business / rental?",
+  "Can the screen show an estimated 2026 deduction per asset before the return is figured?"
+ ],
+ "possible_defects": [
+  "'Amortized costs' is shown and usable while the gate is unanswered or No (template: section outside the gate's *ngIf) - confirmed in the default screenshot.",
+  "The traded-property checkbox, the bonus checkbox and the three vehicle checkboxes all render ticked in the expanded capture (capture ticks everything) - bonus is 'claimed unless unticked' for 2026 assets (component :89), so an untouched box and a ticked box mean the same; the user cannot tell an answered from an unanswered state."
+ ],
+ "standard_suggestions": [
+  "Add a rule against pre-ticked or tri-state checkboxes for elections; use an explicit choice (S17/S18).",
+  "Add a table-with-drawer variant of S12 for lists that commonly exceed 3 items (assets, sales, transactions).",
+  "Add 'derive, show, allow change' as the pattern for values the app can work out (S26)."
+ ],
+ "tax_wording_cautions": [
+  "'What it cost you' must still allow a basis that is not cost (inherited, gifted, converted from personal use: lower of cost or value). Keep 'or other basis' in help and a less-common path.",
+  "'As much as allowed this year' hides two different elections (section 179 with its business-income limit and carryover; bonus, which is automatic unless elected out by class). The result line must say which was used.",
+  "Kind-to-period mapping must follow the IRS tables (for example farm machinery, qualified improvement property 15 years, nonresidential 39 years); mid-quarter convention depends on all assets of the year, not one.",
+  "'Date you started using it' is placed-in-service (ready and available), not purchase date."
+ ],
+ "not_checked": [
+  "'Recapture in an earlier year' group and the carried-over-asset notes: from code, not seen.",
+  "Amortized cost card fields: from code (no cost was added in the capture).",
+  "Help texts in data/depreciation-asset-help.ts not read one by one.",
+  "yamls/depreciation-asset-taxpayer.yaml not compared field by field.",
+  "Tile 03 (Asset 2 and the end of the page) spot-checked only."
+ ]
+}

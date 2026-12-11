@@ -1,0 +1,353 @@
+{
+ "tab": "dependent",
+ "form_id": "additional-deductions-dependent",
+ "sidebar_section": "Deductions (dependent tab)",
+ "sidebar_label": "Additional deductions (Schedule 1-A)",
+ "component_file": "us-tax-ui/src/app/forms/form-additional-deductions.component.html:1 (dependent card 22-29; car loan 190-300); us-tax-ui/src/app/forms/form-additional-deductions.component.ts:188 (perPersonParts false for a dependent)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "For interest your dependent paid on a loan for a new car bought for personal use - it can be deducted on the dependent's own return.",
+ "who_needs_it": "A dependent with their own return who took out a car loan in their own name after 2024 for a new U.S.-assembled vehicle - very rare (a minor cannot normally sign a loan; a few student dependents aged 18-23).",
+ "today": {
+  "summary": "Reuses the family-head component form-additional-deductions in a cut-down mode: tips, overtime and the senior deduction are not asked, only car loan interest. The section-by-section analysis of the shared template is in the family-head file for the same component; this file concentrates on what differs for a dependent. The intro is the full form's ('New for 2026: deductions for qualified tips, qualified overtime pay, interest on a loan for a new car, and seniors 65 or older. Tell us about Sample's tips, overtime and car loan ...'). A text-only card 'On Sample's own return' then says only the car loan is entered here, which pushes the single gate question down to about y=569. After Yes a 'Vehicle 1' card of 794 px opens: VIN, interest, loan date, six Yes/No tests one per line, three boxes for interest already deducted on Schedules C, E and F, and a refinancing block.",
+  "sections": [
+   {
+    "title": "On Sample's own return",
+    "gate": "dependent tab",
+    "questions": 0,
+    "remark": "text-only card, 116 px"
+   },
+   {
+    "title": "Car loan interest",
+    "gate": "always",
+    "questions": 1,
+    "remark": "gate"
+   },
+   {
+    "title": "Vehicle 1 (repeats)",
+    "gate": "gate = Yes",
+    "questions": 16,
+    "remark": "3 boxes, 6-7 Yes/No, 3 business-interest boxes, refinanced + 3"
+   }
+  ],
+  "counts": {
+   "sections": 3,
+   "questions_default": 1,
+   "questions_all_open": 17,
+   "help_icons": 17,
+   "notes": 3,
+   "words_all_open": 290,
+   "height_default_px": 856,
+   "height_expanded_px": 1605,
+   "first_question_y_px": 569
+  }
+ },
+ "scores": {
+  "layout": 2,
+  "language": 3,
+  "sections": 3,
+  "flow": 3,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "The only question sits at about y=569, under a 3-line intro and a text-only card (fails the 500 px rule); six Yes/No stacked 62 px apart; one box drops 17 px beside a wrapped label.",
+  "language": "Vehicle questions are plain and well explained; the intro describes things not asked; sidebar name 'Additional deductions (Schedule 1-A)' says nothing to a parent.",
+  "sections": "Gate card + vehicle card is a sound shape; the extra text-only card and a gate in its own card are waste.",
+  "flow": "Gate first, then the vehicle; six eligibility tests are asked after the amounts instead of before.",
+  "speed": "1 click for nearly everyone; a real case is 3 typed fields + 7 clicks, or less with a Form 1098-VLI.",
+  "relevance": "A car-loan screen on every dependent's tab including small children, own return or not; Schedule C / E / F boxes for someone with no business screens.",
+  "consistency": "Shared look; title 'Additional deductions (Sample)' while the sidebar adds '(Schedule 1-A)'."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "'Additional deductions (Schedule 1-A)' is the only item under Deductions on every dependent's tab. On a dependent it asks one thing: a car loan taken out by the dependent. A child under 18 cannot normally take out a loan, and nothing uses the age, the own-return switch or the presence of a Form 1098-VLI (Vehicle Loan Interest Statement) with the dependent's SSN.",
+   "evidence": "us-tax-ui/src/app/shell/shell.component.ts:1186,1623; us-tax-ui/src/app/forms/form-additional-deductions.component.ts:188",
+   "recommendation": "List it only when the own return is on and the dependent is 18 or older, or when a Form 1098-VLI for the dependent is on file.",
+   "standard": "S7 S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "This screen is for the dependent's OWN tax return, yet it is listed for every saved dependent - including one for whom no own return is being prepared. In the screenshots the sidebar's Tax Return section says 'Dependent is claimed on the parents' return' while this screen sits a few lines above it. ",
+   "evidence": "us-tax-ui/src/app/shell/shell.component.ts:1583-1634 (dependent lists depend only on dependentId); screenshots: sidebar of any dependent__*.expanded.png",
+   "recommendation": "Show it only after the user has said <name> needs their own return (the app already has that fact); otherwise leave it out of the sidebar and checklist.",
+   "standard": "S7 S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Intro not adapted to the cut-down mode: 'New for 2026: deductions for qualified tips, qualified overtime pay, interest on a loan for a new car, and seniors 65 or older. Tell us about Sample's tips, overtime and car loan; the senior deduction is figured from the date of birth. They go on Schedule 1-A (Additional Deductions).' The next card then says 'Only the car loan interest deduction is entered here.' A deduction for seniors is mentioned on a child's screen.",
+   "evidence": "dependent__additional-deductions-dependent.expanded.png y=270-291 and y=382-399",
+   "recommendation": "One line for the dependent mode; fold the 'tips and overtime come from the W-2' sentence into help.",
+   "standard": "S1 S21",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "The first and only default question is at about y=569 on screen: title, a two-line intro, a 116 px text-only card 'On Sample's own return', then the 'Car loan interest' card. The first window shows no control at 768 px high.",
+   "evidence": "metrics first control y 510.1 + 59; section 'On Sample's own return' fields 0, h 116",
+   "recommendation": "Remove the text-only card; question directly under a one-line intro.",
+   "standard": "S3 S10",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "Each vehicle shows 'Interest deducted on Schedule C (business)', 'Interest deducted on Schedule E (rental, royalty, partnership, S corporation)' and 'Interest deducted on Schedule F (farm)'. A dependent's tab has no business, rental or farm screens.",
+   "evidence": "screenshot y=1205-1260; dependent sidebar lists (us-tax-ui/src/app/shell/shell.component.ts:1169-1188)",
+   "recommendation": "Leave these three boxes out on a dependent's tab.",
+   "standard": "S7",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "flow",
+   "issue": "Six tests are asked as six stacked Yes/No lines after the amounts: 'Is it new - its original use starts with the buyer (not a used vehicle)?', 'Is it a car, minivan, van, SUV, pickup truck or motorcycle with a gross vehicle weight rating under 14,000 lbs?', 'Did its final assembly take place in the United States?', 'Was it bought for personal use ...?', 'Is the loan secured by a first lien on the vehicle?', 'Was the loan taken out by the buyer (in their name)?'. A No to any of them makes the amounts pointless; a warning then explains the vehicle is excluded.",
+   "evidence": "screenshot y=809-1150; us-tax-ui/src/app/forms/form-additional-deductions.component.html:228-237",
+   "recommendation": "Ask the tests first as one checklist ('All of these are true: ...') and reveal VIN / interest / date only when they pass; or take them from the Form 1098-VLI.",
+   "standard": "S11 S6 S26",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "'Was the loan taken out by the buyer (in their name)?' - on a dependent's screen the buyer should be the dependent: the deduction on Sample's return needs Sample to be the one who owes the loan. The label does not say so, and a parent who co-signed or took the loan for the child will answer Yes.",
+   "evidence": "screenshot y=1118; us-tax-ui/src/app/forms/form-additional-deductions.component.html rowYesNo labels",
+   "recommendation": "'Is the loan in Sample's own name?'",
+   "standard": "S20",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "The lemon-law sentence ('If a defective vehicle was replaced under a state lemon law, enter the replacement vehicle's VIN.') sits between two rows in label grey with no box; 'Interest deducted on Schedule E (rental, royalty, partnership, S corporation)' wraps and drops its box 17 px.",
+   "evidence": "screenshot y=1180, 1205-1257; findings/visual_personal.md VP-14",
+   "recommendation": "Move the lemon-law line to the VIN help; align the row.",
+   "standard": "S19 S21",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "prefill",
+   "issue": "Good: 'A Form 1098-VLI (Vehicle Loan Interest Statement) with Sample's SSN fills a vehicle with the same VIN.' But this is said in a note, not shown as a result, and the gate is still asked when such a statement exists.",
+   "evidence": "us-tax-ui/src/app/forms/form-additional-deductions.component.html:26-27",
+   "recommendation": "When a Form 1098-VLI for the dependent is on file, open with the vehicle card filled and marked 'from Sample's Form 1098-VLI'; no gate.",
+   "standard": "S5 S9",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "Buttons are 'Reset' (left) and 'Save' (right) only. There is no Back / Next on a dependent's tab, the bar is not sticky, and after Save nothing says what is next for this child.",
+   "evidence": "screenshot bottom bar; us-tax-ui/src/app/shell/shell.component.ts:2757-2758 (the dependent tab's order is the single screen 'dependent')",
+   "recommendation": "Same sticky footer as every other input form: Back / Save / Save and continue, following the dependent tab's own short list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Additional deductions (Schedule 1-A)",
+   "proposed": "Sample's car loan interest",
+   "why": "What the dependent copy actually asks."
+  },
+  {
+   "current": "On Sample's own return (card)",
+   "proposed": "(remove the card)",
+   "why": "Text-only card."
+  },
+  {
+   "current": "Did Sample pay interest in 2026 on a loan taken out after December 31, 2024 to buy a new vehicle for personal use?",
+   "proposed": "Did Sample pay interest in 2026 on a loan in Sample's own name for a new car bought in 2025 or later?",
+   "why": "Adds 'own name'; simpler date."
+  },
+  {
+   "current": "Is it new - its original use starts with the buyer (not a used vehicle)?",
+   "proposed": "Was the car brand new when Sample bought it?",
+   "why": "Plain."
+  },
+  {
+   "current": "Is it a car, minivan, van, SUV, pickup truck or motorcycle with a gross vehicle weight rating under 14,000 lbs?",
+   "proposed": "Is it a car, van, SUV, pickup or motorcycle (under 14,000 lbs)?",
+   "why": "Shorter."
+  },
+  {
+   "current": "Is the loan secured by a first lien on the vehicle?",
+   "proposed": "Is the car itself the security for the loan (a normal car loan)?",
+   "why": "'First lien' explained."
+  },
+  {
+   "current": "Was the loan taken out by the buyer (in their name)?",
+   "proposed": "Is the loan in Sample's own name?",
+   "why": "Names the person."
+  },
+  {
+   "current": "Date the loan was taken out",
+   "proposed": "Date the loan started (MM/DD/YYYY)",
+   "why": "Plain; date format."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "New for 2026: deductions for qualified tips, qualified overtime pay, interest on a loan for a new car, and seniors 65 or older. Tell us about Sample's tips, overtime and car loan; the senior deduction is figured from the date of birth. They go on Schedule 1-A (Additional Deductions).",
+   "action": "shorten",
+   "proposed": "Interest on a loan for a new car that Sample bought for personal use can be deducted on Sample's own return."
+  },
+  {
+   "current": "Only the car loan interest deduction is entered here. Tips and overtime come from Sample's Forms W-2 (box 12 codes TP and TT). A Form 1098-VLI (Vehicle Loan Interest Statement) with Sample's SSN fills a vehicle with the same VIN.",
+   "action": "move to help",
+   "proposed": "Tips and overtime deductions come from Sample's W-2 automatically."
+  },
+  {
+   "current": "If a defective vehicle was replaced under a state lemon law, enter the replacement vehicle's VIN.",
+   "action": "move to help",
+   "proposed": ""
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "<name>'s car loan interest (only when it can apply)",
+  "page_title": "Sample's car loan interest",
+  "one_line_purpose": "Interest on a loan in Sample's own name for a new car can be deducted on Sample's own return."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Gate",
+   "shown_when": "own return is on AND Sample is 18 or older; skipped when a Form 1098-VLI for Sample is on file",
+   "questions": [
+    "Did Sample pay interest in 2026 on a loan in Sample's own name for a new car bought in 2025 or later? (Yes / No)"
+   ],
+   "notes": "Question in the first window, no text-only card."
+  },
+  {
+   "step": 2,
+   "section": "Is the car one that counts?",
+   "shown_when": "gate = Yes",
+   "questions": [
+    "All of these are true (tick list, or Yes / No each): brand new when bought - a car, van, SUV, pickup or motorcycle under 14,000 lbs - final assembly in the United States - bought for personal use - the car is the security for the loan"
+   ],
+   "notes": "If any is No: one line 'This car does not qualify' and nothing more is asked."
+  },
+  {
+   "step": 3,
+   "section": "<Vehicle - VIN>",
+   "shown_when": "tests pass; filled from Form 1098-VLI when there is one",
+   "questions": [
+    "Vehicle identification number (VIN) - 17 characters",
+    "Interest paid in 2026 (money)",
+    "Date the loan started (MM/DD/YYYY)"
+   ],
+   "notes": "Result line: 'Deduction: $1,140'."
+  },
+  {
+   "step": 4,
+   "section": "Less common",
+   "shown_when": "closed line in the card",
+   "questions": [
+    "The loan was refinanced -> old balance, new loan amount, old loan date",
+    "Sample took over the loan because the borrower died"
+   ],
+   "notes": "The Schedule C / E / F boxes are not shown on a dependent's tab."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "the whole screen",
+   "hide_when": "the app is not preparing this dependent's own return",
+   "fact_source": "MultiReturnService.returns() has no 'dependent_own' row for this dependent (form-dependent.component.ts:506 ownReturnOn; the sidebar already prints 'Dependent is claimed on the parents' return')"
+  },
+  {
+   "what": "the whole screen and its sidebar item",
+   "hide_when": "dependent under 18 at year end and no Form 1098-VLI with the dependent's SSN",
+   "fact_source": "date of birth on the dependent's record; 1098-VLI statements"
+  },
+  {
+   "what": "'Interest deducted on Schedule C / E / F' boxes",
+   "hide_when": "dependent tab (no business, rental or farm screens)",
+   "fact_source": "person kind"
+  },
+  {
+   "what": "the gate question",
+   "hide_when": "a Form 1098-VLI for the dependent is on file",
+   "fact_source": "statements matched by SSN (the note at us-tax-ui/src/app/forms/form-additional-deductions.component.html:26-27 says the match exists)"
+  },
+  {
+   "what": "the text-only card 'On Sample's own return'",
+   "hide_when": "always",
+   "fact_source": "-"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "VIN, interest paid, loan date",
+   "also_asked_on": "Form 1098-VLI statement",
+   "recommended_owner": "the statement (already fills a vehicle with the same VIN)"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Vehicle card",
+   "from": "Form 1098-VLI with the dependent's SSN",
+   "how_shown": "filled card marked 'from Sample's Form 1098-VLI'"
+  },
+  {
+   "field": "Age gate",
+   "from": "date of birth",
+   "how_shown": "screen not listed under 18"
+  }
+ ],
+ "speed": {
+  "typical_user": "Any dependent - nearly all answer No (estimate).",
+  "today": "Open the only Deductions item, read an intro about tips, overtime and seniors, scroll at 768 px to find the question, 1 click No, Save.",
+  "after": "0: not listed (estimate).",
+  "biggest_saving": "Not listing the screen for children and for dependents without an own return."
+ },
+ "placement": "move into the dependent's own-return flow as a conditional card ('Less common situations'); a whole Deductions section holding this one screen on every child's tab is not justified.",
+ "quick_wins": [
+  "One-line dependent intro.",
+  "Remove the text-only card so the question is in the first window.",
+  "Hide the Schedule C / E / F boxes for a dependent.",
+  "'Is the loan in Sample's own name?'",
+  "Sidebar name without '(Schedule 1-A)'."
+ ],
+ "bigger_changes": [
+  "Hide by age / own return / statement.",
+  "Eligibility tests before amounts.",
+  "Statement-first vehicle card."
+ ],
+ "open_questions_for_owner": [
+  "May the Deductions section disappear from a dependent's tab unless this screen applies?",
+  "A dependent's qualified tips and overtime: is the W-2 (box 12 codes TP / TT) the only source, with no screen to correct it on a dependent's tab?"
+ ],
+ "possible_defects": [
+  "Intro mentions tips, overtime and a seniors deduction that the dependent copy does not ask (confirmed in the screenshot).",
+  "'Was the loan taken out by the buyer (in their name)?' does not tie the loan to the dependent - a parent's loan could be entered on the child's return.",
+  "Listed when no own return is prepared."
+ ],
+ "standard_suggestions": [
+  "Add a relevance rule for whole screens: a screen that feeds a return that is not being prepared is not listed (applies to all own-return screens on a dependent's tab).",
+  "Cut-down modes of shared components need their own title and intro (see Income adjustments).",
+  "A 'checklist gate' pattern for several pass / fail tests would shorten this and the clean-vehicle screens."
+ ],
+ "tax_wording_cautions": [
+  "'Bought in 2025 or later' paraphrases 'loan taken out after December 31, 2024' - the test is the loan date, not the purchase date; keep the loan date in the question or help.",
+  "'The car itself is the security for the loan' must keep the first-lien requirement.",
+  "'Under 18 cannot take out a loan' is contract law by state, not a tax rule - hide by age only as a default and keep the screen reachable on request."
+ ],
+ "not_checked": [
+  "Not opened in a browser; keyboard order, focus and error states are from code only.",
+  "Second tile of the expanded capture (refinancing block bottom) was viewed only at its top.",
+  "How a Form 1098-VLI fills a vehicle was not seen (no such statement on the test dependent).",
+  "The family-head tips / overtime / senior parts are outside this file."
+ ]
+}

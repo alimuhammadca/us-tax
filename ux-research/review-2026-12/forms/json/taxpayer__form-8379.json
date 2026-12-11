@@ -1,0 +1,398 @@
+{
+ "tab": "taxpayer",
+ "form_id": "form-8379",
+ "sidebar_section": "Applications",
+ "sidebar_label": "Injured spouse (Form 8379)",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-form-8379.component.ts:59",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": "One form per joint return, on the family-head tab only."
+ },
+ "purpose_plain": "On a joint return, lets the spouse who does not owe an old debt keep their share of the refund when the IRS takes the refund to pay the other spouse's debt.",
+ "who_needs_it": "Married couples filing together where one spouse owes past-due child support, student loans, taxes or similar. Rare. Today it is listed for every filer, single people included.",
+ "today": {
+  "summary": "As captured (a filer with no spouse): the title reads 'Injured spouse (E2E and spouse)', a 51-word intro, and one box 'Injured spouse claim' holding an amber sentence - 'Form 8379 (Injured Spouse Allocation) is only for a joint return. Your filing status is not answered yet on Filing status.' - with Clear, Reset and Save although there is no field. From code, not seen: on a joint return a 43-word question opens 'who is the injured spouse', 'legally obligated?', then three more boxes - 'Community property' (Yes/No + nine state ticks), 'Refund' (two Yes/No + an address) and 'Splitting the joint return' (nine money boxes named by Form 8379 line).",
+  "sections": [
+   {
+    "title": "Injured spouse claim",
+    "gate": "always; questions only on a joint return",
+    "questions": 3,
+    "remark": "Gate question (43 words), who is the injured spouse, 'legally obligated ... too?'. Seen only as a dead-end message."
+   },
+   {
+    "title": "Community property",
+    "gate": "claim goes on (from code, not seen)",
+    "questions": 2,
+    "remark": "Yes/No, pre-answered from the address state, then 9 state tick boxes."
+   },
+   {
+    "title": "Refund",
+    "gate": "claim goes on (from code, not seen)",
+    "questions": 4,
+    "remark": "'issued in both your names?', 'mailed to an address other than the one on your return?' + 2 address boxes."
+   },
+   {
+    "title": "Splitting the joint return",
+    "gate": "claim goes on (from code, not seen)",
+    "questions": 9,
+    "remark": "Nine amounts 'Wages on Forms W-2 (line 13a)' ... 'Estimated tax and other payments (line 20)'; placeholders say 'Figured: $X' or 'Figured if left blank'."
+   }
+  ],
+  "counts": {
+   "sections": 1,
+   "questions_default": 0,
+   "questions_all_open": 18,
+   "help_icons": 0,
+   "notes": 2,
+   "words_all_open": 75,
+   "height_default_px": 856,
+   "height_expanded_px": 856,
+   "first_question_y_px": 0
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 3,
+  "flow": 3,
+  "speed": 3,
+  "relevance": 1,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "The captured state is a tidy but pointless page; the full layout was not seen.",
+  "language": "'Injured spouse' is not understood by most people; the gate question is 43 words; nine labels carry line numbers.",
+  "sections": "Four topic boxes in a sensible order (from code).",
+  "flow": "Gate first, then who, then the test that can rule the claim out - good; but two hand-writing instructions sit at the end of an input screen.",
+  "speed": "Seven of nine shares are worked out when left blank (good); the user still meets nine boxes.",
+  "relevance": "Listed for single filers as a dead end with Save, Reset and Clear.",
+  "consistency": "Shared frame; address as two free-text boxes unlike the Address screen."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "A filer with no spouse sees a sidebar item 'Injured spouse (Form 8379)', a title 'Injured spouse (E2E and spouse)' and one amber sentence: 'Form 8379 (Injured Spouse Allocation) is only for a joint return. Your filing status is not answered yet on Filing status.' Clear, Reset and Save are all active.",
+   "evidence": "screens/applications/form-8379.default.png (same as .expanded.png, 856 px)",
+   "recommendation": "List the screen only for a joint return. Never show Save / Reset / Clear without a field.",
+   "standard": "S7,S10",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The name 'Injured spouse' reads as a spouse who was hurt. The intro explains it well but only after the user has opened the screen: 'If the IRS kept, or will keep, your joint refund for 2026 to pay a past-due debt that only one of you owes, the other spouse can ask for their share of the refund back.'",
+   "evidence": "shell.component.ts:1150; data/injured-spouse-help.ts:34-36",
+   "recommendation": "Sidebar and title: 'Protect your share of a joint refund' with '(injured spouse, Form 8379)' small after it.",
+   "standard": "S1,S14,S20",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Gate question, 43 words: 'Did (or will) the IRS use your joint refund for 2026 to pay a past-due debt owed by only one of you - federal tax, state income tax, state unemployment compensation, child or spousal support, or a federal debt such as a student loan?' It is ranked 35th hardest label in the language review (grade 18.5).",
+   "evidence": "component :286-289; findings/language.md:110",
+   "recommendation": "'Does one of you (not both) owe a past-due debt that the IRS can take your refund for?' with the list of debts as a short bulleted hint.",
+   "standard": "S14,S20,S21",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "Nine money labels end in Form 8379 line numbers ('Wages on Forms W-2 (line 13a)', 'All other income (line 13b)', 'Refundable credits, not the earned income credit (line 17)' ...). The instruction is 'Enter <name>'s share of each figure on the joint return.'",
+   "evidence": "utils/injured-spouse-screen.ts:8-18; component :160-165 (from code, not seen)",
+   "recommendation": "A three-column table: what | on your joint return | <name>'s share - plain row names, line numbers in help.",
+   "standard": "S14,S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "prefill",
+   "issue": "Seven of nine shares are worked out when left blank, but this is said only in the placeholder ('Figured: $1,200' / 'Figured if left blank'), which vanishes on typing and has low contrast; the joint amount shows as a small note under the box ('Joint return $X; <other> $Y').",
+   "evidence": "component :171-172, :340-352 (from code, not seen)",
+   "recommendation": "Show the worked-out share as the value, marked 'worked out from your W-2s - change'; show the joint amount in its own column.",
+   "standard": "S9,S13,S22",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "The last box ends with two instructions for paper: 'Line 13b - the other income by type ... write these next to line 13b or attach them' and 'Before you file, write \"Injured Spouse\" in the upper left corner of page 1 of Form 1040 ... - the form has no box for it.' They are filing steps, shown on an input screen, long before filing.",
+   "evidence": "component :176-184 (from code, not seen)",
+   "recommendation": "Move to the filing checklist / print step ('Before you mail: 2 things to write by hand').",
+   "standard": "S21,S24",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "consistency",
+   "issue": "The refund address is two free-text boxes, 'Number and street' and 'City, state and ZIP code' (placeholder 'e.g. Dayton, OH 45402'); the Address screen has separate city, state pick list and ZIP boxes.",
+   "evidence": "component :134-150 (from code, not seen)",
+   "recommendation": "Reuse the address group from the Address screen.",
+   "standard": "S15",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Did <name> live in a community property state at any time in 2026?' is pre-answered from the address ('We answered Yes from your address in Texas. Check it ...') - good. Filing status asks married-separate filers a similar question about a community property state.",
+   "evidence": "component :402; findings/personal.md:229",
+   "recommendation": "Keep the pre-answer; show it as a fact with 'change' rather than a pre-selected radio plus a note.",
+   "standard": "S8,S9,S17",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "'Is <name> legally obligated to pay this past-due amount too?' followed, on Yes, by 'Then <name> is not an injured spouse, and Form 8379 isn't filed. If the debt is a federal tax you both owe, see innocent spouse relief in the help.'",
+   "evidence": "component :92-96 (from code, not seen)",
+   "recommendation": "'Does <name> also owe this debt by law?' Result as a clear panel: 'You can't use this form because you both owe the debt', with the innocent-spouse pointer as a link.",
+   "standard": "S13,S14",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "defect",
+   "issue": "The title joins the two names: with no spouse on the return it shows 'Injured spouse (E2E and spouse)'.",
+   "evidence": "screens/applications/form-8379.default.png (y 196); component :263-265",
+   "recommendation": "Hidden when not joint; otherwise both real names.",
+   "standard": "S1",
+   "severity": "Low",
+   "effort": "S"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Injured spouse (Form 8379)",
+   "proposed": "Protect your share of a joint refund",
+   "why": "Says what it does; the IRS term follows in small text."
+  },
+  {
+   "current": "Did (or will) the IRS use your joint refund for 2026 to pay a past-due debt owed by only one of you - federal tax, state income tax, state unemployment compensation, child or spousal support, or a federal debt such as a student loan?",
+   "proposed": "Does one of you (not both) owe a past-due debt that the IRS can take your refund for?",
+   "why": "14 words; the debt list becomes a hint."
+  },
+  {
+   "current": "Who is the injured spouse - the one who doesn't owe the debt?",
+   "proposed": "Who does NOT owe the debt?",
+   "why": "Asks the fact, not the term."
+  },
+  {
+   "current": "Is <name> legally obligated to pay this past-due amount too?",
+   "proposed": "Does <name> also owe this debt by law?",
+   "why": "Plain."
+  },
+  {
+   "current": "Did <name> live in a community property state at any time in 2026?",
+   "proposed": "In 2026, did <name> live in Arizona, California, Idaho, Louisiana, Nevada, New Mexico, Texas, Washington or Wisconsin?",
+   "why": "Names the states; no legal term needed."
+  },
+  {
+   "current": "Do you want the injured spouse refund issued in both your names?",
+   "proposed": "Should the refund be paid in both your names?",
+   "why": "Plain."
+  },
+  {
+   "current": "Should the refund be mailed to an address other than the one on your return?",
+   "proposed": "Send the refund to a different address?",
+   "why": "Shorter."
+  },
+  {
+   "current": "Wages on Forms W-2 (line 13a)",
+   "proposed": "Pay from jobs (W-2 wages)",
+   "why": "Plain; line in help."
+  },
+  {
+   "current": "Standard deduction or itemized deductions (line 15)",
+   "proposed": "Deductions",
+   "why": "Plain."
+  },
+  {
+   "current": "Refundable credits, not the earned income credit (line 17)",
+   "proposed": "Credits that can be paid as a refund (not the earned income credit)",
+   "why": "Plain."
+  },
+  {
+   "current": "Splitting the joint return",
+   "proposed": "<name>'s share of each amount",
+   "why": "Says whose share."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "If the IRS kept, or will keep, your joint refund for 2026 to pay a past-due debt that only one of you owes, the other spouse can ask for their share of the refund back. Your answers fill in Form 8379 (Injured Spouse Allocation), which goes with your joint return.",
+   "action": "shorten",
+   "proposed": "If the IRS takes your joint refund to pay a debt only one of you owes, the other can get their share back."
+  },
+  {
+   "current": "Form 8379 (Injured Spouse Allocation) is only for a joint return. Your filing status is not answered yet on Filing status.",
+   "action": "cut",
+   "proposed": "(screen not listed unless the return is joint)"
+  },
+  {
+   "current": "Enter <name>'s share of each figure on the joint return. The joint amounts are from your last computed return. / Compute the return to see the joint amounts here.",
+   "action": "shorten",
+   "proposed": "We split most amounts for you. Change a share only if it is wrong."
+  },
+  {
+   "current": "Before you file, write \"Injured Spouse\" in the upper left corner of page 1 of Form 1040 (Instructions for Form 8379) - the form has no box for it.",
+   "action": "move to help",
+   "proposed": "Move to the filing / print checklist."
+  },
+  {
+   "current": "Line 13b - the other income by type, as the instructions ask (\"Identify the type and amount\"); write these next to line 13b or attach them: ...",
+   "action": "move to help",
+   "proposed": "Move to the filing / print checklist."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "Protect your share of a joint refund",
+  "page_title": "Protect your share of a joint refund (injured spouse)",
+  "one_line_purpose": "For couples filing together when only one of you owes a past-due debt the IRS can collect from your refund."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "Does this apply?",
+   "shown_when": "joint return only",
+   "questions": [
+    "Does one of you (not both) owe a past-due debt that the IRS can take your refund for? Yes / No  (hint: past-due federal or state tax, child or spousal support, student loans or other federal debt, state unemployment repayments)"
+   ],
+   "notes": "No ends the screen."
+  },
+  {
+   "step": 2,
+   "section": "Who",
+   "shown_when": "step 1 = Yes",
+   "questions": [
+    "Who does NOT owe the debt? <name A> / <name B>",
+    "Does <that person> also owe this debt by law? Yes / No"
+   ],
+   "notes": "Yes on the second: result panel 'You can't use this form' and stop."
+  },
+  {
+   "step": 3,
+   "section": "Where you lived",
+   "shown_when": "claim goes on",
+   "questions": [
+    "In 2026, did <name> live in one of the nine community property states? - shown as a fact from Address with 'change'; ticks for the states if Yes"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 4,
+   "section": "<name>'s share",
+   "shown_when": "claim goes on",
+   "questions": [
+    "Table of nine rows: what / joint return amount / <name>'s share (worked out, editable): pay from jobs, other income, adjustments, deductions, credits (2 rows the user must enter), other taxes, tax taken out of pay, payments"
+   ],
+   "notes": "Only the two credit rows start empty; a warning when a share is more than the joint amount (exists today)."
+  },
+  {
+   "step": 5,
+   "section": "The refund",
+   "shown_when": "claim goes on",
+   "questions": [
+    "Should the refund be paid in both your names? Yes / No",
+    "Send the refund to a different address? Yes / No -> address group"
+   ],
+   "notes": ""
+  },
+  {
+   "step": 6,
+   "section": "Result",
+   "shown_when": "claim goes on",
+   "questions": [
+    "We will add Form 8379 to your return. <name>'s share of the refund is about $X."
+   ],
+   "notes": "Hand-written steps appear in the filing checklist, not here."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "Whole screen (sidebar item)",
+   "hide_when": "Filing status is not married filing jointly",
+   "fact_source": "filing-status (component already reads it: 'joint')"
+  },
+  {
+   "what": "Boxes 2-4",
+   "hide_when": "No claim, or the injured spouse also owes the debt",
+   "fact_source": "this form (claimGoesOn - already applied)"
+  },
+  {
+   "what": "Split refund on the refund screen",
+   "hide_when": "A claim is made",
+   "fact_source": "refund-and-amount-owed already does this (injuredSpouse note)"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Community property state",
+   "also_asked_on": "Filing status (married filing separately block), Address (state)",
+   "recommended_owner": "Address / Filing status; fact here"
+  },
+  {
+   "question": "Refund mailing address",
+   "also_asked_on": "Address",
+   "recommended_owner": "Address, with an override here"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "Community property state",
+   "from": "Address (state)",
+   "how_shown": "Fact with 'change' (exists as a pre-selected answer plus note)"
+  },
+  {
+   "field": "Seven of nine shares",
+   "from": "Computed return, split by whose W-2 / income it is",
+   "how_shown": "Value marked 'worked out - change' (today a placeholder)"
+  },
+  {
+   "field": "Joint amounts",
+   "from": "Computed return",
+   "how_shown": "Own column"
+  }
+ ],
+ "speed": {
+  "typical_user": "Couple filing together; one has past-due student loans",
+  "today": "Estimate (from code): 4 Yes/No, 1 pick of person, up to 9 state ticks, 2-9 amounts, Save - about 10 clicks and 2+ typed amounts; plus finding the screen under a name they do not know.",
+  "after": "Estimate: 5 clicks, 2 typed amounts.",
+  "biggest_saving": "For everyone else: the item disappears. For claimants: a name that can be found."
+ },
+ "placement": "stay near the refund (it is about the refund) but only for joint returns, reached from a question in the refund step ('Does one of you owe a past-due debt?'), not as a permanent sidebar item under Applications.",
+ "quick_wins": [
+  "Hide unless the return is joint.",
+  "Rename.",
+  "Shorten the gate question.",
+  "Move the two hand-writing notes to the filing checklist.",
+  "Fix the '(E2E and spouse)' title."
+ ],
+ "bigger_changes": [
+  "Share table with joint amount and worked-out share as values.",
+  "Entry point from the refund step."
+ ],
+ "open_questions_for_owner": [
+  "May the screen be reached only from a question in the refund step on joint returns?",
+  "Where should 'things to write by hand before mailing' live once a filing checklist exists?"
+ ],
+ "possible_defects": [
+  "Title shows '(E2E and spouse)' when there is no spouse.",
+  "Save / Reset / Clear are active on a page with no field (non-joint return)."
+ ],
+ "standard_suggestions": [
+  "A table pattern for 'split an amount between two people' (joint / share / remainder).",
+  "A place for filing-time reminders, so input screens do not carry them."
+ ],
+ "tax_wording_cautions": [
+  "'Injured spouse' must stay visible somewhere (IRS term; different from 'innocent spouse').",
+  "The list of debts in the hint must match the Instructions for Form 8379 (past-due federal tax, state income tax, state unemployment compensation debts, child or spousal support, federal nontax debt such as a student loan).",
+  "'Also owe this debt by law' must keep the meaning of 'legally obligated to pay' (Part I line 4).",
+  "Community property rules change how the refund is split - keep the question even though it can be pre-answered."
+ ],
+ "not_checked": [
+  "Everything past the dead-end message is from code - the test return is not joint, so no layout, spacing or wrap findings for the real form.",
+  "Help texts (data/injured-spouse-help.ts) not read beyond the subtitle.",
+  "questions_all_open (18) and words are from-code estimates; first_question_y_px is 0 because no question was rendered."
+ ]
+}

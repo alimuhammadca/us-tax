@@ -1,0 +1,323 @@
+{
+ "tab": "dependent",
+ "form_id": "income-adjustments-dependent",
+ "sidebar_section": "Incomes (dependent tab)",
+ "sidebar_label": "Income adjustments",
+ "component_file": "us-tax-ui/src/app/forms/form-income-adjustments.component.ts:252 (template 252-430; dependent branches 269, 282, 414-427; Trump rule 670-675)",
+ "spouse_copy": {
+  "exists": false,
+  "form_id": "",
+  "differences": ""
+ },
+ "purpose_plain": "Two unrelated things for a child's own return: money the child put into a traditional IRA (which lowers their income), and tax on putting too much into the child's Trump account.",
+ "who_needs_it": "A dependent with their own return who has earnings and a traditional IRA - rare; or a child whose Trump account got more than $5,000 in the year - very rare.",
+ "today": {
+  "summary": "Reuses the family-head component form-income-adjustments in a cut-down mode: only the IRA question is asked. The section-by-section analysis of the shared template is in the family-head file for the same component; this file concentrates on what differs for a dependent. The intro was not cut down and still promises 'IRA contributions, student loan interest, educator expenses, alimony paid under an older agreement and a few others'. The first card repeats the page title ('Income adjustments') and asks 'Did Sample put money into a traditional IRA for 2026? *', with a note that student loan interest cannot be deducted by a dependent. Yes opens a card 'IRA deduction' with one money box. A third card, 'Trump account (Form 5329 Parts X and XI)', is always open for a child under 18, with a 60-word note and three money boxes whose labels carry line numbers.",
+  "sections": [
+   {
+    "title": "Income adjustments",
+    "gate": "always",
+    "questions": 1,
+    "remark": "IRA gate; card title repeats the page title"
+   },
+   {
+    "title": "IRA deduction",
+    "gate": "IRA = Yes",
+    "questions": 1,
+    "remark": "one money box"
+   },
+   {
+    "title": "Trump account (Form 5329 Parts X and XI)",
+    "gate": "dependent under 18, or date of birth unknown",
+    "questions": 3,
+    "remark": "no gate; an extra tax, not an adjustment"
+   }
+  ],
+  "counts": {
+   "sections": 3,
+   "questions_default": 4,
+   "questions_all_open": 5,
+   "help_icons": 5,
+   "notes": 3,
+   "words_all_open": 220,
+   "height_default_px": 856,
+   "height_expanded_px": 1054,
+   "first_question_y_px": 425
+  }
+ },
+ "scores": {
+  "layout": 3,
+  "language": 2,
+  "sections": 2,
+  "flow": 3,
+  "speed": 4,
+  "relevance": 2,
+  "consistency": 3
+ },
+ "score_reasons": {
+  "layout": "Fits one window; tidy 3-column row; full width; three two-line money labels; a card for a single box.",
+  "language": "Intro lists things not asked; 'Trump account (Form 5329 Parts X and XI)'; '(line 57)', '(line 59)' in labels; a 60-word note.",
+  "sections": "Three cards for five fields; the first card is titled like the page; the Trump card belongs to another topic.",
+  "flow": "Gate then amount is right; the Trump card has no gate at all.",
+  "speed": "1 click for most; 1 number for the few with an IRA.",
+  "relevance": "Shown without an own return; Trump excess boxes shown to every child under 18 whether or not a Trump account exists; IRA asked of a child with no earnings.",
+  "consistency": "Shared look and controls; dependent copy titled by name while the gate note is styled like a label."
+ },
+ "findings": [
+  {
+   "area": "relevance",
+   "issue": "This screen is for the dependent's OWN tax return, yet it is listed for every saved dependent - including one for whom no own return is being prepared. In the screenshots the sidebar's Tax Return section says 'Dependent is claimed on the parents' return' while this screen sits a few lines above it. ",
+   "evidence": "us-tax-ui/src/app/shell/shell.component.ts:1583-1634 (dependent lists depend only on dependentId); screenshots: sidebar of any dependent__*.expanded.png",
+   "recommendation": "Show it only after the user has said <name> needs their own return (the app already has that fact); otherwise leave it out of the sidebar and checklist.",
+   "standard": "S7 S5",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "language",
+   "issue": "The intro was written for the full family-head form and is shown unchanged: 'Tell us about amounts that lower Sample's income before the tax is figured - IRA contributions, student loan interest, educator expenses, alimony paid under an older agreement and a few others. They go on Schedule 1 (Additional Income and Adjustments to Income) Part II and are allowed whether or not the return itemizes deductions.' Directly below, the note says only the IRA deduction is asked and student loan interest is not allowed for a dependent.",
+   "evidence": "dependent__income-adjustments-dependent.expanded.png y=270-311 vs y=463-481; us-tax-ui/src/app/data/income-adjustments-help.ts:40-44; us-tax-ui/src/app/forms/form-income-adjustments.component.ts:282-283",
+   "recommendation": "A dependent-specific intro of one line; drop the list of things that are not asked.",
+   "standard": "S1 S21",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "The 'Trump account (Form 5329 Parts X and XI)' card with three money boxes is open for every child under 18 - and for any dependent whose date of birth is missing. The Dependent form already asks whether a Trump account is being opened and 'Does Sample already have a Trump account?', so the app knows when there is none.",
+   "evidence": "us-tax-ui/src/app/forms/form-income-adjustments.component.ts:414, 670-675 (trumpApplies = no date of birth, or under 18); form-dependent.component.ts:289-294",
+   "recommendation": "Show only when a Trump account exists or is being opened, behind one question: 'Was more than $5,000 put into Sample's Trump account in 2026?'",
+   "standard": "S5 S7 S8",
+   "severity": "High",
+   "effort": "S"
+  },
+  {
+   "area": "sections",
+   "issue": "A tax on excess contributions (Form 5329) is filed under 'Income adjustments', and the Trump account itself is set up on the Dependent form. Three screens touch the same account (Dependent: open it; here: excess; Statements: Form 1099-R box 7d earnings).",
+   "evidence": "us-tax-ui/src/app/forms/form-income-adjustments.component.ts:413-427; form-dependent.component.ts:282-352",
+   "recommendation": "One 'Trump account' screen on the dependent's tab holding the election, the address and the rare excess question.",
+   "standard": "S10 S11",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "language",
+   "issue": "Trump card wording: title with 'Form 5329 Parts X and XI'; labels 'Excess put in for 2026 (over $5,000, not counting exempt contributions) (line 57)', 'Excess taken out, not counting earnings (line 59)'; note: 'Only if a Trump account was set up for Sample and more than $5,000 was put in for 2026 (not counting rollover, general and pilot program contributions). The excess left in the account is taxed at 6% on Sample's own return (Form 5329 (Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts)). Earnings on an excess taken out are taken from Sample's Form 1099-R box 7d under Statements.'",
+   "evidence": "screenshot y=797-940; us-tax-ui/src/app/forms/form-income-adjustments.component.ts:416-421,532-534",
+   "recommendation": "Plain title and labels; the note in two lines; form and line numbers to help.",
+   "standard": "S14 S20 S21",
+   "severity": "Medium",
+   "effort": "S"
+  },
+  {
+   "area": "relevance",
+   "issue": "'Did Sample put money into a traditional IRA for 2026?' is asked of every dependent. A traditional IRA contribution needs earned income; the app can see whether the dependent has any W-2 or other pay, and a Form 5498 statement would show a contribution.",
+   "evidence": "dependent sidebar lists Form 5498 under Statements; us-tax-ui/src/app/forms/form-income-adjustments.component.ts:269",
+   "recommendation": "Ask only when the dependent has pay on file; state the fact when a Form 5498 for the dependent shows a contribution.",
+   "standard": "S5 S7 S9",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "sections",
+   "issue": "The first card is titled 'Income adjustments' on a page titled 'Income adjustments (Sample)'; 'IRA deduction' is a whole card with a Clear pill for one money box.",
+   "evidence": "screenshot y=197, 372, 598",
+   "recommendation": "Gate and amount in one card titled by the question; no card for a single field.",
+   "standard": "S10",
+   "severity": "Low",
+   "effort": "S"
+  },
+  {
+   "area": "layout",
+   "issue": "Content runs the full 1,057 px card: three 298 px money boxes; the IRA box alone in a 943 px row.",
+   "evidence": "data/metrics (card.w 1057) + screenshot",
+   "recommendation": "Reading column of 760-860 px; boxes sized by content (money 160 px); help icon directly after the label.",
+   "standard": "S2 S15",
+   "severity": "Medium",
+   "effort": "M"
+  },
+  {
+   "area": "flow",
+   "issue": "Buttons are 'Reset' (left) and 'Save' (right) only. There is no Back / Next on a dependent's tab, the bar is not sticky, and after Save nothing says what is next for this child.",
+   "evidence": "screenshot bottom bar; us-tax-ui/src/app/shell/shell.component.ts:2757-2758 (the dependent tab's order is the single screen 'dependent')",
+   "recommendation": "Same sticky footer as every other input form: Back / Save / Save and continue, following the dependent tab's own short list.",
+   "standard": "S4 S24",
+   "severity": "Medium",
+   "effort": "M"
+  }
+ ],
+ "label_rewrites": [
+  {
+   "current": "Income adjustments",
+   "proposed": "Sample's IRA savings",
+   "why": "Says what is actually asked."
+  },
+  {
+   "current": "Did Sample put money into a traditional IRA for 2026? *",
+   "proposed": "Did Sample (or someone for Sample) put money into a traditional IRA for 2026?",
+   "why": "Parents often contribute for a child."
+  },
+  {
+   "current": "Traditional IRA contributions to deduct",
+   "proposed": "How much was put in for 2026",
+   "why": "Plain; the app works out what is deductible."
+  },
+  {
+   "current": "Trump account (Form 5329 Parts X and XI)",
+   "proposed": "Too much put into Sample's Trump account?",
+   "why": "Plain; form number to help."
+  },
+  {
+   "current": "Excess put in for 2026 (over $5,000, not counting exempt contributions) (line 57)",
+   "proposed": "Amount over $5,000 put in for 2026",
+   "why": "Shorter; exceptions in help."
+  },
+  {
+   "current": "Excess taken out, not counting earnings (line 59)",
+   "proposed": "How much of that was taken back out",
+   "why": "Plain."
+  },
+  {
+   "current": "Value of the Trump account on December 31, 2026",
+   "proposed": "What the account was worth on December 31, 2026",
+   "why": "Plain."
+  }
+ ],
+ "note_help_rewrites": [
+  {
+   "current": "Tell us about amounts that lower Sample's income before the tax is figured - IRA contributions, student loan interest, educator expenses, alimony paid under an older agreement and a few others. They go on Schedule 1 ... Part II and are allowed whether or not the return itemizes deductions.",
+   "action": "shorten",
+   "proposed": "Money put into a traditional IRA for Sample can lower the income on Sample's own return."
+  },
+  {
+   "current": "On Sample's own return only the IRA deduction (Schedule 1, line 20) is asked here. Student loan interest can't be deducted by someone who can be claimed as a dependent.",
+   "action": "move to help",
+   "proposed": ""
+  },
+  {
+   "current": "Only if a Trump account was set up for Sample and more than $5,000 was put in for 2026 (not counting rollover, general and pilot program contributions). The excess left in the account is taxed at 6% ...",
+   "action": "shorten",
+   "proposed": "Only if more than $5,000 went into Sample's Trump account in 2026. The extra amount still in the account is taxed at 6%."
+  }
+ ],
+ "proposed_name": {
+  "sidebar": "<name>'s IRA savings (only when it can apply)",
+  "page_title": "Sample's IRA savings",
+  "one_line_purpose": "Money put into a traditional IRA for Sample can lower the income on Sample's own return."
+ },
+ "proposed_structure": [
+  {
+   "step": 1,
+   "section": "IRA",
+   "shown_when": "Sample's own return is on AND Sample has pay on file (or a Form 5498 for Sample exists)",
+   "questions": [
+    "Did Sample (or someone for Sample) put money into a traditional IRA for 2026? (Yes / No) - stated as a fact when a Form 5498 shows it",
+    "If Yes: How much was put in for 2026? (money)"
+   ],
+   "notes": "One card. Result line: 'Deductible: $1,200 (limit: Sample's pay of $3,240)'."
+  },
+  {
+   "step": 2,
+   "section": "(moved) Trump account - too much put in",
+   "shown_when": "on the Trump account screen, only when an account exists or is being opened",
+   "questions": [
+    "Was more than $5,000 put into Sample's Trump account in 2026? (Yes / No)",
+    "If Yes: amount over $5,000 / how much was taken back out / what the account was worth on December 31, 2026"
+   ],
+   "notes": "Not on this screen."
+  }
+ ],
+ "hide_rules": [
+  {
+   "what": "the whole screen",
+   "hide_when": "the app is not preparing this dependent's own return",
+   "fact_source": "MultiReturnService.returns() has no 'dependent_own' row for this dependent (form-dependent.component.ts:506 ownReturnOn; the sidebar already prints 'Dependent is claimed on the parents' return')"
+  },
+  {
+   "what": "the IRA question",
+   "hide_when": "the dependent has no pay on file (no W-2, no household pay) and no Form 5498",
+   "fact_source": "the dependent's statements and Employment answers"
+  },
+  {
+   "what": "the Trump card",
+   "hide_when": "no Trump account: election not Yes and 'already has a Trump account' not Yes on the Dependent form",
+   "fact_source": "dependent record trumpAccount.election / alreadyOpen (form-dependent.component.ts:42-44)"
+  },
+  {
+   "what": "the Trump card",
+   "hide_when": "date of birth unknown (today it shows in that case)",
+   "fact_source": "dependent record"
+  },
+  {
+   "what": "the sidebar item",
+   "hide_when": "both of the above hidden",
+   "fact_source": "as above"
+  }
+ ],
+ "ask_once": [
+  {
+   "question": "Whether Sample has a Trump account",
+   "also_asked_on": "dependent (Trump account section)",
+   "recommended_owner": "the Trump account screen"
+  },
+  {
+   "question": "IRA contribution amount",
+   "also_asked_on": "Form 5498 statement (IRA Contribution Information) under Statements",
+   "recommended_owner": "the statement when entered; typed only otherwise"
+  }
+ ],
+ "prefill": [
+  {
+   "field": "IRA contribution",
+   "from": "the dependent's Form 5498",
+   "how_shown": "read-only with 'change'"
+  },
+  {
+   "field": "Deduction limit",
+   "from": "the dependent's pay (W-2 + household pay)",
+   "how_shown": "result line"
+  }
+ ],
+ "speed": {
+  "typical_user": "A parent of a 17-year-old with a summer job and no IRA (estimate).",
+  "today": "Open, read a 3-line intro about things that are not asked, 1 click No, pass three Trump boxes, Save.",
+  "after": "0: the screen is not listed; with a Form 5498 on file, 0 clicks and a result line (estimate).",
+  "biggest_saving": "Not listing the screen when neither part can apply."
+ },
+ "placement": "split: the IRA question becomes a card on the dependent's own-return flow (or stays as a small conditional screen); the Trump excess moves to a single 'Trump account' screen - today one screen mixes two unrelated topics under a title that fits neither.",
+ "quick_wins": [
+  "Dependent-specific one-line intro.",
+  "Hide the Trump card when the Dependent form shows no Trump account.",
+  "Do not show the Trump card when the date of birth is missing.",
+  "Merge the gate and the single IRA box into one card.",
+  "Plain Trump labels without line numbers."
+ ],
+ "bigger_changes": [
+  "One 'Trump account' screen for election, address and excess.",
+  "Gate the IRA question on the dependent's pay / Form 5498."
+ ],
+ "open_questions_for_owner": [
+  "May the Trump excess questions move next to the Trump account election (one screen)?",
+  "Should the IRA question be hidden for a dependent with no pay on file, or only pre-answered?"
+ ],
+ "possible_defects": [
+  "Intro text promises student loan interest, educator expenses and alimony that the dependent copy never asks (confirmed in the screenshot).",
+  "Trump card appears when the date of birth is unknown (trumpApplies true without a date, :675).",
+  "Listed when no own return is prepared."
+ ],
+ "standard_suggestions": [
+  "Add a relevance rule for whole screens: a screen that feeds a return that is not being prepared is not listed (applies to all own-return screens on a dependent's tab).",
+  "When a shared component runs in a cut-down mode, its title, intro and first card title must come from the mode, not from the full form (S1)."
+ ],
+ "tax_wording_cautions": [
+  "A traditional IRA deduction is limited to taxable compensation and can be reduced when the person is covered by a workplace plan - 'How much was put in' is right only if the app applies both limits; keep 'to deduct' if the user must enter the deductible part.",
+  "Roth IRA contributions are not deductible - the question must keep 'traditional'.",
+  "Trump account limits ($5,000, exempt contribution types, 6% tax) are quoted from the screen text, not checked against IRS instructions for Form 5329."
+ ],
+ "not_checked": [
+  "Not opened in a browser; keyboard order, focus and error states are from code only.",
+  "The IRA card's extra fields in the shared template (workplace-plan coverage, if any) were not traced for the dependent mode beyond the one box seen.",
+  "Help texts not read.",
+  "Whether the calculation limits the IRA deduction by the dependent's pay."
+ ]
+}

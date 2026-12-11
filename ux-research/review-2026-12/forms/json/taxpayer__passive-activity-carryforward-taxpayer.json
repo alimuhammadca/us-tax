@@ -1,0 +1,164 @@
+{
+ "tab": "taxpayer",
+ "form_id": "passive-activity-carryforward-taxpayer",
+ "sidebar_section": "Deductions",
+ "sidebar_label": "Suspended passive losses (Form 8582)",
+ "component_file": "us-tax-ui/src/app/forms/form-passive-activity-carryforward.component.ts:103",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "passive-activity-carryforward-spouse",
+  "differences": "Same component; questions switch to 'your spouse'. Two section titles do not switch: the spouse copy still shows 'Your basis in a partnership' and 'Your stock basis in an S corporation', and field labels such as 'Basis at the start of the year (your basis at the end of last year)' keep 'your'. Same 1,340 px default height with the same five sections."
+ },
+ "purpose_plain": "If you own part of a business through a Schedule K-1 and do not work in it, losses you could not use in earlier years are entered here so they can be used when allowed.",
+ "who_needs_it": "Only people who received a Schedule K-1 (partnership, S corporation, estate or trust). Rare among all filers; among K-1 holders the carried-loss part is occasional and the 'at risk' and 'basis' parts are needed mainly when the K-1 shows a loss or pays out more than was invested.",
+ "today": {
+  "summary": "A person with no Schedule K-1 opens a 1,340 px page with a four-line purpose paragraph and five boxed sections: 'Losses carried over from 2025' (yes/no), 'K-1 rental real estate' (yes/no), 'Amount at risk' (yes/no), 'Your basis in a partnership' and 'Your stock basis in an S corporation' - the last two only say that no Schedule K-1 is entered. Answering Yes to the first question with no K-1 leads to a dead end: 'No Schedule K-1 is entered for you. A carried loss belongs to its activity - enter the Schedule K-1 first, under Statements.' The two basis sections still offer 'Add a partnership' / 'Add an S corporation', which open a card (a card inside a card) whose first field is a select with nothing to pick. With K-1s on file, two more sections can appear (interests disposed of; self-employment tax from a passive partnership). The words 'passive', 'at risk', 'basis' and 'activity' are used throughout without explanation on the page.",
+  "sections": [
+   {"title": "Losses carried over from 2025", "gate": "always", "questions": 1, "remark": "Yes reveals one amount box per Schedule K-1 on file (label = the K-1's name), or the dead-end note when there is none."},
+   {"title": "K-1 rental real estate", "gate": "always", "questions": 1, "remark": "One yes/no in a card with Clear; applies only when a K-1 has an amount in box 2."},
+   {"title": "Amount at risk", "gate": "always", "questions": 2, "remark": "Yes/no, then one amount; plus one amount per partnership K-1 and read-only lines from last year's return when available."},
+   {"title": "K-1 interests disposed of in 2026", "gate": "a passive K-1 is marked final", "questions": 1, "remark": "From code, not seen. One yes/no per final K-1."},
+   {"title": "Self-employment tax from a passive partnership", "gate": "a passive partnership K-1 has box 14 code A earnings", "questions": 1, "remark": "From code, not seen. An election-like question per K-1."},
+   {"title": "Your basis in a partnership", "gate": "always (cards via 'Add a partnership')", "questions": 6, "remark": "Per partnership: select, 3 amounts (+1 conditional), 1 yes/no. Nested card."},
+   {"title": "Your stock basis in an S corporation", "gate": "always (cards via 'Add an S corporation')", "questions": 4, "remark": "Per corporation: select, 2 amounts, 1 yes/no. Nested card."}
+  ],
+  "counts": {"sections": 5, "questions_default": 3, "questions_all_open": 16, "help_icons": 15, "notes": 4, "words_all_open": 325, "height_default_px": 1340, "height_expanded_px": 1996, "first_question_y_px": 386}
+ },
+ "scores": {"layout": 2, "language": 1, "sections": 2, "flow": 2, "speed": 2, "relevance": 1, "consistency": 2},
+ "score_reasons": {
+  "layout": "1,340 px of boxed sections for three yes/no on the empty state; nested cards; 282 px borderless boxes in a 3-column grid with two-line labels; 48 px between sections.",
+  "language": "Title and every question depend on unexplained terms: 'Suspended passive losses', 'actively participate', 'not at risk', 'basis', 'fully taxable transaction to an unrelated party', 'treat the deduction for half of the self-employment tax ... as a passive deduction (Form 8582)'.",
+  "sections": "Five to seven sections on five different subjects under a name that covers only the first; two single-question cards; card-in-card for the basis rows.",
+  "flow": "Starts with last year's leftovers before this year's facts; at-risk and basis questions are not tied to the K-1 they belong to, so the same K-1 is touched in up to five sections.",
+  "speed": "For a K-1 holder with nothing unusual it is 3 clicks, but they must read about 300 words of tax vocabulary to be sure; basis amounts are typed with no figure from the K-1 shown beside them.",
+  "relevance": "Shown in full to everyone, including people with no Schedule K-1; lets the user add partnership cards that cannot be completed.",
+  "consistency": "Shared look, but nested 'section row-card' markup, help icon inside the section title, placeholder-less amount boxes mixed with 'leave blank to have it figured' in a label, and 'Your' on the spouse copy."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "A filer with no Schedule K-1 sees five sections and three questions about K-1 losses ('Do you have passive losses from a Schedule K-1 that couldn't be deducted in 2025 or earlier?', 'Did you actively participate in 2026 in the rental real estate reported in box 2 of a Schedule K-1?', 'Is any of your investment in a passive K-1 activity not at risk?') plus two sections that only say 'No Schedule K-1 (Form 1065) is entered for you...'.", "evidence": "passive-activity-carryforward-taxpayer.default.png (1,340 px); component :114-167, :218-292", "recommendation": "Do not list the form unless a Schedule K-1 is on file. If opened without one: a single line 'This is only for people with a Schedule K-1. Add the K-1 under Statements first' with a link, and no inputs.", "standard": "S7, S5", "severity": "High", "effort": "S"},
+  {"area": "defect", "issue": "Dead ends: (1) answering Yes to the first question with no K-1 shows 'No Schedule K-1 is entered for you. A carried loss belongs to its activity - enter the Schedule K-1 first, under Statements.' and no box; (2) 'Add a partnership' and 'Add an S corporation' create cards whose first field, 'Partnership (Schedule K-1 item A)', is an empty select, directly under a note saying no K-1 is entered.", "evidence": "passive-activity-carryforward-taxpayer.expanded.p01 tile (y~486 and y~1080-1210); component :121-122, :224-255", "recommendation": "Disable or hide the Add buttons and the gate until a matching K-1 exists; make the 'under Statements' text a link in the first note (the two later notes already link).", "standard": "S7, S23", "severity": "High", "effort": "S"},
+  {"area": "sections", "issue": "The form is organised by tax rule, not by K-1: carried losses, rental participation, at-risk, disposals, self-employment tax, partnership basis, S corporation basis. A person with one partnership K-1 must find that partnership in up to five places, and the sidebar name ('Suspended passive losses') describes only the first.", "evidence": "component template :114-292; findings/deductions.md item 9", "recommendation": "One card per Schedule K-1 on file ('Acme Partners LP - Schedule K-1'), holding only the questions that K-1 raises: carried loss, rental participation (if box 2), money at risk, what you paid in (basis), sold this year (if final). Rename the form to match.", "standard": "S10, S11, S12", "severity": "High", "effort": "L"},
+  {"area": "language", "issue": "Unexplained terms in questions: 'passive losses', 'actively participate', 'not at risk', 'Amount at risk in those activities', 'Basis before this year's losses - leave blank to have it figured from the K-1', 'Loss not allowed in earlier years because of basis', 'Stock basis before this year's payouts (Form 7203 line 6)', '... dispose of the entire interest in a fully taxable transaction to an unrelated party?', '... treat the deduction for half of the self-employment tax from this partnership as a passive deduction (Form 8582)?'.", "evidence": "component :177-178, :201-202, :246-250, :286-287, :420-431", "recommendation": "Rewrite each as a plain question with a concrete example (see label_rewrites); keep the tax term in muted text after it for people copying from a preparer's worksheet.", "standard": "S14, S20", "severity": "High", "effort": "M"},
+  {"area": "language", "issue": "The purpose paragraph is four lines and 75 words: '... Enter what carried over from 2025, and the figures the partnership doesn't report (the amount at risk and the basis), so the right part of the loss is deducted in 2026. Rental properties and farm rentals owned directly have their own carryover boxes on those screens.' The carried-loss note sends the user to 'Form 8582 Part VII, column (c), of the 2025 worksheets'.", "evidence": "passive-activity-carryforward-taxpayer.default.png (y~262-340); component :123-124", "recommendation": "One sentence of purpose; move the rest to help. Name the place on last year's paper in help with a picture or a plain description ('the last page of last year's Form 8582 worksheets, the column headed Unallowed loss').", "standard": "S1, S21", "severity": "Medium", "effort": "S"},
+  {"area": "prefill", "issue": "Carried losses and basis are typed from last year's worksheets even though the app keeps cross-year carryforwards; only the at-risk amount shows last year's value ('... not allowed under the at-risk rules on your 2025 return here. It is used because the box is blank.').", "evidence": "component :159-165 (priorAtRisk only); CLAUDE.md lists carryforward bridges; findings/deductions.md item 9", "recommendation": "Bring last year's unallowed passive loss, at-risk loss and ending basis in for each K-1 when the 2025 return was done here; show them filled with 'from your 2025 return - change'.", "standard": "S9, S26", "severity": "High", "effort": "L"},
+  {"area": "flow", "issue": "'K-1 rental real estate' asks one question for all K-1s together ('... the rental real estate reported in box 2 of a Schedule K-1?') and is shown even when no K-1 has a box 2 amount; 'Amount at risk' asks one total 'Amount at risk in those activities' for all activities together, then per-partnership boxes below a grey note.", "evidence": "passive-activity-carryforward-taxpayer.expanded.p01 tile (y~603-960); component :133-151", "recommendation": "Ask the participation question per K-1 that has rental real estate income or loss, and the at-risk question per K-1 that shows a loss; hide both otherwise.", "standard": "S7, S11", "severity": "Medium", "effort": "M"},
+  {"area": "layout", "issue": "Basis cards are a section inside a section (card in card) with their own Clear / Remove; labels wrap to two lines above 282 px boxes ('Basis at the start of the year (your basis at the end of last year)', 'Basis before this year's losses - leave blank to have it figured from the K-1'), so the three boxes of a row sit at different heights than a single-line neighbour would.", "evidence": "passive-activity-carryforward-taxpayer.expanded.p01 tile (y~1100-1290); metrics: controlWidths 282 x7; component :229", "recommendation": "No nested cards: the K-1 card is the only card; basis is a small sub-group in it. Shorter labels with the hint as muted text under the label.", "standard": "S10, S14, S19", "severity": "Medium", "effort": "M"},
+  {"area": "other", "issue": "No feedback: after entering carried losses and basis the user is not told how much loss is usable this year or what stays suspended; the K-1's own loss for this year is not shown beside the boxes.", "evidence": "template has no result line", "recommendation": "Per K-1: show 'This year's K-1 loss: $X; allowed so far: $Y; carried to 2027: $Z' after compute.", "standard": "S13, S9", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Person wording slips on the spouse copy: section titles 'Your basis in a partnership', 'Your stock basis in an S corporation' and label '(your basis at the end of last year)' on the spouse tab.", "evidence": "metrics passive-activity-carryforward-spouse.default.json headings; component :220, :246, :260", "recommendation": "Use the person's name or 'your spouse's' as the questions already do.", "standard": "S20", "severity": "Low", "effort": "S"},
+  {"area": "consistency", "issue": "Help icon sits inside two section titles (and again on the first field of each card, opening the same text); the two single-question sections each have a Clear button; amount boxes have '0.00' placeholders although blank and zero mean different things here ('leave blank to have it figured').", "evidence": "component :220-222, :240-241, :343", "recommendation": "One help per concept at the question; no Clear on a single yes/no; when blank means 'work it out for me', say so under the box, not with a 0.00 placeholder.", "standard": "S10, S21, S18", "severity": "Low", "effort": "S"},
+  {"area": "accessibility", "issue": "Small radios, pale borderless boxes, notes at 13.6 px; the per-K-1 yes/no blocks label the group with a 'for' pointing at a div (not a form control), so the question is not announced as the group's name by all screen readers.", "evidence": "component :299-316 (label for = radiogroup div id); screenshot", "recommendation": "Use fieldset/legend or aria-labelledby for yes/no groups; standard segmented control.", "standard": "S17, S25, S16", "severity": "Low", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Suspended passive losses (Form 8582)", "proposed": "Schedule K-1 losses and limits", "why": "Covers all the subjects on the screen and names the paper the user holds."},
+  {"current": "Do you have passive losses from a Schedule K-1 that couldn't be deducted in 2025 or earlier?", "proposed": "Did last year's return leave you with K-1 losses you could not use yet?", "why": "Plain; pre-filled when last year was done here."},
+  {"current": "<K-1 name> (amount box under 'Enter each activity's loss not allowed in 2025 - Form 8582 Part VII, column (c)')", "proposed": "Loss from <K-1 name> not used by the end of 2025", "why": "The label should say what the amount is, not only whose."},
+  {"current": "Did you actively participate in 2026 in the rental real estate reported in box 2 of a Schedule K-1?", "proposed": "For <K-1 name>'s rental property: did you take part in decisions in 2026, such as approving tenants, rents or repairs, and own at least 10%?", "why": "Explains 'actively participate'; asked per K-1."},
+  {"current": "Is any of your investment in a passive K-1 activity not at risk?", "proposed": "Is part of your money in <K-1 name> protected from loss - for example covered by a loan you do not have to repay yourself, or by a guarantee?", "why": "Explains 'not at risk' by example."},
+  {"current": "Amount at risk in those activities", "proposed": "How much of your own money could you actually lose in <K-1 name>?", "why": "Per K-1, plain."},
+  {"current": "Basis at the start of the year (your basis at the end of last year)", "proposed": "What you had invested in <partnership> at the start of 2026 (your 'basis' at the end of 2025)", "why": "Explains basis as money invested; keeps the term."},
+  {"current": "Basis before this year's losses - leave blank to have it figured from the K-1", "proposed": "Your basis before this year's loss (optional - we work it out from the K-1 if you leave it empty)", "why": "Moves the instruction out of the label into an '(optional)' hint."},
+  {"current": "Loss not allowed in earlier years because of basis", "proposed": "Earlier losses from <partnership> you could not use because you had nothing left invested", "why": "Plain."},
+  {"current": "Qualified part of that loss allowed this year (Form 8995 line 3) - optional", "proposed": "(Less common) Part of that loss that counts for the business income deduction", "why": "Very rare; move out of the main row."},
+  {"current": "Stock basis before this year's payouts (Form 7203 line 6)", "proposed": "What you had invested in <S corporation> before this year's payouts (Form 7203, line 6)", "why": "Plain first, reference after."},
+  {"current": "Did you own this share for one year or less?", "proposed": "Have you owned your share of <name> for one year or less?", "why": "Names the thing; needed only when payouts exceed basis."},
+  {"current": "<K-1>: did you dispose of the entire interest in a fully taxable transaction to an unrelated party?", "proposed": "Did you sell or give up all of your share of <K-1 name> in 2026, to someone not related to you, in a sale where the whole gain or loss is taxed?", "why": "Three conditions in plain words."},
+  {"current": "<K-1>: treat the deduction for half of the self-employment tax from this partnership as a passive deduction (Form 8582)?", "proposed": "(Less common) Count the self-employment tax deduction from <K-1 name> with its passive losses?", "why": "Should be decided from the K-1 where possible (deductions.md row 20)."}
+ ],
+ "note_help_rewrites": [
+  {"current": "If a partnership, S corporation, estate or trust gave you a passive loss on a Schedule K-1 that couldn't be deducted, it carries forward until there is passive income to use it against. Enter what carried over from 2025, and the figures the partnership doesn't report (the amount at risk and the basis)...", "action": "shorten", "proposed": "For people with a Schedule K-1 from a business they do not work in. Tell us about losses left from earlier years and how much you have invested, so the right amount of loss is used."},
+  {"current": "No Schedule K-1 is entered for you. A carried loss belongs to its activity - enter the Schedule K-1 first, under Statements.", "action": "shorten", "proposed": "Add the Schedule K-1 first (Statements), then come back. [Add a Schedule K-1]"},
+  {"current": "Enter each activity's loss not allowed in 2025 - Form 8582 Part VII, column (c), of the 2025 worksheets. Leave an activity blank when nothing carried over.", "action": "move to help", "proposed": "On page: 'Leave empty if nothing was left over.' In help: where to find the figure on last year's Form 8582 worksheets."},
+  {"current": "A partnership loss not allowed in 2025 under the at-risk rules, for each partnership:", "action": "shorten", "proposed": "Loss from 2025 held back because your money was not at risk"},
+  {"current": "<K-1>: $X not allowed under the at-risk rules on your 2025 return here. It is used because the box is blank.", "action": "keep", "proposed": "From your 2025 return: $X. [Change]  (shown in the box itself, not as a separate line)"},
+  {"current": "No Schedule K-1 (Form 1065) is entered for you. Enter it under Schedule K-1 (Form 1065) first; a partnership is picked from it here.", "action": "cut", "proposed": "(section hidden when there is no partnership K-1)"},
+  {"current": "These passive Schedules K-1 are marked as your final K-1.", "action": "shorten", "proposed": "This K-1 is marked 'final' - it looks like you left this business in 2026."}
+ ],
+ "proposed_name": {"sidebar": "Schedule K-1 losses and limits", "page_title": "Schedule K-1 losses and limits  (small, muted: Forms 8582, 6198, 7203)", "one_line_purpose": "For people with a Schedule K-1 from a business they do not work in: losses left from earlier years, and how much you have invested."},
+ "proposed_structure": [
+  {"step": 1, "section": "No K-1 state", "shown_when": "No Schedule K-1 on file (if the form is reachable at all)", "questions": ["One line: 'This is only for people with a Schedule K-1. [Add a Schedule K-1]'"], "notes": "No inputs, no Add buttons."},
+  {"step": 2, "section": "Summary of your K-1s", "shown_when": "One or more K-1s on file", "questions": ["List: '<Name> - partnership - loss of $4,200 this year', '<Name> - S corporation - income of $9,000' ..."], "notes": "Tells the user which K-1s need anything: those with a loss, a final mark, box 2 rental, or payouts. K-1s with only income and no carryover show 'Nothing needed'."},
+  {"step": 3, "section": "<K-1 name> (one item card per K-1 that needs something)", "shown_when": "The K-1 shows a loss, is final, has rental real estate, has payouts over what was invested, or had a carryover last year", "questions": ["Loss from earlier years not used yet (pre-filled from the 2025 return when available)", "(if rental real estate) Did you take part in decisions for this rental in 2026 and own at least 10%?", "(if a loss) Is part of your money in this business protected from loss? - if Yes: How much of your own money could you actually lose? - Loss from 2025 held back for this reason", "(partnership, if a loss or payouts) What you had invested at the start of 2026 - Earlier losses you could not use because nothing was left invested", "(S corporation, if a loss or payouts) What you had invested before this year's payouts - Earlier losses not used", "(if payouts are more than you had invested) Have you owned your share for one year or less?", "(if marked final) Did you sell or give up all of your share in 2026 to someone not related to you, in a fully taxed sale?"], "notes": "The card title is the K-1's name; collapsed summary when done. Conditions are read from the K-1 statement."},
+  {"step": 4, "section": "A K-1 from an earlier year that you no longer receive", "shown_when": "Last year's return carried a loss for a K-1 not on file this year, or the user clicks 'I have a loss left from a K-1 I no longer get'", "questions": ["Name of the business", "Loss not used yet"], "notes": "Covers today's '(no Schedule K-1 this year)' rows."},
+  {"step": 5, "section": "Less common situations (closed, inside each card)", "shown_when": "User opens it", "questions": ["Your basis before this year's loss, if you worked it out yourself", "Part of an earlier loss that counts for the business income deduction", "Count the self-employment tax deduction from this partnership with its passive losses? (only for a partnership with self-employment earnings)"], "notes": ""},
+  {"step": 6, "section": "Result", "shown_when": "After compute", "questions": ["Per K-1: 'Loss used in 2026: $X. Carried to 2027: $Y.'"], "notes": "S13."}
+ ],
+ "hide_rules": [
+  {"what": "Whole form (sidebar item)", "hide_when": "No Schedule K-1 (1065, 1120-S or 1041) on file for the person", "fact_source": "Statements: schedule-k1-1065 / -1120s / -1041 (the component already loads them into carryRows, partnerships, sCorporations)"},
+  {"what": "'K-1 rental real estate' question", "hide_when": "No K-1 has an amount in box 2 (net rental real estate income or loss)", "fact_source": "K-1 statement box 2"},
+  {"what": "'Amount at risk' questions", "hide_when": "No K-1 shows a loss this year and none had an at-risk carryover", "fact_source": "K-1 statement boxes 1-3; last year's return (priorAtRisk)"},
+  {"what": "'Your basis in a partnership' and 'Add a partnership'", "hide_when": "No Schedule K-1 (Form 1065) on file", "fact_source": "partnerships list in the component"},
+  {"what": "'Your stock basis in an S corporation' and 'Add an S corporation'", "hide_when": "No Schedule K-1 (Form 1120-S) on file", "fact_source": "sCorporations list in the component"},
+  {"what": "'Did you own this share for one year or less?'", "hide_when": "Payouts on the K-1 do not exceed the basis entered", "fact_source": "K-1 distributions box vs the basis fields"},
+  {"what": "Self-employment tax question", "hide_when": "No passive partnership K-1 with box 14 code A (already so)", "fact_source": "K-1 box 14 (component seRows)"},
+  {"what": "Disposal question", "hide_when": "No K-1 marked final (already so)", "fact_source": "K-1 'final K-1' checkbox (component dispositions)"}
+ ],
+ "ask_once": [
+  {"question": "Whether the K-1 activity is passive / whether the person materially participates", "also_asked_on": "The Schedule K-1 statement screens and Rental & royalty / business screens (not re-checked here)", "recommended_owner": "The K-1 entry; this form reads it"},
+  {"question": "Loss carried from last year", "also_asked_on": "Rental properties and farm rentals have their own carryover boxes (the subtitle says so); QBI deduction asks about a loss carried forward from 2025", "recommended_owner": "One 'From last year' source: last year's return, shown where each amount is used"},
+  {"question": "Active participation in rental real estate", "also_asked_on": "Rental & royalty income screen for directly owned rentals", "recommended_owner": "Per property / per K-1, same wording in both places"},
+  {"question": "S corporation stock basis", "also_asked_on": "Any Form 7203 inputs elsewhere (not checked)", "recommended_owner": "One basis entry per S corporation"}
+ ],
+ "prefill": [
+  {"field": "Carried passive loss per K-1", "from": "Last year's return done here (Form 8582 worksheets)", "how_shown": "Filled, 'from your 2025 return - change'"},
+  {"field": "At-risk loss carried", "from": "Last year's return (already read: priorAtRisk)", "how_shown": "In the box, not as a side note"},
+  {"field": "Basis at the start of the year", "from": "Last year's ending basis when done here; K-1 item L capital account as a hint for partnerships", "how_shown": "Filled with source; hint line 'Your K-1 shows a capital account of $X'"},
+  {"field": "Which K-1s need anything", "from": "K-1 statement amounts (loss, box 2, final mark, distributions)", "how_shown": "Summary list at the top"},
+  {"field": "Partnership / S corporation name in each card", "from": "K-1 on file", "how_shown": "Card title - no select needed"}
+ ],
+ "speed": {
+  "typical_user": "An investor with one partnership K-1 showing a small loss and a carried loss from 2025, return done elsewhere last year (estimate).",
+  "today": "Estimate: 5 clicks (3 yes/no, Add a partnership, select), 2-3 typed amounts found on last year's worksheets, 1.6 screens, about 300 words of tax vocabulary to read; a K-1 holder with nothing unusual still reads all of it to answer 3 times No.",
+  "after": "Estimate: 2-3 clicks and 1-2 typed amounts inside one card named after the K-1; a K-1 holder with only income sees 'Nothing needed' and leaves.",
+  "biggest_saving": "Deciding from the K-1 itself which questions can apply, so most K-1 holders answer nothing and nobody without a K-1 sees the form."
+ },
+ "placement": "move next to the Schedule K-1 statements (or into Incomes as 'Schedule K-1 losses and limits') - it is not a deduction the user chooses, it is follow-up to a K-1; hide when no K-1 exists.",
+ "quick_wins": [
+  "Hide 'Add a partnership' / 'Add an S corporation' and the two basis sections when no matching K-1 exists.",
+  "Make 'under Statements' in the first note a link.",
+  "Fix 'Your' in two section titles and one label on the spouse copy.",
+  "Cut the purpose paragraph to one sentence.",
+  "Hide 'K-1 rental real estate' when no K-1 has box 2, and 'Amount at risk' when no K-1 shows a loss.",
+  "Remove Clear from the two single-question sections."
+ ],
+ "bigger_changes": [
+  "Rebuild around one card per K-1 with only the questions that K-1 raises.",
+  "Pre-fill carried losses and basis from last year's return.",
+  "Hide the form entirely without a K-1; rename and move it next to the K-1 statements.",
+  "Per-K-1 result line after compute."
+ ],
+ "open_questions_for_owner": [
+  "May the form be hidden when no Schedule K-1 is on file?",
+  "Should carried passive losses and basis be auto-imported from last year's return (today only the at-risk loss is shown)?",
+  "Is one at-risk amount for all activities together ('Amount at risk in those activities') what the calculation needs, or should it be per activity as Form 6198 is?",
+  "Can the self-employment tax question be decided from the K-1 without asking?",
+  "Rename 'Suspended passive losses' to something like 'Schedule K-1 losses and limits'?"
+ ],
+ "possible_defects": [
+  "Gate Yes with no K-1 gives no way to enter anything (note only).",
+  "'Add a partnership' / 'Add an S corporation' create cards with an empty select when no K-1 exists; such a card can be saved with amounts but no partnership (from code: missing answers are only listed after Save).",
+  "Spouse copy titles say 'Your basis in a partnership' / 'Your stock basis in an S corporation'.",
+  "The single 'Amount at risk in those activities' box covers several activities; at-risk limits apply per activity - confirm the calculation is not applying one total across K-1s.",
+  "The first no-K-1 note is plain text while the two later ones link to the K-1 screens.",
+  "Yes/no group label 'for' attribute points at a div, not a control (component :302-305)."
+ ],
+ "standard_suggestions": [
+  "Add a rule for forms that are follow-ups to a statement: one card per statement, title = the statement's name, questions chosen from the statement's own boxes.",
+  "Add a rule: an Add button never appears when the list it picks from is empty.",
+  "Add 'blank means we work it out' as a defined field state with its own hint style (not a 0.00 placeholder)."
+ ],
+ "tax_wording_cautions": [
+  "'Active participation' (rental real estate, $25,000 special allowance; needs 10% ownership and real decisions) is different from 'material participation' - the plain rewrite must not blur them.",
+  "'At risk' has a precise meaning (amounts borrowed for which the person is personally liable count as at risk; nonrecourse loans generally do not, except qualified nonrecourse real estate financing) - the example in the question is a simplification.",
+  "'Basis' is not simply money paid in: it moves each year with income, losses, payouts and (for partnerships) share of debts. Any plain label must keep the word 'basis' visible.",
+  "A full disposition releases suspended losses only when the entire interest is sold in a fully taxable transaction to an unrelated party - all three conditions must survive the rewrite.",
+  "Passive losses carry forward without a time limit; do not suggest they expire.",
+  "Limited partners generally cannot meet the active-participation test - help should say so."
+ ],
+ "not_checked": [
+  "The state with K-1s on file (per-K-1 boxes, disposals, self-employment section, last year's at-risk lines) was not in the captures - from code, not seen.",
+  "The 2,534-word help file was not read in full.",
+  "Whether the calculation uses the single at-risk amount per activity or in total was not traced in the backend.",
+  "yamls/8582-passive-activity-carryforward-taxpayer.yaml not compared field by field.",
+  "Not run live; word count is an estimate (rendered characters / 6)."
+ ]
+}

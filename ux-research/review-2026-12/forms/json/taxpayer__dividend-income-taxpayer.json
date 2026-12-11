@@ -1,0 +1,158 @@
+{
+ "tab": "taxpayer",
+ "form_id": "dividend-income-taxpayer",
+ "sidebar_section": "Incomes",
+ "sidebar_label": "Dividend income",
+ "component_file": "C:/us-tax/us-tax-ui/src/app/forms/form-dividend-income-taxpayer.component.ts:108",
+ "spouse_copy": {
+  "exists": true,
+  "form_id": "dividend-income-spouse",
+  "differences": "Separate file (form-dividend-income-spouse.component.ts) with the same sections; default and expanded captures are the same height as the family-head copy (856 / 2,750 px). Wording switches to 'your spouse'; the nominee note swaps 'unless the owner is your spouse' for 'unless the owner is you'. No difference that changes the recommendations; two files to keep in step."
+ },
+ "purpose_plain": "Confirm the dividends your investments paid you in 2026 (from your Forms 1099-DIV) and tell us about the few dividends that are not on one.",
+ "who_needs_it": "Anyone who owns stocks or mutual funds outside a retirement account (common). The sections after the statements apply to few people: dividends with no form (occasional), nominee, ESOP, K-1 previously taxed earnings, dividends that are not qualified (rare to very rare).",
+ "today": {
+  "summary": "Title, a two-line intro, and a card 'Dividend income' with a one-line note and a starred Yes/No at y = 379 (auto-answered Yes when a Form 1099-DIV with this person's SSN is on file). Yes opens 'Dividend statements' (a four-line paragraph in 16 px text, a red pill 'Forms 1099-DIV: 0', a green 'Add a Form 1099-DIV' link and a starred 'Have you entered every Form 1099-DIV you received?'), then - with statements - 'Amounts from your statements' with box 1a and box 1b totals each followed by 'Does this amount look correct?'. Below, four cards are always open: 'Dividends not on a Form 1099-DIV' (two near-identical rows of three boxes), 'Dividends received for someone else (nominee)', 'Dividends from an employee stock ownership plan (ESOP)' and 'Dividends that aren't qualified' (a holding-period calculator and four more amounts). Expanded height 2,750 px, 20 help icons, 9 notes (1,582 characters).",
+  "sections": [
+   {"title": "Dividend income", "gate": "always", "questions": 1, "remark": "Gate in a card with Clear; auto-answered from statements - good."},
+   {"title": "Dividend statements", "gate": "gate = Yes", "questions": 1, "remark": "Count pill (red at 0), Add link, and a required confirmation that every form is entered - answerable Yes with zero forms on file."},
+   {"title": "Amounts from your statements", "gate": "at least one Form 1099-DIV on file", "questions": 2, "remark": "From code, not seen. Box 1a and 1b totals with per-payer rows and links (good) plus 'Does this amount look correct?' Yes/No under each."},
+   {"title": "Dividends not on a Form 1099-DIV", "gate": "gate = Yes", "questions": 6, "remark": "Two rows: 'Dividends with no Form 1099-DIV at all' and 'Other dividends not on an entered Form 1099-DIV', each with 'Of that, qualified dividends' and 'Who paid them (names for Schedule B)'."},
+   {"title": "Dividends received for someone else (nominee)", "gate": "gate = Yes", "questions": 5, "remark": "Yes opens two amounts, a penalty note and two 'Will you ...' questions about issuing and filing a Form 1099-DIV."},
+   {"title": "Dividends from an employee stock ownership plan (ESOP)", "gate": "gate = Yes", "questions": 1, "remark": "'Rarely needed.' One 943 px money box."},
+   {"title": "Schedule K-1 dividends from previously taxed earnings (PTEP)", "gate": "a Schedule K-1 with dividends is on file (or an amount was saved)", "questions": 2, "remark": "From code, not seen. Properly conditional."},
+   {"title": "Dividends that aren't qualified", "gate": "gate = Yes", "questions": 12, "remark": "'Rarely needed.' Yes opens a per-holding calculator (7 fields per holding) and four expert amounts."}
+  ],
+  "counts": {"sections": 8, "questions_default": 1, "questions_all_open": 30, "help_icons": 20, "notes": 9, "words_all_open": 575, "height_default_px": 856, "height_expanded_px": 2750, "first_question_y_px": 379}
+ },
+ "scores": {"layout": 2, "language": 3, "sections": 3, "flow": 4, "speed": 3, "relevance": 2, "consistency": 2},
+ "score_reasons": {
+  "layout": "Gate in the first window. In dividend-income-taxpayer.expanded.png: section intros in 16 px black dominate the 12.8 px questions; second-row labels touch the boxes above (y 1063-1092, 1160-1190 on tile 1); money boxes 298 / 460 / 943 px; 13 px browser radios; holding card nested in a section.",
+  "language": "Plain where it matters ('Most people leave these blank', 'Rarely needed'), but 'nominee', 'ESOP', 'PTEP (Schedule K-3, Part V)', 'surrogate foreign corporation (inversion)', 'payments in lieu of dividends', 'Risk of loss reduced from' and 'names for Schedule B' are expert terms in labels and titles.",
+  "sections": "Each card is one topic with a noun title; but five rare topics are five full cards, and the first two cards (gate, statements) could be one.",
+  "flow": "Common first (gate, statements, amounts), rare after, rarest last - the right order.",
+  "speed": "Statement totals are read and linked; the common path is gate (auto) + one confirmation. Costs: 'Does this amount look correct?' twice, the 'entered every form' confirmation, and about 1,900 px of rare cards to scroll past.",
+  "relevance": "Four rare cards are open for every dividend owner; they say 'Rarely needed' instead of being closed.",
+  "consistency": "Mixed build: shared cards and Clear pills, but 13 px browser radios (list-driven screens use 20 px rings), 16 px intros, italic blue computed notes, a red zero pill, bordered date pickers beside borderless money boxes, H6 item titles."
+ },
+ "findings": [
+  {"area": "relevance", "issue": "Four rare cards are always open after Yes: 'Dividends not on a Form 1099-DIV' ('Most people leave these blank'), 'Dividends received for someone else (nominee)', 'Dividends from an employee stock ownership plan (ESOP)' ('Rarely needed'), 'Dividends that aren't qualified' ('Rarely needed').", "evidence": "dividend-income-taxpayer.expanded.png y 875-1400 (tile 0), y 197-1265 (tile 1); findings/incomes.md IN-3", "recommendation": "One closed 'Less common situations' list ('Tick any that apply'); each tick opens its block. The notes 'Most people leave these blank' / 'Rarely needed' then disappear.", "standard": "S6, S7", "severity": "High", "effort": "M"},
+  {"area": "defect", "issue": "With 'Forms 1099-DIV: 0' shown in a red pill, the starred question 'Have you entered every Form 1099-DIV you received? *' can be answered Yes and the form saves - a confirmation of nothing.", "evidence": "dividend-income-taxpayer.expanded.png y 690-795", "recommendation": "Remove the confirmation. Empty state: 'No Form 1099-DIV entered yet.' + 'Add a Form 1099-DIV' button + 'My dividends were not on a Form 1099-DIV' (opens that block).", "standard": "S5, S8, S26", "severity": "High", "effort": "S"},
+  {"area": "speed", "issue": "'Does this amount look correct?' Yes/No under the box 1a total and again under the box 1b total; No only says 'Open the statement above and correct box 1a there.'", "evidence": "template statementBoxes block (from code, not seen); findings/incomes.md", "recommendation": "Show the totals with per-payer rows and 'open' links; no question.", "standard": "S9, S26", "severity": "Medium", "effort": "S"},
+  {"area": "layout", "issue": "Section intros are 16 px black paragraphs (up to 4 lines) while questions are 12.8 px grey: the explanation is louder than the question. 'Dividend statements' opens with a 60-word paragraph about boxes 12 and 2a living on other screens.", "evidence": "dividend-income-taxpayer.expanded.png y 385, 595-650, 938-992; findings/visual_incomes.md VI-10", "recommendation": "Standard note style (two lines at most); move the 'box 12 / box 2a are on other screens' sentence to help or to a muted line under the totals.", "standard": "S19, S21", "severity": "Medium", "effort": "S"},
+  {"area": "sections", "issue": "'Dividends not on a Form 1099-DIV' has two rows with the same three labels ('... dividends', 'Of that, qualified dividends', 'Who paid them (names for Schedule B)'); the difference - no form issued at all vs a form or broker statement not entered - is explained only in the paragraph above.", "evidence": "dividend-income-taxpayer.expanded.png y 1028-1160", "recommendation": "One repeatable row 'Add a dividend that is not on an entered form': Who paid it / Amount / Of that, qualified / tick 'I got a statement for it (not entered)'. One payer per row also gives Schedule B its names cleanly.", "standard": "S12, S14, S11", "severity": "Medium", "effort": "M"},
+  {"area": "layout", "issue": "Labels of the second row sit directly under the boxes of the first row (0 px): 'Other dividends not on an entered Form 1099-DIV' under the 0.00 box; same in the nominee and not-qualified grids.", "evidence": "tile 0 y 1063-1092; tile 1 y 1160-1190, 904-925", "recommendation": "Standard 20-24 px gap between questions.", "standard": "S19", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "Nominee block: 'As a nominee you must give the actual owner a Form 1099-DIV and file it with the IRS, unless the owner is your spouse. A missing or late form can cost up to $340 per form.' then 'Will you give the actual owner a Form 1099-DIV showing their share?' and 'Will you file that Form 1099-DIV with the IRS (with Form 1096 on paper)?' - two promises the return does not need.", "evidence": "tile 1 y 5-118", "recommendation": "Keep the two amounts. Replace the two 'Will you' questions with one info line and a link to the IRS instructions; ask 'Is the other owner your spouse?' only if it changes the message.", "standard": "S21, S26", "severity": "Medium", "effort": "S"},
+  {"area": "language", "issue": "'Of your Form 1099-DIV box 1a, dividends paid directly to you from an employee stock ownership plan (ESOP)' in a 943 px box; 'Dividends from a surrogate foreign corporation (inversion)'; 'Payments in lieu of dividends (shares lent out)'; 'Risk of loss reduced from (a put, a short sale - blank if none)'.", "evidence": "tile 1 y 324-360, 925, 1125-1225", "recommendation": "See label rewrites; money boxes 160 px.", "standard": "S14, S15, S20", "severity": "Medium", "effort": "S"},
+  {"area": "other", "issue": "The holding-period calculator shows 'Enter the ex-dividend date and the date acquired.' and 'Not held long enough: $0.00 common (61 of 121 days), $0.00 preferred (91 of 181 days) - taken out of qualified dividends.' in blue italics, before anything is typed.", "evidence": "tile 1 y 990, 1095", "recommendation": "Show the result only once dates exist, in the standard result-line style: 'Held 45 days - not long enough. $120 is not qualified.'", "standard": "S13, S21", "severity": "Low", "effort": "S"},
+  {"area": "consistency", "issue": "Yes/No are 13 px browser radios; date fields are bordered pickers 'YYYY-MM-DD' while money boxes are borderless grey; 'Kind of stock' radios run across the full width with 12-word option labels.", "evidence": "tile 0 y 450, 794; tile 1 y 848, 904", "recommendation": "Standard Yes/No control; MM/DD/YYYY dates; one field kit.", "standard": "S15, S16, S17", "severity": "Medium", "effort": "S"},
+  {"area": "other", "issue": "No overall result: the user never sees 'Total ordinary dividends' and 'Total qualified dividends' after the manual, nominee and not-qualified adjustments, or whether Schedule B will be needed (the intro mentions it).", "evidence": "template: totals exist only per statement box", "recommendation": "Result line at the end of the common part: 'Dividends: $2,140 - of which taxed at the lower rate: $1,870'.", "standard": "S13", "severity": "Medium", "effort": "M"},
+  {"area": "language", "issue": "Intro: 'We use them to figure your ordinary and qualified dividends, and whether Schedule B (Interest and Ordinary Dividends) is needed.'", "evidence": "tile 0 y 270-292", "recommendation": "'We take your dividends from your Forms 1099-DIV. Most people only need to check the totals.'", "standard": "S1, S20", "severity": "Low", "effort": "S"},
+  {"area": "validation", "issue": "Qualified-amount check box: 'Qualified dividends are part of the ordinary dividends, not added to them. You can still save. If the IRS finds a difference from the Forms 1099-DIV the payers sent it, it may send a notice (CP2000) asking about it.'", "evidence": "template qualifiedAdvisoryMessages (from code, not seen)", "recommendation": "At the field: 'This cannot be more than the dividends on its left.'", "standard": "S23", "severity": "Low", "effort": "S"},
+  {"area": "sections", "issue": "Holding cards are H6-titled boxes inside the 'Dividends that aren't qualified' card with Clear + Remove; 'Stock bought or sold near an ex-dividend date' is a label-styled sub-heading followed by a 16 px paragraph.", "evidence": "tile 1 y 623-1030", "recommendation": "Standard item card with a content title ('Holding 1 - ACME') and Remove only; plain small sub-heading.", "standard": "S10, S12", "severity": "Low", "effort": "S"}
+ ],
+ "label_rewrites": [
+  {"current": "Did you have any dividend income in 2026? *", "proposed": "Did you get dividends in 2026 (from stocks, mutual funds or other investments)?", "why": "Says what dividends are; drop the separate one-line note above it."},
+  {"current": "Forms 1099-DIV: 0 (red pill)", "proposed": "No Form 1099-DIV entered yet.", "why": "Zero in red reads as an error."},
+  {"current": "Have you entered every Form 1099-DIV you received? *", "proposed": "(remove)", "why": "Unverifiable; replaced by the visible list."},
+  {"current": "Does this amount look correct?", "proposed": "(remove)", "why": "No real answer other than Yes."},
+  {"current": "Dividends with no Form 1099-DIV at all / Other dividends not on an entered Form 1099-DIV", "proposed": "Dividend not on an entered form: Who paid it? / Amount / Of that, qualified (taxed at the lower rate)", "why": "One repeatable row instead of two look-alike rows."},
+  {"current": "Who paid them (names for Schedule B)", "proposed": "Who paid it?", "why": "The schedule name is our concern."},
+  {"current": "Dividends received for someone else (nominee)", "proposed": "Some dividends on my form belong to someone else", "why": "'Nominee' in help."},
+  {"current": "The other person's share of the dividends", "proposed": "How much belongs to the other person?", "why": "Question form."},
+  {"current": "Of your Form 1099-DIV box 1a, dividends paid directly to you from an employee stock ownership plan (ESOP)", "proposed": "Dividends paid straight to you on company stock in your employee stock plan (ESOP) - part of box 1a", "why": "Plain first, box reference last."},
+  {"current": "Schedule K-1 dividends from PTEP (Schedule K-3, Part V)", "proposed": "Dividends on a Schedule K-1 that were already taxed in an earlier year (Schedule K-3, Part V)", "why": "Earlier finding IN-13 row 17."},
+  {"current": "Does box 1b of your Forms 1099-DIV include dividends that aren't qualified for you?", "proposed": "Some box 1b dividends do not count as qualified for me (for example, I sold the stock too soon)", "why": "A tick with the commonest reason."},
+  {"current": "Risk of loss reduced from (a put, a short sale - blank if none)", "proposed": "If you protected this stock with a put or short sale: start date (optional)", "why": "Says what it is."},
+  {"current": "Dividends from a surrogate foreign corporation (inversion)", "proposed": "Dividends from a U.S. company that moved abroad (the payer will have told you)", "why": "Earlier finding IN-13 row 18."},
+  {"current": "Payments in lieu of dividends (shares lent out)", "proposed": "Payments you got instead of dividends because your broker lent out your shares", "why": "Explains 'in lieu'."}
+ ],
+ "note_help_rewrites": [
+  {"current": "Tell us about the dividends you received in 2026: from stocks, mutual funds and other investments. We use them to figure your ordinary and qualified dividends, and whether Schedule B (Interest and Ordinary Dividends) is needed.", "action": "shorten", "proposed": "We take your dividends from your Forms 1099-DIV. Most people only need to check the totals."},
+  {"current": "Dividends from stocks and mutual funds are usually reported on Form 1099-DIV (Dividends and Distributions).", "action": "cut", "proposed": ""},
+  {"current": "Enter every Form 1099-DIV you received under Statements. Their box amounts are read from there, so there is no need to type them again here. Exempt-interest dividends (box 12) are on Interest income, and capital gain distributions (box 2a) on Capital gains and losses.", "action": "shorten", "proposed": "Muted line under the totals: 'Tax-free dividends (box 12) and capital gain payouts (box 2a) are counted under Interest income and Capital gains.'"},
+  {"current": "These totals are added from your statements. Check each one; if an amount is wrong, open the statement and correct the box there.", "action": "shorten", "proposed": "From your statements. To change an amount, open the statement."},
+  {"current": "Most people leave these blank. The first row is for dividends no Form 1099-DIV was issued for at all (for example from a small private corporation, or under $10 from one payer). The second is for dividends shown on another statement, such as a broker's substitute statement ...", "action": "move to help", "proposed": "Under the tick: 'For example, a small private company, or less than $10 from one payer.'"},
+  {"current": "As a nominee you must give the actual owner a Form 1099-DIV and file it with the IRS, unless the owner is your spouse. A missing or late form can cost up to $340 per form.", "action": "shorten", "proposed": "You must give the other owner a Form 1099-DIV and send a copy to the IRS (not needed if the owner is your spouse). We do not prepare that form."},
+  {"current": "Rarely needed. Leave this blank unless a company paid you dividends directly on its stock held in your employee stock ownership plan.", "action": "cut", "proposed": "(the tick wording carries it)"},
+  {"current": "Rarely needed. The payer already decides which dividends go in box 1b (qualified). Use this only for box 1b dividends that the IRS rules say aren't qualified for you, such as stock sold too soon.", "action": "move to help", "proposed": ""},
+  {"current": "Add each holding whose dividend is in box 1b but that may not have been held long enough. The app counts the days.", "action": "keep", "proposed": "Add each stock you may not have held long enough. We count the days."},
+  {"current": "Part of the dividends on a Schedule K-1 can come from a foreign corporation's previously taxed earnings and profits, which aren't taxed again. The partnership or S corporation shows it on Schedule K-3, Part V. Leave these blank if there is none.", "action": "shorten", "proposed": "Only if your Schedule K-3, Part V shows dividends that were taxed in an earlier year."}
+ ],
+ "proposed_name": {"sidebar": "Dividends", "page_title": "Dividends", "one_line_purpose": "Check the dividends from your Forms 1099-DIV. Most people have nothing to type here."},
+ "proposed_structure": [
+  {"step": 1, "section": "Your dividend statements", "shown_when": "always", "questions": ["(statements on file - no question) list per payer: name - ordinary dividends (box 1a) - qualified (box 1b) - open; total line; 'Add another Form 1099-DIV'", "(none on file) Did you get dividends in 2026 (from stocks, mutual funds or other investments)? - Yes shows 'Add a Form 1099-DIV' and 'My dividends were not on a Form 1099-DIV'"], "notes": "Result line: 'Dividends: $2,140 - of which taxed at the lower rate: $1,870'. Muted line about box 12 and box 2a being counted elsewhere. Schedule K-1 dividends, when on file, appear in the same list marked 'Schedule K-1'."},
+  {"step": 2, "section": "Less common situations (closed; tick any that apply)", "shown_when": "dividends exist or step 1 = Yes", "questions": ["I got dividends that are not on an entered form", "Some dividends on my form belong to someone else", "My company paid me dividends on stock in my employee stock plan (ESOP)", "Some box 1b dividends do not count as qualified for me (for example, I sold the stock too soon)", "(only with a Schedule K-1 on file) My Schedule K-3 shows dividends already taxed in an earlier year"], "notes": "Pre-ticked when a saved amount exists."},
+  {"step": 3, "section": "Dividends not on an entered form", "shown_when": "tick 1", "questions": ["Per row: Who paid it?", "Amount", "Of that, qualified (taxed at the lower rate)", "tick: I got a statement for it (not entered)"], "notes": "'Add another' at the bottom; rows feed the payer list on Schedule B."},
+  {"step": 4, "section": "Dividends that belong to someone else", "shown_when": "tick 2", "questions": ["How much belongs to the other person?", "Of that, qualified", "Is the other owner your spouse?"], "notes": "Info line about giving the owner a Form 1099-DIV (hidden when the owner is the spouse)."},
+  {"step": 5, "section": "Employee stock plan (ESOP) dividends", "shown_when": "tick 3", "questions": ["Dividends paid straight to you on company stock in your ESOP (part of box 1a)"], "notes": "160 px money field."},
+  {"step": 6, "section": "Box 1b dividends that are not qualified", "shown_when": "tick 4", "questions": ["Per stock card: Stock name (for your reference) / Dividend (in box 1b) / Ex-dividend date / Date bought / Date sold (optional) / Kind of stock (Common / Preferred paying for periods over 366 days) / protected with a put or short sale: from - until (optional)", "Other reasons (closed sub-group): dividends on shares you sold short / payments instead of dividends / dividends from a U.S. company that moved abroad / dividends from a foreign company that is not qualified"], "notes": "Result per card once dates exist: 'Held 45 days - not long enough. $120 is not qualified.'"},
+  {"step": 7, "section": "Schedule K-1 dividends already taxed", "shown_when": "tick 5 (K-1 with dividends on file)", "questions": ["Dividends on a Schedule K-1 that were already taxed in an earlier year (Schedule K-3, Part V)", "Of that, qualified"], "notes": "List the K-1 dividend rows above the fields (already done)."}
+ ],
+ "hide_rules": [
+  {"what": "Opening question", "hide_when": "a Form 1099-DIV with this person's SSN (or a K-1 with dividends) is on file (already auto-answered)", "fact_source": "statement entries 1099-div, K-1"},
+  {"what": "'Have you entered every Form 1099-DIV' and 'Does this amount look correct?'", "hide_when": "always (remove)", "fact_source": "statement list"},
+  {"what": "Not-on-a-form, nominee, ESOP, not-qualified blocks", "hide_when": "their tick is not set and no saved amount", "fact_source": "this form"},
+  {"what": "K-1 previously-taxed block and its tick", "hide_when": "no Schedule K-1 with dividends on file (already coded)", "fact_source": "K-1 statements"},
+  {"what": "Nominee Form 1099-DIV reminder", "hide_when": "the other owner is the spouse", "fact_source": "this form"},
+  {"what": "'Until' protection date", "hide_when": "no protection start date (already coded)", "fact_source": "this form"}
+ ],
+ "ask_once": [
+  {"question": "Ordinary and qualified dividend amounts per payer", "also_asked_on": "Form 1099-DIV statements", "recommended_owner": "the statements"},
+  {"question": "Exempt-interest dividends (box 12)", "also_asked_on": "Interest income", "recommended_owner": "Interest income reads the statement; nothing to enter here"},
+  {"question": "Capital gain distributions (box 2a)", "also_asked_on": "Capital gain/loss", "recommended_owner": "Capital gain/loss reads the statement"},
+  {"question": "Nominee amounts (same idea for interest)", "also_asked_on": "Interest income nominee section", "recommended_owner": "each form for its own income type, but one shared wording and layout"},
+  {"question": "Child's dividends", "also_asked_on": "dependent tab 'Child's int. & dividends'", "recommended_owner": "the dependent form; no overlap here"}
+ ],
+ "prefill": [
+  {"field": "Dividend list and totals", "from": "Form 1099-DIV boxes 1a and 1b; Schedule K-1 dividend boxes", "how_shown": "read-only rows with 'open' links and a total (rows already exist in code)"},
+  {"field": "Tick 'dividends not on an entered form'", "from": "saved manual amounts", "how_shown": "pre-ticked"},
+  {"field": "Holding rows", "from": "Form 1099-B sales of the same security near the ex-dividend date (possible later)", "how_shown": "suggested rows - not for now"}
+ ],
+ "speed": {"typical_user": "An investor with one or two Forms 1099-DIV from a broker, already entered (estimate of the typical case).", "today": "0 typed; 3 clicks ('entered every form' Yes, 'look correct' Yes twice); scrolls about 2.5 screens past four rare cards and reads about 400 words (estimate).", "after": "0 typed, 0 clicks; one window with the payer list, the totals and a closed list of five items (estimate).", "biggest_saving": "Closing the rare cards and dropping the three confirmations."},
+ "placement": "stay in Incomes, next to Interest income; consider one 'Interest and dividends' group since both feed the same schedule and share brokers' statements.",
+ "quick_wins": [
+  "Remove 'Have you entered every Form 1099-DIV' and both 'Does this amount look correct?'.",
+  "Replace the red zero pill with an empty state and an Add button.",
+  "Collapse the four rare cards into a 'Less common situations' tick list.",
+  "Set section intros in the standard note style and add the missing row gaps.",
+  "Rename labels: nominee, ESOP, PTEP, surrogate foreign corporation, payments in lieu.",
+  "Show holding-period results only after dates are entered."
+ ],
+ "bigger_changes": [
+  "Per-payer statement list with one total and a result line (ordinary / lower-rate).",
+  "One repeatable 'dividend not on an entered form' row replacing the two fixed rows (a field change - needs sign-off).",
+  "Replace the two nominee 'Will you ...' questions with an information line.",
+  "Merge the spouse file into one component; align the pattern with Interest income."
+ ],
+ "open_questions_for_owner": [
+  "May the two nominee 'Will you give / file' questions be removed (they do not change the return)?",
+  "May the two fixed manual rows become one repeatable per-payer row?",
+  "May 'Have you entered every Form 1099-DIV you received? *' be removed, here and on Interest income?"
+ ],
+ "possible_defects": [
+  "'Have you entered every Form 1099-DIV you received?' accepts Yes while the count is 0.",
+  "Holding calculator prints a result sentence with $0.00 values and the fixed day thresholds before any holding has data.",
+  "Second-row labels touch the boxes above them (missing row gap) in three grids.",
+  "Yes/No radios are 13 px browser controls here but 20 px rings on list-driven screens."
+ ],
+ "standard_suggestions": [
+  "No 'Does this look correct?' confirmations on statement-derived amounts (extend S9).",
+  "Section intro text uses the note style - never larger than the question text.",
+  "Two rows with identical labels are not allowed; make it a repeatable row with a distinguishing choice."
+ ],
+ "tax_wording_cautions": [
+  "'Taxed at the lower rate' is a gloss for qualified dividends; keep the word 'qualified' beside it because it is the word on Form 1099-DIV box 1b.",
+  "Dividends under $10 from one payer are still income even without a form - keep that example.",
+  "Nominee: the Form 1099-DIV duty does not apply when the other owner is the spouse; the penalty figure changes yearly and should come from reference data if shown.",
+  "Holding period: more than 60 days in the 121-day window for common stock, more than 90 days in the 181-day window for certain preferred stock; days when risk of loss was reduced do not count - the calculator wording must keep these.",
+  "ESOP dividends stay in ordinary dividends but are not investment income for the investment interest limit; the label must not suggest they are removed from income."
+ ],
+ "not_checked": [
+  "'Amounts from your statements' and the K-1 block were read from code; the capture had no Form 1099-DIV or K-1.",
+  "Third tile of the expanded capture (footer) not viewed.",
+  "Help texts in data/dividend-income-help.ts not read.",
+  "Spouse file compared by screenshot height and section titles only.",
+  "Keyboard order not tested."
+ ]
+}

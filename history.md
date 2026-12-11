@@ -1,3 +1,13 @@
+## 2026-12-11T14:50:00Z
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 48803623884 on d41e3c4d - revision ca-ustax-be--0000729 serving 100%
+  traffic, image ustax-be:d41e3c4; /q/health/ready UP (migration V742 applied at startup). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): not redeployed - main is still 6652d8d, the commit already live at https://www.taxbeans.com
+  (bundle main-B6Q2B6OE.js).
+- Before the deploy: full e2e regression on d41e3c4d - 2,841 passed, 1 failed (form4972-8863-preview-render.spec.ts:136, a 180 s timeout;
+  the spec passed 6/6 when rerun alone), 1 flaky (noncash-charity-screen.spec.ts:145), 336 skipped.
+- Prod Postgres pg-ustax-9u14g was NOT stopped after the deploy (the stop command was blocked in the session); state Ready - the owner stops it.
+
 ## 2026-12-11T03:00:00
 - owner Q-efile-cols (be d41e3c4d; migration V742 - backend restart needed). Database columns whose name carried a line number
   that is wrong on the 2026 forms now carry the 2026 line: 125 renames in 11 tables (Form 1040 5, Schedule 1-A 34, Schedule 2 35,

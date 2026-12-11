@@ -1,3 +1,22 @@
+## 2026-12-11T16:00:00Z
+- Tax Return section: only the forms in this return (owner 2026-12-11; be 93446803, ui ed5ea05; not deployed). Every computed return
+  now carries `formsInReturn`: the sidebar ids of the forms that are part of it, in the order Form 1040, schedules, other forms by
+  number (ReturnFormList.java - one rule per form, read only from that return's record, so a spouse's or dependent's own return gets
+  its own list; derived on every response, the same after a compute and after a reload; no new table). The sidebar
+  (return-form-list.ts, ShellComponent.getTaxReturnSectionItems) shows exactly that list for the open tab: Form 1040 alone before a
+  compute; every form if the return carries no list (never hide on a missing answer); on a spouse's own return the return's own
+  person shows under the spouse rows; on a dependent's own return the dependent's per-person forms are now listed (they were
+  dropped before). Form 1040-SR / 1040-NR / 1040-SS are blank templates and are not in the list. The development build keeps a
+  switch (last row of the section, default: all forms, alphabetical - the owner's debugging view and what the e2e suite opens forms
+  through; localStorage taxbeans.taxReturn.showAllForms); the production build has no switch. The 106 `if (true /* ... */)` rows in
+  the shell stay as the catalogue of rows and labels. Rules that differ from the old switched-off conditions: Schedule 1 (any
+  printed line or a Schedule C / F copy), Schedule 2 (line 4 exemption boxes), Schedule A (only when used), Schedule 1-A and Forms
+  8863 / 8880 (a credit or deduction above zero), Forms 8396 / 8801 / 8911 / 8912 / Schedule R (filed flag), Form 1116 (not the
+  claim-without-the-form row), Forms 8853 / 8889 / 6252 / 8824 / 6781 (statement-only sources too), Form 8960 (the saved copy).
+  Tests: ReturnFormListTest 22; backend suite 6,495 pass; UI suite 1,416 pass (return-form-list.spec, shell.component.spec); e2e
+  tax-return-forms-in-return 2/2 plus 16 existing. Also fixed: the all-components smoke test for the auth shell failed since the
+  Privacy / Terms links (ui 89c7bbf) - the test's router stub lacked what routerLink needs.
+
 ## 2026-12-11T15:20:00Z
 - Trust basics (owner 2026-12-11; ui 89c7bbf, e2e in be a51ee37d; not deployed). (1) Privacy Policy and Terms and Conditions are real public
   pages at /privacy and /terms (src/app/legal: legal-content.ts holds the text, legal-page.component.ts shows it), linked from the

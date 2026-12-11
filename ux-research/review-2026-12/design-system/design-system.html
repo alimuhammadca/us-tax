@@ -1,0 +1,512 @@
+<title>TaxBeans Design System Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&family=Sora:wght@700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a report with specimens. Text in a reading column; each specimen panel (.spec) is drawn in the PROPOSED
+   product tokens (--ds-*), fixed light, so it looks the same in either page theme. */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --ink: #16222e; --muted: #51616f; --rule: #d5dde3; --faint: #e9eef2;
+  --accent: #0f5f8c; --accent-soft: #e3eff6;
+  --high: #a4311f; --high-soft: #f8e7e3; --ok: #1d6b46; --ok-soft: #e2f1e9; --med: #7a5a00; --med-soft: #f6eecf;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* proposed product tokens - identical in both page themes on purpose */
+  --ds-ink: #0F172A; --ds-text2: #334155; --ds-muted: #475569; --ds-subtle: #64748B;
+  --ds-border-strong: #7C8BA1; --ds-border: #CBD5E1; --ds-line: #E2E8F0; --ds-bg: #F1F5F9; --ds-surface: #FFFFFF;
+  --ds-action: #3538CD; --ds-action-hover: #2D31A6; --ds-action-tint: #EEF2FF;
+  --ds-ok: #166534; --ds-ok-tint: #DCFCE7; --ds-warn: #92400E; --ds-warn-tint: #FEF3C7; --ds-danger: #B91C1C; --ds-danger-tint: #FEE2E2;
+  --ds-font: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46; --faint: #212d38;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --ok: #86d1a8; --ok-soft: #173326; --med: #e6c869; --med-soft: #33290f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #10171d; --surface: #18222b; --ink: #e6edf2; --muted: #9fb0bd; --rule: #2c3a46; --faint: #212d38;
+  --accent: #7cc0e8; --accent-soft: #1b3445;
+  --high: #f0a091; --high-soft: #3a211d; --ok: #86d1a8; --ok-soft: #173326; --med: #e6c869; --med-soft: #33290f; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 72px; }
+.page { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 44px; }
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
+nav.index a { color: var(--muted); text-decoration: none; padding: 2px 0; }
+nav.index a:hover, nav.index a:focus-visible { color: var(--accent); }
+nav.index .t { font-family: var(--display); font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+main { min-width: 0; display: flex; flex-direction: column; gap: 52px; }
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-size: 38px; line-height: 1.12; font-weight: 700; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-size: 25px; line-height: 1.2; font-weight: 600; margin: 0; text-wrap: balance; }
+h3 { font-size: 16px; font-weight: 700; margin: 6px 0 0; }
+p { margin: 0; max-width: 72ch; }
+.lede { font-size: 19px; line-height: 1.5; }
+ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 76ch; }
+b { font-weight: 600; }
+.num { font-family: var(--mono); font-size: .93em; font-variant-numeric: tabular-nums; }
+.note { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; font-size: 15px; color: var(--muted); max-width: 76ch; }
+.note b { color: var(--ink); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); }
+th { font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.k { font-weight: 600; white-space: nowrap; } td.r, th.r { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.fail { background: var(--high-soft); color: var(--high); } .pill.pass { background: var(--ok-soft); color: var(--ok); } .pill.rec { background: var(--accent-soft); color: var(--accent); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--mono); font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: 12px; font-variant-numeric: tabular-nums; }
+.stats b { color: var(--ink); font-weight: 500; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+figcaption { font-size: 14px; color: var(--muted); } figcaption b { color: var(--ink); }
+.scroll { overflow-x: auto; }
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* swatches */
+.sw-group { display: flex; flex-direction: column; gap: 6px; }
+.sw-label { font-size: 14px; } .sw-label span { color: var(--muted); }
+.sw-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.sw { width: 74px; display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.sw i { display: block; height: 34px; border-radius: 4px; border: 1px solid var(--rule); }
+.tok { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tk { display: flex; flex-direction: column; gap: 4px; font-size: 13px; min-width: 0; }
+.tk i { display: block; height: 52px; border-radius: 6px; border: 1px solid var(--rule); }
+.tk b { font-size: 13.5px; } .tk span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+/* specimen panels: proposed system, fixed light */
+.spec { background: var(--ds-bg); color: var(--ds-ink); border: 1px solid var(--rule); border-radius: 8px; padding: 24px; font-family: var(--ds-font);
+  font-size: 16px; line-height: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.spec.white { background: var(--ds-surface); }
+.spec .lab { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ds-subtle); }
+.rw { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.cl { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ds-btn { font: 600 14px/20px var(--ds-font); height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid transparent; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; cursor: default; }
+.ds-btn.pri { background: var(--ds-action); color: #fff; }
+.ds-btn.pri.hov { background: var(--ds-action-hover); }
+.ds-btn.sec { background: var(--ds-surface); color: var(--ds-ink); border-color: var(--ds-border-strong); }
+.ds-btn.qui { background: transparent; color: var(--ds-action); padding: 0 8px; }
+.ds-btn.dan { background: var(--ds-surface); color: var(--ds-danger); border-color: var(--ds-danger); }
+.ds-btn.dis { background: var(--ds-line); color: var(--ds-subtle); }
+.ds-btn.foc { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ds-action); }
+.ds-btn.sm { height: 32px; padding: 0 12px; }
+.ds-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ds-label { font: 600 14px/20px var(--ds-font); color: var(--ds-ink); }
+.ds-label .opt { font-weight: 400; color: var(--ds-muted); }
+.ds-hint { font: 400 14px/20px var(--ds-font); color: var(--ds-muted); }
+.ds-input { box-sizing: border-box; height: 40px; border: 1px solid var(--ds-border-strong); border-radius: 8px; background: var(--ds-surface); padding: 0 12px;
+  font: 400 16px/24px var(--ds-font); color: var(--ds-ink); display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+.ds-input.money { width: 160px; justify-content: space-between; } .ds-input.money::before { content: "$"; color: var(--ds-muted); }
+.ds-input.date { width: 160px; } .ds-input.zip { width: 96px; } .ds-input.txt { width: 320px; max-width: 100%; } .ds-input.sel { width: 200px; justify-content: space-between; }
+.ds-input.sel::after { content: "▾"; color: var(--ds-muted); }
+.ds-input.ph { color: var(--ds-subtle); }
+.ds-input.err { border-color: var(--ds-danger); border-width: 2px; }
+.ds-input.foc { border-color: var(--ds-action); box-shadow: 0 0 0 3px var(--ds-action-tint); }
+.ds-input.ro { background: var(--ds-bg); border-color: var(--ds-border); color: var(--ds-text2); }
+.ds-errmsg { font: 500 14px/20px var(--ds-font); color: var(--ds-danger); }
+.ds-yn { display: inline-flex; border: 1px solid var(--ds-border-strong); border-radius: 8px; overflow: hidden; height: 40px; }
+.ds-yn span { font: 600 14px/20px var(--ds-font); padding: 0 20px; display: flex; align-items: center; background: var(--ds-surface); color: var(--ds-ink); }
+.ds-yn span + span { border-left: 1px solid var(--ds-border-strong); }
+.ds-yn .on { background: var(--ds-action); color: #fff; }
+.ds-check { display: inline-flex; align-items: center; gap: 8px; font: 400 16px/24px var(--ds-font); }
+.ds-check i { width: 20px; height: 20px; border: 1.5px solid var(--ds-border-strong); border-radius: 4px; background: var(--ds-surface); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 13px; color: #fff; }
+.ds-check i.on { background: var(--ds-action); border-color: var(--ds-action); }
+.ds-check i.rd { border-radius: 50%; } .ds-check i.rd.on { background: var(--ds-surface); border-width: 6px; }
+.ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 24px; }
+.ds-h-title { font: 700 24px/32px var(--ds-font); letter-spacing: -.01em; }
+.ds-h-sec { font: 600 18px/26px var(--ds-font); }
+.ds-h-sub { font: 600 16px/24px var(--ds-font); }
+.ds-note { border-radius: 8px; padding: 12px 16px; font: 400 14px/20px var(--ds-font); display: flex; gap: 10px; }
+.ds-note b { font-weight: 600; }
+.ds-note.info { background: var(--ds-action-tint); color: var(--ds-ink); } .ds-note.warn { background: var(--ds-warn-tint); color: var(--ds-warn); }
+.ds-note.err { background: var(--ds-danger-tint); color: #991B1B; } .ds-note.ok { background: var(--ds-ok-tint); color: var(--ds-ok); }
+.ds-pill { font: 600 12px/16px var(--ds-font); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.ds-pill.ok { background: var(--ds-ok-tint); color: var(--ds-ok); } .ds-pill.warn { background: var(--ds-warn-tint); color: var(--ds-warn); }
+.ds-pill.err { background: var(--ds-danger-tint); color: #991B1B; } .ds-pill.neu { background: var(--ds-bg); color: var(--ds-muted); border: 1px solid var(--ds-border); }
+.ds-st { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ds-border-strong); display: inline-block; flex: 0 0 auto; }
+.ds-st.done { background: var(--ds-ok); border-color: var(--ds-ok); } .ds-st.part { background: linear-gradient(90deg, var(--ds-warn) 50%, #fff 50%); border-color: var(--ds-warn); } .ds-st.warn { background: var(--ds-danger); border-color: var(--ds-danger); }
+.ds-item { border: 1px solid var(--ds-border); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 400 16px/24px var(--ds-font); }
+.ds-item.dash { border-style: dashed; }
+.ds-result { background: var(--ds-ok-tint); color: var(--ds-ok); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; font: 600 16px/24px var(--ds-font); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.ds-bar { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ds-dialog { background: var(--ds-surface); border-radius: 12px; padding: 24px; max-width: 440px; box-shadow: 0 16px 40px rgba(15, 23, 42, .18), 0 2px 6px rgba(15, 23, 42, .08); display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1 1 auto; }
+.ds-muted { color: var(--ds-muted); font: 400 14px/20px var(--ds-font); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.old { font-family: "DM Sans", sans-serif; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 24px; color: #0f172a; display: flex; flex-direction: column; }
+.old .t { font: 700 21.6px/1.3 "Sora", sans-serif; margin-bottom: 21.6px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+.old .s { border: 1px solid #E4E7EC; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; }
+.old .st { font: 700 15.7px/1.3 "Sora", sans-serif; margin-bottom: 14px; }
+.old .l { font-size: 12.8px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+.old .i { height: 41px; width: 298px; max-width: 100%; border-radius: 8px; background: #f9fafb; }
+.old .nt { font-size: 13.6px; color: #94a3b8; margin: 8px 0 18px; }
+.old .se { height: 39px; width: 298px; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; display: flex; align-items: center; padding: 0 10px; box-sizing: border-box; color: #334155; }
+.typ { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px 20px; align-items: baseline; }
+.typ .m { font-family: var(--mono); font-size: 11.5px; color: var(--ds-subtle); }
+.sp { display: flex; flex-direction: column; gap: 8px; }
+.sp div { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--ds-subtle); }
+.sp i { display: block; height: 12px; background: var(--ds-action); border-radius: 2px; }
+.rad { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.rad div { display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--ds-subtle); }
+.rad i { display: block; width: 72px; height: 48px; background: var(--ds-surface); border: 1px solid var(--ds-border-strong); }
+.dir { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dir .spec { padding: 16px; gap: 10px; }
+@media (max-width: 880px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  nav.index { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; } nav.index .t { width: 100%; }
+  h1 { font-size: 30px; } .two, .dir { grid-template-columns: minmax(0, 1fr); } .typ { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+
+<div class="page">
+<nav class="index" aria-label="Sections">
+  <span class="t">Contents</span>
+  <a href="#today">Today</a>
+  <a href="#colour">Colour</a>
+  <a href="#type">Typography</a>
+  <a href="#spacing">Spacing and shape</a>
+  <a href="#beforeafter">Before and after</a>
+  <a href="#components">Components</a>
+  <a href="#inventory">Component list</a>
+  <a href="#access">Accessibility</a>
+  <a href="#build">How it is built</a>
+  <a href="#decisions">Decisions</a>
+</nav>
+
+<main>
+<section>
+  <span class="eyebrow">Design system · analysis and recommendation · 11 December 2026</span>
+  <h1>TaxBeans design system proposal</h1>
+  <p class="lede">The application has no shared design values today: every screen sets its own colours, sizes and gaps. This proposes one small set of colours, one type scale, one spacing scale and about 25 components, so that a change made once reaches every screen.</p>
+  <p>Nothing in the application was changed. Statement screens and tax return forms keep their layout; the system applies to what surrounds them and to every input form. The specimens below are drawn with the proposed values.</p>
+</section>
+
+<section id="today">
+  <h2>Today</h2>
+  <div class="stats">
+    <span><b>204</b> distinct colours</span><span><b>79</b> greys</span><span><b>47</b> blues</span><span><b>90</b> text sizes on input forms</span>
+    <span><b>29</b> corner radii</span><span><b>27</b> shadows</span><span><b>8</b> button families</span><span><b>215 of 317</b> components with private styles</span>
+  </div>
+  <p>Three colour families are mixed in one app, and the only theme variables declare a teal and a purple that match neither. These are the actual values in the code, with how often each is used.</p>
+  <div class="sw-group"><div class="sw-label"><b>Text "black"</b> <span>· 8 values for one role</span></div><div class="sw-row">
+    <div class="sw"><i style="background:#111111"></i>#111111 · 1,086</div><div class="sw"><i style="background:#111827"></i>#111827 · 320</div><div class="sw"><i style="background:#000000"></i>#000000 · 147</div><div class="sw"><i style="background:#0f172a"></i>#0f172a · 56</div><div class="sw"><i style="background:#101010"></i>#101010</div><div class="sw"><i style="background:#101828"></i>#101828</div><div class="sw"><i style="background:#0f1724"></i>#0f1724</div><div class="sw"><i style="background:#1f2937"></i>#1f2937</div></div></div>
+  <div class="sw-group"><div class="sw-label"><b>Muted text</b> <span>· 8 values</span></div><div class="sw-row">
+    <div class="sw"><i style="background:#475569"></i>#475569 · 144</div><div class="sw"><i style="background:#64748b"></i>#64748b · 83</div><div class="sw"><i style="background:#6b7280"></i>#6b7280 · 53</div><div class="sw"><i style="background:#7b8087"></i>#7b8087 · 32</div><div class="sw"><i style="background:#475467"></i>#475467</div><div class="sw"><i style="background:#667085"></i>#667085</div><div class="sw"><i style="background:#7c7c7c"></i>#7c7c7c</div><div class="sw"><i style="background:#98a2b3"></i>#98a2b3</div></div></div>
+  <div class="sw-group"><div class="sw-label"><b>Borders</b> <span>· 6 values</span></div><div class="sw-row">
+    <div class="sw"><i style="background:#e2e8f0"></i>#e2e8f0 · 84</div><div class="sw"><i style="background:#d7dee7"></i>#d7dee7 · 53</div><div class="sw"><i style="background:#e5e7eb"></i>#e5e7eb · 40</div><div class="sw"><i style="background:#E4E7EC"></i>#E4E7EC</div><div class="sw"><i style="background:#D0D5DD"></i>#D0D5DD</div><div class="sw"><i style="background:#cbd5e1"></i>#cbd5e1</div></div></div>
+  <div class="sw-group"><div class="sw-label"><b>Action and accent</b> <span>· navy, indigo, blue, emerald, teal and purple all act as "the" accent</span></div><div class="sw-row">
+    <div class="sw"><i style="background:#3538cd"></i>#3538cd · 97</div><div class="sw"><i style="background:#2563eb"></i>#2563eb · 59</div><div class="sw"><i style="background:#23305a"></i>#23305a · 54</div><div class="sw"><i style="background:#000c8f"></i>#000c8f · 54</div><div class="sw"><i style="background:#0369a1"></i>#0369a1</div><div class="sw"><i style="background:#1e40af"></i>#1e40af</div><div class="sw"><i style="background:#10b981"></i>#10b981 library default</div><div class="sw"><i style="background:#0ea5a4"></i>#0ea5a4 theme variable</div><div class="sw"><i style="background:#7c3aed"></i>#7c3aed theme variable</div></div></div>
+  <div class="sw-group"><div class="sw-label"><b>Error red</b> <span>· 7 values</span></div><div class="sw-row">
+    <div class="sw"><i style="background:#b91c1c"></i>#b91c1c · 81</div><div class="sw"><i style="background:#991b1b"></i>#991b1b</div><div class="sw"><i style="background:#dc2626"></i>#dc2626</div><div class="sw"><i style="background:#B42318"></i>#B42318</div><div class="sw"><i style="background:#D92D20"></i>#D92D20</div><div class="sw"><i style="background:#c70026"></i>#c70026</div><div class="sw"><i style="background:#cf4a4a"></i>#cf4a4a</div></div></div>
+  <ul>
+    <li><b>Type.</b> Body in DM Sans, headings in Sora, both fetched from Google when the page loads. The two commonest sizes, <span class="num">13.6</span> and <span class="num">14 px</span>, differ by 0.4 px and do the same job. Question labels are <span class="num">12.8 px</span>, the smallest text on a form.</li>
+    <li><b>Buttons.</b> The main action is solid navy in dialogs, a navy gradient pill for Compute return, indigo for Reload, and emerald on sign-in and upload. On the form bar, Next is the solid button and Save is pale.</li>
+    <li><b>Spacing.</b> Typed by hand per rule: <span class="num">0.25, 0.35, 0.4, 0.5, 0.6, 0.65, 0.75, 0.85…</span> rem. Sections are 48 px apart on most forms and 24 on some.</li>
+    <li><b>Focus.</b> <span class="num">135</span> rules remove the focus outline; <span class="num">27</span> put one back.</li>
+  </ul>
+  <p class="note"><b>Why emerald appears at all:</b> the component library is still on its default theme, whose primary colour is emerald. Nobody chose it. Mapping the library's theme to the product's own values removes it everywhere at once.</p>
+</section>
+
+<section id="colour">
+  <h2>Colour</h2>
+  <p>One neutral family, one action colour, and three colours that only ever mean success, caution and error. Seventeen values replace 204.</p>
+  <h3>Neutrals</h3>
+  <p>The slate family is already the most used on input forms, so adopting it means the least change. Every text value passes the 4.5 to 1 minimum on white and on the page background.</p>
+  <div class="tok">
+    <div class="tk"><i style="background:#0F172A"></i><b>Text</b><span>#0F172A · 17.9 : 1</span></div>
+    <div class="tk"><i style="background:#334155"></i><b>Text, secondary</b><span>#334155 · 10.4 : 1</span></div>
+    <div class="tk"><i style="background:#475569"></i><b>Notes and hints</b><span>#475569 · 7.6 : 1</span></div>
+    <div class="tk"><i style="background:#64748B"></i><b>Placeholder</b><span>#64748B · 4.8 : 1</span></div>
+    <div class="tk"><i style="background:#7C8BA1"></i><b>Field border</b><span>#7C8BA1 · 3.5 : 1</span></div>
+    <div class="tk"><i style="background:#CBD5E1"></i><b>Card border</b><span>#CBD5E1</span></div>
+    <div class="tk"><i style="background:#E2E8F0"></i><b>Divider</b><span>#E2E8F0</span></div>
+    <div class="tk"><i style="background:#F1F5F9"></i><b>Page background</b><span>#F1F5F9</span></div>
+    <div class="tk"><i style="background:#FFFFFF"></i><b>Surface</b><span>#FFFFFF</span></div>
+  </div>
+  <h3>Action</h3>
+  <p>One colour for everything the user can press. Indigo 700 is the value the earlier design work chose and is already the most used blue. Navy stops being an action colour; emerald, teal and purple go.</p>
+  <div class="tok">
+    <div class="tk"><i style="background:#3538CD"></i><b>Action</b><span>#3538CD · 8.1 : 1</span></div>
+    <div class="tk"><i style="background:#2D31A6"></i><b>Action, hover</b><span>#2D31A6 · 10.0 : 1</span></div>
+    <div class="tk"><i style="background:#EEF2FF"></i><b>Action tint</b><span>#EEF2FF · selected, info</span></div>
+  </div>
+  <h3>Meaning</h3>
+  <p>Used only for status, never for decoration. Each has a tint for backgrounds; the text value passes on its own tint.</p>
+  <div class="tok">
+    <div class="tk"><i style="background:#166534"></i><b>Success, refund</b><span>#166534 · 7.1 : 1</span></div>
+    <div class="tk"><i style="background:#DCFCE7"></i><b>Success tint</b><span>#DCFCE7 · 6.5 : 1 with text</span></div>
+    <div class="tk"><i style="background:#92400E"></i><b>Caution</b><span>#92400E · 7.1 : 1</span></div>
+    <div class="tk"><i style="background:#FEF3C7"></i><b>Caution tint</b><span>#FEF3C7 · 6.4 : 1 with text</span></div>
+    <div class="tk"><i style="background:#B91C1C"></i><b>Error</b><span>#B91C1C · 6.5 : 1</span></div>
+    <div class="tk"><i style="background:#FEE2E2"></i><b>Error tint</b><span>#FEE2E2 · 6.8 : 1 with text</span></div>
+  </div>
+  <ul>
+    <li><b>An amount owed is shown in the normal text colour, not red.</b> Red means something is wrong and needs fixing; owing tax is not an error.</li>
+    <li><b>Colour is never the only signal.</b> Every status also has a shape or a word.</li>
+    <li><b>Links and buttons share the action colour.</b> Today's green links measure 2.5 to 1.</li>
+  </ul>
+  <h3>Three directions for the action colour</h3>
+  <p>Brand colours are open, so here is the same sample in three candidates. All three pass contrast with white text. The neutrals and the meaning colours stay the same in each.</p>
+  <div class="dir">
+    <div class="spec white"><span class="lab">A · Indigo <span class="pill rec" style="text-transform:none;letter-spacing:0">recommended</span></span><div class="rw"><span class="ds-btn pri">Save and continue</span><span class="ds-btn qui">Change</span></div><div class="ds-yn"><span class="on">Yes</span><span>No</span></div><span class="ds-muted">#3538CD · 8.1 : 1. Already the most used blue; far from the success green, so the two are never confused.</span></div>
+    <div class="spec white" style="--ds-action:#1D4ED8;--ds-action-hover:#1E40AF"><span class="lab">B · Blue</span><div class="rw"><span class="ds-btn pri">Save and continue</span><span class="ds-btn qui">Change</span></div><div class="ds-yn"><span class="on">Yes</span><span>No</span></div><span class="ds-muted">#1D4ED8 · 6.7 : 1. The safest, most familiar choice for a finance product; also the least distinctive.</span></div>
+    <div class="spec white" style="--ds-action:#0B6E4F;--ds-action-hover:#095a41"><span class="lab">C · Evergreen</span><div class="rw"><span class="ds-btn pri">Save and continue</span><span class="ds-btn qui">Change</span></div><div class="ds-yn"><span class="on">Yes</span><span>No</span></div><span class="ds-muted">#0B6E4F · 6.3 : 1. Reads as money, and suits the name. It sits close to the success green, so "done" and "press me" would look alike.</span></div>
+  </div>
+</section>
+
+<section id="type">
+  <h2>Typography</h2>
+  <p>One family, six sizes, and nothing a user must read below 14 px.</p>
+  <ul>
+    <li><b>Family: Inter</b>, served with the app instead of fetched from Google. It was drawn for screens, stays clear at 14 px, and has figures of equal width so money lines up in columns. One family means one download; Sora and DM Sans are dropped. Keeping DM Sans for text is a workable alternative if the owner prefers its look.</li>
+    <li><b>Serving the font ourselves</b> also stops each visitor's address going to a third party from pages that handle Social Security numbers.</li>
+    <li><b>Characters that get confused</b> matter here: SSNs, EINs and account numbers mix 0 and O, 1 and l. Identification fields use the tabular, slashed-zero figures.</li>
+  </ul>
+  <div class="spec white">
+    <div class="typ">
+      <span class="m">Display · 30 / 36 · 700</span><span style="font:700 30px/36px var(--ds-font);letter-spacing:-.015em">Your estimated refund is $1,240</span>
+      <span class="m">Screen title · 24 / 32 · 700</span><span class="ds-h-title">Your job</span>
+      <span class="m">Section · 18 / 26 · 600</span><span class="ds-h-sec">Paid for work at home for a family</span>
+      <span class="m">Sub-group · 16 / 24 · 600</span><span class="ds-h-sub">Employer 1 · Acme Corp</span>
+      <span class="m">Body, questions · 16 / 24 · 400</span><span>Did you get tips that are not on your W-2?</span>
+      <span class="m">Label · 14 / 20 · 600</span><span class="ds-label">How much were you paid?</span>
+      <span class="m">Note, hint, help · 14 / 20 · 400</span><span class="ds-hint">Use the amount in box 1 of your W-2.</span>
+      <span class="m">Caption · 12 / 16 · 500</span><span style="font:500 12px/16px var(--ds-font);color:var(--ds-muted)">Saved 2:14 PM · Form W-2</span>
+      <span class="m">Figures · tabular</span><span style="font:400 16px/24px var(--ds-font);font-variant-numeric:tabular-nums">$48,200.00 &nbsp; $5,310.00 &nbsp; 111-11-1111</span>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Role</th><th class="r">Today</th><th class="r">Proposed</th></tr></thead>
+    <tbody>
+      <tr><td>Screen title</td><td class="r">21.6 px (two other variants)</td><td class="r">24 px</td></tr>
+      <tr><td>Section title</td><td class="r">15.7 px (eight variants)</td><td class="r">18 px</td></tr>
+      <tr><td>Question label</td><td class="r">12.8 px</td><td class="r">14 px</td></tr>
+      <tr><td>Text typed into a box</td><td class="r">14.4 px, 16 in dropdowns</td><td class="r">16 px</td></tr>
+      <tr><td>Notes and instructions</td><td class="r">13.6 px at 2.56 : 1</td><td class="r">14 px at 7.6 : 1</td></tr>
+      <tr><td>Sidebar links</td><td class="r">12.8 px</td><td class="r">14 px</td></tr>
+    </tbody>
+  </table></div>
+  <p>Caption size is for labels on things, such as a saved time or a form number. It is never used for instructions.</p>
+</section>
+
+<section id="spacing">
+  <h2>Spacing and shape</h2>
+  <div class="two">
+    <div class="spec white"><span class="lab">Spacing scale · steps of 4</span>
+      <div class="sp">
+        <div><span>4</span><i style="width:4px"></i></div><div><span>8</span><i style="width:8px"></i></div><div><span>12</span><i style="width:12px"></i></div><div><span>16</span><i style="width:16px"></i></div>
+        <div><span>24</span><i style="width:24px"></i></div><div><span>32</span><i style="width:32px"></i></div><div><span>48</span><i style="width:48px"></i></div><div><span>64</span><i style="width:64px"></i></div>
+      </div></div>
+    <div class="spec white"><span class="lab">Corners and edges</span>
+      <div class="rad"><div><i style="border-radius:4px"></i>4 · tick boxes</div><div><i style="border-radius:8px"></i>8 · fields, buttons</div><div><i style="border-radius:12px"></i>12 · cards, dialogs</div><div><i style="border-radius:999px;height:28px"></i>pill · status</div></div>
+      <span class="ds-muted">Cards have a border and no shadow. Only menus and dialogs float.</span></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Gap</th><th class="r">Today</th><th class="r">Proposed</th></tr></thead>
+    <tbody>
+      <tr><td>Label to its field</td><td class="r">6 px; up to 17.6 on some forms</td><td class="r">6</td></tr>
+      <tr><td>Field to its hint or error</td><td class="r">varies</td><td class="r">6</td></tr>
+      <tr><td>One question to the next</td><td class="r">from 3 px to 95 px</td><td class="r">24</td></tr>
+      <tr><td>Inside a section card</td><td class="r">24</td><td class="r">24</td></tr>
+      <tr><td>One section to the next</td><td class="r">48; 24 on some</td><td class="r">32</td></tr>
+      <tr><td>Title block to first section</td><td class="r">about 43 plus a rule</td><td class="r">24, no rule</td></tr>
+      <tr><td>Last section to the action bar</td><td class="r">varies</td><td class="r">32</td></tr>
+    </tbody>
+  </table></div>
+  <p>The rule behind the numbers: things that belong together sit closer than things that do not. A label is 6 from its own field and 24 from the field above, so it can never look attached to the wrong one.</p>
+  <h3>Sizes</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Thing</th><th class="r">Today</th><th class="r">Proposed</th></tr></thead>
+    <tbody>
+      <tr><td>Field height</td><td class="r">41, dropdowns 39</td><td class="r">40 for all</td></tr>
+      <tr><td>Button height</td><td class="r">40, 41.6, 42, 44, and by padding</td><td class="r">40; 32 for compact rows</td></tr>
+      <tr><td>Smallest thing to click</td><td class="r">13 px tick boxes, 22 px pills</td><td class="r">24 or more</td></tr>
+      <tr><td>Field width</td><td class="r">all boxes in a row equal; 18 widths in Deductions</td><td class="r">by content: money 160, date 160, ZIP 96, state 200, SSN 160, text 320</td></tr>
+      <tr><td>Content column</td><td class="r">no maximum; one box 1,473 px wide at 1920</td><td class="r">840 maximum</td></tr>
+      <tr><td>Sidebar</td><td class="r">320</td><td class="r">240</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="beforeafter">
+  <h2>Before and after</h2>
+  <p>The same three questions, drawn with today's measured values and with the proposed ones.</p>
+  <div class="two">
+    <figure>
+      <div class="old">
+        <div class="t">Employment income</div>
+        <div class="s">
+          <div class="st">Wages</div>
+          <div class="l">Wages not reported on a Form W-2</div><div class="i"></div>
+          <div class="nt">Enter wages you received as an employee that were not reported on a Form W-2.</div>
+          <div class="l">State</div><div class="se">Select</div>
+          <div style="height:18px"></div>
+          <div class="l">Date employment ended</div><div class="i"></div>
+        </div>
+      </div>
+      <figcaption><b>Today.</b> The box has no border and almost no fill. The note is 2.56 to 1. The label is the smallest text. The dropdown is a different height, corner and text size.</figcaption>
+    </figure>
+    <figure>
+      <div class="spec" style="padding:24px">
+        <div class="ds-h-title">Your job</div>
+        <div class="ds-card">
+          <div class="ds-h-sec">Pay that is not on a W-2</div>
+          <div class="ds-field"><span class="ds-label">How much were you paid?</span><div class="ds-input money">0.00</div><span class="ds-hint">Only pay from an employer that gave you no W-2.</span></div>
+          <div class="ds-field"><span class="ds-label">State where you worked</span><div class="ds-input sel ph">Choose a state</div></div>
+          <div class="ds-field"><span class="ds-label">Last day you worked there <span class="opt">(optional)</span></span><div class="ds-input date ph">MM/DD/YYYY</div></div>
+        </div>
+      </div>
+      <figcaption><b>Proposed.</b> Every box has a visible border and the same height. Widths follow the content. The note is readable. Wording is plain.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+  <p>The parts every screen is built from, each defined once.</p>
+
+  <h3>Buttons</h3>
+  <div class="spec white">
+    <div class="rw"><span class="ds-btn pri">Save and continue</span><span class="ds-btn sec">Save</span><span class="ds-btn qui">Change</span><span class="ds-btn dan">Remove…</span></div>
+    <div class="rw"><span class="ds-btn pri hov">Hover</span><span class="ds-btn pri foc">Keyboard focus</span><span class="ds-btn dis">Not available</span><span class="ds-btn sec sm">Compact</span></div>
+    <span class="ds-muted">Four kinds, one height, one corner. One primary button per screen: the one that keeps the user's work and moves on. Remove always ends in "…" and opens a confirmation.</span>
+  </div>
+
+  <h3>Fields</h3>
+  <div class="spec white">
+    <div class="rw" style="align-items:flex-start;gap:24px">
+      <div class="ds-field"><span class="ds-label">Wages</span><div class="ds-input money">48,200.00</div></div>
+      <div class="ds-field"><span class="ds-label">Date of birth</span><div class="ds-input date ph">MM/DD/YYYY</div></div>
+      <div class="ds-field"><span class="ds-label">ZIP code</span><div class="ds-input zip">12207</div></div>
+      <div class="ds-field"><span class="ds-label">State</span><div class="ds-input sel">New York</div></div>
+    </div>
+    <div class="rw" style="align-items:flex-start;gap:24px">
+      <div class="ds-field"><span class="ds-label">Employer name</span><div class="ds-input txt foc">Acme Corp</div><span class="ds-hint">Typing here: the border and a soft ring show where you are.</span></div>
+      <div class="ds-field"><span class="ds-label">Social Security number</span><div class="ds-input date err">111-11-111</div><span class="ds-errmsg">Enter all 9 digits.</span></div>
+      <div class="ds-field"><span class="ds-label">Tax withheld</span><div class="ds-input money ro">5,310.00</div><span class="ds-hint">From your W-2 · <span style="color:var(--ds-action);font-weight:600">Change</span></span></div>
+    </div>
+    <span class="ds-muted">Label above, 14 px semibold. Money is right-aligned with a $ inside the box. An error has a thicker red border and a message that says what to do. A value the app filled in is grey, names its source, and has one Change link.</span>
+  </div>
+
+  <h3>Choices</h3>
+  <div class="spec white">
+    <div class="rw" style="gap:32px;align-items:flex-start">
+      <div class="cl"><span>Did you get tips that are not on your W-2?</span><div class="ds-yn"><span>Yes</span><span class="on">No</span></div></div>
+      <div class="cl"><span class="ds-check"><i class="on">✓</i>I sold a home in 2026</span><span class="ds-check"><i></i>I paid student loan interest</span></div>
+      <div class="cl"><span class="ds-check"><i class="rd on"></i>Direct deposit</span><span class="ds-check"><i class="rd"></i>Paper check</span></div>
+    </div>
+    <span class="ds-muted">Yes/No is one control everywhere, 40 high, never pre-selected. Tick boxes and radios are 20 px with the whole row clickable. Today there are three radio sizes and some plain browser tick boxes.</span>
+  </div>
+
+  <h3>Sections, repeated items and "less common"</h3>
+  <div class="spec">
+    <div class="ds-card">
+      <div class="rw"><span class="ds-h-sec">Your employers</span><span class="grow"></span><span class="ds-pill ok">2 entered</span></div>
+      <div class="ds-item"><span class="ds-st done"></span><b style="font-weight:600">Acme Corp</b><span class="ds-muted">W-2 · $48,200</span><span class="grow"></span><span class="ds-btn qui sm">Edit</span><span class="ds-btn qui sm" style="color:var(--ds-danger)">Remove…</span></div>
+      <div class="ds-item"><span class="ds-st part"></span><b style="font-weight:600">Riverside Cafe</b><span class="ds-muted">Tips still needed</span><span class="grow"></span><span class="ds-btn qui sm">Edit</span><span class="ds-btn qui sm" style="color:var(--ds-danger)">Remove…</span></div>
+      <div class="rw"><span class="ds-btn sec">+ Add an employer</span></div>
+      <div class="ds-item dash"><span>Less common situations</span><span class="ds-muted">prison wages · bankruptcy · pay not yet received</span><span class="grow"></span><span class="ds-btn qui sm">Open</span></div>
+      <div class="ds-result"><span>Counted so far</span><span>$48,200.00 of pay</span></div>
+    </div>
+    <span class="ds-muted">One card style for sections; no card inside a card. A repeated item collapses to one line with its status. Rare questions sit behind one row that names what is inside. A result line says what the form adds to the return.</span>
+  </div>
+
+  <h3>Notes and messages</h3>
+  <div class="spec white">
+    <div class="ds-note info"><span><b>From your W-2.</b> We filled in your pay and the tax withheld.</span></div>
+    <div class="ds-note warn"><span><b>Check this.</b> The tax withheld is more than half of your pay. Compare it with box 2 on the paper form.</span></div>
+    <div class="ds-note err"><span><b>Your date of birth is missing.</b> We need it to work out your standard deduction.</span></div>
+    <div class="ds-note ok"><span><b>Saved.</b> One question on this page is still unanswered.</span></div>
+    <span class="ds-muted">Four kinds replace seven looks. Each starts with what happened and ends with what to do. A note is at most two lines; longer explanations go to help.</span>
+  </div>
+
+  <h3>Status</h3>
+  <div class="spec white">
+    <div class="rw" style="gap:24px"><span class="rw" style="gap:8px"><span class="ds-st"></span>Not started</span><span class="rw" style="gap:8px"><span class="ds-st part"></span>In progress</span><span class="rw" style="gap:8px"><span class="ds-st done"></span>Done</span><span class="rw" style="gap:8px"><span class="ds-st warn"></span>Needs attention</span></div>
+    <div class="rw"><span class="ds-pill err">2 must fix</span><span class="ds-pill warn">1 to check</span><span class="ds-pill ok">Up to date</span><span class="ds-pill neu">Optional</span></div>
+    <span class="ds-muted">Four states, the same mark in the navigation, on Home and on each item. Pills carry a word, so the colour is never the only signal.</span>
+  </div>
+
+  <h3>Action bar and dialog</h3>
+  <div class="spec">
+    <div class="ds-bar"><span class="ds-btn sec">Back</span><span class="ds-muted">Saved 2:14 PM</span><span class="grow"></span><span class="ds-muted">Next: Bank interest</span><span class="ds-btn sec">Save</span><span class="ds-btn pri">Save and continue</span></div>
+    <div class="ds-dialog"><span class="ds-h-sec">Remove Sam Tester from this return?</span><span class="ds-muted">This deletes Sam's details, documents and answers. It cannot be undone.</span><div class="rw" style="justify-content:flex-end"><span class="ds-btn sec">Keep Sam</span><span class="ds-btn dan">Remove Sam</span></div></div>
+    <span class="ds-muted">The action bar is the same on every form and statement. A dialog names the thing it affects, says what will happen, and labels its buttons with the action, not "OK" and "Cancel". Today there are five dialog looks.</span>
+  </div>
+</section>
+
+<section id="inventory">
+  <h2>Component list</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Component</th><th>Today</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Button</td><td>8 families; two meanings of "primary"</td><td>Primary, secondary, quiet, danger. One primary per screen.</td></tr>
+      <tr><td class="k">Text, money, date, SSN field</td><td>Borderless grey boxes; 18 widths; a browser date box on one form</td><td>One bordered box, width by content, format shown as a hint.</td></tr>
+      <tr><td class="k">Dropdown</td><td>Different height, corner and text size from text boxes</td><td>Same box as a text field.</td></tr>
+      <tr><td class="k">Yes/No</td><td>Radios in three sizes; text at 1.23 : 1 on Employment</td><td>One two-button control.</td></tr>
+      <tr><td class="k">Tick box, radio</td><td>Styled on most forms, plain browser ones on two</td><td>20 px, whole row clickable.</td></tr>
+      <tr><td class="k">Field wrapper</td><td>Required marked five ways</td><td>Label, optional mark, hint, error, help link, in fixed positions.</td></tr>
+      <tr><td class="k">Screen header</td><td>3 title styles on input forms; 9 layouts on return forms</td><td>Breadcrumb, title, person switch, one purpose line.</td></tr>
+      <tr><td class="k">Section card</td><td>Radius 16, 48 apart; cards nested three deep on some forms</td><td>Radius 12, 32 apart, never nested.</td></tr>
+      <tr><td class="k">Sub-group heading</td><td>16 different styles</td><td>One plain heading, no box.</td></tr>
+      <tr><td class="k">Repeated item</td><td>5 patterns; some Remove buttons with no confirmation</td><td>Summary line, Edit, Remove with confirmation, Add at the bottom.</td></tr>
+      <tr><td class="k">"Less common" disclosure</td><td>Rare sections open for everyone</td><td>One closed row at the end that names its contents.</td></tr>
+      <tr><td class="k">From-your-documents block</td><td>Counters and confirmation questions</td><td>Read-only values with source and one Change link.</td></tr>
+      <tr><td class="k">Result line</td><td>Missing on most forms</td><td>What this form adds to the return, and why when it is $0.</td></tr>
+      <tr><td class="k">Note</td><td>7 looks; grey text at 2.56 : 1</td><td>Info, caution, error, success.</td></tr>
+      <tr><td class="k">Status mark and pill</td><td>Colour only in the sidebar</td><td>Four states, shape plus word.</td></tr>
+      <tr><td class="k">Action bar</td><td>4 layouts; none on statements</td><td>Back, Save, Save and continue on every form.</td></tr>
+      <tr><td class="k">Dialog</td><td>5 looks; three equal choices on one</td><td>One layout; buttons named by action.</td></tr>
+      <tr><td class="k">Navigation item</td><td>26% wrap, icon stranded</td><td>One line, status mark, count.</td></tr>
+      <tr><td class="k">Help panel</td><td>1,349 pop-up icons</td><td>A panel beside the form; under 80 words with an example.</td></tr>
+      <tr><td class="k">Empty state</td><td>12 headings, or nothing</td><td>What goes here, and one button to add it.</td></tr>
+      <tr><td class="k">Form paper wrapper</td><td>Statement and return toolbars each differ</td><td>One header and toolbar around the unchanged IRS form.</td></tr>
+      <tr><td class="k">Table, document picker card, progress bar, saved indicator</td><td>Drawn per screen</td><td>Defined once.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="access">
+  <h2>Accessibility</h2>
+  <ul>
+    <li><b>Contrast.</b> Text is at least 4.5 to 1; field borders and status marks at least 3 to 1. Every value above was measured.</li>
+    <li><b>Focus.</b> One visible ring on everything that can be focused. No rule may remove it.</li>
+    <li><b>Size.</b> Text grows with the user's browser setting; the layout holds at 200% zoom.</li>
+    <li><b>Targets.</b> Nothing clickable is smaller than 24 px.</li>
+    <li><b>Labels.</b> Every field has a real label tied to it; errors are announced.</li>
+    <li><b>Motion.</b> Short and rare, and off for people who ask their system to reduce it.</li>
+  </ul>
+  <p>The target is WCAG 2.2 level AA, the same one the project's own principles document sets.</p>
+</section>
+
+<section id="build">
+  <h2>How it is built</h2>
+  <ol>
+    <li><b>Three layers of named values.</b> Raw values (the indigo), then roles (action, text, border), then per-component values. Screens use roles only, so the indigo can be swapped in one place.</li>
+    <li><b>The component library takes its theme from the same values.</b> This is what removes the default emerald.</li>
+    <li><b>Shared components</b> for the patterns repeated on every form: field, money field, Yes/No, section, repeated item, note, action bar.</li>
+    <li><b>A style-guide page</b> inside the app shows every value and component in every state, and is checked by screenshot.</li>
+    <li><b>A check that counts raw colours and sizes</b> outside the values file. The count may only go down.</li>
+    <li><b>Moved over in passes</b>, shell first, then the shared form layout, then each form as it is redesigned. 215 components carry private styles today, so this is the long part.</li>
+  </ol>
+  <p class="note"><b>This agrees with the project's own principles document</b>, which already names Indigo 700, Inter, a 12/14/16/18/24/30 scale and a 4 px grid. Two things there need updating for the owner's later direction: it plans phone layouts, and it sets the form column at about 720 px where this proposes 840.</p>
+  <p>Dark mode is not proposed for launch. The role layer is what would make it a swap of values later, not a rewrite.</p>
+</section>
+
+<section id="decisions">
+  <h2>Decisions for the owner</h2>
+  <ol>
+    <li><b>Action colour:</b> indigo (recommended), blue, or evergreen?</li>
+    <li><b>Typeface:</b> Inter for everything (recommended), or keep DM Sans for text?</li>
+    <li><b>Text size:</b> 16 px for questions and typed text, 14 for labels and notes? Forms get a little taller; the gradual reveal more than pays that back.</li>
+    <li><b>Amount owed in normal text colour,</b> keeping red for errors only?</li>
+    <li><b>Logo.</b> It is drawn two ways with two reds today. It needs one drawing that works with the chosen action colour. This proposal does not design it.</li>
+    <li><b>Dark mode:</b> leave for later?</li>
+  </ol>
+</section>
+
+<footer>
+  Figures for today come from a script over the application's source and from measurements of 541 captured screens at laptop size. Contrast ratios for the proposed values were calculated with the WCAG formula. The specimens are drawings in the proposed values, not the application; they have not been tested with users.
+</footer>
+</main>
+</div>

@@ -332,6 +332,18 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
 45. **Refund and amount owed screen lacks OnPush change detection** - **DONE 2026-11-26**: OnPush added (the screen already read the
     return through signals and called markForCheck after every async step); unit 8/8, e2e 20/20, build. UI b1e8c14.
 
+N-1. **Messages and help text still use the old screen names (sidebar names, stage 2).** The sidebar was renamed on 2026-12-11
+    (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
+    Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,
+    code comments included). Fix: every user-visible mention takes the screen's name from the table (the backend needs its own
+    copy or sends the form id and lets the UI name it); tests that pin a message text change with it. Example: a blocking message
+    says "enter it on the Other incomes screen" while the sidebar now says "Other income".
+N-2. **Full e2e regression not run on the 2026-12-11 changes** (sidebar names, forms-in-this-return list, Download all forms,
+    Privacy / Terms, bell count). Only the related specs were run. Run it before the next deploy.
+N-3. **Order of the renamed sections.** Incomes, Deductions, Applications and Personal are alphabetical on the new names (Personal
+    now ends with "Your address", which Prev / Next follows). Owner to choose: keep alphabetical, or order by flow with the
+    navigation redesign.
+
 ### 1F. 2026 documentation rebuild
 
 Items found while rebuilding `lines_2026/`, `knowledge_2026/`, `flowcharts_2026/`, `mappings_2026/` line by line (owner request

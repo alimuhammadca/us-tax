@@ -53,7 +53,7 @@
   "after": "About <first name>",
   "verdict": "rename",
   "form": "",
-  "why": "Uses the dependent's own name once it is entered."
+  "why": "Uses the dependent's own name once it is entered; a dependent is not always a child, so no name says 'child' unless the IRS rule is limited to children."
  },
  {
   "section": "Personal",
@@ -114,8 +114,8 @@
  {
   "section": "Incomes",
   "before": "Tips",
-  "after": "Tips not on your W-2",
-  "verdict": "check",
+  "after": "Tips not counted in your W-2 pay",
+  "verdict": "rename",
   "form": "",
   "why": "The screen is about tips the employer did not report; confirm it covers nothing else."
  },
@@ -131,7 +131,7 @@
   "section": "Incomes",
   "before": "Uncollected Social Security",
   "after": "Paid as a contractor but really an employee",
-  "verdict": "check",
+  "verdict": "rename",
   "form": "",
   "why": "Describes who needs it (Form 8919); confirm the wording against the screen."
  },
@@ -275,7 +275,7 @@
   "section": "Incomes",
   "before": "Self-employment tax options",
   "after": "Self-employment tax: special cases",
-  "verdict": "check",
+  "verdict": "rename",
   "form": "",
   "why": "Ministers, church employees and the optional methods; confirm the full scope of the screen."
  },
@@ -315,7 +315,7 @@
   "section": "Incomes",
   "before": "Income adjustments",
   "after": "IRA, student loan and other deductions from income",
-  "verdict": "check",
+  "verdict": "rename",
   "form": "",
   "why": "Names the common items; confirm the list against the screen."
  },
@@ -339,7 +339,7 @@
   "section": "Incomes",
   "before": "Foreign income",
   "after": "Income earned while living abroad",
-  "verdict": "check",
+  "verdict": "rename",
   "form": "",
   "why": "The screen is the foreign earned income exclusion; confirm it is not used for other foreign income."
  },
@@ -410,16 +410,16 @@
  {
   "section": "Incomes",
   "before": "Child's int. & dividends",
-  "after": "Child's interest and dividends",
+  "after": "A child's interest and dividends on your return",
   "verdict": "rename",
   "form": "",
-  "why": "No abbreviation."
+  "why": "No abbreviation. Stays \"child\": the IRS allows this choice only to a parent, for a child (Form 8814)."
  },
  {
   "section": "Deductions",
   "before": "Additional deductions (Schedule 1-A)",
   "after": "Tips, overtime, car loan interest and senior deduction",
-  "verdict": "check",
+  "verdict": "rename",
   "form": "Schedule 1-A",
   "why": "Names the four deductions; confirm all four are on the screen."
  },
@@ -482,8 +482,8 @@
  {
   "section": "Deductions",
   "before": "Suspended passive losses (Form 8582)",
-  "after": "Losses carried over from activities you do not run",
-  "verdict": "check",
+  "after": "Losses from a business you own part of but do not run",
+  "verdict": "rename",
   "form": "Form 8582",
   "why": "\"Suspended passive losses\" is the hardest name in the list; confirm the plain wording."
  },
@@ -1610,7 +1610,7 @@
  {
   "section": "Tax Return",
   "before": "Schedule 8812",
-  "after": "Schedule 8812 · Child tax credit",
+  "after": "Schedule 8812 · Credits for children and other dependents",
   "verdict": "title",
   "form": "",
   "why": ""
@@ -1618,7 +1618,7 @@
  {
   "section": "Tax Return",
   "before": "Schedule EIC",
-  "after": "Schedule EIC · Earned income credit: your children",
+  "after": "Schedule EIC · Earned income credit: qualifying children",
   "verdict": "title",
   "form": "",
   "why": ""

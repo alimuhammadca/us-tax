@@ -354,8 +354,33 @@ N-5. **Three wordings for the spouse's "About you" screen** (about 20 mentions: 
 N-2. **Full e2e regression not run on the 2026-12-11 changes** (sidebar names, forms-in-this-return list, Download all forms,
     Privacy / Terms, bell count). Only the related specs were run. Run it before the next deploy.
 N-3. **Order of the renamed sections.** Incomes, Deductions, Applications and Personal are alphabetical on the new names (Personal
-    now ends with "Your address", which Prev / Next follows). Owner to choose: keep alphabetical, or order by flow with the
-    navigation redesign.
+    now ends with "Your address", which Prev / Next follows - fixed 2026-12-12, ui 0b202ae; before that Next followed the old
+    labels). Owner to choose: keep alphabetical, or order by flow with the navigation redesign.
+N-8. **Filing status has no blocking check for a blank answer** (found 2026-12-11 while applying the required rule). The screen
+    keeps its required mark because nothing sensible can be worked out without a filing status, yet no backend flag stops a
+    return with none. Likely a missing check, not an optional field. To do: trace what compute does with a blank status and
+    add a blocking flag naming the "Marital and filing status" screen. Same question for the address: no backend check stops
+    a return with no address, so the address screens show no mark (owner to confirm that is wanted - a return cannot be filed
+    without one).
+N-9. **OWNER DECISION: should the "Still to answer" lists follow the required marks?** After Save, screens say "Saved. Still to
+    answer: ..." and list every blank answer, marked or not (example: the Tips screen lists "employer name", which has no mark
+    and no red error since 2026-12-11; Personal screens list First name, Occupation, Street address). Options: (a) keep - it is
+    a reminder and stops nothing (recommended); (b) list only marked fields. Related: the green "Complete" badge on the
+    adoption Children section still needs both child names.
+N-10. **Year names (review FN-6) - what was left for the owner** (rename of the confirmed families is in progress 2026-12-12):
+    (D1) adoption credit `carryforwardFrom2020..2025` need a new field every year - making them relative slots is a logic
+    change; (D2) 13 columns in computed-output tables (`out_form_2441`, `out_form_5329`, `out_form_5695`, `out_schedule_2`
+    `*_2026`); (D3) four flag codes with a year, e.g. `FILING_STATUS_SPOUSE_DIED_IN_2025_STILL_MARRIED` (text right, code
+    stale); (D4) the unused column `pf_person_schedule_1a.born_before_jan2_1961`, written NULL by
+    `fn_pf_additional_deductions_decompose` (V456) - dropping it means redefining that function. Also to check against the
+    IRS text: `UNDERPAYMENT_RATE_DEC_2025` is read for a 2026 return (same 7% today). Map: 205 spellings of 92 fields to
+    rename, 238 PDF-box names / 108 legal years / 95 others kept.
+N-11. **Missing profile returns 404 on every page load** (accounts that skipped sign-up, e.g. the e2e account). The UI already
+    treats it as "no profile yet"; only a browser-console line remains. Recommended: leave. Alternative: 204 from
+    ProfileResource plus two UI lines.
+N-12. **Spouse tab on a joint return: pointer screens with no Prev / Next** (Premium tax credit, Fuel tax credit: the spouse
+    copy only points to the Family Head's screen). Options: add a Prev / Next-only bar, drop them from the spouse sidebar on
+    a joint return, or leave.
 
 ### 1F. 2026 documentation rebuild
 

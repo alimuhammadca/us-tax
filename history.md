@@ -1,3 +1,37 @@
+## 2026-12-12T04:30:00Z
+- Required marks, red errors and dates under one rule (owner 2026-12-11; ui 0b202ae, be e2e + guard test; not deployed).
+  **Required rule (owner): a field is required only when leaving it blank stops the return from being worked out** (a blocking
+  backend flag), with the flag's condition. About 112 input screens reviewed: about 245 marks added (most conditional), about
+  105 removed, about 40 screens have no mark at all (address and employment screens among them). Filing status keeps its mark
+  although no backend check stops a blank one (recorded as a possible missing check, outstanding N-8). About 30 fields whose
+  condition the screen cannot see were left as they were (lists: scratchpad required/out_A..D.json, not kept in the repo).
+  **Red errors follow the marks** (owner 2026-12-11): 66 blank-field errors removed, 9 narrowed to the mark's condition;
+  wrong-value errors stay; `required` and `aria-required` follow the mark (61 aria-required removed, 8 made conditional). The
+  Save sentence on Personal screens reads "Saved. Still to answer: ..." (was "Some required fields are not completed yet").
+  "Still to answer" lists were NOT trimmed to the marks (N-9).
+  **Dates: month / day / year everywhere, statements included** (owner 2026-12-11). Typed and shown MM/DD/YYYY, saved
+  YYYY-MM-DD; eight digits typed year-first are turned round. Shared date field (44 screens) and a new `appUsDate` directive on
+  17 typed date boxes of 7 statement screens. Not done yet: 30 browser date pickers (employment, interest, IRA, pension) and
+  dates printed in backend messages.
+  **Two defects of my own found by e2e and fixed before anything was deployed:** (1) the script that removed aria-required
+  joined two attributes on the address screens (`pInputText[(ngModel)]`), so Street and City showed typing and saved nothing -
+  never committed; (2) since the sidebar renaming (ui 214fef2) the sidebar was sorted by the new names and Prev / Next by the
+  old labels - pushed, not deployed; fixed, both now read one named, sorted list.
+  Tests: UI unit 1,476; new backend RequiredFieldErrorsTest (a required control sits under a marked label; no two attributes
+  joined); e2e 403 related tests, the 8 failures fixed and rerun green (date pins, a save race in the alt-fuel spec, "Add Form
+  4852", Prev / Next order).
+- Intake YAMLs: the two dividend files parse again (us-tax d6dc58a).
+- Backend word rules (be b03b0217, ui fddfc45, 2026-12-11): "you / your spouse" and "work out" in about 250 messages across
+  130 files; three sentences shared with the UI changed on both sides.
+- Review "likely defects" list checked by reading the code (reports in the scratchpad, fixes in progress): W-2 count on Tips /
+  Medicaid waiver / Uncollected Social Security shows the household's count (screen only - the backend uses the person's own
+  W-2s); 16 Remove buttons on 10 screens ask nothing; a failed dependent delete shows nothing; NG0100 on every load (fields set
+  after an await in the shell and top bar); spouse Social Security count styles missing; Pension radio row cannot wrap; four
+  return-form preview faults (caution badge size on Schedule 3-A / Form 4868, three Schedule 1 checkboxes at 2025 positions,
+  Form 8949 text not fitted, Schedule 3-A draft watermark) - owner approved the four fixes on 2026-12-11. NOT defects: the
+  spouse's Premium tax credit pointer screen has nothing to save; all 161 live non-overrideable codes are raised (nine through
+  block()/flag() wrappers, two retired on purpose); Form 8839 draws its boxes.
+
 ## 2026-12-11T23:45:00Z
 - Warnings in plain words, first batch (owner-approved 2026-12-11; be bd6b6102; not deployed). 207 of the 666 messages that spoke
   in line and box numbers (list: ux-research/review-2026-12/warnings/warnings.json, page claude.ai/artifact/C9B7Vv9dBrCQiTJszw6oEb)

@@ -1,4 +1,31 @@
-## 2026-12-12T15:30:00Z
+## 2026-12-12T20:00:00Z
+- Screen-by-screen work, screen 1: "Last year's return" (Get started step 1; not committed, not deployed; no migration, no new
+  saved field). Owner decisions of 2026-12-12: (1) Next with nothing chosen is recorded as "I'll type my details" and the answer
+  can be changed; (2) the upload may add the spouse and dependents and take the user to confirm them; (3) keep last year's
+  amounts; then "act on all your findings and suggestions" for the review page `forms/md/taxpayer__prior-year-1040.md`.
+  **Screen:** one question with two equal answers ("Do you have a copy of the 2025 tax return you filed?" Yes, I'll upload it /
+  No, I'll type my details), 800 px column, real "Choose a file" button, one privacy line; uploaded view: what was filled by
+  person (every card a link), "Still needed from you" by person, ONE primary button "Check what we filled in"; one message at
+  a time; a wrong document says "This doesn't look like page 1 of a Form 1040 (U.S. Individual Income Tax Return)" with Upload
+  a different file / Type my details instead. Spouse copy: "Did you and your spouse file one return together for 2025?" as
+  Yes / No, asked only when your own upload does not answer it; not listed on the Spouse tab when your upload was joint.
+  **Guided check:** `FormNavigationService.startReview` walks you, your spouse and each dependent on their own tabs
+  (openForPerson / openForDependent); the shell shows `review-pass-bar` with what is still empty (backend `PriorYear1040Review`).
+  **Source tags:** `<prefill-source>` on the seven filled screens - a note and a "from your 2025 return" tag at each filled box
+  until the screen is saved (`POST /api/prior-year-1040/confirm`, kept in the existing summary JSON); Marital and filing status
+  asks "Last year you filed as ...; is that still right?" (status is the one true on December 31 of the tax year).
+  **Schedules:** `PriorYearAttachedForms` reads the page headings in the Azure result (Schedule A, Schedule D, Forms 8582, 1116,
+  6251); "Amounts carried over from last year" says why a row is likely and sets aside rows whose form is missing from a whole
+  uploaded return (Schedule D, Form 8582, Form 6251 only).
+  **Year two:** `PriorYearCarryOverService` - when last year's screens exist in the app, their details fill this year's blanks
+  and the screen says "We carried over your details from your 2025 return" (same guided check).
+  **Amounts:** already used by Estimated tax payments (line 36), Your refund or amount you owe (AGI, filing status, Form 2210
+  worksheet) and four more screens; the screen now says so, with "as originally filed" (2025 Instructions for Form 1040,
+  electronic signature: not the AGI of an amended return).
+  Standard: rules S27-S29 added (`forms/_standard.md`); checklist item 26. Open questions: outstanding.md N-26.
+  Tests: backend 58 in 12 classes; UI unit 1,791; `ng build`; e2e 81 tests in 12 specs, one spec at a time, green (two stale
+  Personal-order expectations in start-page and personal-next-order corrected). Full regression not run. Details: N-26.
+
 - Messages, dates and on-screen checks (ui 69b1b89, be f1181656; not deployed).
   **Backend messages:** `FlagDates.us` - 43 dates in 21 files print MM/DD/YYYY (owner 2026-12-11: month/day/year everywhere);
   stored values, JSON and forms unchanged; two API error texts that describe the stored format left. New `ScreenNames` (183

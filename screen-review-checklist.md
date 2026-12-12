@@ -681,6 +681,26 @@ were on Capital gain/loss and Social security benefits rows, fixed together.*
 Deductions labels renamed in the Incomes style. Headings still in the old "Form NNNN — title" style (Forms 8611, 8828, 8938,
 8990, 1116, 8880, "Earned Income Credit") are fixed when each screen is reviewed.*
 
+## 26. Upload screens, two-path choices and values filled in from a document
+
+- [ ] An upload screen has one drop zone inside the reading column, a real "Choose a file" button, the file limits, and one
+      privacy line that says only what the code does (what is read, where the file is kept, that it can be deleted) and does not
+      contradict the Privacy policy page.
+- [ ] After the file is read there is ONE primary action that walks what was read, in order ("Check what we filled in": you, your
+      spouse, each dependent), every result is a link, and what is still needed is listed by person. One message at a time: no
+      stacked banners.
+- [ ] A choice between two paths is one question with two equal answers in the Yes/No control, neither pre-selected - not a big
+      control plus a small "skip" link. Next with nothing chosen is recorded as the answer that needs nothing; the answer can be
+      changed in every state (the answers stay on screen; after an upload: Upload a different file / Delete).
+- [ ] A value filled in from an uploaded document or from last year's return shows its source at the box ("from your 2025
+      return", `<prefill-source>`) and in one note at the top, until the user saves the screen or changes the box. A value that may
+      have changed (filing status: the one true on December 31 of the tax year) is asked ("is that still right?"), not kept silently.
+- [ ] A screen the app can skip is skipped: last year's return prepared in the app is carried over instead of asking for an
+      upload; the spouse's copy is not listed when your own upload was a joint return.
+
+*From: the Last year's return screen review, 2026-12-12 (standard rules S27-S29 in
+`ux-research/review-2026-12/forms/_standard.md`).*
+
 ---
 
 ## Screens reviewed
@@ -771,6 +791,7 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Spouse (legacy screen) | removed - unreachable duplicate of Identification (spouse) | 2026-11-10 |
 | Refund and amount owed (lines 34-38, Form 8888, Form 2210 inputs; Family Head, spouse) | 1-25; moved to Applications, 2024 figures filled, box E worked out, spouse copy fixed | 2026-11-10 |
 | Last year 1040 (upload) | skipped - owner 2026-11-10 | 2026-11-10 |
+| Last year's return (Get started step 1; you, your spouse) | screen review 2026-12-12: one question, guided check, source tags, year two, schedules -> carryovers (item 26 added) | 2026-12-12 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

@@ -49,3 +49,16 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
 ## Speed
 - S25 Keyboard: Tab order follows reading order; Enter does not submit by accident; Yes/No answerable by keyboard.
 - S26 Count the cost: a typical user of this form should type only what is on their paper and nothing the app can work out.
+## Upload screens, two-path choices and pre-filled values (added 2026-12-12 from the Last year's return screen)
+- S27 Upload screens (added 2026-12-12 from the Last year's return screen): one drop zone inside the reading column, with a
+  real "Choose a file" button and the file limits; one privacy line under it saying only what is true (what is read from the
+  file, where the file is kept, that it can be deleted); after the file is read, ONE action that walks the user through what
+  was read ("Check what we filled in") rather than a set of separate links; one message at a time, never stacked banners.
+- S28 A choice between two paths (added 2026-12-12 from the Last year's return screen) is ONE question with two equal answers
+  in the standard Yes/No control ("Do you have a copy of ...?" Yes, I'll upload it / No, I'll type my details) - never a large
+  control for one path and a small "skip" link for the other. Neither answer is pre-selected; leaving the screen by Next with
+  nothing chosen is recorded as the answer that needs nothing from the user, and the answer can be changed in every state.
+- S29 Values pre-filled from an uploaded document or from last year's return (added 2026-12-12 from the Last year's return
+  screen; extends S9 beyond statements) name their source at the field ("from your 2025 return") and in one note at the top of
+  the screen, until the user confirms them by saving the screen or changes them. A value that may no longer be true this year
+  (filing status, address) is offered as a question ("Last year you filed as ...; is that still right?"), never silently kept.

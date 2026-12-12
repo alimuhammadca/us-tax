@@ -1,3 +1,20 @@
+**Values filled in for the user from last year's return name their source until confirmed (2026-12-12, standard S29).**
+A personal screen that the upload of last year's return (or the carry-over from last year's return in the app) can fill carries
+`<prefill-source formId="...">` inside its `.form-card`: one note plus a "from your 2025 return" tag at each filled box, matched
+by the label's `for` (the saved field name) or `#<field>Label`. Saving the screen confirms it: `PersonalDataService.lastSaved`
+-> `PrefillSourceService.confirm` -> `POST /api/prior-year-1040/confirm` (the upload's summary JSON; no column). A new field the
+pre-fill writes needs a label the tag can find. Filing status is never decided from last year: it is pre-filled (never "Married
+filing separately") and the screen asks "is that still right?" - status is the one true on December 31 of the tax year.
+
+**A guided check across person tabs goes through `FormNavigationService.startReview` (2026-12-12).** Steps are
+`{person, dependentId?, formId, missing[]}` in the order you / your spouse / each dependent; the shell renders
+`review-pass-bar` while the open screen is the current step and asks "Leave without saving?" before moving. Do not build a
+second walker; `PriorYear1040Review` (upload) and `PriorYearCarryOverService.steps` (year two) produce the steps.
+
+**"Last year's return": the answer is always recorded and always changeable (owner 2026-12-12).** Next with nothing chosen
+calls skip (form-actions `beforeNext`); "No" is the `skipped` status; the two answers stay on screen until a file is read; after
+that Upload a different file / Delete. A screen-level choice between two paths is one question with two equal answers (S28).
+
 **On a separate return the W-2 list still holds the other spouse's Forms W-2 - read it through `Line1aW2s.ofThisReturn` (2026-12-06).**
 `ownEntriesBeforeSplit(uid, "w-2")` keeps both spouses' W-2s on an MFS return for the community-property split; only line 1a
 (`computeLine1aWages`) drops the other spouse's by box a. Any new reader that sums W-2 boxes for THIS return (a copy of line 1a,

@@ -1,3 +1,16 @@
+**"Amounts carried over from last year" is a conditional Get started step with no data of its own (owner 2026-12-12, standard S30-S32).**
+Order: Last year's return, What happened in {year}, Your tax documents, Amounts carried over from last year (only when relevant),
+Your checklist - one list (`ShellComponent.getGetStartedItems`) feeds the step bar, the sidebar and Prev / Next. Relevant =
+`CarryoverRelevanceService.view(person).relevant`: (a) the uploaded return holds a form a row names (`PriorYearAttachedForms`, 25
+headings), (b) a ticked card or chosen statement a row names, (c) last year's return prepared here left an amount for a row, (d) an
+amount is saved on a row's owning screen (`GET /api/prior-year-carryovers`). Not relevant -> Your checklist shows one line that
+opens the screen. The rows are `us-tax-ui/src/app/data/carryover-rows.ts`; the amounts the backend reads for each row are
+`PriorYearCarryoverRows` (same keys - `PriorYearCarryoverRowsTest` fails when the two lists differ). A new carryover box on any
+screen needs a row in BOTH lists, checked against the IRS form. The screen never types or saves an amount, never says an amount is
+"entered" unless the owning screen holds it, and links with `FormNavigationService.openLinked` so the target shows "Back to ...".
+Its "done" answer is kept in the browser (per user, tax year and person tab; no saved field) and an amount saved on an owning
+screen also ticks the step.
+
 **Values filled in for the user from last year's return name their source until confirmed (2026-12-12, standard S29).**
 A personal screen that the upload of last year's return (or the carry-over from last year's return in the app) can fill carries
 `<prefill-source formId="...">` inside its `.form-card`: one note plus a "from your 2025 return" tag at each filled box, matched

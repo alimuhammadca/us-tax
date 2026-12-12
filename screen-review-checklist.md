@@ -703,6 +703,26 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 
 ---
 
+## 27. Signpost pages, progress marks and steps shown only when they matter (added 2026-12-12 from the Amounts carried over screen)
+
+- [ ] A page whose rows link to other screens shows, on each row, what is saved on the linked screen (the amount, or "Not
+      entered"); the linked screen shows "Back to <this page>" (`FormNavigationService.openLinked`); the page has no input of its
+      own for a value another screen owns, and one action completes it ("None of these apply to me").
+- [ ] No tick, counter or "reviewed" mark that is held only while the page is open: a mark is worked out from saved data or a
+      recorded answer, or it is removed. A Get started step has a case in `GetStartedStepsComponent.isDone`.
+- [ ] A step that matters only to some people is listed only when something points to it (an uploaded document, a card on "What
+      happened", a chosen statement, last year's return prepared here, a saved amount); each row says why it is listed; the rest
+      sit in one closed "Other things ..." group; rare variants (alternative minimum tax versions) in a closed "Less common" group
+      that is listed only when something points to them.
+- [ ] The step bar, the sidebar's Get started list and Prev / Next come from one list (`ShellComponent.getGetStartedItems`); when
+      the step is not listed, Your checklist carries one line that opens it. The same on the Spouse tab, from the spouse's own
+      signals.
+- [ ] A list of "everything that can ..." (carryovers) is checked against every screen that owns such a box and every bridge in
+      the backend, and each row against the IRS form it names (form title, line, what carries); a guard test keeps the UI rows
+      and the backend rows equal (`PriorYearCarryoverRowsTest`).
+- [ ] Married users are told whose tab an amount goes on; an IRS rule that matters only to some (who takes a carryover after a
+      joint return) is in help, quoted from the IRS text, not on the page.
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -792,6 +812,7 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Refund and amount owed (lines 34-38, Form 8888, Form 2210 inputs; Family Head, spouse) | 1-25; moved to Applications, 2024 figures filled, box E worked out, spouse copy fixed | 2026-11-10 |
 | Last year 1040 (upload) | skipped - owner 2026-11-10 | 2026-11-10 |
 | Last year's return (Get started step 1; you, your spouse) | screen review 2026-12-12: one question, guided check, source tags, year two, schedules -> carryovers (item 26 added) | 2026-12-12 |
+| Amounts carried over from last year (Get started step 4, only when relevant; you, your spouse) | screen review 2026-12-12: moved before Your checklist, listed only when relevant, one question, rows with reasons and saved amounts, no typing, 21 -> 29 rows, checklist line (item 27 added) | 2026-12-12 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

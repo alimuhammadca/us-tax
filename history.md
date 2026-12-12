@@ -1,3 +1,47 @@
+## 2026-12-12T23:30:00Z
+- Screen-by-screen work, screen 2: "Amounts carried over from last year" (not committed, not deployed; no migration, no new
+  saved field). Owner decisions of 2026-12-12: (1) the step moves to just before "Your checklist" and is listed only when it
+  matters to the person; (2) its purpose is discovery - one plain question and only the matching rows, with the reason; (3) no
+  typing there - each row shows the amount saved on its owning screen and links to it with a way back; (4) for returning users
+  it is a check of what was carried over. Then "act on all your findings and suggestions" for the review page
+  `forms/md/taxpayer__prior-year-carryovers.md`.
+  **Placement:** Get started is now Last year's return, What happened in 2026, Your tax documents, Amounts carried over from
+  last year (only when relevant), Your checklist. One list (`ShellComponent.getGetStartedItems`) feeds the step bar, the
+  sidebar and Prev / Next, per person tab. Relevant (`CarryoverRelevanceService`) = (a) the uploaded return holds a schedule or
+  form a row names, (b) a ticked card on What happened or a chosen statement points to a row, (c) last year's return prepared
+  here left an amount, (d) an amount is saved on an owning screen. Not relevant: the step is skipped everywhere and Your
+  checklist carries one line, "Was anything left over from last year's return?", that opens the screen with "Back to Your
+  checklist".
+  **Screen:** "Was anything left over from your 2025 return?"; "These may apply to you" (rows with the reason: "Your 2025 return
+  has a Schedule D (Capital Gains and Losses)", "You chose ... on What happened in 2026", "$5,000 is entered on ..."); a closed
+  "Other things that can carry over (n)"; a closed "Less common: amounts for the alternative minimum tax" only when the upload
+  has a Form 6251 or an answer points to AMT; "Check what we carried over" for what last year's return prepared here left
+  (amount, the form it stands on, a link to check or correct it; a joint return last year and not joint now says the amounts are
+  not brought in). Each row: a plain question, "Where to find it", the amount saved on the owning screen or "Not entered", and
+  one link named after the sidebar ("Enter it on ..." / "Change it on ..."), which opens the screen with "Back to Amounts carried
+  over from last year". "None of these apply to me" / "I have checked these" completes the step and moves on. The "reviewed"
+  marks, the counter and `CarryoverReviewService` are gone; the step ticks from the answer (kept in the browser per user, tax
+  year and person tab) or from a saved amount, and asks again when a new row becomes likely.
+  **Rows:** 21 -> 29, each checked against the IRS form it names: added the section 179 carryover (Form 4562 line 13 -> 10), a
+  passive loss of a business or farm you do not run, costs of a rented home you also used, soil and water conservation costs
+  (Schedule F line 12), the foreign housing deduction (Form 2555 line 49, one year only), earlier section 1231 losses (Form 4797
+  line 8), the tax credit bond credit (Form 8912 line 3) and the AMT copy of investment interest (Form 6251 line 2c). Help texts
+  rewritten as what / where / don't have it, with an example (under 110 words). Found and fixed: the Form 8990 row told a spouse
+  "entered once for the household, on the Family Head tab" although the spouse has had their own screen since 2026-11-08; the
+  links used `setCurrentForm`, so no "Back to" bar ever showed.
+  **Backend:** read-only `GET /api/prior-year-carryovers` (`PriorYearCarryoverSummaryResource`, `PriorYearCarryoverRows`):
+  the amounts saved on the owning screens by person and row, what last year's stored return left, and whether a joint return is
+  held back. `PriorYearAttachedForms` reads 20 more page headings (Schedules C, E, F and 17 forms).
+  **Follow-up (same day):** no card on What happened lists this screen as a form any more (Your checklist showed it under
+  "Forms to fill in" as "Not started" for ever); an amount saved under a switched-off question of its owning screen shows as
+  "$X saved but not used" (six rows; `notUsed` in the endpoint), and the spouse's copies that keep the amount under a
+  "spouse..." name are read (Home energy credits, tax credit bonds, D.C. homebuyer, the 20% deduction).
+  Standard: rules S30-S32 added (`forms/_standard.md`); checklist item 27; rules.md. Open questions: outstanding.md N-27.
+  Tests: backend compile and test-compile clean; 40 tests in 7 classes green (PriorYearCarryoverRowsTest 10 new, PriorYearAttachedFormsTest 9, PriorYear1040ReviewTest, ScreenNamesDriftTest, RequiredFieldErrorsTest, YearFreeFieldNamesTest, FlagWordsGuardTest); UI unit 1,810; `ng build`; e2e, one spec at a time, green: prior-year-carryovers-onboarding 4
+  (rewritten), get-started 7, personal-form-actions 3, start-page 5, personal-next-order 2, tax-scenarios 5,
+  statement-form-picker 2, line16-tax 25, prior-year-1040 4 of 8 (the tests whose expectations changed - 2 paid document
+  readings), prior-year-1040-spouse 1 of 4. Full regression not run. Details: N-27.
+
 ## 2026-12-12T20:00:00Z
 - Screen-by-screen work, screen 1: "Last year's return" (Get started step 1; not committed, not deployed; no migration, no new
   saved field). Owner decisions of 2026-12-12: (1) Next with nothing chosen is recorded as "I'll type my details" and the answer

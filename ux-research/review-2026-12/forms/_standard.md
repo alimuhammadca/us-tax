@@ -62,3 +62,17 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   screen; extends S9 beyond statements) name their source at the field ("from your 2025 return") and in one note at the top of
   the screen, until the user confirms them by saving the screen or changes them. A value that may no longer be true this year
   (filing status, address) is offered as a question ("Last year you filed as ...; is that still right?"), never silently kept.
+## Signpost pages, progress marks and conditional steps (added 2026-12-12 from the Amounts carried over screen)
+- S30 Signpost pages (added 2026-12-12 from the Amounts carried over screen): a page whose rows only link to other screens is
+  allowed in a guided sequence only when each row shows the state of what it links to (the amount saved there, or "Not
+  entered"), the linked screen offers "Back to <this page>", and the page has one action that completes it ("None of these
+  apply to me"). It never has its own input for a value another screen owns: one place to type each amount (S8).
+- S31 Progress marks (added 2026-12-12 from the Amounts carried over screen): a tick, counter or "reviewed" mark shown to the
+  user is worked out from what is saved (an amount on the owning screen, a recorded answer) - never held only while the page is
+  open. A progress aid that resets is worse than none: remove it when it cannot be derived or saved.
+- S32 Conditional steps (added 2026-12-12 from the Amounts carried over screen; extends S7): a step of a guided sequence may not
+  list situations the app cannot yet know to be possible for this person. A step that matters only to some people comes after
+  the questions that tell the app who they are, is listed only when a signal points to it (an uploaded document, an answer, a
+  chosen statement, last year's return, a saved amount), shows the reason on each row, and puts the rest behind one closed
+  "Other things ..." group. The step bar, the sidebar and Prev / Next are built from ONE list so they always agree, and when
+  the step is not listed the last step carries one line that opens it.

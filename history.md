@@ -1,3 +1,35 @@
+## 2026-12-12T13:10:00Z
+- Verified review defects, round 2 (triage2.md: the remaining 292 review items; ui fff262e, be 60d4f713; not deployed). Ten
+  batches on disjoint screens; about 180 of the 202 real items fixed; the rest parked or left with a reason (outstanding
+  N-15, N-16).
+  **Harm A (figure or saved data):** Form 8933 - construction begun before January 29, 2023 gets the five-times amount
+  whatever the wage answer (i8933; the example gives $170,000, not $34,000; an e2e pin moved 221,000 -> 1,105,000; advisory
+  `FORM_8933_INCREASED_CREDIT_BY_DATE`). Dual-status alien with "Standard deduction" chosen and Schedule A amounts: stopped by
+  `DUAL_STATUS_STANDARD_DEDUCTION_CHOSEN` (overrideable; the deduction was silently 0). Social Security back payment when only
+  the spouse had one: on a joint return the Family Head's screen asks the earlier-year choice (card `#spouseBackPaymentChoice`,
+  no new question on the spouse's screen, the spouse's screen must be saved first) and Save no longer blanks it; advisory
+  `SS_LUMP_SUM_SPOUSE_CHOICE_NOT_ANSWERED`; separate returns still cannot (N-16 b). Form 8379 on a return that is not joint:
+  the screen no longer saves, so the allocation is not blanked. Form 1098 box 6 points: the question shows with both boxes
+  blank and its answer survives Save. Form 8995 loss carried forward: last year's loss fills whenever no amount is typed
+  (`QbiCarryforwardSeed`).
+  **Harm B highlights:** a dependent's Jobs and wages tab names the dependent in every question (`employmentLabels`), no
+  pointers to screens the dependent tab lacks, the Family Head's Form 4852 rows are not offered as a dependent's wages; on a
+  dependent's own return the missing-W-2 stop says to enter the Form W-2 and answer No (`DependentMissingW2`); Spouse tab
+  shows for a married status; pins are per user; help icons open with Enter / Space on every screen (one shell handler);
+  Form 8283 "not deducted" flag only when it is true; Form 8881 defined benefit plan; fuel tax credit kerosene path; Form
+  8611 input screen says "not worked out yet"; checklist says the return is worked out (same visit, nothing changed since);
+  carryovers list 16 -> 21 with help texts checked against the IRS forms afterwards (all six needed corrections: they are
+  filled automatically; wrong worksheet name, a "before 2012" not in Form 8859, a cited instruction that does not exist).
+  **Harm C:** about 150 wording, label, style and aria fixes (credit labels start with the credit's name; headings equal the
+  sidebar names; `.section-instructions` grey darkened for contrast).
+  Tests: backend 6,564; UI unit 1,741; e2e 67 related spec files (364 tests): 22 failed first - 18 from the new
+  `SPOUSE_FORMS_IGNORED_NOT_JOINT` advisory naming the refund screen's companion spouse copy (written by the e2e seed helper
+  on every return; the rule now strips it but never names it), 1 date pin, 1 wording regression ("the Family Head" inside a
+  question on the energy credit spouse copy - fixed), 1 test regex catching the screen name "About you"; all green after
+  fixes. Lesson: `line16-tax` and `line13a-qbi-deduction` were outside the "related" set after be 048edea6 and would have
+  caught the advisory hours earlier - include the general return specs in every related run. The FULL regression was NOT run
+  (owner's rule: only on request) and is required before the next deploy (N-2).
+
 ## 2026-12-12T09:40:00Z
 - Verified review defects, round 1 (triage.md V-items; ui 5649b54, be cd6f7f39; not deployed). Owner questions stay parked
   (outstanding N-14, N-15).

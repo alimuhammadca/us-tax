@@ -1,3 +1,33 @@
+## 2026-12-12T09:40:00Z
+- Verified review defects, round 1 (triage.md V-items; ui 5649b54, be cd6f7f39; not deployed). Owner questions stay parked
+  (outstanding N-14, N-15).
+  **Figures / stops:** a per-diem Form 1099-LTC or a W-2 code W amount with the screen's opening answer No / blank now STOPS
+  the return, not overrideable (`FORM_1099_LTC_FORM_MISSING`, `W2_CODE_W_FORM_8889_MISSING`, helper `StatementWithoutScreen`) -
+  the income / employer HSA contribution was silently dropped. Form 4852: same name, different EIN stops the return
+  (`FORM_4852_EIN_DIFFERS_FROM_STATEMENT`, overrideable; the substitute was ADDED to the real W-2: $98,000 for $48,000); one
+  matching nothing gets `FORM_4852_REPLACES_NOTHING`; no name-only matching (it could drop real wages). Two Forms 1099-S for one
+  home share one section 121 maximum (`HomeSaleOneMaximum`); the "same sale on both tabs" half was not real. A home office no
+  Form 8829 business takes no longer reduces Schedule A (`HomeOfficeUntaken`). Form 8814 typed path applies the age test.
+  Schedule R: a blank Family Head answer with a spouse Yes works the credit out (a No stays a No - O3). Form 8828: no recapture
+  on or after the 9th anniversary. Form 8881: the wage question starts blank and only a No counts. Form 8911: no credit with a
+  blank placed-in-service date. Social Security back payment on both tabs no longer doubled (`LowMediumG2`). Form 8990: a No
+  with a partner's excess business interest still works the form out (side effect recorded under O15). Form 8862 days capped
+  at 365. A credit ban reason with the tax year blank stops the return (`EIC_` / `CTC_` / `AOTC_BAN_YEAR_MISSING`,
+  `CreditBanYearMissing`; before, fraud with a blank year still gave the credit). A blank disaster answer on an added casualty
+  is no longer read as Yes.
+  **Screens:** new casualty starts unanswered; the three "denied before" blocks ask "Which tax year was the denied claim
+  for?" (the backend was right, the question was wrong); Form 8862 question hidden after a math or clerical error; checklist
+  shows "Optional" for the election-fund and designee questions (Form 1040 instructions) and its "everything is done" uses
+  the Compute return check; scenarios offer Add a dependent / Add spouse; a dependent's Estimated tax payments shows the
+  dependent's own K-1 (Form 1041) credit; statements picker asks before deleting only when an entry holds data; designee
+  phone / PIN no longer stops a save; extension wording with a postponed due date.
+  Tests: backend 6,544; UI unit 1,610; e2e 151 related tests - six failed first (two product: EIN and amount formatting in
+  new messages; four test mistakes incl. a K-1 seed without recipientTIN and a save race), all green after fixes. Open: the
+  "reason" dropdown on the Child Tax Credit questions screen sometimes closes by itself right after a Save (seen about one
+  run in two in e2e; cause not found; the test retries).
+- Second triage (triage2.md): all 292 remaining review items given a verdict from code - 185 real + 17 new nearby (6 harm A,
+  46 B, 150 C), 48 not real, 32 already fixed, 13 need a rendered page. Ten fix batches started.
+
 ## 2026-12-12T07:10:00Z
 - Field names without a stale year (review FN-6; owner 2026-12-11 "fix as much as reasonable"; ui 3032e16, be 1b8ec49c,
   us-tax ea73e6d; not deployed). 67 input fields (133 spellings, 1,417 replacements) and 48 columns on 17 `pf_*` tables use

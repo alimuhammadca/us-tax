@@ -1,3 +1,22 @@
+## 2026-12-12T07:10:00Z
+- Field names without a stale year (review FN-6; owner 2026-12-11 "fix as much as reasonable"; ui 3032e16, be 1b8ec49c,
+  us-tax ea73e6d; not deployed). 67 input fields (133 spellings, 1,417 replacements) and 48 columns on 17 `pf_*` tables use
+  relative words: `prior2024Agi` -> `priorYearAgi`, and the Form 2441 Worksheet A, Form 8880, Form 8839, Form 8396, Form 8853,
+  Form 4868, Form 4952, combat zone, IRA repayments, other incomes, corrective distribution, state estimated tax, Form 8863
+  and Form 4684 families, plus nine Java locals / constants. Migration **V743__year_free_column_names.sql** (RENAME COLUMN per
+  table with rollback; data kept; no function, trigger or view reads the columns). No value, label or logic change; the dead
+  `bornBefore2007AndDisabled` read was removed (nothing ever wrote that key). New guard `YearFreeFieldNamesTest`: personal-form
+  columns and UI model keys carry no tax-year number 2022-2027 outside an allow-list (the adoption `carryforward_from_2022..2025`
+  slots and `placedIn2025`). Left for the owner (outstanding N-10): year slots, 13 output-table columns, four flag codes, one
+  unused column. Finding: `UNDERPAYMENT_RATE_DEC_2025` is the section 453A installment-sale rate in Form6252Compute (7% for
+  2025 and 2026), not a Form 2210 constant; `docs/books/2026/i2210.pdf` is still the 2025 edition (one rate per period).
+  Tests: backend 6,510; UI unit 1,555; local database migrated and the backend restarted on it; e2e 43 spec files, 308 tests,
+  all green. Note: the backend commit also normalised line endings in some files (23,989 / 23,778 lines by plain count; 1,030 /
+  819 ignoring whitespace).
+- Triage of the review's 381 "possible defects" (read-only, scratchpad defects/triage.md): 89 verified against the code - 35
+  real (18 change a figure), 44 not real, 4 already fixed, 6 need a decision; about 290 lower-ranked ones NOT verified. Owner
+  questions O1-O16 recorded as outstanding N-14. Fixes of the real ones started in batches.
+
 ## 2026-12-12T05:50:00Z
 - Review defects fixed where no decision was needed (ui b36ccf8 + a038337, be 048edea6; not deployed). Owner decisions parked
   as outstanding N-13 (a)-(h).

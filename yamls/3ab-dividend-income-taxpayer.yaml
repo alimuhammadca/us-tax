@@ -150,7 +150,7 @@ sections:
           - { name: exDividendDate, type: date, required: false }
           - { name: dateAcquired, type: date, required: false }
           - { name: dateSold, type: date, required: false }
-          - { name: stockType, type: enum [common, preferred_over_366], required: false }
+          - { name: stockType, type: enum, options: [common, preferred_over_366], required: false }
           - { name: protectionStart, type: date, required: false }   # V606: diminished risk of loss - those days aren't counted
           - { name: protectionEnd, type: date, required: false }
       - name: nonQualifiedFromRelatedPaymentObligationShortSale

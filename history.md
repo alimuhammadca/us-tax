@@ -1,3 +1,30 @@
+## 2026-12-12T15:30:00Z
+- Messages, dates and on-screen checks (ui 69b1b89, be f1181656; not deployed).
+  **Backend messages:** `FlagDates.us` - 43 dates in 21 files print MM/DD/YYYY (owner 2026-12-11: month/day/year everywhere);
+  stored values, JSON and forms unchanged; two API error texts that describe the stored format left. New `ScreenNames` (183
+  rows, `ScreenNamesDriftTest` against the UI table): `SPOUSE_FORMS_IGNORED_NOT_JOINT` names screens, not form ids; 35 old
+  screen names in 24 files replaced. New `FlagWordsGuardTest` (reads all 1,212 flag messages; fails on "taxpayer" for the
+  person, a verb for doing the sums other than "work out", a year-first date, a raw form id): five messages reworded; nine
+  allow-listed (quoted IRS text for Form 2210, Schedule J, Form 4972, the bonus-depreciation election statement; the IRS terms
+  "small business taxpayer", "qualifying taxpayer", "qualified farm-related taxpayer"; the Form 8283 "Taxpayer (Donor)
+  Statement" title). The guard takes about two minutes and does not follow two-level wrappers.
+  **UI:** the shared date field prints its own sentence for an impossible or out-of-range date (`hostMessage` turns it off on
+  the 7 fields whose screen prints one; statement boxes get a tooltip and aria-invalid only - a sentence would change
+  statement layout); a mistyped month such as 13 was turned round on screen into "20/26/1301" - fixed. About 35 old screen
+  names in notes, help and links replaced; four saved dates shown month/day/year.
+  **On-screen checks (Playwright screenshots and measurements at 1366 and 1920) of the 13 claims code could not settle:** 7
+  real and fixed (0 px gaps on income adjustments, dividends, pension; 14 px offset on other income; digital assets title
+  18.72 vs 21.6 px; two truncated selects at 1366), 1 fixed as a precaution (1040-X label wrap), 2 not real (both contrast
+  claims 4.76:1), 3 real but app-wide and left (bordered selects; boxes 17 px out of level under a wrapped label). Found and
+  left for the owner: link green is 2.54:1 on white on every screen.
+  Tests: backend 6,573 (one stale date pin fixed); UI unit 1,748; e2e 117 related tests - 3 wording failures fixed (a carry
+  note that read "your 2025 Sales paid over several years"; "About you" as plain text on a spouse copy; "we tell you" on the
+  territory spouse copy), then green.
+- `outstanding.md` completed on the owner's request ("save all outstanding items with their details"): an INDEX before N-1
+  and new entries N-17 .. N-25 (decisions not recorded before, possible defects not verified, to-dos, missing documents, look
+  and accessibility leftovers, guard-test allow-lists, deploy state, required-mark leftovers, warnings W-1 .. W-15), mined
+  from every report of 2026-12-11/12 and checked against this file and the code; N-8, N-10, N-13 (h) and others completed.
+
 ## 2026-12-12T13:10:00Z
 - Verified review defects, round 2 (triage2.md: the remaining 292 review items; ui fff262e, be 60d4f713; not deployed). Ten
   batches on disjoint screens; about 180 of the 202 real items fixed; the rest parked or left with a reason (outstanding

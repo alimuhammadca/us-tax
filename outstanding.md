@@ -378,6 +378,31 @@ N-10. **Year names (review FN-6) - what was left for the owner** (rename of the 
 N-11. **Missing profile returns 404 on every page load** (accounts that skipped sign-up, e.g. the e2e account). The UI already
     treats it as "no profile yet"; only a browser-console line remains. Recommended: leave. Alternative: 204 from
     ProfileResource plus two UI lines.
+N-13. **OWNER DECISIONS from the defect fixes of 2026-12-12** (each fixed as far as the code and the IRS text settle it; these parts wait):
+    (a) **Remove spouse leaves the spouse's other screens and statements saved.** Since 2026-12-12 a Single / Head of household /
+        Qualifying surviving spouse return ignores the spouse's screens (notice SPOUSE_FORMS_IGNORED_NOT_JOINT), but nothing is
+        deleted. Example: Lee's $30 Interest screen and W-2 stay saved after Remove spouse, and the W-2 then blocks the return
+        ("does not belong to the family") until deleted by hand. Options: keep the data and say so in the dialog (recommended), or
+        delete everything of the spouse. With it: the dialog says "Delete the spouse?" (word rules: "Remove"), and should remind
+        the user to check the filing status.
+    (b) **A W-2 with a blank SSN box on a joint return: whose is it?** Tips and Paid as a contractor count it on both spouses'
+        tabs; Medicaid waiver fills it on the Family Head's tab only. Example: one W-2 with no SSN and $30,000 in box 3 shows
+        on both Alex's and Robin's screens. Recommended: the Family Head's unless the name fits only the spouse; the backend
+        readers must follow the same rule.
+    (c) **IRA screen after No to the opening question:** the "less common situations" block still shows, but its answers are
+        blanked on save except the divorce transfer. Recommended: keep a recharacterization with no money received, and move
+        "contribution returned" under Yes.
+    (d) **Mortgage points typed, interest box blank:** the Form 1098 interest (say $12,000) is then not used, only warned
+        about. Recommended: fill each box from the statements on its own.
+    (e) **Empowerment zone credit screen for 2026:** keep asking for wages at all (shown "Not counted for 2026" since
+        2026-12-12)? Should a missing business still block for a $0 credit? Recommended: keep the screen for carryforwards,
+        downgrade the block.
+    (f) **Form 8990 spouse copy on a joint return** now shows the joint form's worked-out lines and result note. Confirm, or
+        show them on the Family Head's copy only? Recommended: keep.
+    (g) **Form 8839 preview shadow** is much heavier than every other return form (`rgba(0,0,0,0.5)` vs 0.18): a return-form
+        appearance change, needs approval.
+    (h) **Date out of range** on the 30 converted date fields shows a red border but no sentence. Recommended: add the message
+        line (not a decision so much as a to-do; listed here so it is not lost).
 N-12. **Spouse tab on a joint return: pointer screens with no Prev / Next** (Premium tax credit, Fuel tax credit: the spouse
     copy only points to the Family Head's screen). Options: add a Prev / Next-only bar, drop them from the spouse sidebar on
     a joint return, or leave.

@@ -1,3 +1,29 @@
+## 2026-12-12T05:50:00Z
+- Review defects fixed where no decision was needed (ui b36ccf8 + a038337, be 048edea6; not deployed). Owner decisions parked
+  as outstanding N-13 (a)-(h).
+  **Figures:** a removed or former spouse's saved screens (interest, dividends, IRA, pension, credits, payments) still entered
+  a Single / Head of household / Qualifying surviving spouse return. New `NotJointSpouseForms`: on such a PRIMARY return those
+  forms are left out in memory, advisory SPOUSE_FORMS_IGNORED_NOT_JOINT names them; nothing saved is deleted; joint and
+  separate returns, the spouse's own leg and a dependent's return untouched (Pub. 17 ch. 2). Remove spouse itself clears the
+  whole spouse identification row (the review's "only four fields" was wrong). Form 8844: a Yes with no wage rows no longer
+  blocks a 2026 return (designations ended 12/31/2025).
+  **Screens:** Tips / Medicaid waiver / Paid as a contractor count the person's own Forms W-2 through `utils/own-w2s.ts`; a
+  dependent with no SSN gets no W-2 / 1099-NEC / 1099-MISC matched, shown or SAVED (it used to save the Family Head's W-2
+  total into the dependent's data) and a note asks for the SSN. Interest: Yes to business interest no longer hides or blanks
+  personal sections. IRA: after No only the nondeductible question remains; Form 8606 Part I amounts are no longer blanked on
+  save. Mortgage follow-ups show for Form 1098 interest too; typed interest REPLACES the statements (correct: line 8a is the
+  same dollars) and the screen now says so; W-2 overtime wins over typed overtime and the screen now says so. Empowerment
+  zone wages read "Not counted for 2026". Amortized costs card gated. Spouse Form 8990 copy loads worked-out lines. Remove
+  asks first on 12 more lists (16 handlers; Tips / Medicaid / Uncollected already asked). Failed dependent delete says so.
+  NG0100 on every load fixed (11 shell / top-bar fields are signals). Spouse Social Security pills, Pension radio wrap. The
+  last 30 browser date pickers use the month/day/year field (a date outside its limits is no longer saved).
+  **Return-form previews (owner-approved 2026-12-11):** caution badge at the glyph's size (Schedule 3-A; Form 4868 was never
+  affected); three Schedule 1 checkboxes from the 2026 layout; Form 8949 text fitted (`fitRunScale`, never below 60%);
+  Schedule 3-A draft watermark dropped from the preview layout (generator filter).
+  **Not defects:** spouse Premium tax credit pointer screen; the 11 "dead" non-overrideable codes; Form 8839 boxes.
+  Tests: UI unit 1,555; backend 6,507 (one failure fixed: the new advisory needed its screen link); e2e 97 related spec files
+  (271 tests) green after two fixes (an amount format in the new spec; the SSN note was inside the answered-Yes block).
+
 ## 2026-12-12T04:30:00Z
 - Required marks, red errors and dates under one rule (owner 2026-12-11; ui 0b202ae, be e2e + guard test; not deployed).
   **Required rule (owner): a field is required only when leaving it blank stops the return from being worked out** (a blocking

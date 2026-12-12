@@ -362,7 +362,7 @@ sections:
         required: false
         label: "Outstanding rollovers on December 31 (optional)"
         showIf: "(hadIraDistributions === true || hadIraDistributions === false) && (hasNondeductibleTraditionalBasis === true || hasTraditionalToRothConversion === true) && showTraditionalBasisSection"
-      - name: repaymentsIn2025Of2025Distributions
+      - name: repaymentsInTaxYearOfTaxYearDistributions
         type: amount
         required: false
         label: "Repayments made this year of this year's distributions treated as rollovers (optional)"

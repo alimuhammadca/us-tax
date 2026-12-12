@@ -168,7 +168,7 @@ sections:
         required: false
         label: Was the student enrolled at least half-time in a degree or certificate program?
         help: Select Yes only if the student met the half-time requirement for the AOTC.
-      - name: studentCompletedFirstFourYearsBefore2025Line25
+      - name: studentCompletedFirstFourYearsBeforeTaxYearLine25
         type: boolean
         required: false
         label: Had the student completed the first four years of postsecondary education before 2026?

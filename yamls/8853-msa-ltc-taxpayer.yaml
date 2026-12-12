@@ -115,21 +115,21 @@ sections:
         label: "Part paid out on or after that date - blank if all of it"
         note: "V530 (owner-approved 2026-11-20): Additional 50% Tax Worksheet line 1 = line 12 less this (or less the Medicare Advantage MSA
           Forms 1099-SA coded 3, 4 or 6, the larger) - MaMsaException."
-      - name: maMsaHeldOn20241231
+      - name: maMsaHeldAtPriorYearEnd
         type: boolean
         required: false
         label: "Did you have a Medicare Advantage MSA on December 31, 2025?"
-      - name: maMsaValue20241231
+      - name: maMsaValueAtPriorYearEnd
         type: amount
         required: false
         label: "Value of your Medicare Advantage MSA on December 31, 2025"
         carryNote: "Batch D (2026-11-28): when blank (and held on 12/31/2025), box 5 of last year's Forms 5498-SA with the MA MSA box checked, entered here for 2025. A typed amount wins."
-        showIf: maMsaHeldOn20241231 == true
-      - name: maMsaHdhpDeductibleJan2025
+        showIf: maMsaHeldAtPriorYearEnd == true
+      - name: maMsaHdhpDeductibleJan1TaxYear
         type: amount
         required: false
         label: "Annual deductible of your HDHP policy on January 1, 2026"
-        showIf: maMsaHeldOn20241231 == true
+        showIf: maMsaHeldAtPriorYearEnd == true
 
   - name: longTermCare
     title: Section C - Long-Term Care insurance contracts

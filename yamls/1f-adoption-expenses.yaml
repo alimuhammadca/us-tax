@@ -97,7 +97,7 @@ adoptionBenefits8839:
 
         # Part I line 1(c) checkbox — born before 2009 and disabled (age ≥18 at the end of 2026). The key keeps its 2025-era name;
         # the screen shows the tax year less 17.
-        - name: bornBefore2008AndDisabled
+        - name: age18OrOlderAndDisabled
           type: boolean
           required: false
           label: Born before 2009 (18 or older at the end of 2026) and disabled?
@@ -125,7 +125,7 @@ adoptionBenefits8839:
           help: Enter the child's Social Security Number, Adoption Taxpayer Identification Number (ATIN), or ITIN. Required to claim the adoption credit. Leave blank if the child does not yet have an identifying number.
 
         # Part I line 1(g) checkbox.
-        - name: adoptionFinal2025OrEarlier
+        - name: adoptionFinalByTaxYearEnd
           type: boolean
           required: false
           label: Was the adoption legally finalized in 2026 or earlier?
@@ -137,7 +137,7 @@ adoptionBenefits8839:
         - name: adoptionFinalYear
           type: number
           required: false
-          showIf: hasSpecialNeeds == true && adoptionFinal2025OrEarlier == true
+          showIf: hasSpecialNeeds == true && adoptionFinalByTaxYearEnd == true
           label: Year the adoption became final
           help: Enter the four-digit tax year the adoption became legally final. For a special-needs child the deemed maximum credit and employer-benefit exclusion apply only in the finality year; if before 2026, this year's credit is based on your actual qualified expenses. Leave blank if unsure.
 
@@ -327,32 +327,32 @@ adoptionBenefits8839:
           type: group
           required: true
           fields:
-            - name: child1Benefits2025
+            - name: child1BenefitsTaxYear
               type: amount
               required: false
               label: Child 1 employer benefits allocated for 2026
               help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. The amounts across all children must add up to the total shown above.
-            - name: child2Benefits2025
+            - name: child2BenefitsTaxYear
               type: amount
               required: false
               label: Child 2 employer benefits allocated for 2026
               help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
-            - name: child3Benefits2025
+            - name: child3BenefitsTaxYear
               type: amount
               required: false
               label: Child 3 employer benefits allocated for 2026
               help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
-            - name: child4Benefits2025
+            - name: child4BenefitsTaxYear
               type: amount
               required: false
               label: Child 4 employer benefits allocated for 2026
               help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
-            - name: child5Benefits2025
+            - name: child5BenefitsTaxYear
               type: amount
               required: false
               label: Child 5 employer benefits allocated for 2026
               help: Enter the portion of your W-2 box 12 code T total allocated to this child for 2026. All children's amounts must sum to the W-2 box 12 code T total.
-            - name: child6Benefits2025
+            - name: child6BenefitsTaxYear
               type: amount
               required: false
               label: Child 6 employer benefits allocated for 2026

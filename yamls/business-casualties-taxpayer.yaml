@@ -32,7 +32,7 @@ sections:
         required: false
         label: "Date of the casualty, or the date the theft was discovered (must be in 2026)"
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
-      - name: lossSustainedIn2025
+      - name: lossSustainedInTaxYear
         type: boolean
         required: false
         label: "Was the loss sustained in 2026 - for example a reimbursement claim was settled or denied in 2026?"

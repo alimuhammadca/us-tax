@@ -249,32 +249,32 @@ childcareExpenses:
           required: false
           showIf: "joint return"
           label: Worksheet A — Spouse's 2025 care bill paid this year
-        - name: prior2024SpouseForm2441Line3
+        - name: priorYearSpouseForm2441Line3
           type: amount
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
           label: Spouse's 2025 Form 2441 line 3
-        - name: prior2024SpouseForm2441Line6
+        - name: priorYearSpouseForm2441Line6
           type: amount
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
           label: Spouse's 2025 Form 2441 line 6
-        - name: prior2024SpouseDeductedExcludedBenefits
+        - name: priorYearSpouseDeductedExcludedBenefits
           type: amount
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
           label: Spouse's 2025 excluded or deducted dependent care benefits
-        - name: prior2024SpouseOwnEarnedIncome
+        - name: priorYearSpouseOwnEarnedIncome
           type: amount
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
           label: Spouse's 2025 earned income
-        - name: prior2024SpouseAgi
+        - name: priorYearSpouseAgi
           type: amount
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
           label: Spouse's 2025 AGI
-        - name: prior2024SpouseQualifyingPersonCount
+        - name: priorYearSpouseQualifyingPersonCount
           type: integer
           required: false
           showIf: "joint return and priorYearQualifiedExpensesPaidThisYearSpouse > 0"
@@ -284,43 +284,43 @@ childcareExpenses:
         # credit. Shown when priorYearQualifiedExpensesPaidThisYear > 0. Single 2024-return
         # values, taken from the taxpayer (head) form. When any required input is blank, compute
         # falls back to the IRC §21(c) outer-bound cap on line 9b.
-        - name: prior2024Form2441Line3
+        - name: priorYearForm2441Line3
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: 2025 Form 2441, line 3
           help: Copy from your 2025 Form 2441, line 3 (Worksheet A line 1).
-        - name: prior2024Form2441Line6
+        - name: priorYearForm2441Line6
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: 2025 Form 2441, line 6
           help: Copy from your 2025 Form 2441, line 6 (Worksheet A line 9).
-        - name: prior2024DeductedExcludedBenefits
+        - name: priorYearDeductedExcludedBenefits
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: 2025 dependent care benefits excluded/deducted (2025 Form 2441 lines 24 + 25)
           help: Worksheet A line 5. Enter 0 if you had no 2025 employer dependent care benefits.
-        - name: prior2024QualifyingPersonCount
+        - name: priorYearQualifyingPersonCount
           type: integer
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: Number of qualifying persons in 2025
           help: Selects the $3,000 (one) vs $6,000 (two or more) per-year ceiling on Worksheet A line 4.
-        - name: prior2024TaxpayerEarnedIncome
+        - name: priorYearTaxpayerEarnedIncome
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: Your 2025 earned income
           help: Worksheet A line 7 (compared with your spouse's 2025 earned income on a joint return).
-        - name: prior2024SpouseEarnedIncome
+        - name: priorYearSpouseEarnedIncome
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0
           label: Your spouse's 2025 earned income (joint returns only)
           help: Worksheet A line 7 — the smaller of your and your spouse's 2025 earned income is used.
-        - name: prior2024Agi
+        - name: priorYearAgi
           type: amount
           required: false
           showIf: priorYearQualifiedExpensesPaidThisYear > 0

@@ -86,7 +86,7 @@ sections:
         line 10 on the actual return. You can pay less than the line 6 balance due and
         still get the extension.
     fields:
-      - name: estimatedTotalTaxLiability2025
+      - name: estimatedTotalTaxLiability
         type: amount
         required: false
         label: Estimated total 2026 tax liability

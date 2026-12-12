@@ -320,7 +320,7 @@ sections:
         readOnly: true
         label: Corrective distribution included in line 1h (computed)
       # Added 2026-10-28 (YAML drift sync): field(s) the Angular component binds that this YAML did not document.
-      - name: receivedAfterApril15_2025
+      - name: receivedAfterApril15TaxYear
         type: boolean
         required: false
         label: "Did you receive this distribution after April 15, 2026? (a prior-year excess received after April 15, 2026 is also 2026 wages - Pub. 525)"

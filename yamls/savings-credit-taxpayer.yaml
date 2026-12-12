@@ -1,7 +1,7 @@
 # Screen review 2026-11-10 (owner, V458): no opening question (hasSavingsCredit is saved as worked out - the credit is figured
 # from the contributions); the upload, born-after and dependent answers and the IRA box are dropped (the date of birth, Standard or
 # itemized deductions and Income adjustments decide); each copy's own distributions by year (2023, 2024, 2026 to the due date) and
-# the Family Head's filedJointly2023 / filedJointly2024 (Form 8880 line 4 exception). One component: form-savings-credit.component.ts;
+# the Family Head's filedJointlyTwoYearsPrior / filedJointlyPriorYear (Form 8880 line 4 exception). One component: form-savings-credit.component.ts;
 # help: data/savings-credit-help.ts.
 # Form 8880 — Credit for Qualified Retirement Savings Contributions (Saver's Credit) — taxpayer.
 # One form per return; taxpayer form owns screening, disqualifier gates, and statement imports.
@@ -60,25 +60,25 @@ sections:
       - If filing MFJ, also enter your spouse's distributions here — the IRS requires
         both spouses' distributions in both columns on a joint return.
     fields:
-      - name: distributions2023
+      - name: distributionsTwoYearsPrior
         type: amount
         required: false
         label: "Own distributions in 2024 (V458)"
-      - name: distributions2024
+      - name: distributionsPriorYear
         type: amount
         required: false
         label: "Own distributions in 2025 (V458)"
-      - name: distributions2026ThroughDueDate
+      - name: distributionsNextYearThroughDueDate
         type: amount
         required: false
         label: "Own distributions in 2027, before the return is filed (V458)"
-        help: "Year slots (TY2026): the keys keep their 2025-era names - distributions2023 = the tax year less 2 (2024), distributions2024 = the tax year less 1 (2025), distributions2026ThroughDueDate = the year after the tax year (2027) up to the return's due date."
-      - name: filedJointly2023
+        help: "Year slots (TY2026): the keys keep their 2025-era names - distributionsTwoYearsPrior = the tax year less 2 (2024), distributionsPriorYear = the tax year less 1 (2025), distributionsNextYearThroughDueDate = the year after the tax year (2027) up to the return's due date."
+      - name: filedJointlyTwoYearsPrior
         type: boolean
         required: false
         showIf: filingStatus == "Married filing jointly"
         label: "Did you and your spouse file a joint return for 2024? (V458)"
-      - name: filedJointly2024
+      - name: filedJointlyPriorYear
         type: boolean
         required: false
         showIf: filingStatus == "Married filing jointly"

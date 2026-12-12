@@ -77,7 +77,7 @@ sections:
         label: Spouse unemployment compensation (line 7)
         placeholder: 0.00
         help: Enter spouse gross unemployment compensation before repayment adjustment.
-      - name: repaidUnemploymentOverpaymentIn2025
+      - name: repaidUnemploymentOverpaymentInTaxYear
         type: boolean
         required: false
         label: Did spouse repay unemployment compensation in 2026?
@@ -93,7 +93,7 @@ sections:
         type: amount
         required: false
         label: "Contributions your spouse made to a governmental unemployment compensation program in 2026 (line 7)"
-      - name: priorYearUnemploymentRepaidIn2025
+      - name: priorYearUnemploymentRepaidInTaxYear
         type: amount
         required: false
         label: "Unemployment benefits from an earlier year that your spouse paid back in 2026"
@@ -398,7 +398,7 @@ sections:
         required: false
         label: "Coverdell ESA: 2026 excess withdrawn with its earnings before June 1, 2027"
         notes: "#96 (V602) - line 31, when blank, = Form 5498-ESA box 1 - $2,000 - this; a typed line 31 stands (a contributor's MAGI limit)."
-      - name: coverdellExcessContributions2025Line31
+      - name: coverdellExcessContributionsTaxYearLine31
         type: amount
         required: false
         label: "Coverdell ESA: 2026 contributions over the $2,000 limit, not withdrawn before June 1, 2027 (Form 5329 line 31)"
@@ -419,7 +419,7 @@ sections:
         required: false
         label: "ABLE account: excess contributions the program returned by the due date"
         notes: "#96 (V602) - line 50, when blank, = Form 5498-QA box 1 - $20,000 - min(own contributions, W-2 wages, poverty line $15,650 / AK $19,550 / HI $17,990; none with a W-2 box 12 D/E/G/AA/BB/EE deferral) - returned."
-      - name: ableExcessContributions2025Line50
+      - name: ableExcessContributionsTaxYearLine50
         type: amount
         required: false
         label: "ABLE account: 2026 contributions over the limit, not returned by the due date (Form 5329 line 50)"

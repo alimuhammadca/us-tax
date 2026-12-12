@@ -217,7 +217,7 @@ sections:
         required: false
         label: "State or local income tax paid in 2026 for an earlier year (balance due, not interest)"
         showIf: "!isSpouse && showScheduleA && hasTaxesPaid === true && stateLocalTaxChoice !== 'Sales'"
-      - name: stateLocalEstimatedTaxPaid2025
+      - name: stateLocalEstimatedTaxPaidTaxYear
         type: amount
         required: false
         label: "State or local estimated tax payments made during 2026"

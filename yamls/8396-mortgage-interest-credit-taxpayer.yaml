@@ -62,8 +62,8 @@ sections:
     multiplicity: single
     showIf: eligible
     fields:
-      - { name: carryforward2022From2024Form8396Line16, type: amount, required: false, label: "2023 credit (line 16 of the 2025 Form 8396)" }
-      - { name: carryforward2023From2024Form8396Line14, type: amount, required: false, label: "2024 credit (line 14 of the 2025 Form 8396)" }
-      - { name: carryforward2024From2024Form8396Line17, type: amount, required: false, label: "2025 credit (line 17 of the 2025 Form 8396)" }
+      - { name: carryforwardThreeYearsPriorForm8396Line16, type: amount, required: false, label: "2023 credit (line 16 of the 2025 Form 8396)" }
+      - { name: carryforwardTwoYearsPriorForm8396Line14, type: amount, required: false, label: "2024 credit (line 14 of the 2025 Form 8396)" }
+      - { name: carryforwardPriorYearForm8396Line17, type: amount, required: false, label: "2025 credit (line 17 of the 2025 Form 8396)" }
 importedStatementFields:
   - { name: homeMortgageInterestPaid, source: standard-deductions-taxpayer, readOnly: true, note: "line 1 when the interest paid is blank" }

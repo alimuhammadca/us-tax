@@ -428,6 +428,35 @@ N-15. **OWNER DECISIONS from the second triage (2026-12-12; the remaining 292 re
     (P5) **Your checklist - Notes.** Should you be able to hide a "Note" once you have read it? Example: "Note: your spouse's saved screens are not used on this return." It asks nothing of you but stays as long as the cause exists. Recommended: Leave it (it never stops "Everything is done"). If testers ask: a "Got it" button that hides it on this computer only. Not a saved setting (database change).
     (corrections to N-14) **O3 (Schedule R, you answer No, your spouse's screen says Yes):** the recommendation is now KEEP THE NO - the Schedule R instructions do not support "Yes wins" (the spouse's question is about facts, and a Yes may only mean a nontaxable pension); the spouse's screen says so since 2026-12-12; a BLANK answer of yours with a spouse Yes now works the credit out. **O15 (Form 8990 small-business question):** since 2026-12-12 a No on the opening question with a partner's excess business interest still works Form 8990 out (the interest was lost before); side effect until O15 is answered: the filer's own business interest then also goes through the 30% limit, wrong for a small business exempt from it.
     (not done, need more than a small fix) Form 8941: hiding the employee sections when SHOP = No would empty saved rows on the next save - needs a confirmation first; Home energy credit: the imported Form 5695 carryforward never reaches the screen (needs a backend read).
+N-16. **From the round-3 fixes of 2026-12-12 (the second triage's real items; fixed where no decision was needed) - what waits:**
+    (a) **OWNER: adoption, earlier-year employer benefits on an ordinary child.** A saved earlier-year amount with nothing paid
+        this year still stops the return until cleared. Example: $3,000 paid in 2025, nothing in 2026; the old 3,000 stops the
+        2026 return. Recommended: ignore it, except for a foreign child whose adoption is final. It reverses the pinned test
+        `priorYearOffW2BenefitsAlsoBlockNonSpecialNeedsChild`, so the logic was left alone.
+    (b) **OWNER: Social Security back payment on SEPARATE returns.** On a joint return the Family Head's screen now asks the
+        earlier-year choice when only the spouse has a back payment (no new question on the spouse's screen; the spouse's
+        screen must be saved first). On separate returns the spouse's own return still cannot make the choice. Example: the
+        spouse got $12,000 for 2024; it is taxed at 2026 figures. Recommended: allow the question on the spouse's screen for
+        separate returns only (P2 route a).
+    (c) **OWNER: rename "Home energy credits" to "Home energy credit carried over"?** (an approved sidebar name would change;
+        recommended yes). **Rename "Income earned in a US territory" to "U.S. territory"?** (same reason; recommended yes).
+    (d) **OWNER: capital gain screen - "Return of capital" and "Less common situations" are always open** for anyone with a
+        sale. Keep open (recommended) or open on request?
+    (e) **POSSIBLE DEFECT TO CHECK: general business credit list vs the 2026 Form 3800.** The list still has lines the 2026
+        draft marks "Reserved" (2k, 2n, 2v among them); names were added to the labels on 2026-12-12 but the values were not
+        reviewed against the 2026 form.
+    (f) **Spouse tab stays after Remove spouse on a married return** (since the Spouse tab now shows whenever the saved status
+        is Married filing jointly / separately): the details are cleared, the empty tab stays until the status changes. Decide
+        with N-13 (a).
+    (g) **Not done - need a database rename:** two internal names (a business-credit key, a shell key) and the election
+        campaign answer saved under two field names (nothing is lost).
+    (h) **Not done - refactors:** merging the Family Head / spouse file pairs of two income screens and the two combat-pay
+        files; a household-level rule for spouse copies of the fuel and Marketplace screens; the Dividends radios restyle.
+    (i) **Seen, not verified:** the mortgage interest credit screen says the three carryforward boxes "are filled" from last
+        year's Form 8396 (`form-mortgage-interest-credit.component.ts:204`) - check that they are; the separate-returns panel
+        still says "MFS" and "AGI"; Farm income has a fixed "whether you materially participated" string on the spouse's copy.
+    (j) **Open e2e observation:** on the Child Tax Credit questions screen the "reason" dropdown sometimes closes by itself
+        right after a Save (about one run in two; cause not found; the test retries).
 N-12. **Spouse tab on a joint return: pointer screens with no Prev / Next** (Premium tax credit, Fuel tax credit: the spouse
     copy only points to the Family Head's screen). Options: add a Prev / Next-only bar, drop them from the spouse sidebar on
     a joint return, or leave.

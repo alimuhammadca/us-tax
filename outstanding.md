@@ -335,20 +335,20 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
 **INDEX - what is open from the work of 2026-12-11 and 2026-12-12** (added 2026-12-12; one line per entry below; the entries are not in number order - search for "N-17." and so on):
     N-1  Old screen names in messages - DONE.
     N-2  Full e2e regression not run - TO-DO before the next deploy (now covers 2026-12-12 too, see N-23).
-    N-3  Order of the renamed sidebar sections - OWNER DECISION.
+    N-3  Order of the renamed sidebar sections - Personal ANSWERED 2026-12-12 (flow order, done); the other sections - OWNER DECISION.
     N-4  Warnings: length and tax language - TO-DO (a before-and-after list for you first).
     N-5  Three wordings for your spouse's "About you" screen - ANSWERED 2026-12-12: "About your spouse" everywhere (done, history 2026-12-13T05:30).
     N-6  Word rules still to apply in backend messages - TO-DO.
     N-7  The 448 warnings with line / box numbers not yet rewritten - TO-DO (details in N-25).
-    N-8  A blank filing status does not stop the return - TO-DO (what the return does today is now written there); missing address - OWNER DECISION.
+    N-8  A blank filing status does not stop the return - ANSWERED 2026-12-12: a blank filing status and a missing mailing address both STOP the return (N-32; not built yet).
     N-9  "Still to answer" lists and the required marks - OWNER DECISION.
     N-10 Year names left for you (D1-D4) - OWNER DECISION, plus one POSSIBLE DEFECT (installment-sale interest rate).
     N-11 Missing profile gives a 404 line in the browser console - OWNER DECISION (recommended: leave).
-    N-12 Spouse tab pointer screens with no Prev / Next - OWNER DECISION.
-    N-13 Decisions from the defect fixes, (a)-(g) - OWNER DECISION; (h) DONE.
-    N-14 O1-O16 from the first triage - OWNER DECISION (extra details added at its end).
+    N-12 Spouse tab pointer screens - ANSWERED 2026-12-12: removed from the spouse's tab on a joint return unless they hold old answers (done).
+    N-13 Decisions from the defect fixes - (a), (b), (d) ANSWERED 2026-12-12 (N-32); (c), (e), (f), (g) OWNER DECISION; (h) DONE.
+    N-14 O1-O16 from the first triage - O4, O5, O6, O7, O8, O12, O15 ANSWERED 2026-12-12 (N-32); the rest OWNER DECISION.
     N-15 P1-P5 from the second triage - OWNER DECISION; two fixes that need more than a small change - TO-DO.
-    N-16 What waits from the round-3 fixes - mixed: (a)-(d), (f) OWNER DECISION; (e), (i) POSSIBLE DEFECT; (g), (h) TO-DO; (j) test note.
+    N-16 What waits from the round-3 fixes - mixed: (a), (b), (f) ANSWERED 2026-12-12 (N-32); (c), (d) OWNER DECISION; (e), (i) POSSIBLE DEFECT; (g), (h) TO-DO; (j) test note.
     N-17 Decisions not recorded before, (a)-(s) - OWNER DECISION.
     N-18 Things that may be wrong and were not checked, (a)-(v) - POSSIBLE DEFECT (not verified).
     N-19 Small fixes, renames and refactors not done, (a)-(u) - TO-DO.
@@ -363,6 +363,51 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-28 Screen 3 "Your tax statements" (2026-12-12): what was done, what waits for you - OWNER DECISIONS and TO-DO.
     N-29 Screen 4 "What happened in 2026" (2026-12-12): what was done, what waits for you - OWNER DECISIONS and TO-DO.
     N-30 Personal screens (address, digital assets, election fund, designee) and their integration (2026-12-12): what waits for you - OWNER DECISIONS and TO-DO.
+    N-32 Your answers of the evening of 2026-12-12: what you decided, what is built, what is still to build - TO-DO list.
+N-32. **Your answers of the evening of 2026-12-12 (asked in batches; "differs" = not what I recommended).** Status on 2026-12-13:
+    the screen answers are built; the figure fixes and the new stops are NOT built yet (queue: after screens 5, 8 and 9).
+    Figure fixes (answer N-13, N-14, N-16):
+    (1) O4 Form 2441 combat pay - the Form W-2 box 12 code Q total IS the amount; it is not typed a second time; a box to type it
+        shows only when the person has no Form W-2 on file. Your words: "I am wondering why ask the amount twice. Even if we ask
+        twice the second field should be filled automatically from W-2 total." NOT BUILT.
+    (2) O5 Medical miles - two boxes (through June 30 / after June 30). New saved field and migration APPROVED. NOT BUILT.
+    (3) O6 Form 8396 - a carried-forward credit is allowed with no certificate / main home this year. NOT BUILT.
+    (4) O7 At-risk amount - one per Schedule K-1. New saved field and migration APPROVED. NOT BUILT.
+    (5) O8 Self-employed retirement cap - fetch IRS Notice 2025-67 from irs.gov into docs/books/2026 and set the 2026 cap from it.
+        APPROVED. NOT BUILT.
+    (6) O12 PFIC (Form 8621) - one card per fund, one preview per fund. New saved rows and migration APPROVED. NOT BUILT.
+    (7) O15 Form 8990 - add "Are you a small business (not limited yourself)?". New saved field and migration APPROVED. NOT BUILT.
+    (8) N-13 (d) Mortgage points / interest - each box takes its amount from the Forms 1098 on its own. NOT BUILT.
+    (9) N-16 (a) Adoption, earlier-year employer benefits for an ordinary U.S. child with nothing this year - you asked what the
+        IRS rule is and what TurboTax / H&R Block do. IRS (Instructions for Form 8839, 2026 draft): Part III applies only with
+        benefits this year, a special-needs child final this year, or a foreign child final this year; the earlier-year amount
+        only lowers the per-child limit; the foreign-child worksheet is the one case where earlier-year benefits count alone.
+        Competitors: not checked. I said I will apply "ignore the amount, with a notice" unless you object. NOT BUILT.
+    (10) N-16 (b) Social Security back payment on SEPARATE returns - your spouse's screen asks the earlier-year question (joint
+        returns keep it on the Family Head's screen). NOT BUILT.
+    (11) N-13 (b) A Form W-2 with a blank SSN on a joint return - STOP the return until the SSN is entered (differs). NOT BUILT.
+    (12) Blanks that STOP the return, each with a required mark: the filing status; the digital assets question; the mailing
+        address (differs - I recommended a checklist reminder); a designee "Yes" with a blank name / phone / number (differs - I
+        recommended a notice). NOT BUILT. Care needed: many unit tests and e2e seeds make a return with no address.
+    (13) N-13 (a) and N-16 (f) Remove spouse - keeps your spouse's screens and statements and says so (screen 8, not built yet).
+    Screen answers (built in the Personal screens work, history 2026-12-13T05:30, unless marked):
+    (14) The election fund and designee questions are optional (unanswered = No). Occupation is not required. The designee screen
+        stays in Personal. The designee help KEEPS "your preparer" (differs).
+    (15) Your spouse's tab speaks ABOUT your spouse: "About your spouse", "Your spouse's address", "Someone who can talk to the
+        IRS for your spouse".
+    (16) A U.S. territory address is not pre-answered Yes for the main-home question.
+    (17) The designee's number may be any five digits, 00000 included.
+    (18) Digital assets on a joint return: the couple's No changes a leftover Yes in your spouse's own form.
+    (19) Pointer screens on your spouse's tab (joint return) are removed from the sidebar and the checklist; one holding old
+        answers stays until cleared.
+    (20) A pre-set answer is saved ONLY ON SAVE (differs - I recommended Save or Next).
+    (21) Phone "outside the U.S.": KEEP the tick (differs - I recommended working it out).
+    (22) One shared two-button Yes / No control on every input screen: YES. About 200 radio groups. NOT STARTED (separate task).
+    Still to ask you (you said: "lets deal with remaining questions for tomorrow morning"): address - your spouse's own email /
+    phone on a separate return, "US address" or "U.S. address" and full State names, pre-answer on opening the screen, email from
+    the sign-in, the ZIP table's source; designee - last year's 5-digit number refilled; digital assets - other signals that
+    pre-set Yes; and N-9, N-10 D1-D4, N-11, N-13 (c) (e) (f) (g), O1, O2, O3, O9, O10, O11, O13, O14, O16, P1, P3, P4, P5,
+    N-16 (c) (d), and the lists in N-17 to N-31.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

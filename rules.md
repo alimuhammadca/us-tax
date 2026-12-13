@@ -740,3 +740,28 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   edge or depth stated as a fraction of the page width/height drifts between them - prefer edges taken from labels on the page,
   depths in label heights, and a small inset slack. After changing extraction, run the upload check on the changed forms only:
   `STATEMENT_UPLOAD_CHECK=1 PROBE_FORMS=<forms> npx playwright test statement-upload-2026` (PDF + PNG, both variants).
+
+## Personal screens: order, the spouse's tab, one answer per return, pre-set answers (owner 2026-12-12)
+
+- **Personal is in flow order, not A-Z**: About you, Your address, Marital and filing status, Crypto and other digital assets,
+  Election campaign fund ($3 choice), Someone who can talk to the IRS for you. One order for the sidebar, Prev / Next, the guided
+  check and Your checklist, on both spouses' tabs (`ShellComponent.personalTaxpayerItems` / `personalSpouseItems`; never sort
+  them). The other sidebar sections stay alphabetical.
+- **The spouse's tab speaks about the spouse (to the Family Head)**: "About your spouse", "Your spouse's address", "Someone who
+  can talk to the IRS for your spouse" - one wording in the sidebar, titles, checklist, links, backend messages (`ScreenNames`)
+  and e2e. The per-tab name is `after_spouse` in `ux-research/review-2026-12/names/names.json` (gen.py). Names without "you"
+  stay.
+- **One answer per joint return; pointer screens are not listed**: digital assets, the $3 choice (both spouses' choices) and the
+  person the IRS may call are answered on the Family Head's tab on a joint return. The spouse's copy is not in the sidebar,
+  Prev / Next or Your checklist unless it still holds old answers (`pointerHoldsOldAnswers`); then it stays until cleared there.
+  On separate returns each spouse has the full screen.
+- **A pre-set answer is saved only on Save** - never on Next, Prev, a link or the sidebar; the reason is shown; it never replaces
+  an answer the user gave; it is not set where the app can see an exception.
+- **ZIP sets State**: a ZIP code fills an empty State and says so; a State that does not fit gets a hint and is never changed.
+- **Residency pre-answer**: a U.S. mailing address pre-answers "main home in the United States for more than half the year" Yes,
+  with the reason; not for a U.S. territory (the Form 1040 box means the 50 states and the District of Columbia); a foreign
+  address takes the app's Yes back and never answers No.
+- **The designee's 5-digit number** is any five digits, 00000 included (Form 1040 instructions: "any five digits the designee
+  chooses").
+- **Statement summaries** (`/api/statements/entry-summaries`) read a Form 1099-DA's recipient number from its per-copy key
+  (`StatementDataService.summaryRecipientTin`).

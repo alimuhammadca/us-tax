@@ -774,6 +774,31 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 - [ ] A link from a list of things to do opens the screen with "Back to ..." (`FormNavigationService.openLinked`) and lists only
       things to do - not the pages of the finished return.
 
+## 30. Addresses, pre-set answers, one answer per return, the spouse's tab (added 2026-12-12 from the Personal screens)
+
+- [ ] Personal is in flow order (About you, Your address, Marital and filing status, then the three short Form 1040 questions),
+      one order for the sidebar, Prev / Next, the guided check and Your checklist (`ShellComponent.personalTaxpayerItems` /
+      `personalSpouseItems` - never sorted). The other sections stay A-Z.
+- [ ] The spouse's tab speaks about the spouse, to the Family Head: a Personal screen whose name says "you" has its own name on
+      the spouse's id (names.json `after_spouse` -> gen.py; backend `ScreenNames`): title, sidebar, checklist row, link texts on
+      spouse copies of other screens, backend messages. Grep "About you" on every spouse copy.
+- [ ] A question the return has one box for: asked once on a joint return, on the Family Head's tab, for both; the spouse's copy
+      is a pointer that is not listed unless it still holds old answers (`utils/personal-requirements.ts`:
+      `ASKED_ON_FAMILY_HEAD_TAB_WHEN_JOINT`, `pointerHoldsOldAnswers`), shows what it holds and offers Clear all. The pointer's
+      own words fit a joint return (no "separate return").
+- [ ] A pre-set answer: reason shown, never over the user's answer, saved only by Save (no `[beforeNext]`, no save from a link),
+      not where the app can see an exception. e2e: Next and Prev leave nothing saved; Save saves; a saved No stays No.
+- [ ] A reader of statements checks whose each one is by the key that form really uses: Form 1099-DA keeps its boxes per copy
+      (`copyA_recipient_tin`), so a reader of `recipientTIN` saw no owner. Seed the e2e with the keys the mapper reads.
+- [ ] "Saved. Still to answer: ..." names each box by the label on the screen, in the screen's order; a box the form leaves to
+      the filer (a foreign province) is not listed.
+- [ ] ZIP sets an empty State and says so; a mismatch is a hint. A box only a rare form needs shows only with that form.
+- [ ] Look at the spouse's copy beside the Family Head's: a rule in `styles.scss` that names only one of them draws the other
+      differently (the spouse's address had a second card). Look at 1920 px wide too: boxes stay in one reading column.
+- [ ] Placeholders show only the format; a control that changes a box's format changes the format line beside the box.
+
+*From: owner 2026-12-12 (Your address, Crypto and other digital assets, Election campaign fund, Someone who can talk to the IRS).*
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -866,6 +891,10 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Amounts carried over from last year (Get started step 4, only when relevant; you, your spouse) | screen review 2026-12-12: moved before Your checklist, listed only when relevant, one question, rows with reasons and saved amounts, no typing, 21 -> 29 rows, checklist line (item 27 added) | 2026-12-12 |
 | Your tax statements (Get started step 3; you, your spouse; a dependent's copy under Tax Statements) | screen review 2026-12-12: only chooses statements (no upload, no sorting of files), Statements you will need with reasons / common / other closed and searchable, plain names from one table, Form 1098-Q not offered, section renamed Tax Statements (item 28 added) | 2026-12-12 |
 | What happened in 2026 (Get started step 2; you, your spouse) | screen review 2026-12-12: one column, twelve common rows first, closed topics, rare rows behind a disclosure, help behind "About this", "You ticked" at the bottom, each tick says what it did, untick removes only an empty statement, one list per spouse on separate returns, 106 -> 102 situations, production list of relevant screens with "Show all screens" (item 29 added) | 2026-12-12 |
+| Your address (Personal; you, your spouse) | screen review 2026-12-12: sub-headings, U.S. boxes first, residency pre-answered with its reason, ZIP sets State, County only with Form 4547, spouse copy "same as yours" (item 30 added) | 2026-12-12 |
+| Crypto and other digital assets (Personal; you, your spouse) | screen review 2026-12-12: one answer per return, pre-set Yes from a Form 1099-DA saved only on Save, No warns, next steps in place, spouse pointer | 2026-12-12 |
+| Election campaign fund ($3 choice) (Personal; you, your spouse) | screen review 2026-12-12: optional, both choices on the Family Head's screen on a joint return | 2026-12-12 |
+| Someone who can talk to the IRS for you (Personal; you, your spouse) | screen review 2026-12-12: optional, note after Yes, any five digits, outside-U.S. tick states the format, spouse pointer with Clear all | 2026-12-12 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

@@ -43,6 +43,7 @@
   "section": "Personal",
   "before": "Identification",
   "after": "About you",
+  "after_spouse": "About your spouse",
   "verdict": "rename",
   "form": "",
   "why": "Name, Social Security number and date of birth; \"Identification\" sounds like a document check."
@@ -59,6 +60,7 @@
   "section": "Personal",
   "before": "Address",
   "after": "Your address",
+  "after_spouse": "Your spouse's address",
   "verdict": "rename",
   "form": "",
   "why": "Small change, matches \"About you\"."
@@ -91,6 +93,7 @@
   "section": "Personal",
   "before": "Third party designee",
   "after": "Someone who can talk to the IRS for you",
+  "after_spouse": "Someone who can talk to the IRS for your spouse",
   "verdict": "rename",
   "form": "",
   "why": "\"Designee\" is IRS wording."

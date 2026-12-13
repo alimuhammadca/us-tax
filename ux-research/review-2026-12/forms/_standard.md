@@ -124,3 +124,36 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   screen; extends S24 and S35): unticking a situation takes a tax statement off the list only when the tick added it, nothing
   is entered on it and nothing else ticked needs it. Anything holding data stays, and the screen says that it stays and why.
   Unticking never deletes the answers saved on a screen.
+
+## Addresses, pre-answered questions, placeholders, rare boxes, one answer per return, single-question screens (added 2026-12-12 from the Personal screens)
+- S42 The address pattern (added 2026-12-12 from the Personal screens): one section with plain sub-headings (where the mail goes,
+  where the person lived, contact details). The common case - a U.S. address - is on the screen before anything is chosen, and
+  typing in one of its boxes chooses it. Boxes in the order of the envelope (street, apartment, city, State, ZIP), widths by
+  content, in one reading column. A ZIP code fills an empty State and says so; a State that does not fit the ZIP gets a hint and
+  is never changed. A foreign address follows the form's order, and switching back keeps what was typed. A second person's
+  address is one tick ("the same as yours") with a preview of the address meant, and that person's own contact details either way.
+- S43 Pre-answered Yes / No (added 2026-12-12 from the Personal screens; extends S5, S18 and S20 of the checklist): the app may
+  set an answer only when something on file makes it the likely one, and then (a) the reason is shown under the answer ("We
+  answered Yes because ..."), (b) never over an answer the user gave, (c) it is saved only by Save - leaving by Next, Prev, a link
+  or the sidebar does not save it and Your checklist still lists the question, (d) never where the app can see an exception (a
+  U.S. territory address does not pre-answer "main home in the United States").
+- S44 Placeholders show only the format (added 2026-12-12 from the Personal screens): an example of how to type the value
+  ("e.g. 123 Main St", "(555) 555-0123"), never an instruction, a rule or a default. What the user must know sits in the label
+  or a hint that stays visible while typing.
+- S45 A box only a rare form needs (added 2026-12-12 from the Personal screens; extends S7): it shows only when that form is on
+  the return - or when the box already holds a value - with one line saying which form needs it ("Needed for Form 4547 ...").
+- S46 One answer per return (added 2026-12-12 from the Personal screens; extends S8): a question the return has one box for is
+  asked once on a joint return, on the Family Head's tab, worded for both ("did you or your spouse"); a choice the form has a box
+  for each spouse is asked for both on that one screen, each under the person's name. The spouse's copy is then only a pointer:
+  it is not listed (sidebar, Prev / Next, Your checklist) unless it still holds old answers - then it says what it holds, that
+  the joint return does not use them, and offers Clear all; cleared, it leaves the list at once. On separate returns each spouse
+  has the full screen. The spouse's tab speaks about the spouse, to the Family Head: "About your spouse", "Your spouse's address".
+- S47 Single-question screens (added 2026-12-12 from the Personal screens): the screen title is the only title - no inner
+  section title repeating it; the question, one hint line, the answer, help behind the icon; what to do next is shown in place
+  under the answer that needs it (links that come back), not on another screen.
+- S48 Consequences are shown when the answer is chosen (added 2026-12-12 from the Personal screens; extends S21): what an answer
+  allows, costs or needs next appears once it is chosen - what the named person may and may not do after Yes, a warning under a
+  No that contradicts a statement on file - not as a paragraph before the question.
+- S49 A control that changes a box's format states the format (added 2026-12-12 from the Personal screens): a tick or choice
+  that changes what a box accepts ("This phone number is outside the U.S.") changes the line next to the box that says what to
+  type and the example, at once; the message for a wrong value uses the screen's own name for the box.

@@ -158,6 +158,11 @@ P = {
  'Refund and amount owed': ('Your refund or amount you owe', 'rename', 'Small change.'),
 }
 
+# Owner 2026-12-12: the spouse's tab speaks about the spouse (to the Family Head). A Personal screen whose name says "you"
+# has its own name on the spouse's ids (the '-spouse' form ids of the row); gen.py writes it for those ids.
+SPOUSE_TAB = {'Identification': 'About your spouse', 'Address': "Your spouse's address",
+              'Third party designee': 'Someone who can talk to the IRS for your spouse'}
+
 def form_ref(label):
     m = re.search(r'\((Form [0-9A-Z-]+|Schedule [0-9A-Z-]+)\)\s*$', label)
     return m.group(1) if m else ''
@@ -182,7 +187,9 @@ for r in rows:
         p = P.get(before)
         if not p: missing.append(before); continue
         after, verdict, why = p
-        out.append({'section': sec, 'before': before, 'after': after or before, 'verdict': verdict, 'form': form_ref(before), 'why': why})
+        out.append({'section': sec, 'before': before, 'after': after or before,
+                    **({'after_spouse': SPOUSE_TAB[before]} if before in SPOUSE_TAB else {}),
+                    'verdict': verdict, 'form': form_ref(before), 'why': why})
 assert not missing, missing
 order = ['Get started', 'Personal', 'Incomes', 'Deductions', 'Applications', 'Tax Return']
 out.sort(key=lambda o: order.index(o['section']))

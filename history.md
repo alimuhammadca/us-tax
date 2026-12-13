@@ -1,3 +1,79 @@
+## 2026-12-13T05:30:00Z
+- Screen-by-screen work, screens 5-8: the Personal screens "Your address", "Crypto and other digital assets", "Election campaign
+  fund ($3 choice)", "Someone who can talk to the IRS for you" - and the integration pass that joined them to the shell, the
+  checklist, the names table and e2e (not committed, not deployed; NO migration, no new column, no new saved input field).
+  Owner decisions of 2026-12-12: (1) Personal in flow order, not A-Z; (2) the spouse's tab speaks about the spouse; (3) a spouse
+  screen that only points to the Family Head's screen on a joint return is not listed unless it still holds old answers; (4) a
+  pre-set answer is saved only on Save; (5) the designee's 5-digit number may be any five digits, 00000 included; (6) keep the
+  "This phone number is outside the U.S." tick, keep "your preparer" in the help, a territory address is not pre-answered, the
+  couple's No changes a leftover spouse Yes.
+  **Your address** (`form-address-taxpayer`, `form-address-spouse`, `data/address-help.ts`, `utils/zip-state.ts`): three plain
+  sub-headings (Mailing address / Where you lived in {year} / Contact details (optional)); the U.S. boxes show before a kind of
+  address is chosen and typing in one chooses "US address"; a U.S. address pre-answers the residency question Yes with the reason
+  under it - never over an answer, never for a territory (ZIP 00901 -> PR takes the app's Yes back), saved only by Save; a ZIP
+  code fills an empty State ("Filled in from the ZIP code - change it if it is wrong.") and a State that does not fit gets a hint,
+  never a change; a foreign address follows Form 1040's order (city, country, province / state / county, postal code) and switching
+  back keeps the U.S. values; County shows only when a Form 4547 (Trump Account Election(s)) on a dependent needs it or a county
+  is saved; placeholders show only the format. The spouse's copy: "Your spouse's address is the same as yours" (preview of your
+  address, or what to do when none is saved) with the spouse's own email and phone saved either way.
+  **Crypto and other digital assets** (`form-digital-assets-taxpayer`, `form-digital-assets`, `data/digital-assets-help.ts`): the
+  Form 1040 question with one hint line and a help text under 150 words; ONE answer per return - on a joint return it is asked
+  once for the couple on the Family Head's tab ("did you or your spouse"), on separate returns each spouse answers; a Form
+  1099-DA with something entered, a digital asset sale (Form 8949 boxes G-L) or digital asset income pre-sets Yes with "We
+  answered Yes because ..."; No beside one warns, never blocks; Yes shows "What to enter next" with links that come back.
+  **Election campaign fund ($3 choice)** (`form-presidential-election-campaign-taxpayer`, `form-presidential-election-campaign`,
+  `data/presidential-election-help.ts`): optional, no required mark; on a joint return both choices on the Family Head's screen
+  ("You" / "Your spouse, <name>"), each saved in its own form; only the choice a screen asks is sent.
+  **Someone who can talk to the IRS for you** (`form-third-party-designee`, `data/third-party-designee-help.ts`): optional; the
+  note about what the person may do shows once Yes is chosen; three boxes by content width; the outside-U.S. tick states the
+  format the phone box then takes; last year's person offered with one click; saving never refuses - a malformed phone or number
+  is left out and named.
+  **Integration pass.** (1) *Order:* `ShellComponent.personalTaxpayerItems` / `personalSpouseItems` in flow order - About you,
+  Your address, Marital and filing status, Crypto and other digital assets, Election campaign fund ($3 choice), Someone who can
+  talk to the IRS for you (the three short questions in the order they stand on Form 1040) - read as they stand by the sidebar,
+  `updateNavigationOrder` and `checklistPersonalForms`; the guided check already used this order; the other sections stay A-Z.
+  (2) *The spouse's tab:* names.json rows may carry `after_spouse` (gen.py writes it for the `-spouse` ids): "About your
+  spouse", "Your spouse's address", "Someone who can talk to the IRS for your spouse" - in the sidebar, the titles, Your
+  checklist ("Your spouse's information"), the guided check, the links on spouse copies (lump-sum, additional deductions, earned
+  income credit, education credits, Form 4852, Form 8862, savings credit, elderly credit, standard deductions, IRA income,
+  filing status), backend `ScreenNames` and the messages that named "the spouse's About you screen" (IdNumbers, PersonDates,
+  FilingStatusConsistency, SsnForWork, Schedule 3-A, the date-of-death and date-of-birth checks, the separate-returns refusal,
+  the upload summary). (3) *Pointer screens:* `utils/personal-requirements.ts` - `ASKED_ON_FAMILY_HEAD_TAB_WHEN_JOINT` (now with
+  the designee), `pointerHoldsOldAnswers`, `spousePersonalScreenListed`; the shell reads the three forms after every personal
+  save (`refreshSpousePointerScreens`), so a screen cleared with Clear all leaves the sidebar at once. Held = a Yes, name, phone
+  or number in the spouse's designee copy; a digital asset Yes in the spouse's own form that the couple's saved answer does not
+  also say (the pointer screen shows it and offers Clear all); the $3 choice never (the spouse's form is where the choice asked
+  on the Family Head's screen is saved). (4) *Pre-set answers:* the digital assets screens no longer save on Next or on a link
+  (`[beforeNext]` and `keepPreAnswer` removed); the address pre-answer already followed the rule. (5) *00000:*
+  `designeePinError` accepts any five digits and speaks the screen's words; the backend never refused it. (7) *Leftovers:* the
+  "Still to answer" names are the screens' labels (designee: Their full name / Their phone number / The 5-digit number they
+  choose; address: in screen order, Province not needed); the spouse's designee copy needs nothing on a joint return; stale shell
+  labels and the ignored `legacyFormId` input gone; the reported checklist unit failure does not reproduce (suite green).
+  **Found by looking at the screens:** (a) the statement summaries (`GET /api/statements/entry-summaries`) said "no number" for
+  every Form 1099-DA - its boxes are kept per copy (`copyA_recipient_tin`) - so the digital assets screen took a spouse's Form
+  1099-DA for the Family Head's and a Form 1099-DA holding only the prefilled number counted as entered: fixed in
+  `StatementDataService.summaryRecipientTin` (the sidebar's per-tab list is unchanged - N-30); (b) the spouse's address was drawn
+  inside a second card because `styles.scss` named only the Family Head's copy; (c) the address boxes stretched across a wide
+  window (now one 58rem column); (d) the designee pointer said "your spouse's separate return" on a joint return; (e) the tick
+  "This phone number is outside the U.S." wrapped (phone column widened); (f) the joint election note touched the "You" title;
+  (g) a link text in additional-deductions' html template still said "About you" on the spouse's copy.
+  Standard: rules S42-S49 (`forms/_standard.md`); checklist item 30; rules.md. Open questions: outstanding.md N-30; N-5 answered.
+  Tests: UI unit 2,011 green in two runs (forms 831; the rest 1,180 - 2 stale pins fixed and that half rerun for components,
+  shell and utils: 567 green); `ngc -p tsconfig.app.json --noEmit` clean (`ng build` not run); backend, single classes, green:
+  ScreenNamesDriftTest 3, RequiredFieldErrorsTest 3, YearFreeFieldNamesTest 3, BlockingFlagMessagesTest 3, FlagFormLinksDriftTest
+  1, StatementEntrySummaryTest 4 (1 new), DateOfDeathRangeTest 4, Review26jReachabilityTest 8, Review26nFlagAccuracyTest 8,
+  IdNumbersTest 4 (1 new), SsnForWorkTest 5 (1 new); FlagWordsGuardTest and the full Java suite NOT run. e2e, one run at a time,
+  green: digital-assets-screen 4 (3 new), presidential-election-screen 2 (1 new), third-party-designee 5 (1 new),
+  address-screen 2 (new spec), personal-next-order 3 (1 new; the spouse test failed once in a run with other specs and passed on
+  the retry and alone), sidebar-alphabetical-order 1 (now opens and checks Incomes / Deductions / Applications too),
+  personal-form-actions 3, start-page 5, get-started 7, sidebar-relevant-screens 1, person-tabs-labels 2,
+  personal-per-person-forms 7, personal-form-mapper-roundtrip 13, form-4547-trump-account 2 (County hidden / shown added),
+  mfs-spouse-address 2, mfs-spouse-digital-assets 1, mfs-spouse-presidential-election 1, mfs-spouse-third-party-designee 1,
+  earned-income-credit-screen 3, lump-sum-screen 2, additional-deductions-screen 5, dob-required 2, tax-scenarios 7,
+  ssn-not-valid-for-employment 2, line16-tax 23 (in three runs). Not run: prior-year-1040 (its pin of the guided-check label was
+  updated; its tests send a paid document reading), line1e-dependent-care and line2ab-interest-income (they match the heading
+  "About you" as part of "About your spouse"), the full regression.
+
 ## 2026-12-13T03:00:00Z
 - Screen-by-screen work, screen 4: "What happened in 2026" (form id `tax-scenarios-select`, Get started step 2; not committed,
   not deployed; NO migration, no new column, no new saved input field). Owner decisions of 2026-12-12: (1) act on the review

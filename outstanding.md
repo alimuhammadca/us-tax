@@ -371,6 +371,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-36 The 20 decisions that mattered: researched (IRS, TurboTax, H&R Block) and answered 2026-12-13 - TO-DO list (to build).
     N-37 Adoption expenses (screen review, 2026-12-13): what was done, what waits for you - OWNER DECISIONS.
     N-38 Owner answers for the MSA / long-term care and business casualty screens (2026-12-13) - TO BUILD.
+    N-39 Damaged or stolen business property: what waits after the screen review (2026-12-14) - OWNER DECISIONS and TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -562,6 +563,14 @@ N-38. **Owner answers 2026-12-13 for the next screens (researched first: IRS tex
     (c) Damaged or stolen business property, the recurring-casualty stop: NARROW IT - only for a passive activity; skipped when you actively run the business; the screen note gives a way forward.
     (d) Inherited business property: a Yes / No "Did you inherit this property?" per item - NEW SAVED FIELD AND MIGRATION APPROVED; Yes = held more than one year (i4684).
     (e) Found while checking: `line8-other-incomes.spec.ts` pinned 365 where the app gives 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0. Pins updated to 375; not run yet.
+N-39. **Damaged or stolen business property - what waits after the screen review of 2026-12-14** (history 2026-12-14T02:00; N-38 (c), (d) BUILT).
+    (a) One merged "Something was damaged or stolen" screen (event, then items, then use) replacing the casualty part of Standard or itemized deductions - changes where the personal figures are saved; both competitors use one topic. Recommendation: yes, as its own job, with the UI event block (cards grouped by event; today each card carries its event with a "same event" default).
+    (b) Rental home also used personally - the help says answer Yes only above 14 days / 10% of rental days, the calculation splits by days for ANY personal days. Example: 300 rental / 10 personal days: under the help you answer No and the whole loss is in Section B; a Yes puts 96.77% in Section B and 3.23% in Section A. Pub. 527 is not on file; recommendation: fetch Pub. 527 into docs/books/2026 and follow it.
+    (c) Section 1033 statement: replacement description / date are not asked (new fields). Recommendation: with the merged screen.
+    (d) Mark the asset disposed of on the depreciation screen from here (writes another screen). Recommendation: no - the app already treats it as disposed at compute.
+    (e) "Did you actively run it?" derived from a saved business link instead of asked. Recommendation: later (needs a saved link).
+    (f) The situation label now covers thefts and business losses that are not disasters - say if you want the old label.
+    (g) Seen on screen, not changed: on a rental building the "home also used personally" question and "Was this property also used personally?" both show until the first is answered. Recommendation: hide the second until the first is answered No.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

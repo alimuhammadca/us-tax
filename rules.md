@@ -860,3 +860,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - **At-risk order (2026-12-13):** basis, then at-risk, then passive, for passive AND nonpassive Schedule K-1 losses; a typed
   amount at risk wins over the estimate from items K and L. **Adoption on a joint return:** the couple is one filer - expense
   amounts typed by both spouses for the same child are added (with a notice), facts and employer benefits come from one copy.
+- **Form 4684 Section B (2026-12-14):** a recurring casualty stops the return only when the activity may be passive -
+  `niitBusinessUse` = active_business, or safe_harbor_rental with real estate professional = Yes, is nonpassive (same rule as
+  Form8960OtherDispositions.qualifies). An inherited item is always held more than one year (Form4684SectionB.heldOverOneYear, also the
+  Section A personal part). A rental home with no personal days is still a split row at 100%: basis = cost - depreciation.

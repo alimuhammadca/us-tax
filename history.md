@@ -1,3 +1,28 @@
+## 2026-12-14T02:00:00Z
+- **Damaged or stolen business property - screen review (V749; owner answers N-38 (c), (d)).** Owner C1: the recurring-casualty stop
+  (`FORM_4684_PASSIVE_RECURRING_CASUALTY_OUT_OF_SCOPE`, cannot be overridden) applies only to property in a passive activity - skipped for a
+  business or farm you actively run (`niitBusinessUse = active_business`) and for a real estate professional's 500-hour rental (IRC
+  469(c)(7); the same rule as `Form8960OtherDispositions.qualifies`); other rentals still stop, and the message and the screen note give the
+  way forward (2025 Instructions for Form 4684, Property Used in a Passive Activity). Owner N3: "Did you inherit this property?" per item
+  (V749 `pf_business_casualty_item.inherited`) - Yes = held more than one year (i4684), also for the Section A personal part; example:
+  inherited 02/01/2026, destroyed 08/01/2026, basis 10,000, insurance 15,000 -> line 34 / line 39 / Form 4797 line 3 (was short-term, line 31
+  / Form 4797 line 14). Defects fixed: a rental home's postpone-the-gain question now uses its rental days (300 / 65 days, cost 200,000,
+  depreciation 60,000, insurance 180,000 -> gain 43,562 and the question shows); a rental home with NO personal days now subtracts its
+  depreciation (basis 140,000, gain 40,000 - before: no gain; also changes its Worksheet 5-1 line 2c); no stop-depreciating block when the
+  matching asset is already dated disposed of, real next steps when no asset or several match (`FORM_4684_STOP_DEPRECIATING` reworded);
+  `FORM_4684_BUSINESS_CASUALTY_INCOMPLETE` covers a gain received this year. Screen: property first; one disaster choice (No / federal /
+  State) below the personal-use answer; the year in the opening question with the earlier-year / next-year paths; spouse wording; a
+  "Worked out so far" result line per property; plain options; help corrected and labelled as the 2025 instructions (no 2026 edition on
+  file); FEMA DR- / EM- + 4 digits check; a jointly owned line; links to and from the casualty part of Standard or itemized deductions;
+  the disaster-or-theft situation reworded ("Property of mine was damaged, destroyed or stolen (a disaster, fire, storm, accident or
+  theft)"). Tests: backend suite 6,810 pass (new BusinessCasualtiesRedesignTest 11); UI unit suite 2,256 pass; e2e one at a time, all green:
+  business-casualties-redesign 5 (new), business-casualties-screen 2, business-casualties-form-4684-section-b 6,
+  casualty-destroyed-asset-stops-depreciating 1, rental-home-casualty-split 3, owner-answers-q84-q88 4,
+  stage2h-casualty-personal-part-and-8379 2, casualty-partly-destroyed-asset-split 1, form8960-line5b-installment-exchange-casualty 3,
+  asset-cost-carry-later-year 2, owner-approved-fields-w3b 6. Looked at on screen (1366, two items): the inherited note, the gain result
+  line; seen and NOT changed: on a rental building "Is this building a home that you or a family member also used personally?" and "Was
+  this property also used personally?" both show until the first is answered (N-39 (g)). Not deployed.
+
 ## 2026-12-14T01:00:00Z
 - Verification of the Adoption expenses screen review (entry below) before commit: backend suite 6,799 pass; UI unit suite 2,243 pass; e2e
   adoption-screen 6/6 re-run; plus the agent's 13 specs. Added on review of the screenshots: the stepparent question ("Is <name> your

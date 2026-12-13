@@ -1,3 +1,54 @@
+## 2026-12-13T00:30:00Z
+- Screen-by-screen work, screen 3: "Your tax statements" (form id `statements-select`, Get started step 3; not committed, not
+  deployed; no migration, no new saved field). Owner decisions of 2026-12-12: (1) NO multi-file upload and NO automatic
+  recognition of statement types - one statement, one screen, typed or uploaded there; (2) it stays its own step, laid out as
+  Statements you will need / Common statements / a closed searchable Other statements / one line for a missing W-2 or 1099-R;
+  (3) Form 1098-Q is not offered (entries saved earlier are kept); (4) the word is "Tax Statements". Then "act on all your
+  findings and suggestions" for the review page `forms/md/taxpayer__statements-select.md`.
+  **Screen:** "Tick each tax statement you received for 2026 ..."; nothing is uploaded or typed here. "Statements you will need":
+  the statements the ticked cards of What happened point to and those already entered for the person, each with "because: you
+  ticked ..." / "n are already entered", its state (None entered / n entered / Not ticked) and "Enter or upload" / "Open", which
+  opens the statement's own screen with "Back to Your tax statements" (`FormNavigationService.openLinked`). "Common statements"
+  (12; fewer on a dependent's tab). "Other statements": a search by the form number printed on the paper ("1099-K", "1099k",
+  "k-1", or a plain word) and a closed group of the rest by life area (Work / Bank and investments / Retirement and benefits /
+  Home, property and loans / Education / Health / Partnerships, S corporations, estates and trusts / Other). Territory wage
+  forms are listed only when the territory card is ticked, the form is ticked or it has an entry (the search always finds
+  them). A line "A W-2 or 1099-R never arrived or is wrong - what to do" opens the Form 4852 screen and comes back (on a
+  dependent's tab: ask the employer; no Form 4852 screen there). "Help with tax statements" (when they arrive, where the number
+  is printed, Form 1098-Q is for your records, papers that are not statements). "n statements are ticked." With more than one
+  person: "Your household shares one list ... each statement you enter goes to the person whose Social Security number is on
+  it". Suggestions from last year's uploaded return ("Your 2025 return shows interest, so expect ...; Add ...") - never ticked for
+  the user. One reading column (54rem), two columns of cards, one selected style, 18 px boxes, real headings, 14 px second lines
+  at 4.5:1; the screen's `!important` block left `styles.scss`.
+  **Names:** one table (`us-tax-ui/src/app/data/statement-forms.ts`): plain words, the form number, the IRS title, the sender,
+  the life area, `common`, `territory`, `notOffered` for all 51 statements; `statementName(id)` gives "Wages from an employer
+  (Form W-2)" to the picker, the checklist, the scenario chips, the entry list, the delete questions and the "not entered"
+  warnings; the sidebar shows the plain name with the form number as its second line. Form 1099-R's title is now the full IRS
+  title.
+  **Untick:** the question (only when entries hold data, 2026-12-12) now also says when entries are another person's ("its 2
+  saved entries (1 of them entered for another person in your household)") - the delete takes the whole household's entries.
+  **The word:** sidebar section "Statements" -> "Tax Statements" (`STATEMENTS_SECTION`); step and title "Your tax documents" ->
+  "Your tax statements" (names.json + build.py, regenerated `screen-names.data.ts` and `sidebar-names.ts`, backend `ScreenNames`);
+  "under Statements" -> "under Tax Statements" and "tax documents" -> "tax statements" in help texts, notes, screen messages
+  (UI 108 places in 58 files and a dozen more by hand), backend messages (41 in 15 classes) and their pins (Java tests 3, e2e 25 in 16
+  files); Your checklist: "Tax statements to enter". `BlockingFlagMessagesTest` names the section "Tax Statements".
+  **Form 1098-Q:** not offered in the picker or by the search; one help line; the UI and backend catalogs keep the id so saved
+  entries are read, changed and deleted; no card on What happened ever added it (test).
+  **Found on the way:** the dev server kept serving the old bundle after a template type error that the unit tests do not see
+  (`$event.target.open`); `statement-1098-vli.spec.ts` pinned a date as typed although dates are saved YYYY-MM-DD (pin fixed).
+  Standard: rules S33-S36 (`forms/_standard.md`); checklist item 28; rules.md. Open questions: outstanding.md N-28.
+  Tests: UI unit 1,836 green (new: statements-picker.spec 13, the screen's spec 14); `ng build` clean; backend compile and
+  test-compile clean, 37 tests in 9 classes green (StatementFormCatalogTest, ScreenNamesDriftTest, FlagWordsGuardTest,
+  BlockingFlagMessagesTest, NonOverrideableFlagMessagesTest, FlagFormLinksDriftTest, DependentMissingW2Test,
+  PensionSpouseUploadGateTest, Form8911BusinessTest); e2e, one run at a time, green: statement-form-picker 4 (rewritten, 2 new),
+  get-started 7, dependent-statement-picker 1, tab-as-person-scope-statements-smoke 2, compute-scenario-warnings 3,
+  form-1099q-box7-copy-b 1, statement-recipient-ssn-autofill + attached-statement-advisories 9, person-tabs-labels 2,
+  statement-saved-message 1, statement-1098-vli 1 of 2, tips-screen 2, tax-scenarios 5, personal-next-order 2,
+  personal-form-actions 3, start-page 5, prior-year-carryovers-onboarding 5, line16-tax 23, dividend-income-screen 3,
+  premium-tax-credit-screen 3, rental-income-screen 3, uncollected-ss-medicare-screen 3, the 10 tests of the line 2 / 3 / 4 / 6 /
+  7 / 8 specs that pin a renamed message, ssa-1099-year-blank 1, k1-1041-ui-roundtrip 1, sidebar-alphabetical-order 1. Full
+  regression and the full Java suite not run. Details: N-28.
+
 ## 2026-12-12T23:30:00Z
 - Screen-by-screen work, screen 2: "Amounts carried over from last year" (not committed, not deployed; no migration, no new
   saved field). Owner decisions of 2026-12-12: (1) the step moves to just before "Your checklist" and is listed only when it

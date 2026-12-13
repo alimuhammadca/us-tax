@@ -1,5 +1,22 @@
+**One statement, one screen; the word is "Tax Statements" (owner 2026-12-12, standard S33-S36).** There is NO multi-file upload
+and NO automatic recognition of statement types - do not build or propose "drop all your documents, we sort them". Each statement
+is typed or uploaded on its own statement screen. "Your tax statements" (form id `statements-select`, Get started step 3; a
+dependent's copy under Tax Statements) only chooses which statements the household has: "Statements you will need" (the ticked
+cards of What happened + what is already entered, each with its reason, state and an "Enter or upload" link opened with
+`FormNavigationService.openLinked`), about twelve common statements, one closed searchable "Other statements" group by life area
+(`utils/statements-picker.ts`). Names: ONE table, `us-tax-ui/src/app/data/statement-forms.ts` - `plain` first, the form number
+(`label`) second, the IRS title (`description`) reachable; use `statementName(id)` / `StatementSelectionService.getLabel(id)`
+everywhere a user reads a statement's name (picker, sidebar: plain name + form number as the second line, checklist, dialogs,
+messages). Words: "tax statement" at first mention on a screen, "statement" after; never "document"; the sidebar section label is
+`STATEMENTS_SECTION` = "Tax Statements" (shell) and messages say "under Tax Statements" (`BlockingFlagMessagesTest` accepts that
+as a place). e2e: `helpers/ui-flow.ts` holds the label (`STATEMENTS_SECTION`; a helper still given 'Statements' maps it),
+`statementsSidebarSection(page)`, and `revealStatementCard(page, formId)` for a card in the closed group. Form 1098-Q is
+`notOffered` (for the filer's records); the id stays in the UI and backend catalogs only so entries saved earlier can be read and
+deleted. Territory wage forms (`territory`) are listed only when the "lived or worked in a territory" card is ticked, the form is
+ticked or it has an entry; the search finds them always. Internal ids, URLs, field names and code identifiers did not change.
+
 **"Amounts carried over from last year" is a conditional Get started step with no data of its own (owner 2026-12-12, standard S30-S32).**
-Order: Last year's return, What happened in {year}, Your tax documents, Amounts carried over from last year (only when relevant),
+Order: Last year's return, What happened in {year}, Your tax statements, Amounts carried over from last year (only when relevant),
 Your checklist - one list (`ShellComponent.getGetStartedItems`) feeds the step bar, the sidebar and Prev / Next. Relevant =
 `CarryoverRelevanceService.view(person).relevant`: (a) the uploaded return holds a form a row names (`PriorYearAttachedForms`, 25
 headings), (b) a ticked card or chosen statement a row names, (c) last year's return prepared here left an amount for a row, (d) an

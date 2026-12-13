@@ -57,7 +57,7 @@ TNOTE = {
 # Other sections: before -> (after, verdict, why).  verdict: keep | rename | check (rename, wording to confirm against the screen)
 P = {
  # Get started
- 'Select statements': ('Your tax documents', 'rename', '"Statements" is the app\'s word; people say tax documents (W-2, 1099).'),
+ 'Select statements': ('Your tax statements', 'rename', '"Statements" is the app\'s word; owner 2026-12-12: the word is Tax Statements (W-2, 1099).'),
  'Your checklist': (None, 'keep', ''),
  'Last year 1040': ("Last year's return", 'rename', 'Says what it is without the form number.'),
  'Prior-year carryovers': ('Amounts carried over from last year', 'rename', '"Carryovers" is tax jargon.'),

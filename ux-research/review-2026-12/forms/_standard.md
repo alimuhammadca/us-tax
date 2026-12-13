@@ -76,3 +76,22 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   chosen statement, last year's return, a saved amount), shows the reason on each row, and puts the rest behind one closed
   "Other things ..." group. The step bar, the sidebar and Prev / Next are built from ONE list so they always agree, and when
   the step is not listed the last step carries one line that opens it.
+## Names of statements, long pick lists, destructive confirmations, one statement one screen (added 2026-12-12 from the Your tax statements screen)
+- S33 Names of tax statements (added 2026-12-12 from the Your tax statements screen): a statement is named in plain words first
+  (what the paper is: "Wages from an employer"), then the form number printed on it ("Form W-2"), in brackets or as a muted
+  second line; who sends it is the next line; the official IRS title stays reachable (hover text, help) and is never the first
+  thing read. The name comes from ONE table (`us-tax-ui/src/app/data/statement-forms.ts`) and is used identically in the picker,
+  the sidebar, Your checklist and messages. A plain name may not narrow what the form reports. The user-facing word is "tax
+  statement" at first mention on a screen and "statement" after that - not "document"; the sidebar section is "Tax Statements".
+- S34 Pick lists longer than about twelve items (added 2026-12-12 from the Your tax statements screen): what the app already
+  knows the person needs comes first, each with its reason ("because: you ticked ..."), its state and a link; then the common
+  items (about twelve); the rest behind ONE closed group, by life area, with a search box that finds an item by what is printed on
+  the paper (the form number, typed any way). Items that cannot apply (a territory's wage form) are listed only when an answer, a
+  tick or a saved entry points to them, and the search still finds them. An item is never listed twice.
+- S35 Destructive confirmations (added 2026-12-12 from the Your tax statements screen; extends S24): a confirmation states
+  exactly what will be lost (what, how many, and whose when it is another person's) and is skipped when nothing would be lost. A
+  failed delete is said on the screen and leaves the thing as it was.
+- S36 One statement, one screen (owner 2026-12-12; added from the Your tax statements screen): there is no screen that takes
+  several files at once and no automatic recognition of what a file is. Each statement is typed or uploaded on its own statement
+  screen. A screen that only chooses or lists statements gives each one a direct link to its own screen ("Enter or upload"),
+  which shows "Back to <that screen>" (S30).

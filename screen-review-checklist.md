@@ -723,6 +723,31 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 - [ ] Married users are told whose tab an amount goes on; an IRS rule that matters only to some (who takes a carryover after a
       joint return) is in help, quoted from the IRS text, not on the page.
 
+## 28. Names of statements, long pick lists, destructive confirmations (added 2026-12-12 from the Your tax statements screen)
+
+- [ ] A tax statement is named from the one table (`us-tax-ui/src/app/data/statement-forms.ts`: `statementName(id)`,
+      `StatementSelectionService.getLabel`): plain words first, the form number second ("Wages from an employer (Form W-2)");
+      never a hand-written "Form W-2 - Wage and Tax Statement". The official title is reachable, not leading.
+- [ ] The words: "tax statement" at first mention on a screen, "statement" after that; never "document" or "tax document"; the
+      sidebar section is "Tax Statements" ("add it under Tax Statements"). Backend messages use the same words
+      (`BlockingFlagMessagesTest` knows the section by that name).
+- [ ] No screen takes several files at once or works out what a file is (owner 2026-12-12): one statement, one screen, typed or
+      uploaded there. A screen that lists statements links each to its own screen with a way back.
+- [ ] A pick list of more than about twelve items: what the app knows is needed first (with the reason, the state and a link),
+      then the common ones, the rest in ONE closed group by life area with a search by what is printed on the paper; nothing
+      listed twice; items that cannot apply are listed only when something points to them (the search still finds them).
+- [ ] A statement that has no place on a return is not offered (Form 1098-Q), one help line says why, and entries saved earlier
+      are kept and stay reachable. Every place that offers statements agrees (the catalog, What happened, Your checklist, the
+      backend catalog keeps the id only so saved entries can be read).
+- [ ] A destructive confirmation says what is lost, how many and whose; it is skipped when nothing would be lost; a failed delete
+      is said on the screen.
+- [ ] When one list is shared by the household but entries belong to a person (by Social Security number), the screen says so
+      on every tab that has other people.
+- [ ] A suggestion worked out from last year's return is shown as a suggestion with its reason and an "Add" button - never
+      ticked for the user.
+- [ ] A template's type errors do not fail the unit tests: after changing a template run `npx ng build` (or check the served
+      bundle holds a new string) before trusting an e2e run.
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -813,6 +838,7 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Last year 1040 (upload) | skipped - owner 2026-11-10 | 2026-11-10 |
 | Last year's return (Get started step 1; you, your spouse) | screen review 2026-12-12: one question, guided check, source tags, year two, schedules -> carryovers (item 26 added) | 2026-12-12 |
 | Amounts carried over from last year (Get started step 4, only when relevant; you, your spouse) | screen review 2026-12-12: moved before Your checklist, listed only when relevant, one question, rows with reasons and saved amounts, no typing, 21 -> 29 rows, checklist line (item 27 added) | 2026-12-12 |
+| Your tax statements (Get started step 3; you, your spouse; a dependent's copy under Tax Statements) | screen review 2026-12-12: only chooses statements (no upload, no sorting of files), Statements you will need with reasons / common / other closed and searchable, plain names from one table, Form 1098-Q not offered, section renamed Tax Statements (item 28 added) | 2026-12-12 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

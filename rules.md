@@ -1,3 +1,23 @@
+**Figure fixes from the owner's answers (2026-12-13, outstanding.md N-32 / N-34).** (1) An amount a tax statement already
+carries is not asked a second time: the screen shows the statement's amount as read-only text with where it came from and asks
+only the choice the IRS gives the filer; a box to type the amount shows only when the person has no such statement on file.
+When both exist the STATEMENT wins, the screen names the amount it replaces, and Save writes the statement's amount
+(`utils/combat-pay-from-w2.ts` + `CombatPayCreditOnly.fromW2s` are the pattern; an existing saved amount can serve as the
+choice - above zero = yes - so no new field is needed). (2) Boxes that are filled from statements are filled EACH ON ITS OWN:
+a typed amount (0 included) replaces the statement amount of that box only, never of its neighbour
+(`Form1098RentalLink.withUnlinkedInterest`); the UI helper that mirrors the fill (`pointsFrom1098`) must follow the same rule.
+(3) A carryforward from an earlier year does not depend on this year's eligibility for the same credit: this year's lines are
+blank, the carryforward lines are still worked out and the form still goes with the return (`Form8396Rules.filed`); a screen
+must not hide or wipe the carryforward boxes when this year's answer is "not eligible". (4) An amount that has no line to go
+to is ignored with a plain notice naming the screen - it does not stop the return (`AdoptionEarlierYearBenefits`); a stop is
+kept only where the return would be wrong. (5) On separate returns an election that each return makes on its own (Form 1040
+line 6c) is asked on that person's own screen and saved in that person's form; on a joint return it is asked once, on the
+Family Head's screen, and the spouse's screen clears its own copy on Save. (6) A yearly dollar limit comes from the IRS text in
+`docs/books/<year>` and the comment quotes the sentence (`ReferenceData.SE_RETIREMENT_DOLLAR_CAP`, Notice 2025-67). (7) e2e:
+Playwright `--shard` does not split one spec file - run parts of a long spec by `file.spec.ts:LINE` (about 20 s a test, so
+at most 6 per 170-second call); a helper flag raised from a function that runs more than once per return must not be added
+twice (`CombatPayCreditOnly.add`).
+
 **About you and Marital and filing status (2026-12-13).** (1) The filing status screen asks the FACTS first and saves them in
 their existing fields whatever status is chosen (`marriedForYear`, `livingArrangement`, `headKeptUpOwnHome`,
 `qssSpouseDateOfDeath`). So a backend reader of one of these fields must be gated on the filing status it belongs to - never

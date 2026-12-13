@@ -1,3 +1,57 @@
+## 2026-12-13T12:30:00Z
+- **Six figure fixes from the owner's answers of 2026-12-12** (outstanding.md N-32 items 1, 3, 5, 8, 9, 10; not committed, not
+  deployed; NO migration, no new column, no new saved field, no change to Tax Return or statement forms). What waits: N-34.
+  **(1) O4, Form 2441 combat pay.** The nontaxable combat pay counted for the credit (lines 4 / 5) is the box 12 code Q total of
+  that person's Forms W-2, not a typed amount (i2441 2026 draft, lines 4 and 5: "include all of your nontaxable combat pay ...
+  should be shown in box 12 of your Form(s) W-2 with code Q"). The saved amount (`combatPayCreditOnlyTaxpayer` / `...Spouse`)
+  is now the choice: above zero = count it. With a Form W-2 on file the W-2 total is used whatever was typed (advisory
+  FORM_2441_COMBAT_PAY_FROM_W2_*; with no code Q on the W-2s nothing is counted, FORM_2441_COMBAT_PAY_NOT_ON_W2_*); with no
+  Form W-2 the typed amount stays. The same pay also typed as "earned income not in Form W-2 box 1" gets
+  FORM_2441_COMBAT_PAY_MAYBE_COUNTED_TWICE_*. Screen: the amount as text + Yes / No; the amount box only with no Form W-2 on
+  file; a note names an amount typed earlier that the W-2 replaces, and Save writes the W-2 amount. Example: spouse's W-2 box 1
+  1,000, code Q 2,000, 6,000 typed: line 5 is 3,000 (was 7,000). The earned income credit election (line 1i), the additional
+  child tax credit and IRA compensation already read code Q from the Forms W-2 - checked, not changed. Files:
+  `CombatPayCreditOnly.java` (`fromW2s`, `maybeTwice`), `Line1WageComputations.java`, `utils/combat-pay-from-w2.ts`,
+  `form-childcare-expenses.component.ts/.html`, `childcare-expenses-help.ts`.
+  **(3) O6, Form 8396.** A credit carried forward is used with no certificate / main home this year (Form 8396 2026 draft,
+  Part II: "an unused credit to carry forward to the next 3 tax years or until used"): lines 1-3 blank, lines 4-9 and Part II
+  worked out, the form goes with the return, no Schedule A reduction. The screen shows the carryforward section when no credit
+  is allowed for this year's interest and keeps the amounts on Save. Example: 600 from 2025, home sold: Schedule 3 line 6g 600
+  (was 0). Files: `Form8396Rules.java` (`hasCarryforward`, `filed`), `TaxReturnComputeService.computeForm8396`,
+  `form-mortgage-interest-credit.component.ts`, `mortgage-interest-credit-help.ts`.
+  **(5) O8, self-employed retirement limit.** `ReferenceData.SE_RETIREMENT_DOLLAR_CAP` 70000 -> 72000 and new
+  `RETIREMENT_COMPENSATION_LIMIT` 360000 from IRS Notice 2025-67 (`docs/books/2026/n-25-67.pdf`); the help text names the
+  figure and says no age-50 catch-up is added. `GET /api/reference-data` never carried the figure. Example: qualified plan
+  contribution 80,000 on 500,000 of net earnings: 72,000 (was 70,000).
+  **(8) N-13 (d), mortgage interest and points.** `Form1098RentalLink.withUnlinkedInterest` fills each box from the Forms 1098
+  on its own (i1040sca 2026 draft, Line 8a); a typed amount, 0 included, replaces that box only. Example: points typed, interest
+  blank, Form 1098 box 1 12,000: the 12,000 is now on Schedule A (before: only a notice). Screen notes reworded
+  (`sd-interest.component.ts`, `pointsFrom1098`).
+  **(9) N-16 (a), adoption.** Earlier-year employer benefits entered alone (no Form W-2 code T, not a special-needs or foreign
+  adoption final this year) are ignored with the notice ADOPTION_EARLIER_YEAR_BENEFITS_NOT_USED_CHILD_n and no longer stop the
+  return (i8839 2026 draft: Part III applies with benefits this year ...; line 20 only lowers line 21). An amount for THIS year
+  with no code T still stops it. `AdoptionEarlierYearBenefits.java`; the pinned test
+  `priorYearOffW2BenefitsAlsoBlockNonSpecialNeedsChild` is reversed and renamed.
+  **(10) N-16 (b), Social Security back payment on separate returns.** The spouse's own Social Security benefits screen asks
+  "Does your spouse want to work out that part using the earlier year's income?" on separate returns (married filing
+  separately or the head-of-household split) and saves it in the spouse form's existing `electsLumpSumElectionMethod`; the
+  spouse's own return already read it (the -spouse form becomes the -taxpayer form on that leg). A joint return keeps the
+  question on the Family Head's screen and Save clears a leftover Yes on the spouse's. Example (hand-worked): spouse lived
+  apart, wages 30,000, benefits 24,000 of which 12,000 for 2024: line 6b 6,200 with Yes, 11,300 with No.
+  **Tests.** Backend JUnit new: `SeRetirementCap2026Test` (5), `Form8396CarryforwardOnlyTest` (6), `AdoptionEarlierYearBenefitsTest`
+  (5), `SpouseOwnLumpSumElectionSeparateReturnsTest` (3), `CombatPayFromW2Test` (7); changed: `Stage1StatementFillTest` (+2 and
+  one reworked), `OwnerAnswersQ63To69Test`, `TaxReturnComputeServiceTest` (1 reversed; 1,160 pass). Guards pass
+  (BlockingFlagMessages, NonOverrideableFlagMessages, FlagFormLinksDrift, RequiredFieldErrors, YearFreeFieldNames,
+  ScreenNamesDrift, FlagWordsGuard). The whole backend suite was NOT run. UI Karma: new `combat-pay-from-w2.spec.ts` (6); changed
+  `form-mortgage-interest-credit.component.spec.ts` (+1), `sd-interest.prepaid.spec.ts`, `form-standard-deductions.component.spec.ts`,
+  `form-income-screens.review-r3.spec.ts` (+2), `review26-help-texts.spec.ts`; 160 run in two pieces + all-components 149, 0
+  failed. e2e new: `figure-fixes-n32-a.spec.ts` (2), `figure-fixes-n32-b.spec.ts` (3), one test added to
+  `se-retirement-deduction-limits.spec.ts`; changed `owner-answers-q63-q69.spec.ts` (the spouse's W-2 carries code Q). Run and
+  passed: those, line1e-dependent-care (25), childcare-screen (4), mortgage-interest-credit-screen (4),
+  line8396-mortgage-interest-credit (2), stage1-statement-fills (3), form1098-rental-link-and-5329-lines-12-20 (2),
+  adoption-screen (2), line1f-adoption-benefits (21), form8839-adoption-credits (19), ss-lump-sum-election-line6b (2),
+  social-security-screen (6), low-medium-g2 (7), line16-tax (23).
+
 ## 2026-12-13T10:00:00Z
 - Screen-by-screen work, screens 8 and 9: **About you / About your spouse** and **Marital and filing status** - integration pass
   (not committed, not deployed; NO migration, no new column, no new saved field, no change to Tax Return or statement forms).

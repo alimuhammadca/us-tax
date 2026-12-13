@@ -24,6 +24,14 @@ sections:
         type: boolean
         required: true
         label: "Do you have business interest expense subject to the section 163(j) limitation?"
+      # Owner answer O15 (V747): Instructions for Form 8990 - "A small business taxpayer is not subject to the section 163(j)
+      # limitation"; with a Yes, Form 8990 is worked out only for a partnership's excess business interest expense (line 34 =
+      # Schedule A column (h) total, no 30% test) and the own-business lines below are hidden (Form8990SmallBusiness).
+      - name: isSmallBusinessTaxpayer
+        type: boolean
+        required: false
+        showIf: hasBusinessInterestExpense == true
+        label: "Are you a small business - average yearly gross receipts of $32 million or less for the 3 prior years and not a tax shelter - so your own business interest is not limited?"
 
   - name: sectionI
     title: Section I - Business interest expense

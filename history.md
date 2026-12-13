@@ -1,3 +1,74 @@
+## 2026-12-13T12:31:00Z
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows). The four migration fixes described in the
+entry below (V744-V747) were NOT part of this deploy: they were not committed yet.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 49107718956 on 565e12dc - revision ca-ustax-be--0000731 serving
+  100% traffic, image ustax-be:565e12d; /q/health/ready UP. URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 49109035843 on e785800 - live at https://www.taxbeans.com
+  (bundle main-FQJPRYDY.js).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy at the owner's request (state Stopped).
+- The full e2e regression was not run before this deploy (owner's call; outstanding.md N-2).
+
+## 2026-12-13T16:00:00Z
+- **Four figure fixes from the owner's answers of 2026-12-12 that needed a new saved field** (outstanding.md N-32 items 2, 4, 6,
+  7; not committed, not deployed; FOUR migrations V744-V747, each one nullable column added, no table, no trigger change; no
+  change to the layout of any Tax Return or statement form). What waits: N-34 (g)-(n).
+  **(2) O5, medical miles in two boxes (V744, `pf_standard_deductions.medical_miles_driven_after_june30`, payload
+  `medicalMilesDrivenAfterJune30`).** Instructions for Schedule A (2026 IRS draft, `i1040sca--dft.pdf`): "The standard mileage
+  rate allowed for operating expenses for a car when you use it for medical reasons is 20.5 cents a mile for January 1 through
+  June 30, 2026, and 23.5 cents a mile from July 1 through December 31, 2026." The app used one rate of 21 cents (the 2025
+  figure). `medicalMilesDriven` is now the miles through June 30; new `MedicalMileage.amount` (both parts added, rounded once)
+  is the one place miles become dollars - Schedule A line 1, the Schedule 1 line 8z excess-reimbursement test and the Form 5329
+  medical exception call it; `ReferenceData.MEDICAL_MILEAGE_RATE` 0.21 -> 0.205 and new `MEDICAL_MILEAGE_RATE_AFTER_JUNE_30`
+  0.235 (both in `GET /api/reference-data`); on separate returns the second box follows the medical "paid by" answer like the
+  first. Screen: two boxes on their own row, one help text with an example. Example: 1,000 miles in each half - $205 + $235 =
+  $440 (was $420).
+  **(4) O7, the amount at risk per Schedule K-1 (V745, `pf_passive_activity_carryforward.k1_at_risk_json`, payload
+  `k1AtRiskAmounts` = [{k1Key, k1Name, amountAtRisk}]).** Instructions for Form 6198 (Rev. November 2025): "File a separate
+  form for each activity if your activities are listed under the separation rules." New `K1AtRiskPerK1`;
+  `K1AtRisk.passiveCap` limits a K-1 by its own typed amount (ahead of the amount worked out from a partnership's items K and
+  L); a K-1 with no row is fully at risk. The older single column `k1_amount_at_risk` is LEFT: a form saved before still limits
+  the combined loss of the K-1s with no row of their own; the screen no longer asks it, shows it in a note and removes it when a
+  per-K-1 amount is saved. An S corporation / trust K-1 limited by its own amount gets its own Form 6198 record
+  (`AttachedStatementAdvisories.noteK1`). Example: S corporation A loss 20,000 with 5,000 at risk, B loss 10,000 with 30,000 at
+  risk, 40,000 of other passive income: 15,000 of A is not allowed, Schedule 1 line 5 25,000 (one box of 35,000 gave 10,000).
+  **(6) O12, one card per PFIC fund (V746, `pf_line16_tax.pfic_funds_json`, payload `pficFunds`).** Instructions for Form 8621
+  (Rev. December 2025): "A separate Form 8621 must be filed for each PFIC in which stock is held directly or indirectly";
+  "Complete a separate Part V for each excess distribution"; line 16e: "include the amount as part of the total for Form 1040,
+  line 16. Check box 3 on line 16 and enter "1291TAX"". New `Form8621Funds`: each fund is worked out on its own (Part V from its
+  facts, else the typed earlier-years excess by year, else a typed line 16e) and the line 16e amounts are added; a spouse's
+  fund equal to one of the Family Head's is counted once (`FORM_8621_SAME_FUND_ON_BOTH_SPOUSES`); Form 8938 line 18 counts one
+  Form 8621 per card. Saved as a JSON list on the person's row (the pattern of the line 13z list of the same table) - NOT a new
+  table, so nothing new in `UserDataBulkDelete` and no new personal form id. The single-fund columns are LEFT: a copy with no
+  cards goes through the old code path unchanged; the screen opens it as the first card and Save blanks the single boxes.
+  Example: fund A worked out 7,403 + fund B typed 1,200 = 8,603 on line 16 box 3 (the single block gave 7,403: B's tax was
+  lost). **NOT DONE: "one Form 8621 preview per fund" - the Tax Return has no Form 8621 preview today (only the PDF template),
+  so there is no existing layout to repeat; building one is a new Tax Return form (N-34 (g)).**
+  **(7) O15, Form 8990 "Are you a small business (not limited yourself)?" (V747, `pf_form_8990.is_small_business_taxpayer`,
+  payload `isSmallBusinessTaxpayer`).** Instructions for Form 8990 (Rev. December 2025): "A small business taxpayer is not
+  subject to the section 163(j) limitation and is generally not required to file Form 8990"; "If a partner is not subject to the
+  section 163(j) limitation and has partnership excess business interest expense treated as paid or accrued in the current year,
+  enter the amount from Schedule A, line 44, column (h). The amount will not be subject to further limitation under section
+  163(j)." (2025 line numbers: line 30 / Schedule A line 44 are line 34 / line 48 on the 2026 form.) New `Form8990SmallBusiness`:
+  with a Yes, no Form 8990 without partnership excess business interest expense; with it, the form carries Schedule A, line 4,
+  line 6 and line 34 = column (h) total, no adjusted taxable income and no 30% line; the filer's own carryforward from last
+  year is released in full; no second pass. A No to the first question with partnership interest (the V79 case) is treated as a
+  small business, so its own Schedule C / F interest is no longer put through the 30% test (the side effect noted in N-14 "O15
+  more"). A joint return needs the same answer on both copies (`FORM_8990_SMALL_BUSINESS_ANSWERS_DIFFER`, a notice; until then
+  not a small business). The $32 million figure is the 2026 one: Instructions for Schedule F (2026 draft) - "Rev. Proc. 2025-32
+  ... increased the threshold for small business taxpayers from $31 million to $32 million for tax years beginning in 2026" (the
+  Form 8990 instructions in the folder still say $31 million, for 2025). Example: 4,000 carried for a partnership, 10,000 of
+  excess taxable income: 4,000 deducted (the 30% test gave 3,000 and carried 1,000).
+  **Tests.** Backend JUnit new: `MedicalMileageTwoRatesTest` (8), `K1AtRiskPerK1Test` (7), `Form8621FundsTest` (11),
+  `Form8990SmallBusinessTest` (8); changed: `Review26qScenarioTTest` T6 (500 miles 105 -> 103), `Stage2fForm8990Test` (the V79
+  case 3,000 / 1,000 -> 4,000 / 0). Run and passed: those, `TaxReturnComputeServiceTest` (1,160), the Form 8990 / 8938 / 8621 /
+  line 16 merge / at-risk / Schedule A allocator classes, and the guards (BlockingFlagMessages, NonOverrideableFlagMessages,
+  FlagFormLinksDrift, RequiredFieldErrors, YearFreeFieldNames, ScreenNamesDrift, FlagWordsGuard). The whole backend suite was NOT
+  run. UI Karma new: `sd-medical.miles.spec.ts` (4), `form-passive-activity-carryforward.at-risk.spec.ts` (6),
+  `form-line16-tax.pfic-funds.spec.ts` (7); changed `form-form-8990.component.spec.ts` (+5); run with their neighbours, 0
+  failed; the whole Karma suite was NOT run. e2e written, NOT RUN (the dev backend needs the migrations first):
+  `figure-fixes-n32-c.spec.ts` (4); changed `medical-mileage-ui.spec.ts` (labels, 6,084 -> 6,082),
+  `suspended-passive-losses-screen.spec.ts` (the per-K-1 box), `foreign-assets-screen.spec.ts` (one pinned sentence).
+
 ## 2026-12-13T12:30:00Z
 - **Six figure fixes from the owner's answers of 2026-12-12** (outstanding.md N-32 items 1, 3, 5, 8, 9, 10; not committed, not
   deployed; NO migration, no new column, no new saved field, no change to Tax Return or statement forms). What waits: N-34.

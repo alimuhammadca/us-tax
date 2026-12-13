@@ -90,8 +90,15 @@ sections:
       - name: medicalMilesDriven
         type: number
         required: false
-        label: "Miles driven for medical care in 2026"
+        label: "Miles driven for medical care through June 30, 2026"
         showIf: "!isSpouse && showScheduleA && hasMedicalExpenses === true"
+        help: "20.5 cents a mile (Instructions for Schedule A, 2026 draft). Owner answer O5 (V744): the miles are two boxes."
+      - name: medicalMilesDrivenAfterJune30
+        type: number
+        required: false
+        label: "Miles driven for medical care after June 30, 2026"
+        showIf: "!isSpouse && showScheduleA && hasMedicalExpenses === true"
+        help: "23.5 cents a mile from July 1 through December 31 (Instructions for Schedule A, 2026 draft). Added V744."
       # IRC 213(d)(10) (V382, owner-approved 2026-10-23): long-term care premiums per insured person, capped by age at the end
       # of the year (480 / 900 / 1,800 / 4,810 / 6,020); ages from the dates of birth on file.
       - name: ltcPremiumsTaxpayer

@@ -122,6 +122,16 @@ sections:
         type: boolean
         required: false
         label: "Do you owe tax on an excess distribution from a passive foreign investment company (PFIC, Form 8621 1291)?"
+      # Owner answer O12 (V746): one card per fund, one Form 8621 each (Instructions for Form 8621: "A separate Form 8621 must be
+      # filed for each PFIC in which stock is held directly or indirectly"). Each row: pficFundName plus the fund boxes listed
+      # below (pficSharesAcquiredDate ... form8621Line16eAmount); every fund is worked out on its own and the line 16e amounts are
+      # added into Form 1040 line 16 box 3 "1291TAX" (Form8621Funds). The single boxes below are what a form saved before V746
+      # holds (read as one fund); the screen no longer shows them outside a card.
+      - name: pficFunds
+        type: list
+        required: false
+        showIf: "hasForm8621PficTax == true"
+        label: "PFIC funds - one card per fund"
       - name: pficSharesAcquiredDate
         type: date
         required: false

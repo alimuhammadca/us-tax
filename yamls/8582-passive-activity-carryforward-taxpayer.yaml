@@ -49,12 +49,21 @@ sections:
         type: boolean
         required: false
         label: "Is any of your investment in a passive K-1 activity not at risk?"
+      # Owner answer O7 (V745): one amount at risk per Schedule K-1 (Instructions for Form 6198: "File a separate form for each
+      # activity"). k1AtRiskAmounts = [{k1Key, k1Name, amountAtRisk}] (K1AtRiskPerK1); a typed amount wins over the amount worked
+      # out from a partnership's items K and L; a blank row is fully at risk.
+      - name: k1AtRiskAmounts
+        type: list
+        required: false
+        showIf: "someK1InvestmentNotAtRisk == true"
+        label: "Amount at risk at the end of the year, one box per Schedule K-1"
+      # Before V745: one amount for all K-1s. No longer asked; a saved value still limits the combined loss of the K-1s with no
+      # row of their own, the screen shows it in a note and removes it when a per-K-1 amount is saved.
       - name: k1AmountAtRisk
         type: amount
         required: false
-        showIf: "someK1InvestmentNotAtRisk == true"
-        label: "Amount at risk in those activities"
-        help: "Limits the combined loss of the passive K-1s without items K and L (a partnership K-1 with them uses its own)."
+        showIf: "false"
+        label: "Amount at risk in those activities (older single amount)"
       # V512: the at-risk carryover is per partnership now - k1Carryovers.priorYearAtRiskLoss (joins that K-1's box 1 loss, i6198).
 
   - name: partnershipBasis

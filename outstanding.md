@@ -366,7 +366,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-31 Your checklist as the home of the return (2026-12-13): what was done, what waits for you - OWNER DECISIONS and TO-DO.
     N-32 Your answers of the evening of 2026-12-12: what you decided, what is built, what is still to build - TO-DO list.
     N-33 About you and Marital and filing status (screens 8 and 9, 2026-12-13): what was done, what waits for you - OWNER DECISIONS and TO-DO.
-    N-34 Six figure fixes from your answers (N-32 items 1, 3, 5, 8, 9, 10; built 2026-12-13): what waits for you - OWNER DECISIONS.
+    N-34 Ten figure fixes from your answers (N-32 items 1-10; built 2026-12-13; (g)-(n) are from the four with migrations V744-V747): what waits for you - OWNER DECISIONS. First: (g) no Form 8621 preview exists, so "one preview per fund" is not built.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -384,22 +384,32 @@ N-31. **Your checklist as the home of the return (2026-12-13; not committed, not
 
 N-32. **Your answers of the evening of 2026-12-12 (asked in batches; "differs" = not what I recommended).** Status on 2026-12-13:
     the screen answers are built; figure fixes (1), (3), (5), (8), (9), (10) are BUILT 2026-12-13 (what waits from them: N-34);
-    figure fixes (2), (4), (6), (7) (each needs a migration) and the new stops (11), (12) are NOT built yet.
+    figure fixes (2), (4), (6), (7) are BUILT 2026-12-13 with migrations V744-V747 (history.md 2026-12-13T16:00; not committed,
+    e2e written but not run yet; what waits: N-34 (g)-(n)); the new stops (11), (12) are NOT built yet.
     Figure fixes (answer N-13, N-14, N-16):
     (1) O4 Form 2441 combat pay - the Form W-2 box 12 code Q total IS the amount; it is not typed a second time; a box to type it
         shows only when the person has no Form W-2 on file. Your words: "I am wondering why ask the amount twice. Even if we ask
         twice the second field should be filled automatically from W-2 total." BUILT 2026-12-13 (history.md 2026-12-13T12:30;
         not committed): the Child and dependent care screen shows the Forms W-2 code Q amount as text with a Yes / No; the W-2
         wins over an amount typed earlier and the screen says so. What waits: N-34 (a), (b).
-    (2) O5 Medical miles - two boxes (through June 30 / after June 30). New saved field and migration APPROVED. NOT BUILT.
+    (2) O5 Medical miles - two boxes (through June 30 / after June 30). New saved field and migration APPROVED. BUILT 2026-12-13
+        (V744; 20.5 cents through June 30, 23.5 cents after - Instructions for Schedule A, 2026 IRS draft; 1,000 miles in each
+        half = $440, was $420).
     (3) O6 Form 8396 - a carried-forward credit is allowed with no certificate / main home this year. BUILT 2026-12-13
         (lines 1-3 blank, lines 4-9 and Part II worked out, the form goes with the return; the screen keeps the amounts on Save).
-    (4) O7 At-risk amount - one per Schedule K-1. New saved field and migration APPROVED. NOT BUILT.
+    (4) O7 At-risk amount - one per Schedule K-1. New saved field and migration APPROVED. BUILT 2026-12-13 (V745; one box per
+        Schedule K-1 on "Losses from a business you own part of but do not run"; an amount saved earlier as one figure still
+        counts until a per-K-1 amount is saved, and the screen says so). What waits: N-34 (h), (i).
     (5) O8 Self-employed retirement cap - fetch IRS Notice 2025-67 from irs.gov into docs/books/2026 and set the 2026 cap from it.
         APPROVED. BUILT 2026-12-13: $72,000 (section 415(c)(1)(A)) and $360,000 (section 401(a)(17)) from
         `docs/books/2026/n-25-67.pdf`. The age-50 catch-up is NOT built (not approved) and the help says so.
-    (6) O12 PFIC (Form 8621) - one card per fund, one preview per fund. New saved rows and migration APPROVED. NOT BUILT.
-    (7) O15 Form 8990 - add "Are you a small business (not limited yourself)?". New saved field and migration APPROVED. NOT BUILT.
+    (6) O12 PFIC (Form 8621) - one card per fund, one preview per fund. New saved rows and migration APPROVED. BUILT 2026-12-13
+        (V746) EXCEPT the preview: one card per fund on "Other taxes (rare cases)", each fund worked out on its own, the tax of
+        all funds added on Form 1040 line 16 box 3 "1291TAX". The Tax Return has NO Form 8621 preview today, so "one preview
+        per fund" is NOT built - N-34 (g). What waits: N-34 (g), (j), (k).
+    (7) O15 Form 8990 - add "Are you a small business (not limited yourself)?". New saved field and migration APPROVED. BUILT
+        2026-12-13 (V747; a Yes: your own business interest is not limited, Form 8990 only for a partnership's interest, with
+        no 30% test). What waits: N-34 (l), (m), (n).
     (8) N-13 (d) Mortgage points / interest - each box takes its amount from the Forms 1098 on its own. BUILT 2026-12-13
         (a typed amount, 0 included, replaces the statements' amount of that box only). What waits: N-34 (c).
     (9) N-16 (a) Adoption, earlier-year employer benefits for an ordinary U.S. child with nothing this year - you asked what the
@@ -467,6 +477,15 @@ N-34. **Six figure fixes from your answers (N-32 items 1, 3, 5, 8, 9, 10; built 
     (d) **Social Security back payment - a Yes left on your spouse's screen after changing from separate returns to a joint return.** On a joint return an older rule counts a Yes from EITHER spouse's form (D-6c-1), and the question is asked on the Family Head's screen. A Yes saved on your spouse's screen while you filed separately stays saved until that screen is saved again (Save clears it on a joint return). Example: separate returns, spouse answers Yes; you change to a joint return and answer No on your screen: the joint return still uses the earlier-year way (only when it lowers the tax, so it cannot cost you). Recommendation: on a joint return let the Family Head's answer decide when it is answered - a one-line backend change that reverses the pinned test `LowMediumG2Test` (lines 131-138), so it needs your yes.
     (e) **Social Security back payment on separate returns - "Does the notice show how much is for each year?"** The Family Head's screen asks this second question after a Yes; it changes no figure. I did not add it to your spouse's screen. Recommendation: leave it off (and consider removing it from the Family Head's screen in that screen's review).
     (f) **IRS drafts used.** Form 8396 (2026) and the Instructions for Forms 8839, 2441, 1040 and Schedule A are IRS drafts - re-check the quoted sentences when the final texts are out (N-20 (d)). Pub. 915 is not in `docs/books/2026`; the worksheet steps used for the Social Security test are the 2025 edition's.
+    **From the four fixes with a new saved field (N-32 items 2, 4, 6, 7; built 2026-12-13, V744-V747; history.md 2026-12-13T16:00).**
+    (g) **Form 8621 on the Tax Return - there is no preview to repeat.** You approved "one preview per fund". The Tax Return list has never had a Form 8621 (Information Return by a Shareholder of a Passive Foreign Investment Company or Qualified Electing Fund): only the blank IRS PDF and its field map exist, and the tax reaches Form 1040 line 16 directly. So nothing was repeated per fund, and I did not draw a new form without your look at it. Example: two funds on "Other taxes (rare cases)" - line 16 box 3 shows the total $8,603, but no Form 8621 is listed under Tax Return for either fund. Recommendation: yes, build it as its own job (a new Tax Return form, one copy per fund card, Parts I and V filled from the card: name, dates, lines 15a-16e), by the staged way used for Form 982. Until then the figures are right and a filer attaches their own Forms 8621.
+    (h) **Amount at risk for a K-1 business you DO run (nonpassive).** The per-K-1 box limits the losses that go through the passive rules (the screen is about those). A nonpassive partnership loss is limited only from the Schedule K-1 items K and L; a nonpassive S corporation loss has no at-risk limit at all. Example: you run S corporation A, loss $20,000, $5,000 at risk: all $20,000 is deducted. Recommendation: let the same per-K-1 amount limit a nonpassive K-1 too (no new field - the row is already saved by K-1); it changes figures for nonpassive owners, so it is yours to decide.
+    (i) **An amount at risk typed for a partnership that also shows items K and L.** The typed amount now wins over the amount worked out from the Schedule K-1 (items K and L are only an estimate of the amount at risk). Example: items K and L give $5,000, you type $12,000: $12,000 is used. Recommendation: keep, and the help says a blank box uses the K-1 figures.
+    (j) **A PFIC fund you own jointly with your spouse.** A fund entered on both tabs with the same dates and amount is counted once, with a notice; a fund entered on both tabs with different amounts is counted twice. Recommendation: keep (the IRS lets joint filers file one Form 8621 for a jointly owned fund); the help says to enter a joint fund on one tab only.
+    (k) **PFIC interest (Form 8621 line 16f) and section 1294 interest stay one box for all funds** (Schedule 2 lines 19a / 19b on the same screen). The interest is not worked out by the app. Example: fund A interest $300, fund B $120: type $420. Recommendation: keep until the Form 8621 preview is built (g), then move line 16f onto each card (a field move, your yes needed).
+    (l) **Form 8990: the first question now overlaps the new one.** The first question still reads "Are you limited - gross receipts over $32 million, or a tax shelter - or did a partnership report excess business interest expense to you?", and the new one asks "Are you a small business?". Recommendation: shorten the first to "Do you have business interest to report on Form 8990 - because you are over the $32 million test or a tax shelter, or because a partnership reported excess business interest expense to you?" in that screen's review (wording only).
+    (m) **Form 8990: a small business with business interest carried from a year that was NOT done in this app.** With a Yes the own-business boxes are hidden, so a carryforward typed by hand has no box; one brought in from last year's return here is deducted in full. Example: $6,000 carried on a 2025 return done elsewhere. Recommendation: show one box "Business interest you could not deduct in earlier years" to a small business (the existing line 3 field - no new field), deducted in full.
+    (n) **IRS texts to re-check.** The Instructions for Form 8990 in `docs/books/2026` are Rev. December 2025 (2025 line numbers, $31 million); the $32 million figure is from the Instructions for Schedule F (2026 draft). The Instructions for Schedule A (2026) giving the two medical mileage rates are an IRS draft, and no IRS notice on the 2026 mileage rates is in the folder - re-check both when the final texts are out. The Instructions for Forms 8621 and 6198 are continuous-use editions (Rev. December 2025 / November 2025).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

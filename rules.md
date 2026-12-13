@@ -1,3 +1,23 @@
+**Figure fixes that add a saved field (2026-12-13, V744-V747, outstanding.md N-32 (2), (4), (6), (7)).** (1) A rate that
+changes inside the tax year is two boxes, never one box and an average: the existing box keeps the first period and a new box
+takes the second (`medicalMilesDriven` / `medicalMilesDrivenAfterJune30`, as the moving and business miles), and ONE small class
+turns the boxes into dollars (`MedicalMileage.amount`) - every reader calls it, none multiplies by a rate itself. (2) An amount
+the IRS asks per activity / per form is saved per item, as a JSON list on the person's existing row keyed by the item
+(`k1AtRiskAmounts` by `k1Key`, `pficFunds`); a new table is not needed for a list the person types (no trigger, nothing to add
+to `UserDataBulkDelete`, no new form id). (3) When a single saved amount becomes a list, the old column STAYS and is still read
+for a form saved before the change, by the old code path left untouched (`Form8621Funds.combined` falls back to
+`Form8621Spouses.combined`; `K1AtRisk.passiveCap` keeps the group limit for the K-1s with no row). The screen no longer shows
+the single box: it moves the old value into the list (or shows it in a note) and Save blanks it. A per-item amount always wins
+over the single one. (4) A list key the two copies of a joint return each own is a SPECIAL key of the merge
+(`LINE16_TAX_SPECIAL_KEYS`) and is read from each copy, not from the merged copy; `Line16TaxMergeKeysTest` fails otherwise.
+(5) "Not subject to the limit" is its own saved answer, not a No to "does the form apply": the form can still be required for
+one part (Form 8990 for a partnership's excess business interest expense) while the limit does not apply to the filer
+(`Form8990SmallBusiness`); such a form carries only the lines the IRS text names and no worked-out limit lines. (6) A Karma
+test that renders a screen with `fixture.detectChanges()` starts the component's own load: render first, then `await
+ngOnInit()` again and check, or Save is refused while the first load is still on its way. (7) A statement's owner in the UI is
+read from the form's own recipient box (`STATEMENT_PERSON_TIN`: `part2EShareholderIdentifyingNumber` for Schedule K-1 (Form
+1120-S), `part2EPartnerSsnOrTin` for Form 1065) - an e2e seed with only `recipientTIN` shows no row on a per-K-1 screen.
+
 **Figure fixes from the owner's answers (2026-12-13, outstanding.md N-32 / N-34).** (1) An amount a tax statement already
 carries is not asked a second time: the screen shows the statement's amount as read-only text with where it came from and asks
 only the choice the IRS gives the filer; a box to type the amount shows only when the person has no such statement on file.

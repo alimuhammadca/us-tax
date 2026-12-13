@@ -849,3 +849,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   read back from an earlier visit has no date and is named as such. "Work out my return" asks the top bar for its own click.
 - **Never write a signal from a template binding** (the shell's `selectedPerson` is one): names for another tab come from the
   names table (`screenLabelsOnSpouseTab`).
+
+- **Yes / No questions (2026-12-13):** on an input screen a Yes / No question is the shared `app-yes-no` control (standard S60,
+  checklist item 33); a raw two-answer radio pair fails `yes-no-guard.spec.ts` unless allow-listed with a reason. Statement
+  forms and Tax Return forms are exempt. The control never changes what is saved and never pre-chooses an answer.

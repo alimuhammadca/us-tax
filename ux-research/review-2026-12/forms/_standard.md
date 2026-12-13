@@ -197,3 +197,9 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   it), never a dropdown. Stacked questions keep a clear gap; a sentence that introduces boxes keeps a gap to the first box; a
   date, a number and a name box take the width of their content inside the reading column; the title, then the "* required"
   legend under it - no rule under the title, no card inside the card.
+- S60 One Yes / No control (added 2026-12-13, owner 2026-12-12): every Yes / No question on an input screen uses the shared
+  two-button control `app-yes-no` (`components/yes-no.component.ts`): two buttons side by side, the chosen one filled, neither
+  chosen while unanswered - never a pre-chosen answer, never a dropdown, never a raw radio pair. The saved value does not
+  change (the control maps to the screen's own true / false / 'Yes' / 'No'). It carries the one required mark and the red
+  sentence itself when the screen asks. Not for statement forms and Tax Return forms (they mirror the IRS paper), nor for a
+  two-answer choice that is not a Yes / No question (U.S. / foreign address, a person / a business).

@@ -844,6 +844,17 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 
 *From: integration pass 2026-12-13 (About you, About your spouse, Marital and filing status).*
 
+## 33. One Yes / No control (added 2026-12-13 from the shared-control pass)
+
+- [ ] Every Yes / No question is an `<app-yes-no>` (standard S60). A raw two-answer radio pair on an input screen fails
+      `src/app/yes-no-guard.spec.ts` (and the e2e source guard `yes-no-control-guard.spec.ts`) unless the screen is on the
+      guard's allow-list with a count and a reason (a choice that is not a Yes / No question).
+- [ ] Unanswered shows neither button chosen and is saved as before (null / absent); no answer is pre-chosen silently.
+- [ ] The ids the screen had stay (`X_yes` / `X_no`, or `yesId` / `noId`), so tests and `label[for]` keep working.
+- [ ] A handler that ran on a click of one answer now runs on a change of value: check that choosing the already-chosen
+      answer again was not relied on, and that a declined "Answer No?" confirmation puts the buttons back (`writeValue`).
+- [ ] Looked at: unanswered, Yes, No, the red state, a long question, a question inside a repeated card, your spouse's copy.
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |

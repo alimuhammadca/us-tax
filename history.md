@@ -1,3 +1,22 @@
+## 2026-12-13T22:30:00Z
+- **One shared Yes / No control on the input screens** (owner 2026-12-12, outstanding.md N-32 (22); UI only - no backend
+  change, no saved value changed, no migration). New `components/yes-no.component.ts` (`app-yes-no`): two buttons, three
+  states (unanswered, Yes, No), works with ngModel, reactive controls and value / valueChange, maps to each screen's own saved
+  values, keeps the ids the screens had, carries the required mark and the red sentence, arrow keys and a focus ring.
+  374 groups converted on 108 files (all of `forms/**`, About you, the prior-year tax worksheet, `sd-fields.ts`). NOT
+  converted: the Schedule K-1 statement forms (statement forms mirror the IRS paper), 18 two-answer choices that are not
+  Yes / No questions (listed in the guard's allow-list), groups with three or more answers, Yes / No questions drawn as a
+  dropdown (not counted). Behaviour to know: handlers that ran on a click now run on a change of value; "Answer No?"
+  confirmations on Estimated tax payments and More time to file put the buttons back when declined. Guards: Karma
+  `yes-no-guard.spec.ts` (37 allow-list entries) and the e2e source guard `yes-no-control-guard.spec.ts`. Standard S60,
+  checklist item 33. Tests: UI unit suite 2,216 pass; the two Form 8949 "fit" tests failed in that run on a 5 s timeout and
+  pass alone (they wait on requestAnimationFrame, which stalls when the test browser window is hidden - a flaky test, not
+  from this change); `ng build` 10.70 MB; e2e 54 specs one at a time by the agent (46 clean, 6 long ones cut at 150 s with
+  every finished test passing). Two e2e failures exist with and without this change: `personal-per-person-forms.spec.ts:274`
+  (compute-all times out) and `line8-other-incomes.spec.ts:115` (375 where 365 is pinned) - NOT looked into yet. Converted
+  screens with no e2e run are listed in outstanding.md N-35. Not looked at after the last spacing fix: a group inside a
+  repeated card.
+
 ## 2026-12-13T18:00:00Z
 - **Five blanks now STOP the return (owner 2026-12-12; outstanding.md N-32 items 11 and 12; not committed, not deployed; no
   migration, no new column, no new saved field; no change to the layout of any Tax Return or statement form).** Each is a

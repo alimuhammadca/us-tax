@@ -1,3 +1,39 @@
+## 2026-12-13T23:30:00Z
+- **A foreign address can be saved (V748); two wrong figures fixed (outstanding.md N-36 (10), (14)).** Owner 2026-12-13:
+  "no migration of data is required. you can just delete all data. we are not in production" and "fix those two now, then go
+  back to screen by screen".
+  **(a) Foreign address, V748.** `pf_address.foreign_country` was a 2-character code linked to `ref_country`, a table no
+  changeset fills, while "Your address" sends the country NAME ("France"): every foreign address was refused and nothing of it
+  was kept. The column now holds the name (60 characters), the link is dropped, and `out_form_1040.address_foreign_country`
+  (which receives the same name when the return is worked out) is widened too. No data copied. The country joins the address
+  stop: a foreign address with a blank country stops the return (`RequiredBlanks.missingAddressParts`), and Country carries
+  the required mark on "Your address" and "Your spouse's address". Form 1040 instructions: "do complete the spaces below that
+  line (Foreign country name, Foreign province/state/county, and Foreign postal code)"; province and postal code stay optional.
+  **(b) At-risk limit for a Schedule K-1 business you run (item 10).** Shareholder's / Partner's Instructions for Schedule K-1
+  (2026): "the basis limitations, the at-risk limitations, the passive activity limitations, and the excess business loss
+  limitations" in that order; Instructions for Schedule E: "If the activity is nonpassive, enter any deductible loss from Form
+  6198 on the appropriate line in column (i)". The per-K-1 amount at risk now limits a nonpassive S corporation box 1 loss
+  (it had no at-risk limit) and wins over the items K / L estimate for a partnership (`K1NonpassiveAtRisk`, `K1AtRisk`).
+  Example: S corporation you run, loss 20,000, 5,000 at risk -> (5,000) on Schedule 1 line 5, 15,000 not allowed this year
+  (was (20,000)); notice `K1_SCORP_AT_RISK_LOSS_NOT_ALLOWED`; Schedule E column (f) checked. LIMITS: the S corporation's
+  disallowed loss is NOT carried into next year's return (needs a new saved field; the notice names the amount to keep);
+  the Form 6198 preview does not include nonpassive K-1s; only box 1 is limited (not box 9 / box 11 section 179 or coded
+  deductions), as for partnerships; no Form 461 test of its own.
+  **(c) Form 8839, joint return, the same child on both spouses' screens (item 14).** Instructions for Form 8839 (2026 IRS
+  draft), line 2: "If you and another person (other than your spouse if filing jointly) each paid qualified adoption expenses
+  to adopt the same child, the $17,670 limit must be divided" - a couple filing jointly is one filer. The two spouses' EXPENSE
+  amounts (paid this year, paid last year, the employer-paid part) are now ADDED on the one child line, with the notice
+  `ADOPTION_EXPENSES_BOTH_SPOUSES_ADDED` naming both amounts ("if this is the same money entered twice, remove one"); facts
+  and employer benefits still come from one copy (the Family Head's copy already totals both spouses' Forms W-2 code T).
+  Example: you 4,000 + your spouse 3,000 -> line 5 = 7,000 (was 4,000); 12,000 + 9,000 -> line 5 21,000, line 6 17,670.
+  Reverses the pinned blank-fill merge in `MediumIrsFixesTest`.
+  Also in this commit: the carryover step re-reads its summary once the signed-in user is known
+  (`carryover-relevance.service.ts`; the step could be missing after a reload).
+  Tests: backend suite 6,787 pass; UI unit 2,216 pass with the two known flaky Form 8949 "fit" tests timing out; e2e one at a
+  time, all green: stops-for-blanks-n32 (5, with the foreign address saved, read back and shown), settled-decisions-n36-a (2),
+  address-screen, mfs-spouse-address, figure-fixes-n32-c, suspended-passive-losses-screen, low-medium-a2, adoption-screen,
+  mfs-spouse-adoption-benefits, form8839-adoption-credits (19). Not run: the full regression. Not deployed.
+
 ## 2026-12-13T22:30:00Z
 - **One shared Yes / No control on the input screens** (owner 2026-12-12, outstanding.md N-32 (22); UI only - no backend
   change, no saved value changed, no migration). New `components/yes-no.component.ts` (`app-yes-no`): two buttons, three

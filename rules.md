@@ -853,3 +853,8 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - **Yes / No questions (2026-12-13):** on an input screen a Yes / No question is the shared `app-yes-no` control (standard S60,
   checklist item 33); a raw two-answer radio pair fails `yes-no-guard.spec.ts` unless allow-listed with a reason. Statement
   forms and Tax Return forms are exempt. The control never changes what is saved and never pre-chooses an answer.
+- **Address country (2026-12-13, V748):** the address screens save the country NAME, as Form 1040 prints it; never a code
+  linked to a lookup table. A foreign address needs street, city and country; province and postal code never stop the return.
+- **At-risk order (2026-12-13):** basis, then at-risk, then passive, for passive AND nonpassive Schedule K-1 losses; a typed
+  amount at risk wins over the estimate from items K and L. **Adoption on a joint return:** the couple is one filer - expense
+  amounts typed by both spouses for the same child are added (with a notice), facts and employer benefits come from one copy.

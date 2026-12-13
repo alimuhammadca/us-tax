@@ -1,3 +1,82 @@
+## 2026-12-13T10:00:00Z
+- Screen-by-screen work, screens 8 and 9: **About you / About your spouse** and **Marital and filing status** - integration pass
+  (not committed, not deployed; NO migration, no new column, no new saved field, no change to Tax Return or statement forms).
+  The two screens themselves were already in the tree (`components/about-person-form.component.ts`,
+  `utils/identification-screen.ts`, `forms/form-filing-status-taxpayer/-spouse.component.ts`, `utils/filing-status-suggestion.ts`,
+  `components/household-group.component.ts`, `data/marital-filing-status-help.ts`); this entry is what joined them to the app.
+  **Shell** (`shell/shell.component.ts`): a married answer with no spouse yet shows the spouse's tab without leaving the screen
+  (`onSpouseNeeded`); a removed spouse takes the tab away (`onSpouseRemoved`, also the tail of `deleteSelected`); the spouse
+  tab's own button asks with the SAME dialog as "Your household" (`REMOVE_SPOUSE_DIALOG`: removing keeps the spouse's other
+  screens and tax statements and says so); a new spouse or a new dependent opened from a screen keeps "Back to ..."; on a joint
+  return the spouse's copy of Marital and filing status is a pointer and is not listed (sidebar, Prev / Next, Your checklist) -
+  `ASKED_ON_FAMILY_HEAD_TAB_WHEN_JOINT` now has four screens; the first person tab reads "You" until a first name is saved.
+  **Still to answer** (`utils/personal-requirements.ts`): Occupation is gone from both About screens; the filing status
+  questions are named by the screen's labels (`FILING_STATUS_QUESTIONS`: "Your filing status", "Your situation on December 31,
+  2026", "When you and your spouse lived in the same home", "Whether your spouse was a nonresident alien", plus the home-cost
+  answer for head of household, which the screen marks and a blank stops); the citizenship question is listed only when a
+  credit on the return depends on it (`PersonalContext.citizenshipNeeded`, given by Your checklist from the same messages the
+  screen reads). **Shared pieces**: `app-date-input` has a `required` input that puts aria-required on the box (the About form's
+  DOM workaround is removed; the QSS date uses it); the separate-returns panel (`persistent-mfs-toggle-panel`) is in plain
+  words ("Work out a separate return for each of you"), plain navy buttons, no green note, no grey background - same test ids.
+  **Two defects found by the new e2e and fixed**: (1) About your spouse - an emptied box, or Clear all, came back with the old
+  value: the spouse's form is read merged with its older copy (`spouse`: firstName, ssn, ...), those unprefixed names were sent
+  back, and the server takes them when the prefixed value is blank; `aboutPersonPayload` no longer sends them. (2) A status the
+  spouse had chosen for a separate return earlier (head of household) stopped a later JOINT return with
+  `HOH_SPOUSE_NOT_CONSIDERED_UNMARRIED` and no screen to clear it: `validateConsideredUnmarriedForHoh` now reads the spouse's own
+  status only while the Family Head files separately (2026 Form 1040 instructions, Filing Status: a joint return is one return
+  with one status).
+  **Backend check of the fields the screen now saves in more cases** (marriedForYear always; livingArrangement for any married
+  answer; headKeptUpOwnHome whenever shown; qssSpouseDateOfDeath with "my spouse died in 2024 or 2025" saved as NOT_MARRIED):
+  every reader is gated on the filing status, so the worked-out return and its messages do not change -
+  `FilingStatusScreenSavedFactsTest` (9 tests) computes each household both ways. Readers: FilingStatusConsistency
+  .livedApartLastSixMonths (callers gated: married filing separately, a married head-of-household choice, Form 8839 on a separate
+  return), .applyHouseholdFacts (married filing separately), .validate marriedForYear / livingArrangement (single or head of
+  household), .validate qssSpouseDateOfDeath (qualifying surviving spouse); QssChildTest (called for qualifying surviving spouse
+  only); TaxReturnComputeService buildConsideredUnmarriedFacts (a married head-of-household choice), validateUnmarriedHoh (head
+  of household), validateDatesOfDeath QSS date (qualifying surviving spouse); EicInputs / Form 8938 / JointComparison
+  spouseNonresidentAlien (not gated, but the screen saves that answer for a chosen status exactly as before - a married head of
+  household only); JointComparison.notAllowedReason marriedForYear (NOT gated; the new values never make it NOT_MARRIED for a
+  married status, and a qualifying surviving spouse returns earlier). Leftover statements: a Form W-2 of a removed spouse IS
+  counted in the income of a later single return and the return is stopped by `STATEMENT_DOES_NOT_BELONG_TO_FAMILY` until it is
+  deleted (probe run, not kept as a test).
+  **Looked at in a browser** (1366 and 1920): the filing status screen had a card inside the card, a rule under the title and
+  the legend at the far end, questions with no gap between them, bold detail lines, grey "not available" rows, a full-width date
+  box, "2222- from", a centred green button and the compare sentence twice - all fixed (styles.scss: the screen joins About you
+  and Your address in the no-inner-card rule); About your spouse: the three name boxes were not on one line (two-line label).
+  **e2e**: ONE helper for the new click sequence (`tests/helpers/filing-status.ts`: `chooseFilingStatus`,
+  `answerMaritalQuestion`, `expectStatusNotAvailable`; the page object delegates), `tests/helpers/about-person.ts`
+  (`openLessCommon`, `showDateOfDeath`, `showIpPin`); new specs `marital-filing-status-screen` (4) and `about-you-screen` (3);
+  `selectPersonTab(page, 'Family Head')` clicks the first tab whatever it reads. `sidebar-relevant-screens` failed about 1 run in
+  4 at its last line: the section was found closed right after the helper saw it open - the helper's click raced the app
+  opening the remembered page's section after a reload; the helper now looks twice (the race itself was not caught in the act).
+  `third-party-designee`: one stale read after a save fixed (waits for the PUT). Open questions for the owner: outstanding N-33.
+
+## 2026-12-13T08:30:00Z
+- Screen-by-screen work: **Your checklist** becomes the home of the return (review page `taxpayer__your-checklist.md`; not
+  committed, not deployed; NO migration, no new column, no new saved input field). Owner decisions of 2026-12-12: first item of
+  the sidebar AND still the last Get started step; the name stays "Your checklist"; the app opens on it after sign-in once Get
+  started is finished; the scope follows the return (joint = one list on the Family Head tab grouped by person; separate returns =
+  one per spouse; a dependent with an own return = an own one); optional Form 1040 questions stay optional and stay three rows;
+  one message per flag.
+  **Screen** (`form-your-checklist.component.ts`, `utils/checklist-model.ts`): a band "Where your return stands" (not worked out
+  yet - n things left / n things to fix / everything is filled in / worked out on MM/DD/YYYY: refund or amount owed) with
+  "Continue: <next item>", "Work out my return" (the header button's own click, `ComputeRequestService`) and "Open Form 1040";
+  groups in the order Things to fix or check (must-fix first; message + ONE button named by the screen), About you and your
+  household (You / Your spouse / each dependent, plus "Add your spouse" / "Add a dependent"), Tax Statements to add (one line:
+  plain name, form number, who sent it; "I didn't get one" unticks an empty statement after a warning that the income is still
+  taxable), Questions to answer (input screens only, once each; no read-only return forms), Done (finished rows folded away,
+  "Show"). Status words To do / In progress / Done / Fix this (+ Optional, Not added yet); buttons Start / Open; whole row
+  clickable; "Check again"; a ticked situation with nothing entered is now a row (it held "done" back unseen); every row opens
+  with "Back to Your checklist", also across person tabs.
+  **Shell** (`shell.component.ts`): the home item (`data-home="your-checklist"`) above all sections with the must-fix count; the
+  step bar is hidden when the screen is open as home; the start page (`utils/session-start.ts`: a reload of the same tab keeps
+  the page); the spouse's Get started on a joint return ends before the checklist and a checklist opened on a tab with no return
+  of its own moves to the Family Head tab; `checklistHousehold()`, household statements with their owner tab. Top bar: "n to fix".
+  **Backend**: `GET /api/statements/entry-summaries` adds `senderName` (read from the entry - `StatementDataService.summarySenderName`).
+  **Dependent screen**: its six basic "still to answer" items come from the same function as the checklist row.
+  Tests: UI unit 2,158 green (whole suite); backend `StatementEntrySummaryTest` green; e2e new `checklist-home.spec.ts` (5) and
+  the related specs run one at a time (see outstanding N-31 for what was not run and what fails on the parallel screens).
+  Questions for the owner: outstanding N-31.
 ## 2026-12-13T05:30:00Z
 - Screen-by-screen work, screens 5-8: the Personal screens "Your address", "Crypto and other digital assets", "Election campaign
   fund ($3 choice)", "Someone who can talk to the IRS for you" - and the integration pass that joined them to the shell, the

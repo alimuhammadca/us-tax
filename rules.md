@@ -1,3 +1,21 @@
+**About you and Marital and filing status (2026-12-13).** (1) The filing status screen asks the FACTS first and saves them in
+their existing fields whatever status is chosen (`marriedForYear`, `livingArrangement`, `headKeptUpOwnHome`,
+`qssSpouseDateOfDeath`). So a backend reader of one of these fields must be gated on the filing status it belongs to - never
+read a fact "because it is there" (`FilingStatusScreenSavedFactsTest` computes each household with and without the extra
+values; add the new reader's case to it). The spouse's own status (`filing-status-spouse`) counts only while the Family Head
+files separately; on a joint return its screen is a pointer and is not listed. (2) A payload built from a saved form must not
+send back an older name of the same box: the spouse's identification is read merged with the old `spouse` form, and the server
+falls back to `firstName` / `ssn` when the prefixed value is blank - an emptied box came back (`aboutPersonPayload` drops the
+unprefixed names). (3) "Still to answer" names are the screen's own labels, from one place (`personal-requirements.ts`:
+`FILING_STATUS_QUESTIONS`, `CITIZENSHIP_QUESTION_NAME`); Occupation is not required. (4) Remove spouse has ONE dialog text
+(`REMOVE_SPOUSE_DIALOG`), used by the household list and the spouse tab's button. (5) A required date writes `required` on
+`app-date-input` (the box gets aria-required); never set the attribute from outside. (6) A panel or a group inside a form card
+must not use the class names `actions` or `section` for its own layout - the shared styles centre the first and draw a card
+round the second (`styles.scss`); a screen with one plain section is added to the no-inner-card rule there. (7) e2e: choose a
+filing status with `helpers/filing-status.ts` (`chooseFilingStatus`), open the rare group of About you with
+`helpers/about-person.ts`; `'Family Head'` in `selectPersonTab` means the first tab. A sidebar helper that opens a section must
+check that it is still open after the click's redraw before reading it.
+
 **Which input screens the sidebar lists: all in development, only the relevant ones in production (owner 2026-12-12, standard S40).**
 ONE function decides it - `us-tax-ui/src/app/utils/screen-relevance.ts` (`relevanceOf`) - for the sidebar, Prev / Next and Your
 checklist; never write a second rule. A screen is relevant when it is always needed (Get started, Personal, Refund and amount
@@ -765,3 +783,27 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   chooses").
 - **Statement summaries** (`/api/statements/entry-summaries`) read a Form 1099-DA's recipient number from its per-copy key
   (`StatementDataService.summaryRecipientTin`).
+
+## Your checklist is the home of the return (owner 2026-12-12; screen review 2026-12-13)
+- **One screen, two routes**: the sidebar's first item (`data-home="your-checklist"`, every person tab) and the last Get started
+  step (`data-form-id="your-checklist"`). As home it shows no step bar. The name is "Your checklist".
+- **Start page**: after sign-in, once Get started is finished (last year's return uploaded or skipped, a situation ticked, tax
+  statements chosen), the app opens on it; a new user starts on Last year's return; a reload of the same browser tab keeps the
+  page (`utils/session-start.ts`, session storage; sign-out clears it).
+- **Scope follows the return**: joint / single / head of household = ONE list on the Family Head tab, grouped You / Your spouse /
+  each dependent; separate returns = one per spouse; a dependent with an own return = an own list. A tab with no return of its
+  own has no checklist (its Get started ends before it; the home item opens the Family Head's). Say "dependent", not "child".
+- **Order**: band, Things to fix or check (must-fix first), people, Tax Statements, Questions to answer, Done. Personal rows are
+  the shell's arrays in their order - never re-sorted. Finished rows fold away; a list keeps its order when they are shown.
+- **Words** (`utils/checklist-model.ts`): To do / In progress / Done / Fix this, Optional, Not added yet; buttons Start / Open;
+  "work out", never "compute"; dates month/day/year.
+- **Done rule**: every required answer of every person on the list, every statement added or taken off, no ticked situation with
+  nothing entered, no must-fix message. Optional questions never count. A situation's untouched screens read Optional once the
+  situation has something entered; a saved screen is Done unless a must-fix message points to it (then In progress).
+- **Messages**: one message per flag, shown as the message and ONE button named by the screen (outstanding N-7 owns the wording).
+- **"I didn't get one"** only on a statement with no entry holding data; it warns that income is taxable without a form, deletes
+  the empty placeholder entry and unticks the statement. Nothing new is saved.
+- **The band** reads only what the app holds (`TaxReturnService.tabComputation / tabComputedAt / tabInputsChanged`); a return
+  read back from an earlier visit has no date and is named as such. "Work out my return" asks the top bar for its own click.
+- **Never write a signal from a template binding** (the shell's `selectedPerson` is one): names for another tab come from the
+  names table (`screenLabelsOnSpouseTab`).

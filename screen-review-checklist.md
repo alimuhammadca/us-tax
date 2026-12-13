@@ -799,6 +799,51 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 
 *From: owner 2026-12-12 (Your address, Crypto and other digital assets, Election campaign fund, Someone who can talk to the IRS).*
 
+## 31. The home page, status words, lists that span people (added 2026-12-13 from the Your checklist screen)
+
+- [ ] The return has one home page: first in the sidebar on every person tab, and where the app opens after sign-in once the
+      set-up steps are done (a reload of the same tab keeps the page; a new user still starts on the first step).
+- [ ] A band at the top says where the return stands and offers the next action as one button. It reads only what the app holds
+      (the last worked-out result, its date in this visit, whether answers changed since) - month/day/year, "work out" not "compute".
+- [ ] Problems first, must-fix on top; unfinished next; finished rows folded away behind "Show" - each list in its own order
+      (Personal in the shell's flow order: read the shell's arrays, never re-sort).
+- [ ] One list per RETURN: a joint return's list is on the Family Head tab, grouped You / Your spouse / each dependent; separate
+      returns have one per spouse; a dependent with an own return has an own one. "dependent", never "child" unless known.
+- [ ] Status words: To do, In progress, Done, Fix this (+ Optional, Not added yet). Buttons on a row: Start / Open. No amber on
+      "To do", no empty-circle icon. The whole row is the click target; the button stays for the keyboard.
+- [ ] Optional questions show "Optional" and never hold back "done". The count of what is left names only what holds it back.
+- [ ] Every count on the page can be explained from the rows in sight (no "1 of 4" over seven rows; nothing that blocks "done"
+      without a row that says so).
+- [ ] A message row: the message, ONE button named by the screen it opens. No "In: ..." line, no second wording of the flag.
+- [ ] A row about another person opens on that person's tab and "Back to ..." returns to the tab it came from.
+- [ ] A read that failed says so and has a "Check again" button beside it - once, not twice on the page.
+- [ ] A value bound in the shell's template never writes a signal while it is read (a temporary switch of the open tab inside a
+      template binding throws NG0600 and leaves the screen half drawn) - read the names table instead.
+- [ ] Render and LOOK at: the spouse's own list (separate returns), the list opened from a dependent's tab, a must-fix state,
+      everything filled in, worked out, and the failed check.
+
+*From: owner 2026-12-12 / screen review 2026-12-13 (Your checklist).*
+
+## 32. Facts that are saved in more cases, a screen joined to the shell, looking after building (added 2026-12-13 from About you and Marital and filing status)
+
+- [ ] A screen that now SAVES an existing field in more cases: list every backend reader of that field, say for each whether it
+      is gated on the status / gate the field belonged to, and compute the same household with and without the extra value
+      (same status, tax and messages) in a JUnit test. Prefer narrowing what the screen saves over changing the calculation.
+- [ ] A screen that is only a pointer in some state (the spouse's copy on a joint return) is not listed in that state - and
+      check what it still HOLDS: a value left there must not be read by the calculation in that state.
+- [ ] A payload built from "what the saved form held" is checked for older names of the same boxes; empty a box, Save, reload:
+      it must stay empty. Clear all must leave the saved form empty (read it back through the API).
+- [ ] Outputs of a new screen are wired in the shell (a tab that appears, a tab that goes, "Back to ..." kept for a NEW person).
+- [ ] One dialog text for one action, wherever it is offered; it says what is removed, what stays, what to check next.
+- [ ] After building, LOOK at every state at 1366 and 1920 beside the screen before it in the sidebar: a card inside the card,
+      a rule under the title, the legend's place, gaps between stacked questions, bold detail lines, grey rows, a box as wide
+      as the column, two labels of one row on different lines, a button in a second colour, a sentence said twice, a missing
+      space where two template parts meet ("2222- from").
+- [ ] "Still to answer" names are the screen's labels; nothing is listed that the screen does not mark required.
+- [ ] e2e: one helper per screen for its click sequence; a helper that opens a sidebar section re-checks it after the redraw.
+
+*From: integration pass 2026-12-13 (About you, About your spouse, Marital and filing status).*
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -895,6 +940,8 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Crypto and other digital assets (Personal; you, your spouse) | screen review 2026-12-12: one answer per return, pre-set Yes from a Form 1099-DA saved only on Save, No warns, next steps in place, spouse pointer | 2026-12-12 |
 | Election campaign fund ($3 choice) (Personal; you, your spouse) | screen review 2026-12-12: optional, both choices on the Family Head's screen on a joint return | 2026-12-12 |
 | Someone who can talk to the IRS for you (Personal; you, your spouse) | screen review 2026-12-12: optional, note after Yes, any five digits, outside-U.S. tick states the format, spouse pointer with Clear all | 2026-12-12 |
+| About you / About your spouse (Personal) | screen review 2026-12-13: rare items in a closed group, date of birth as typed, number hidden with show / hide, occupation not required, spouse copy speaks about the spouse; item 32 | 2026-12-13 |
+| Marital and filing status (Personal; you, your spouse) | screen review 2026-12-13: facts first, suggested status, not-available rows with the reason, Your household, one Remove spouse dialog, spouse copy not listed on a joint return; item 32 | 2026-12-13 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

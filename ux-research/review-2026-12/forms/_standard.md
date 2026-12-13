@@ -157,3 +157,43 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
 - S49 A control that changes a box's format states the format (added 2026-12-12 from the Personal screens): a tick or choice
   that changes what a box accepts ("This phone number is outside the U.S.") changes the line next to the box that says what to
   type and the example, at once; the message for a wrong value uses the screen's own name for the box.
+- S50 The overview page (added 2026-12-13 from Your checklist): the return has ONE home page - the first item of the sidebar and
+  the page the app opens on after sign-in once the set-up steps are done. Top to bottom: a band that says where the return stands
+  (what is left / worked out on a date with the refund or amount owed / what must be fixed first) with the next action as one
+  button ("Continue: <next item>", "Work out my return"); problems first, must-fix on top; then what is unfinished; finished items
+  folded away behind "Show", each list keeping its own order. One list per return, grouped by person (You, Your spouse, each
+  dependent) - never one list per person tab for the same return. A screen opened from it offers "Back to" it.
+- S51 One status vocabulary on every list (added 2026-12-13, extends S20): To do (grey), In progress (amber), Done (green),
+  Fix this (red) - one colour each; "Optional" (grey) for a question the form leaves to the filer; "Not added yet" (grey) for a
+  tax statement. Two button words on a row: "Start" (nothing in it yet) and "Open". "To do" is never amber: amber is a warning
+  colour. The icon for "to do" is not an empty circle (it reads as a radio button).
+- S52 Optional questions never block "done" (added 2026-12-13): a question the IRS form leaves to the filer (unanswered = No) is
+  shown as "Optional", is never counted as left, and never holds back "everything is filled in". A question every filer must
+  answer (the digital asset question) is never treated as optional.
+- S53 Messages from the engine (added 2026-12-13): each message is laid out as the message, then the screen to open as ONE
+  button named by that screen's sidebar name (with the person's tab when it is another person's), must-fix before notes. There is
+  one message per flag - no second "plain" copy. Target wording (the rewrite itself is outstanding N-7): one plain sentence that
+  says what is wrong, what to do, an optional "Why?" with the full rule; no form line reference in the first sentence; the tax
+  condition stays exact.
+- S54 "I didn't get one" (added 2026-12-13): a list of expected tax statements lets the filer take an empty one off the list
+  there, and the action says that the income is taxable with or without a form. It never removes a statement that holds entries.
+
+## Facts before the choice, rare items, the people on the return (added 2026-12-13 from About you and Marital and filing status)
+- S55 Facts first, then a suggested choice (added 2026-12-13): where the app can work a choice out from facts (the filing
+  status), it asks the facts, SUGGESTS the answer with its reason in one sentence, and the user confirms it or picks another
+  one. Nothing is chosen silently. Every option is listed; one the facts do not allow is greyed with "Not available:" and the
+  reason, on white (no grey row). An option chosen earlier that the facts no longer allow stays chosen, with the reason in red.
+- S56 Rare items in a closed group (added 2026-12-13, extends S6): items that almost nobody needs sit in one closed group at
+  the end, named for what is in it, with a one-line summary beside the title. It opens by itself when it already holds an
+  answer. A box that only some people have (a PIN, a date of death) sits behind its own Yes / No question; No saves it blank.
+- S57 The people on the return, where they matter (added 2026-12-13): a screen whose answer depends on who is on the return
+  lists them (you, your spouse, each dependent - "dependent", not "child") with Add / Change / Remove; opening another person
+  saves this screen first and offers "Back to ..." on the other person's tab. Removing a person says what is removed, what
+  stays, and what to check next - one text wherever the action is offered.
+- S58 One answer, one place (added 2026-12-13, extends S47): a fact saved on another screen (the spouse's name and number, a
+  date of death) is shown as a line with its source and "Change", not asked again; the box appears only while the other screen
+  does not hold it.
+- S59 Row-shaped choices and gaps (added 2026-12-13): 3 to 5 answers are visible rows (name in bold, one plain line under
+  it), never a dropdown. Stacked questions keep a clear gap; a sentence that introduces boxes keeps a gap to the first box; a
+  date, a number and a name box take the width of their content inside the reading column; the title, then the "* required"
+  legend under it - no rule under the title, no card inside the card.

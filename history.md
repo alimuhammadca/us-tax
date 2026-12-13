@@ -1,3 +1,62 @@
+## 2026-12-13T18:00:00Z
+- **Five blanks now STOP the return (owner 2026-12-12; outstanding.md N-32 items 11 and 12; not committed, not deployed; no
+  migration, no new column, no new saved field; no change to the layout of any Tax Return or statement form).** Each is a
+  blocking flag that cannot be overridden (`NonOverrideableFlags`), raised by two new small classes - `RequiredBlanks` and
+  `JointW2EmployeeSsn` - from ONE call in `TaxReturnComputeService` (after the digital asset / Form 1099-DA check). Each message
+  names its screen by the sidebar name and carries the form id; on the spouse's separate return the words and the screen names
+  are the spouse's ("Your spouse's address", "Someone who can talk to the IRS for your spouse"). What waits: N-34 (o)-(x).
+  **(1) `FILING_STATUS_MISSING`.** Instructions for Form 1040 (2026 IRS draft, `docs/books/2026/i1040gi.pdf`), Filing Status:
+  "Check only the filing status that applies to you." A blank status was worked out as Single. Message: "Your filing status is
+  required. Choose it on the Marital and filing status screen." The screen already carried the mark.
+  **(2) `DIGITAL_ASSET_QUESTION_UNANSWERED`.** Same instructions, Digital Assets: "Do not leave the question unanswered. You must
+  answer 'Yes' or 'No' by checking the appropriate box." The answer read is the Family Head's form (`digital-assets-taxpayer`,
+  or the older id of the same saved row): on a joint return that is the couple's one answer - a Yes or No left in the spouse's
+  own form does not answer it; on the spouse's separate return `MfsFormScoper` puts the spouse's own answer there. A form saved
+  with no answer (a pre-set Yes never saved) is unanswered. When a Form 1099-DA already raises
+  `DIGITAL_ASSET_QUESTION_CONFLICTS_WITH_1099DA` ("answered No (or not answered)"), the new message is left out - one message
+  for one blank. The two screens already carried the mark.
+  **(3) `MAILING_ADDRESS_MISSING`.** Same instructions, Name and Address: "Print or type the information in the spaces
+  provided"; "If you have a foreign address, enter the city name on the appropriate line. ... do complete the spaces below that
+  line (Foreign country name, Foreign province/state/county, and Foreign postal code)." A U.S. address needs the street or P.O.
+  box, city, State and ZIP code; a foreign one the street and city. The message names the blank boxes ("the ZIP code is
+  blank"). **The foreign country is NOT part of the stop:** the address screen cannot save one today - `pf_address.foreign_country`
+  is a 2-character code column and the screen sends the full name, so the save is refused with "A value you entered is too large"
+  (a 2-letter code is refused too, HTTP 500; found with a probe on 2026-12-13). Asking for it would stop every filer abroad for
+  good; fixing it needs a migration (N-34 (o)). Screens: the required marks are back on street, city, State, ZIP code (U.S.) and
+  street, city (foreign) of "Your address", with "* required"; the same on "Your spouse's address" while "the same as yours" is
+  unticked. `personal-requirements.ts`: a foreign postal code is no longer "still to answer"; with the first question unanswered
+  the State and ZIP code are listed (the U.S. boxes are the ones shown).
+  **(4) `THIRD_PARTY_DESIGNEE_INCOMPLETE`.** Same instructions, Third Party Designee: "check the 'Yes' box ... Also enter the
+  designee's name, phone number, and any five digits the designee chooses as their personal identification number (PIN)." Only
+  a Yes with a blank name, phone or number stops; unanswered and No never do; 00000 passes. Screen: the three boxes (shown only
+  for a Yes) carry the mark and aria-required, with "* required"; the question keeps "(optional)".
+  **(5) `JOINT_W2_MISSING_EMPLOYEE_SSN` (N-13 (b)).** Same instructions, Social Security Number: "Check that both the name and
+  SSN on your Forms 1040 or 1040-SR, W-2, and 1099 agree with your social security card." A Form W-2 with an amount and box a
+  blank (or still showing only the last four digits) on a JOINT return stops the return; the message names the employer, box 1
+  and the employee printed on it. Not joint: unchanged (single / head of household / qualifying surviving spouse - the W-2 is
+  the filer's, `W2BlankSsn.taxpayers`; a separate return of a married household - `MFS_W2_MISSING_EMPLOYEE_SSN`). The two joint
+  notes `W2_BOX12_CODE_WITHOUT_SSN` and `W2_SSN_BLANK_EXCESS_SOCIAL_SECURITY` are left as they were (N-34 (t)). No mark was added
+  to box a of the Form W-2 screen (a statement form's layout is not changed).
+  A dependent's own return is left out of (1)-(4): it has no address, digital asset or designee screen (N-34 (r)).
+  **Tests.** New `RequiredBlanksTest` (15 tests: each stop alone, the joint and the spouse's-return wording, the dependent's own
+  return, the W-2 cases, the whole compute). Shared fixtures: the three personal-data stubs of the unit tests
+  (`TaxReturnComputeServiceTest` / `ForeignTaxCreditComputeServiceTest` / `Line10IncomeAdjustmentsApiTest`
+  `.TestPersonalDataService`) answer the digital asset question No through `RequiredBlanksFixture` (as they already answer
+  Schedule B Part III), switch `answerDigitalAssets`; before that 163 of 6,752 tests failed in 29 classes, after it 10, fixed one
+  by one in 5 classes (two fixtures got an address; `PensionSpouseUploadGateTest`, `Review26rScenarioUTest`,
+  `Review26afInvariantFuzzTest` scope their separate returns from the stub's forms). The whole unit suite was run in four chunks
+  plus `FlagWordsGuardTest`: 857 classes, 6,767 tests, 0 failures. UI: Karma specs of the two address screens, the designee
+  screen, `personal-requirements`, `flag-form-links`, the checklist (295 tests in the specs run), `ngc --noEmit` clean. e2e: new
+  shared `seedRequiredBlanks` (address when none, digital asset No when unanswered - Family Head and spouse -, filing status
+  Single when blank; never replaces a saved answer; takes a tax year); `seedRequiredDob` calls it (opt-outs `digitalAssets:
+  false`, `filingStatus: false`); the 56 compute specs that seed identity by hand (multi-year bridge specs) call it once per year;
+  four Personal-screen specs opt out; `dob-required` and one `line27a` test adjusted. New `stops-for-blanks-n32.spec.ts` (5
+  tests). 43 e2e specs run one at a time (of `line27a-earned-income-credit` only its one changed test), all passing in the end;
+  the full regression was NOT run.
+  Files: be `RequiredBlanks.java`, `JointW2EmployeeSsn.java`, `NonOverrideableFlags.java`, `TaxReturnComputeService.java` (one
+  line); ui `data/flag-form-links.ts`, `utils/personal-requirements.ts`, `forms/form-address-taxpayer.component.ts`,
+  `forms/form-address-spouse.component.ts`, `forms/form-third-party-designee.component.ts`; e2e `helpers/seed-dob.ts`.
+
 ## 2026-12-13T12:31:00Z
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows). The four migration fixes described in the
 entry below (V744-V747) were NOT part of this deploy: they were not committed yet.

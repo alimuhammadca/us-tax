@@ -340,7 +340,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-5  Three wordings for your spouse's "About you" screen - ANSWERED 2026-12-12: "About your spouse" everywhere (done, history 2026-12-13T05:30).
     N-6  Word rules still to apply in backend messages - TO-DO.
     N-7  The 448 warnings with line / box numbers not yet rewritten - TO-DO (details in N-25).
-    N-8  A blank filing status does not stop the return - ANSWERED 2026-12-12: a blank filing status and a missing mailing address both STOP the return (N-32; not built yet).
+    N-8  A blank filing status does not stop the return - ANSWERED 2026-12-12: a blank filing status and a missing mailing address both STOP the return (N-32 (12)). DONE 2026-12-13 (history.md 2026-12-13T18:00).
     N-9  "Still to answer" lists and the required marks - OWNER DECISION.
     N-10 Year names left for you (D1-D4) - OWNER DECISION, plus one POSSIBLE DEFECT (installment-sale interest rate).
     N-11 Missing profile gives a 404 line in the browser console - OWNER DECISION (recommended: leave).
@@ -385,7 +385,8 @@ N-31. **Your checklist as the home of the return (2026-12-13; not committed, not
 N-32. **Your answers of the evening of 2026-12-12 (asked in batches; "differs" = not what I recommended).** Status on 2026-12-13:
     the screen answers are built; figure fixes (1), (3), (5), (8), (9), (10) are BUILT 2026-12-13 (what waits from them: N-34);
     figure fixes (2), (4), (6), (7) are BUILT 2026-12-13 with migrations V744-V747 (history.md 2026-12-13T16:00; not committed,
-    e2e written but not run yet; what waits: N-34 (g)-(n)); the new stops (11), (12) are NOT built yet.
+    e2e written but not run yet; what waits: N-34 (g)-(n)); the new stops (11), (12) are BUILT 2026-12-13 (history.md
+    2026-12-13T18:00; not committed; what waits: N-34 (o)-(x)).
     Figure fixes (answer N-13, N-14, N-16):
     (1) O4 Form 2441 combat pay - the Form W-2 box 12 code Q total IS the amount; it is not typed a second time; a box to type it
         shows only when the person has no Form W-2 on file. Your words: "I am wondering why ask the amount twice. Even if we ask
@@ -422,10 +423,15 @@ N-32. **Your answers of the evening of 2026-12-12 (asked in batches; "differs" =
     (10) N-16 (b) Social Security back payment on SEPARATE returns - your spouse's screen asks the earlier-year question (joint
         returns keep it on the Family Head's screen). BUILT 2026-12-13 (saved in the spouse form's existing
         `electsLumpSumElectionMethod`; no new field). What waits: N-34 (d), (e).
-    (11) N-13 (b) A Form W-2 with a blank SSN on a joint return - STOP the return until the SSN is entered (differs). NOT BUILT.
+    (11) N-13 (b) A Form W-2 with a blank SSN on a joint return - STOP the return until the SSN is entered (differs). BUILT
+        2026-12-13 (`JOINT_W2_MISSING_EMPLOYEE_SSN`, cannot be overridden; a return that is not joint is unchanged). What waits:
+        N-34 (s), (t).
     (12) Blanks that STOP the return, each with a required mark: the filing status; the digital assets question; the mailing
         address (differs - I recommended a checklist reminder); a designee "Yes" with a blank name / phone / number (differs - I
-        recommended a notice). NOT BUILT. Care needed: many unit tests and e2e seeds make a return with no address.
+        recommended a notice). BUILT 2026-12-13: four messages that cannot be overridden (`FILING_STATUS_MISSING`,
+        `DIGITAL_ASSET_QUESTION_UNANSWERED`, `MAILING_ADDRESS_MISSING`, `THIRD_PARTY_DESIGNEE_INCOMPLETE`), the marks on the
+        address boxes and on the three designee boxes (only for a Yes). EXCEPT: a foreign address is not asked for its
+        country, because the screen cannot save one today - N-34 (o). What waits: N-34 (o)-(r), (u)-(x).
     (13) N-13 (a) and N-16 (f) Remove spouse - keeps your spouse's screens and statements and says so (screen 8, not built yet).
     Screen answers (built in the Personal screens work, history 2026-12-13T05:30, unless marked):
     (14) The election fund and designee questions are optional (unanswered = No). Occupation is not required. The designee screen
@@ -486,6 +492,17 @@ N-34. **Six figure fixes from your answers (N-32 items 1, 3, 5, 8, 9, 10; built 
     (l) **Form 8990: the first question now overlaps the new one.** The first question still reads "Are you limited - gross receipts over $32 million, or a tax shelter - or did a partnership report excess business interest expense to you?", and the new one asks "Are you a small business?". Recommendation: shorten the first to "Do you have business interest to report on Form 8990 - because you are over the $32 million test or a tax shelter, or because a partnership reported excess business interest expense to you?" in that screen's review (wording only).
     (m) **Form 8990: a small business with business interest carried from a year that was NOT done in this app.** With a Yes the own-business boxes are hidden, so a carryforward typed by hand has no box; one brought in from last year's return here is deducted in full. Example: $6,000 carried on a 2025 return done elsewhere. Recommendation: show one box "Business interest you could not deduct in earlier years" to a small business (the existing line 3 field - no new field), deducted in full.
     (n) **IRS texts to re-check.** The Instructions for Form 8990 in `docs/books/2026` are Rev. December 2025 (2025 line numbers, $31 million); the $32 million figure is from the Instructions for Schedule F (2026 draft). The Instructions for Schedule A (2026) giving the two medical mileage rates are an IRS draft, and no IRS notice on the 2026 mileage rates is in the folder - re-check both when the final texts are out. The Instructions for Forms 8621 and 6198 are continuous-use editions (Rev. December 2025 / November 2025).
+    **From the five blanks that stop the return (N-32 items 11, 12; built 2026-12-13; history.md 2026-12-13T18:00).**
+    (o) **POSSIBLE DEFECT, found on the way - a foreign address cannot be saved with its country.** "Your address" offers the country by its full name ("France"); the saved column takes 2 characters, so Save answers "A value you entered is too large (or too long) to save" and NOTHING of the address is saved (a 2-letter code is refused too). Example: Alex in Toronto picks Canada, presses Save - the street and city are lost as well. Because of this the new address stop asks a foreign address only for the street and the city, and the Country box has no required mark. Fix needs a migration (one column made wider, its link to the country table removed) - not allowed in this task. Recommendation: approve the migration; then the country joins the stop and gets its mark (Form 1040: "do complete the spaces below that line (Foreign country name ...)"). Screen: Your address, Your spouse's address.
+    (p) **A designee number that is not five digits.** The stop is for a BLANK name, phone or number (your words). A number of 3 digits passes and would print in the 5-digit box. Example: "123" saved - the return is worked out. Recommendation: stop it too ("the 5-digit number has only 3 digits"). Screen: Someone who can talk to the IRS for you.
+    (q) **Your spouse's filing status on separate returns.** The spouse's screen marks "Your spouse's filing status" required and the checklist lists it, but a blank one does not stop anything: the spouse's return is worked out as married filing separately. Example: you choose married filing separately, your spouse's choice stays blank - both returns are worked out. Recommendation: keep working it out (the only other choice is head of household, which needs its own answers) and take the mark off; or say "stop it" and I add the message.
+    (r) **A dependent's own return** is not stopped for an address or the digital asset question: a dependent's tab has no such screens. Form 1040 asks both of every filer. Recommendation: the dependent's return takes the household's address (say yes and I build it); the digital asset question goes on the dependent's "About" screen when that screen is reviewed - until then nothing stops.
+    (s) **Box a on the Form W-2 screen has no required mark.** The stop is new, but a statement form's layout was not to be changed in this task. Also: a box a that shows only the last four digits (***-**-1234) and fits both spouses or neither is treated as blank, as on separate returns. Recommendation: add the mark to box a for a joint return when the Form W-2 screen is next touched; keep the last-four rule.
+    (t) **Two older notes on a joint return now always come with the stop** ("box 12 code TA / TP / TT but box a is blank", "left out of the excess social security credit"). They were kept because they say what the blank costs. Example: one W-2 with no SSN and code TP - three messages for one blank. Recommendation: remove the two notes on a joint return (the stop says it all).
+    (u) **"Still to answer" on the address screens lists two things that stop nothing:** which country the address is in, and whether the main home was in the United States. (The second is read by the earned income credit rules, which have their own messages.) Recommendation: keep both listed - they are questions Form 1040 asks - but no required mark; or say they should stop the return too.
+    (v) **Your spouse's own address, box unticked and every box blank:** the spouse's separate return then uses YOUR address, so nothing stops, although the boxes show the mark. A partly typed address does stop. Recommendation: keep (ticking the box again is the clean way to say "the same").
+    (w) **Dates of birth can still be overridden.** "Your date of birth is required" stops the return but "compute anyway" passes it; the five new blanks cannot be passed. With both missing, the first dialog lists only the blanks that cannot be passed. Recommendation: make the two date-of-birth messages impossible to override as well (two lines; the tests that override them need a date).
+    (x) **The Social Security number (N-33 (c)) is still not a stop** - it was not in this batch. Recommendation as there: yes, for you and your spouse.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,
@@ -566,7 +583,7 @@ N-13. **OWNER DECISIONS from the defect fixes of 2026-12-12** (each fixed as far
         ("does not belong to the family") until deleted by hand. Options: keep the data and say so in the dialog (recommended), or
         delete everything of the spouse. With it: the dialog says "Delete the spouse?" (word rules: "Remove"), and should remind
         the user to check the filing status.
-    (b) **A W-2 with a blank SSN box on a joint return: whose is it?** Tips and Paid as a contractor count it on both spouses'
+    (b) **DONE 2026-12-13 (owner: STOP the return until the SSN is entered - `JOINT_W2_MISSING_EMPLOYEE_SSN`, N-32 (11)).** **A W-2 with a blank SSN box on a joint return: whose is it?** Tips and Paid as a contractor count it on both spouses'
         tabs; Medicaid waiver fills it on the Family Head's tab only. Example: one W-2 with no SSN and $30,000 in box 3 shows
         on both Alex's and Robin's screens. Recommended: the Family Head's unless the name fits only the spouse; the backend
         readers must follow the same rule.
@@ -812,7 +829,7 @@ N-30. **Personal screens - "Your address", "Crypto and other digital assets", "E
     (e) **A State that does not fit the ZIP is saved without a word in the Save message** (the hint under State stays). Example: State MA with ZIP 00901 saves as "Saved". Recommendation: add "Check the State and the ZIP code" to the Save message - it belongs with the new blocking checks you parked.
     (f) **Reading column.** The two address screens now stop at 58rem; the other Personal screens ("About you", Marital and filing status) still stretch across a 1920 px window. Recommendation: one shared rule for every input screen (standard S2), as its own small task.
     (g) **On the digital assets screens the "* required" legend stands above the one-sentence purpose**, and the title block of the three short screens sits lower than on the address screens (shared `.form-header`). Cosmetic; left as built. Recommendation: settle with the shared page frame (S1).
-    (h) **Not started, as you said:** the blocking checks for blanks (filing status, the digital assets question, the mailing address, a designee Yes with empty boxes) and their required marks; the shared two-button Yes / No control; full State names in the list; "US address" -> "U.S. address".
+    (h) **Not started, as you said:** ~~the blocking checks for blanks (filing status, the digital assets question, the mailing address, a designee Yes with empty boxes) and their required marks~~ (BUILT 2026-12-13, N-32 (12)); the shared two-button Yes / No control; full State names in the list; "US address" -> "U.S. address".
     (i) **Tests not run:** FlagWordsGuardTest, the full Java suite, the full e2e regression, prior-year-1040.spec.ts (paid document reading; one pin of the guided-check label was changed without a run), `ng build` (the code was checked with `ngc --noEmit`).
 
 N-29. **Screen 4, "What happened in 2026" (2026-12-12; not committed, not deployed; no migration, no new column, no new saved input field).** Your five decisions are in: the page's findings are acted on with the present situations kept; 106 -> 102 situations with the rest layered common / less common; the production switch for the sidebar; one set of ticks on a joint return and one per spouse on separate returns; unticking removes an empty statement. What waits for you:

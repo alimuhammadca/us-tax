@@ -855,6 +855,27 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
       answer again was not relied on, and that a declined "Answer No?" confirmation puts the buttons back (`writeValue`).
 - [ ] Looked at: unanswered, Yes, No, the red state, a long question, a question inside a repeated card, your spouse's copy.
 
+## 34. Per-item amounts, honoured gates, honest meters (added 2026-12-13 from the Adoption expenses screen)
+
+- [ ] Amounts of a repeated item are kept with the item (standard S61): remove the FIRST of two filled items, Save, read the
+      saved form back - every amount of the second item (not just one kind) is now on the first, and the second place is blank.
+      A blank card in the middle is not dropped on Save (it would shift the next item's amounts). Keep any per-item screen state
+      by the item object, not its index.
+- [ ] A gate is honoured or the screen says what still counts (S62): answer No to the opening question with entries saved - the
+      entries stay, the screen says "This screen still holds entries the return uses", and Clear all is offered. A question the
+      calculation never reads (grep the field in the backend) is not asked; keep saving its old value when old data depends on it.
+- [ ] A meter or an estimate compares like with like (S63); when the screen cannot work out the whole figure, show the last
+      worked-out return's figures, and "Work out your return to see it" when there is none or it is out of date.
+- [ ] A question whose answer decides which boxes show (a finality year, a status) is asked before the boxes, as one question
+      with all its answers (rows, S59), mapped onto the saved fields; a box hidden by the answer stays while it holds an amount,
+      marked "Not used on this return", so it can be cleared.
+- [ ] A household form (one per return, S46) that lives in Incomes or Deductions: the shell's list for that section reads the
+      same pointer rule as Personal (`ASKED_ON_FAMILY_HEAD_TAB_WHEN_JOINT`, `pointerHoldsOldAnswers`).
+- [ ] A blank answer that makes the calculation pick a year or a rule silently becomes a stop (blocking, naming the screen) - and
+      grep the e2e seeds that leave it blank: fix the seeds, not the rule.
+
+*From: screen review 2026-12-13 (Adoption expenses; outstanding.md N-37).*
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -953,6 +974,7 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Someone who can talk to the IRS for you (Personal; you, your spouse) | screen review 2026-12-12: optional, note after Yes, any five digits, outside-U.S. tick states the format, spouse pointer with Clear all | 2026-12-12 |
 | About you / About your spouse (Personal) | screen review 2026-12-13: rare items in a closed group, date of birth as typed, number hidden with show / hide, occupation not required, spouse copy speaks about the spouse; item 32 | 2026-12-13 |
 | Marital and filing status (Personal; you, your spouse) | screen review 2026-12-13: facts first, suggested status, not-available rows with the reason, Your household, one Remove spouse dialog, spouse copy not listed on a joint return; item 32 | 2026-12-13 |
+| Adoption expenses (Incomes; Family Head; the spouse's copy a pointer on a joint return, a full screen on separate returns) | screen review 2026-12-13: one screen per joint return, "Is the adoption final?" with three answers driving the cost boxes, "claiming the credit" dropped, result line from the worked-out return, Remove keeps each child's amounts, foreign child not asked about special needs, blank finality with costs stops the return, married-filing-separately tests only on separate returns; items 1-34 (item 34 added) | 2026-12-13 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

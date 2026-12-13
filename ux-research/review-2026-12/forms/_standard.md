@@ -203,3 +203,18 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   change (the control maps to the screen's own true / false / 'Yes' / 'No'). It carries the one required mark and the red
   sentence itself when the screen asks. Not for statement forms and Tax Return forms (they mirror the IRS paper), nor for a
   two-answer choice that is not a Yes / No question (U.S. / foreign address, a person / a business).
+
+## Per-item amounts, honoured gates, honest meters (added 2026-12-13 from the Adoption expenses screen)
+- S61 Amounts of a repeated item belong to the item, not to its place in the list (added 2026-12-13 from Adoption expenses, N1):
+  when an item is removed, every amount of the items after it moves with them - all of them, not one kind - and the freed last
+  place is left blank. A blank card in the middle is kept rather than dropped, so nothing after it shifts. A remembered screen
+  state about an item (an answer chosen but not yet saved, "picked from your dependents") is kept with the item, not its number.
+- S62 A gate is honoured, or the screen says what still counts (added 2026-12-13 from Adoption expenses, N4): when the answer to
+  a screen's opening question (or a section's Yes / No) hides entries that the calculation still reads, the entries are never
+  deleted silently - the screen says in place "This screen still holds entries the return uses" with Clear all. A question the
+  calculation never reads is not asked (a "claiming?" question that only hides boxes is dropped; S5).
+- S63 A meter or an estimate compares like with like, or is replaced by the worked-out result (added 2026-12-13 from Adoption
+  expenses, N6 / N7): a "limit used" bar may add only amounts that count against that one limit; a figure the screen works out
+  itself must include every part the return uses (limits, timing, earlier years). When it cannot, the screen shows the figures
+  of the last worked-out return instead, and "Work out your return to see it" while that is missing or out of date - no
+  arithmetic in the browser (S13).

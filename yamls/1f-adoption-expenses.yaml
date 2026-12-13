@@ -1,3 +1,8 @@
+# NOTE (screen review 2026-12-13, outstanding.md N-37): this yaml is not the reference and is behind the screen. Since then:
+#   claimsAdoptionCredit is no longer asked (saved true when a cost is entered); "Is the adoption final?" is one question with
+#   three answers saved on adoptionFinalByTaxYearEnd + adoptionFinalYear and it decides the cost boxes; the live expense keys are
+#   childNQualifiedExpensesGross / EmployerReimbursementToSubtract / QualifiedExpensesPaidBeforeTaxYear (childNQualifiedExpenses is
+#   retired); on a joint return the spouse's copy is only a pointer; the married-filing-separately questions show only on separate returns.
 # Form 8839 - Qualified Adoption Expenses (supports 1040 line 1f via Part III line 31)
 # Scope: EMPLOYEE-ONLY (no self-employment support). Any self-employment income should block app eligibility.
 #

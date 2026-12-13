@@ -1,3 +1,34 @@
+## 2026-12-14T01:00:00Z
+- Verification of the Adoption expenses screen review (entry below) before commit: backend suite 6,799 pass; UI unit suite 2,243 pass; e2e
+  adoption-screen 6/6 re-run; plus the agent's 13 specs. Added on review of the screenshots: the stepparent question ("Is <name> your
+  spouse's child?") is asked only on a married return or while a Yes is saved - it was asked of a single filer. Also: the pins in
+  `line8-other-incomes.spec.ts` move from 365 to 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so
+  the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0; 31/31 pass,
+  with section172-nol-carryforward 6/6, form6251-line2f-atnold 2/2, nol-carryforward-bridge 1/1.
+
+## 2026-12-13T23:59:00Z
+- **Adoption expenses: screen review built (outstanding.md N-37; not committed; no migration, no new saved field).** From the
+  review page `ux-research/review-2026-12/forms/md/taxpayer__adoption-expenses.md` and its investigation; IRS text: 2026
+  Instructions for Form 8839 (IRS draft).
+  **Figures.** (a) A blank "Is the adoption final?" with costs entered now STOPS the return (`ADOPTION_CREDIT_FINALITY_REQUIRED`,
+  blocking, overrideable; nothing is claimed if overridden) - it used to count this year's costs (line 5: "2025 if the adoption
+  wasn't final by the end of 2026, 2025 and 2026 if the adoption became final in 2026, or 2026 if the adoption became final before
+  2026"). Example: U.S. adoption not final, $8,000 paid in 2026, answer blank: was a credit on $8,000. (b) A foreign child is never
+  a child with special needs (line 1 column (d), Example 4): a saved "both" is read as foreign only, notice
+  `ADOPTION_FOREIGN_CHILD_NOT_SPECIAL_NEEDS`. Example: foreign child final in 2026, $0 costs: was a credit on $17,670, now 0.
+  **Screen.** One screen per joint return on the Family Head's tab ("Did you or your spouse ..."); the spouse's copy is a pointer,
+  listed only while it holds entries, with Clear all; on separate returns each spouse has the full screen and only there the three
+  tests show (lived apart read from Marital and filing status; a failed test said in place). "Is the adoption final?" with three
+  answers decides the cost boxes; "Are you claiming the credit?" dropped (saved true when a cost is entered); estimate and limit
+  meter replaced by the figures of the last worked-out return; Remove child moves every amount with its child (N1); sharing the
+  limit asked for an expenses-only filer (N2); no Save nag for questions that stop nothing (N12); the gate's No keeps saved entries
+  and says so (N4); help and labels per the IRS; $17,670 / $5,120 read from the reference data (refundable cap added to
+  `GET /api/reference-data`); pills, recompute pill, saved box and "Does this total look correct?" removed.
+  **Standard / checklist.** S61-S63 added (per-item amounts follow the item; a gate is honoured or the screen says what counts; a
+  meter compares like with like); checklist item 34 and the screen's row.
+  **Waits for the owner (N-37):** N9 (this year's code T taken off last year's costs), N16, moving the screen to the credits
+  section, prefill of lines 3 + 6, a special-needs child final with a blank year, a failed-attempt marker.
+
 ## 2026-12-13T23:30:00Z
 - **A foreign address can be saved (V748); two wrong figures fixed (outstanding.md N-36 (10), (14)).** Owner 2026-12-13:
   "no migration of data is required. you can just delete all data. we are not in production" and "fix those two now, then go

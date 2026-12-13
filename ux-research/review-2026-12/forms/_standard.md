@@ -95,3 +95,32 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   several files at once and no automatic recognition of what a file is. Each statement is typed or uploaded on its own statement
   screen. A screen that only chooses or lists statements gives each one a direct link to its own screen ("Enter or upload"),
   which shows "Back to <that screen>" (S30).
+
+## The situation picker, long choice lists, where a result appears, which screens are listed (added 2026-12-12 from the What happened in 2026 screen)
+- S37 The situation picker is the one source of "what applies" (added 2026-12-12 from the What happened in 2026 screen): the
+  ticks on "What happened in {year}" are what S5 and S7 read on every other screen - they put tax statements on the list, they are
+  why a screen is listed, and Your checklist is built from them. No other screen keeps a second list of what applies. Whose
+  ticks: one shared list when the spouses file one return, one list per spouse when they file separate returns (both start
+  from the shared list; back to one return the lists merge). A fact another screen owns (a spouse, a dependent) is said on the
+  picker ("Already known: ..."), not asked again. What the app can work out (a statement already entered, last year's return)
+  is offered as a suggestion with its reason and a "Tick it" button - never ticked for the user.
+- S38 Long choice lists (added 2026-12-12 from the What happened in 2026 screen; the tick-list form of S34): one reading column,
+  one line per item with the whole row clickable, the common items first (about twelve), the rest by topic behind closed rows that
+  show how many are ticked inside, the rare items behind "Show less common" inside a topic, and a search that finds any item
+  wherever it sits. No more than about twelve rows are visible before a disclosure. An item carries at most one short plain line
+  (14 px, 4.5:1); the rule behind it - figures, form numbers - is help, closed until asked for. A figure in a row is this year's
+  IRS figure, worded "about" when it depends on the person. An item that cannot apply to anyone this year is not offered.
+- S39 Nothing is inserted above the control the user just used (added 2026-12-12 from the What happened in 2026 screen): a
+  running result (a list of what was ticked, a total, a summary) sits below the controls or beside them, never above, so the
+  row under the pointer does not move. What a click did is said next to the control that was clicked ("Added to Your tax
+  statements: ..."), and so is a failure to save it - not at the top of a long page.
+- S40 Which input screens the sidebar lists (owner 2026-12-12; added from the What happened in 2026 screen): the development
+  build lists every input screen; the production build lists only the relevant ones. Relevant = switched on by a ticked
+  situation, used by a tax statement the person has, needed by a household fact, or always needed (Get started, Personal,
+  Refund and amount owed). Two things always hold: a screen that holds saved answers is listed, ticked or not; and "Show all
+  screens" at the bottom of the sidebar lists the rest for the session. ONE function decides it for the sidebar, Prev / Next
+  and Your checklist (`us-tax-ui/src/app/utils/screen-relevance.ts`); the switch is in `utils/debug-aids.ts`.
+- S41 Undoing a choice undoes only what it added and what is empty (owner 2026-12-12; added from the What happened in 2026
+  screen; extends S24 and S35): unticking a situation takes a tax statement off the list only when the tick added it, nothing
+  is entered on it and nothing else ticked needs it. Anything holding data stays, and the screen says that it stays and why.
+  Unticking never deletes the answers saved on a screen.

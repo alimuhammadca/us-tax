@@ -1,3 +1,31 @@
+**Which input screens the sidebar lists: all in development, only the relevant ones in production (owner 2026-12-12, standard S40).**
+ONE function decides it - `us-tax-ui/src/app/utils/screen-relevance.ts` (`relevanceOf`) - for the sidebar, Prev / Next and Your
+checklist; never write a second rule. A screen is relevant when it is always needed (Get started, Personal, Refund and amount
+owed, every screen of a dependent's tab), is open now, holds saved answers, is switched on by a ticked situation (its `formIds`
+or `SITUATION_SCREENS`), is used by a tax statement the person has (`STATEMENT_SCREENS`), or is needed by a household fact (a
+dependent -> Child Tax Credit settings; separate returns -> Standard or itemized deductions). Two additions always hold:
+(a) a screen that holds saved answers is ALWAYS listed, ticked or not; (b) production keeps a way to every other screen -
+"Show all screens" at the bottom of the sidebar, per browser session, changing no saved tick. The switch is in
+`utils/debug-aids.ts` (`showAllScreens`), built like the Tax Return list's: production = relevant only; development = all,
+unless localStorage `taxbeans.sidebar.showAllScreens` is `false` (the e2e test of the production rule sets it;
+`sidebar-relevant-screens.spec.ts`). A new input screen must be given its signal, or it is reachable in production only through
+"Show all screens"; a new statement goes in `STATEMENT_SCREENS` or `STATEMENTS_WITHOUT_A_SCREEN`. Names of screens for links
+and messages come from the full list (`getMenuSections(true)`), never from what happens to be listed.
+
+**Whose ticks on "What happened in {year}" (owner 2026-12-12, standard S37).** One return together (or no spouse): ONE shared
+set. Separate returns: one set per spouse - both start with the shared set (nothing is lost), each then ticks and unticks
+their own. Back to one return: the two sets merge (union). Stored in the one existing column `pf_tax_scenarios.scenario_ids`: a
+JSON array for one set, `{"head": [...], "spouse": [...]}` for two (`TaxScenariosResource`). Nothing merges or splits before the
+filing status and the list of returns are read (`TaxScenarioService.setMode`). A screen that reads the ticks for a person uses
+`idsFor(person)`; a household check uses `householdIds`; never read `selectedIds` for a spouse. A dependent has no set. A
+situation is never deleted from the catalog without an alias (`SCENARIO_ALIASES`), and a merge must pass the frozen-mapping test.
+
+**Unticking removes only an empty statement the tick added (owner 2026-12-12, standard S41).** Unticking a situation takes a
+tax statement off the list only when ALL hold: the tick added it (not one ticked on Your tax statements, not the Form W-2 that
+is there from the start), no entry of it holds data - anyone's in the household - and no other ticked situation needs it
+(`utils/situation-lists.ts` `planUntick`). When the entries cannot be read nothing is removed. A statement that stays is named
+with the reason. Unticking never deletes answers saved on a screen; that screen stays listed because it holds them.
+
 **One statement, one screen; the word is "Tax Statements" (owner 2026-12-12, standard S33-S36).** There is NO multi-file upload
 and NO automatic recognition of statement types - do not build or propose "drop all your documents, we sort them". Each statement
 is typed or uploaded on its own statement screen. "Your tax statements" (form id `statements-select`, Get started step 3; a

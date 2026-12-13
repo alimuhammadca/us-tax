@@ -1,3 +1,61 @@
+## 2026-12-13T03:00:00Z
+- Screen-by-screen work, screen 4: "What happened in 2026" (form id `tax-scenarios-select`, Get started step 2; not committed,
+  not deployed; NO migration, no new column, no new saved input field). Owner decisions of 2026-12-12: (1) act on the review
+  page; the present situations (from J.K. Lasser's Your Income Tax 2025) are the starting point and are not redesigned, the IRS
+  texts win; (2) fewer situations only where it makes logical sense, the rest layered common / less common; (3) every input
+  screen stays listed for now, in PRODUCTION only the relevant ones, behind a switch; (4) one set of ticks on a joint return, one
+  per spouse on separate returns; (5) unticking removes an empty statement.
+  **Screen:** one reading column (54rem), one line per situation with an 18 px box: "Most people tick one or more of these" (12
+  rows), then "Anything else?" - the twelve topics as closed rows showing "n ticked", the rare rows of a topic behind "Show less
+  common (n)", the rows about military service only once "I'm in the U.S. Armed Forces" is ticked; the search finds any row.
+  The grey rule text under every card is gone: at most one short plain line (14 px, 4.5:1), the rule with its figures and form
+  numbers behind "About this". "What we already know" says the spouse and the dependents that are added and offers suggestions
+  (a statement already entered, last year's return) with "Tick it" - never ticked for the user. "You ticked" moved to the
+  bottom (a tick no longer pushes the row just clicked) and lists only things to do - the statements and the screens, each
+  opening with "Back to What happened in 2026" - not the pages of the finished return; "Show my checklist". Each tick says what
+  it did next to the row ("Added to Your tax statements: ..."); a tick that cannot be saved goes back and the row says so. The
+  filter pills, the "x/y" counters, the book-chapter tooltip and the word "scenario" are gone (also on Your checklist and in the
+  Compute return warning). Help: what a tick does, unticking, amended returns (moved from under a topic; a search for "amend"
+  still answers).
+  **Situations:** 106 -> 102. Four merges, each a sub-case of one screen whose statements the remaining situation already
+  listed: more than one job -> I worked as an employee; small business owner -> I worked for myself (Schedule C); cashed
+  savings bonds -> interest; charity straight from an IRA -> money out of a traditional IRA. A saved tick under an old id still
+  counts (`SCENARIO_ALIASES`). A unit test compares every situation with a frozen copy of the old mapping
+  (`data/tax-scenarios.frozen.ts`): nothing a merged situation switched on is lost, no statement is added, every other
+  situation is unchanged. Labels: "My income from work was under about $70,000" (2026 Instructions for Form 1040: $62,974,
+  $70,244 joint, three or more children), "My child had more than $1,350 of ...", head of household with the lived-apart line,
+  the clean vehicle row reworded to what still earns a credit for 2026 (a vehicle under contract by September 30, 2025; a
+  charger in service by June 30, 2026), the home energy row to "left over from 2025" (nothing new qualifies in 2026).
+  **Whose ticks:** stored as before in `pf_tax_scenarios.scenario_ids` (one row per user and tax year). One shared set is the
+  JSON array the column always held; separate returns keep `{"head": [...], "spouse": [...]}` in the SAME column - no new
+  column (`TaxScenariosResource`: `scenarioIds`, `spouseScenarioIds`). Joint -> separate: both start with the joint set and the
+  first change gives each their own; separate -> joint: the union is saved as one. Nothing merges before the filing status and
+  the list of returns are read. The screens that read ticks read the person's (`TaxScenarioService.idsFor`); the Compute
+  return check and the reasons on Your tax statements read the household's. A dependent has no set (the screen is not on a
+  dependent's tab) - outstanding.md N-29.
+  **Untick:** a statement leaves the list only when the tick added it (remembered in the browser per user and tax year), no
+  entry of it holds data and nothing else ticked needs it; otherwise it stays and the row says why ("... stays on your list:
+  it holds 2 saved entries"). Nothing saved on a screen is ever deleted.
+  **Production list of screens:** `utils/screen-relevance.ts` - one rule for the sidebar, Prev / Next and Your checklist:
+  always (Get started, Personal, Refund and amount owed, a dependent's tab), the open screen, a screen holding saved answers
+  (always listed), a ticked situation, a statement the person has, a household fact (a dependent -> Child Tax Credit settings;
+  separate returns -> Standard or itemized deductions). Switch in `utils/debug-aids.ts` (`showAllScreens`): production lists
+  only the relevant screens; development lists all unless localStorage `taxbeans.sidebar.showAllScreens` is `false`. Where only
+  the relevant screens are listed the sidebar ends with "Show all screens (n more)" (per session; changes no tick); the
+  development build also has a "Debug: ..." row that flips the switch. A section with nothing to list is not shown.
+  Standard: rules S37-S41 (`forms/_standard.md`); checklist item 29; rules.md. Open questions: outstanding.md N-29.
+  Tests: UI unit 1,998 green (whole suite, last run); new specs tax-scenarios.spec (11), screen-relevance.spec (16),
+  situation-lists.spec (15), tax-scenario.service.spec (7), the screen's spec (11), shell (6 new); `ng build` clean after the last
+  template change (later `ng build` runs hung at "Building..." past 160 s - cause not found, another piece of work was editing the UI
+  repo at the same time - so the final code was checked with `ngc --noEmit`: no error; the dev server serves it); backend
+  compile and test-compile clean, TaxScenariosResourceTest 8 (4 new), ScreenNamesDriftTest, YearFreeFieldNamesTest,
+  RequiredFieldErrorsTest, BlockingFlagMessagesTest, FlagFormLinksDriftTest green; FlagWordsGuardTest NOT run (it needs about
+  270 s, more than one command was allowed; no backend message changed). e2e, one spec at a time, green: tax-scenarios 7
+  (rewritten; 2 new: untick, whose ticks), sidebar-relevant-screens 1 (new), get-started 7, compute-scenario-warnings 3,
+  statement-form-picker 4 (one test failed once and passed on the retry and on two more runs), prior-year-carryovers-onboarding
+  5, personal-form-actions 3, start-page 5, personal-next-order 2, sidebar-alphabetical-order 1, person-tabs-labels 2,
+  line16-tax 23. Full regression and the full Java suite not run. Details: N-29.
+
 ## 2026-12-13T00:30:00Z
 - Screen-by-screen work, screen 3: "Your tax statements" (form id `statements-select`, Get started step 3; not committed, not
   deployed; no migration, no new saved field). Owner decisions of 2026-12-12: (1) NO multi-file upload and NO automatic

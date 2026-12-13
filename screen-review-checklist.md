@@ -748,6 +748,32 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 - [ ] A template's type errors do not fail the unit tests: after changing a template run `npx ng build` (or check the served
       bundle holds a new string) before trusting an e2e run.
 
+## 29. The situation picker, long tick lists, relevant screens (added 2026-12-12 from the What happened in 2026 screen)
+
+- [ ] What applies is read from the ticks on "What happened in {year}" (`TaxScenarioService.idsFor(person)`): no screen keeps its
+      own list. One shared list on a joint return, one per spouse on separate returns - a screen that reads the ticks reads this
+      person's (`idsFor`), a household check reads `householdIds`.
+- [ ] A long tick list: one column, one line per item, about twelve common items first, topics closed with "n ticked", rare
+      items behind "Show less common", a search that finds every item (`utils/situation-lists.ts`). At most one short line under
+      an item; the rule with its figures and form numbers is behind "About this".
+- [ ] No tooltip or text from a source book, no internal id, no "x/y" counter that reads as a quota.
+- [ ] A running result is below the controls; what a click did - and a failed save - is said next to the control clicked, and a
+      failed save puts the control back.
+- [ ] A fact another screen owns is said ("Already known: your spouse is added"), not asked again; what the app can work out is
+      a suggestion with its reason and a button, never ticked for the user.
+- [ ] A figure in a row is this year's IRS figure (name the instruction in the test), worded "about" when it depends on the person.
+- [ ] Merging two situations: the merged one switches on every statement, screen and return form of its parts, adds no statement
+      to the one it went into, and the old id is an alias so saved ticks still count (`SCENARIO_ALIASES`; the test compares with
+      the frozen copy `data/tax-scenarios.frozen.ts` - never edit that file to make a test pass).
+- [ ] A new input screen: decide what makes it relevant in production - a situation's `formIds`, `SITUATION_SCREENS`,
+      `STATEMENT_SCREENS`, a fact, or always (`utils/screen-relevance.ts`); otherwise it is reachable only through "Show all
+      screens". A new statement goes in `STATEMENT_SCREENS` or `STATEMENTS_WITHOUT_A_SCREEN` (a test checks).
+- [ ] Check the screen with the production list on: set localStorage `taxbeans.sidebar.showAllScreens` to `false` and reload
+      (or click the "Debug: ..." row at the bottom of the sidebar). A screen with saved answers must still be listed.
+- [ ] Unticking removes only an empty statement the tick added; the row says what was removed and what stays and why.
+- [ ] A link from a list of things to do opens the screen with "Back to ..." (`FormNavigationService.openLinked`) and lists only
+      things to do - not the pages of the finished return.
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -839,6 +865,7 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 | Last year's return (Get started step 1; you, your spouse) | screen review 2026-12-12: one question, guided check, source tags, year two, schedules -> carryovers (item 26 added) | 2026-12-12 |
 | Amounts carried over from last year (Get started step 4, only when relevant; you, your spouse) | screen review 2026-12-12: moved before Your checklist, listed only when relevant, one question, rows with reasons and saved amounts, no typing, 21 -> 29 rows, checklist line (item 27 added) | 2026-12-12 |
 | Your tax statements (Get started step 3; you, your spouse; a dependent's copy under Tax Statements) | screen review 2026-12-12: only chooses statements (no upload, no sorting of files), Statements you will need with reasons / common / other closed and searchable, plain names from one table, Form 1098-Q not offered, section renamed Tax Statements (item 28 added) | 2026-12-12 |
+| What happened in 2026 (Get started step 2; you, your spouse) | screen review 2026-12-12: one column, twelve common rows first, closed topics, rare rows behind a disclosure, help behind "About this", "You ticked" at the bottom, each tick says what it did, untick removes only an empty statement, one list per spouse on separate returns, 106 -> 102 situations, production list of relevant screens with "Show all screens" (item 29 added) | 2026-12-12 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

@@ -372,6 +372,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-37 Adoption expenses (screen review, 2026-12-13): what was done, what waits for you - OWNER DECISIONS.
     N-38 Owner answers for the MSA / long-term care and business casualty screens (2026-12-13) - TO BUILD.
     N-39 Damaged or stolen business property: what waits after the screen review (2026-12-14) - OWNER DECISIONS and TO-DO.
+    N-40 Form 8853 follow-ups after the two-screen split (2026-12-14) - OWNER DECISIONS and TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -571,6 +572,15 @@ N-39. **Damaged or stolen business property - what waits after the screen review
     (e) "Did you actively run it?" derived from a saved business link instead of asked. Recommendation: later (needs a saved link).
     (f) The situation label now covers thefts and business losses that are not disasters - say if you want the old label.
     (g) Seen on screen, not changed: on a rental building the "home also used personally" question and "Was this property also used personally?" both show until the first is answered. Recommendation: hide the second until the first is answered No.
+N-40. **Form 8853 follow-ups after the two-screen split (2026-12-14; N-38 (a), (b) BUILT, history 2026-12-14T03:30).**
+    (a) Last year's Form 8853 and the Form 5329 Archer excess carried in do not yet make the Archer screen relevant - needs a field on /api/prior-year-carryovers. Recommendation: add it.
+    (b) Amounts that go to Schedule 1 line 8e outside the form (benefits from a contract that is not qualified; an MSA used as security for a loan) have no input, and a typed line 8e is replaced when Form 8853 is worked out. Recommendation: let a typed line 8e add to the worked-out amount.
+    (c) An inherited MSA (value at death) has no input - a new field. Recommendation: add when a user needs it.
+    (d) The duplicate Archer deduction box on "IRA, student loan and other deductions" (archerMsaDeductionLine23) - deleting it is a field delete; a message already covers a clash. Recommendation: delete it.
+    (e) "Unextended due date" (draft form) vs "including extensions" (instructions): re-check when the final 2026 Form 8853 is out.
+    (f) A "No" on one screen while the other part holds answers is not kept after reopening (no field). Recommendation: accept.
+    (g) The joint shared limit covers the first insured / care period only, and takes the larger of the two reimbursement entries (not the sum). Recommendation: keep; the notice shows the figures used.
+    (h) The sidebar is A-Z, so "Archer and Medicare Advantage accounts" is at the top of Incomes, not beside the HSA screen (the HSA screen links to it). Recommendation: keep.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

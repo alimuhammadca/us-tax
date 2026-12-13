@@ -1,0 +1,212 @@
+﻿section,label,form_ids,has_form_number,only_form_number,words
+Personal,Identification,identification-taxpayer;identification-spouse,0,0,1
+Personal,Dependent,dependent,0,0,1
+Personal,Address,address-taxpayer;address-spouse,0,0,1
+Personal,Filing status,filing-status;filing-status-spouse,0,0,2
+Personal,Digital assets,digital-assets-taxpayer;digital-assets-spouse,0,0,2
+Personal,Presidential election campaign,presidential-election-campaign-taxpayer;presidential-election-campaign-spouse,0,0,3
+Personal,Third party designee,third-party-designee-taxpayer;third-party-designee-spouse,0,0,3
+Incomes,Employment,employment-taxpayer;employment-spouse;employment-dependent,0,0,1
+Incomes,Tips,tips-taxpayer;tips-spouse;tips-dependent,0,0,1
+Incomes,Medicaid waiver payments,medicaid-waiver-taxpayer;medicaid-waiver-spouse;medicaid-waiver-dependent,0,0,3
+Incomes,Uncollected Social Security,uncollected-ss-medicare-taxpayer;uncollected-ss-medicare-spouse;uncollected-ss-medicare-dependent,0,0,3
+Incomes,Combat pay,combat-pay-taxpayer;combat-pay-spouse,0,0,2
+Incomes,Child and dependent care,childcare-expenses;childcare-expenses-spouse,0,0,4
+Incomes,Adoption expenses,adoption-expenses;adoption-expenses-spouse,0,0,2
+Incomes,Other earned income,other-earned-income;other-earned-income-spouse,0,0,3
+Incomes,Interest income,interest-income-taxpayer;interest-income-spouse,0,0,2
+Incomes,Dividend income,dividend-income-taxpayer;dividend-income-spouse,0,0,2
+Incomes,IRA income,ira-income-taxpayer;ira-income-spouse,0,0,2
+Incomes,Pension withdrawals,pension-annuity-income-taxpayer;pension-annuity-income-spouse,0,0,2
+Incomes,Social Security benefits,social-security-benefits-taxpayer;social-security-benefits-spouse,0,0,3
+Incomes,Capital gain/loss,capital-gain-loss-taxpayer;capital-gain-loss-spouse;capital-gain-loss-dependent,0,0,2
+Incomes,Installment sales (Form 6252),installment-sales-taxpayer;installment-sales-spouse,1,0,4
+Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse,0,0,2
+Incomes,Rental & royalty income,rental-income-taxpayer;rental-income-spouse,0,0,3
+Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse,1,0,4
+Incomes,Farm income (Schedule F),farm-income-taxpayer;farm-income-spouse,1,0,4
+Incomes,Farm income averaging (Schedule J),farm-income-averaging-taxpayer,1,0,5
+Incomes,Farm rental (Form 4835),farm-rental-taxpayer;farm-rental-spouse,1,0,4
+Incomes,Self-employment tax options,se-tax-options-taxpayer;se-tax-options-spouse,0,0,3
+Incomes,Depreciable assets (Form 4562),depreciation-asset-taxpayer;depreciation-asset-spouse,1,0,4
+Incomes,Business property sales (Form 4797),business-property-sales-taxpayer;business-property-sales-spouse,1,0,5
+Incomes,Like-kind exchanges (Form 8824),like-kind-exchanges-taxpayer;like-kind-exchanges-spouse,1,0,4
+Incomes,Business casualties and thefts (Form 4684),business-casualties-taxpayer;business-casualties-spouse,1,0,6
+Incomes,Income adjustments,income-adjustments-taxpayer;income-adjustments-spouse;income-adjustments-dependent,0,0,2
+Incomes,HSA (Form 8889),hsa-taxpayer;hsa-spouse,1,0,3
+Incomes,Archer MSA / LTC (Form 8853),msa-ltc-taxpayer;msa-ltc-spouse,1,0,5
+Incomes,Long-term care payments (Form 8853),long-term-care-taxpayer;long-term-care-spouse,1,0,5
+Incomes,Foreign income,foreign-earned-income-taxpayer;foreign-earned-income-spouse,0,0,2
+Incomes,Income earned in a US territory,possession-residence-exclusion-taxpayer;possession-residence-exclusion-spouse,0,0,6
+Incomes,Tax treaty positions (Form 8833),treaty-positions-taxpayer;treaty-positions-spouse,1,0,5
+Incomes,Lump-sum distributions,lump-sum-distribution-taxpayer;lump-sum-distribution-spouse,0,0,2
+Incomes,Other tax items,16-tax-taxpayer;16-tax-spouse,0,0,3
+Incomes,Low-income housing credit recapture (Form 8611),form-8611,1,0,6
+Incomes,Mortgage subsidy recapture (Form 8828),form-8828,1,0,5
+Incomes,Household employees (Schedule H),schedule-h-taxpayer;schedule-h-spouse,1,0,4
+Deductions,Additional deductions (Schedule 1-A),additional-deductions-taxpayer;additional-deductions-spouse;additional-deductions-dependent,1,0,4
+Deductions,Noncash charity (Form 8283),form-8283,1,0,4
+Deductions,Business interest limit (Form 8990),form-8990;form-8990-spouse,1,0,5
+Deductions,Self-employed health insurance and retirement plans,se-deductions-taxpayer;se-deductions-spouse,0,0,6
+Deductions,Home office (Form 8829),home-office-actual-taxpayer;home-office-actual-spouse,1,0,4
+Deductions,Education credits (Form 8863),education-credits-taxpayer;education-credits-spouse,1,0,4
+Deductions,Home energy credits (Form 5695),energy-credit-taxpayer;energy-credit-spouse,1,0,5
+Deductions,Homebuyer credit repayment (Form 5405),form-5405-taxpayer;form-5405-spouse,1,0,5
+Deductions,Suspended passive losses (Form 8582),passive-activity-carryforward-taxpayer;passive-activity-carryforward-spouse,1,0,5
+Deductions,General business credit (Form 3800),general-business-credit-taxpayer;general-business-credit-spouse,1,0,5
+Deductions,Credit for the elderly or disabled (Schedule R),elderly-disabled-credit-taxpayer;elderly-disabled-credit-spouse,1,0,8
+Deductions,Investment interest (Form 4952),investment-interest-expense-deduction;investment-interest-expense-deduction-spouse,1,0,4
+Deductions,Prior-year minimum tax credit (Form 8801),prior-min-tax-credit-taxpayer;prior-min-tax-credit-spouse,1,0,6
+Deductions,Clean vehicle credit (Form 8936),clean-car-credit-taxpayer;clean-car-credit-spouse,1,0,5
+Deductions,Alternative fuel vehicle refueling credit (Form 8911),alt-fuel-credit-taxpayer;alt-fuel-credit-spouse,1,0,7
+Deductions,Credit for tax credit bonds (Form 8912),bond-credit-taxpayer;bond-credit-spouse,1,0,7
+Deductions,Electric vehicle credit (Form 8834),electric-vehicle-credit-taxpayer;electric-vehicle-credit-spouse,1,0,5
+Deductions,Fuel tax credit (Form 4136),fuel-tax-credit-taxpayer;fuel-tax-credit-spouse,1,0,5
+Deductions,Clean hydrogen production credit (Form 7210),clean-hydrogen-credit-taxpayer;clean-hydrogen-credit-spouse,1,0,6
+Deductions,Carbon oxide sequestration credit (Form 8933),carbon-oxide-sequestration-credit-taxpayer;carbon-oxide-sequestration-credit-spouse,1,0,6
+Deductions,Advanced manufacturing production credit (Form 7207),advanced-manufacturing-credit-taxpayer;advanced-manufacturing-credit-spouse,1,0,6
+Deductions,Small employer retirement plan credits (Form 8881),small-employer-plan-credit-taxpayer;small-employer-plan-credit-spouse,1,0,7
+Deductions,Credit for increasing research activities (Form 6765),research-credit-taxpayer;research-credit-spouse,1,0,7
+Deductions,Disabled access credit (Form 8826),disabled-access-credit-taxpayer;disabled-access-credit-spouse,1,0,5
+Deductions,Empowerment zone employment credit (Form 8844),empowerment-zone-credit-taxpayer;empowerment-zone-credit-spouse,1,0,6
+Deductions,Small employer health insurance credit (Form 8941),small-employer-health-credit-taxpayer;small-employer-health-credit-spouse,1,0,7
+Deductions,Mortgage interest credit (Form 8396),mortgage-interest-credit-taxpayer;mortgage-interest-credit-spouse,1,0,5
+Deductions,District of Columbia homebuyer credit (Form 8859),carryforward-homebuyer-credit-taxpayer;carryforward-homebuyer-credit-spouse,1,0,7
+Deductions,Premium tax credit (Form 8962),premium-tax-credit-taxpayer;premium-tax-credit-spouse,1,0,5
+Deductions,Qualified business income deduction,qbi-deduction-taxpayer;qbi-deduction-spouse,0,0,4
+Deductions,Standard or itemized deductions,standard-deductions-taxpayer;standard-deductions-spouse,0,0,4
+Deductions,Foreign tax credit (Form 1116),foreign-tax-credit-taxpayer;foreign-tax-credit-spouse,1,0,5
+Deductions,Retirement savings credit (Form 8880),savings-credit-taxpayer;savings-credit-spouse,1,0,5
+Deductions,Earned income credit,earned-income-credit-taxpayer;earned-income-credit-spouse,0,0,3
+Applications,Missing or wrong W-2 or 1099-R (Form 4852),form4852-taxpayer;form4852-spouse,1,0,8
+Applications,Extension of time,extension-of-time-taxpayer;extension-of-time-spouse,0,0,3
+Applications,Estimated tax payments,estimated-tax-payments-taxpayer;estimated-tax-payments-spouse;estimated-tax-payments-dependent,0,0,3
+Applications,Credits after disallowance,form8862;form8862-spouse,0,0,3
+Applications,Other payments / credits,31-other-payments;31-other-payments-spouse,0,0,3
+Applications,Injured spouse (Form 8379),form-8379,1,0,4
+Applications,Foreign assets (Form 8938),form-8938,1,0,4
+Applications,Child Tax Credit settings,ctc-actc-screening-taxpayer;ctc-actc-screening-spouse,0,0,4
+Applications,Refund and amount owed,refund-and-amount-owed-taxpayer;refund-and-amount-owed-spouse,0,0,4
+Incomes,Kiddie income,kiddie-income-dependent,0,0,2
+Incomes,Child's int. & dividends,child-interest-dividends,0,0,3
+Personal,Own children,own-children-dependent,0,0,2
+Tax Return,Form 1040,tax-return-1040,1,1,2
+Tax Return,Form 1040-SR,tax-return-1040sr,1,1,2
+Tax Return,Form 1040-NR,tax-return-1040nr,1,1,2
+Tax Return,Form 1040-SS,tax-return-1040ss,1,1,2
+Get started,Select statements,statements-select,0,0,2
+Get started,Your checklist,your-checklist,0,0,2
+Get started,Last year 1040,prior-year-1040,1,0,3
+Get started,Prior-year carryovers,prior-year-carryovers,0,0,2
+Get started,Select tax scenarios,tax-scenarios-select,0,0,3
+Tax Return,Schedule 1,tax-return-schedule1,1,1,2
+Tax Return,Schedule 3,tax-return-schedule3,1,1,2
+Tax Return,Schedule 3-A,tax-return-schedule3a,1,1,2
+Tax Return,Form 2441,tax-return-2441,1,1,2
+Tax Return,Form 8839,tax-return-8839,1,1,2
+Tax Return,Form 8995,tax-return-8995,1,1,2
+Tax Return,Form 8995-A,tax-return-8995a,1,1,2
+Tax Return,Schedule 1-A,tax-return-schedule-1a,1,1,2
+Tax Return,Schedule A,tax-return-schedule-a,1,1,2
+Tax Return,Schedule B,tax-return-scheduleb,1,1,2
+Tax Return,Form 6251,tax-return-6251,1,1,2
+Tax Return,Form 8815,tax-return-8815,1,1,2
+Tax Return,Form 8606 (Family Head),tax-return-8606-taxpayer,1,1,4
+Tax Return,Form 8606 (Spouse),tax-return-8606-spouse,1,1,3
+Tax Return,Schedule D,tax-return-schedule-d,1,1,2
+Tax Return,Form 8949,tax-return-8949,1,1,2
+Tax Return,Form 8814,tax-return-8814,1,1,2
+Tax Return,Form 4972 (Family Head),tax-return-4972-taxpayer,1,1,4
+Tax Return,Form 4972 (Spouse),tax-return-4972-spouse,1,1,3
+Tax Return,Form 4952,tax-return-4952,1,1,2
+Tax Return,Form 8582,tax-return-8582,1,1,2
+Tax Return,Form 6198,tax-return-6198,1,1,2
+Tax Return,Form 8960,tax-return-8960,1,1,2
+Tax Return,Form 4835,tax-return-4835,1,1,2
+Tax Return,Form 7206,tax-return-7206,1,1,2
+Tax Return,Form 461,tax-return-461,1,1,2
+Tax Return,Form 8829,tax-return-8829,1,1,2
+Tax Return,Form 4562,tax-return-4562,1,1,2
+Tax Return,Schedule F,tax-return-schedule-f,1,1,2
+Tax Return,Schedule J,tax-return-schedule-j,1,1,2
+Tax Return,Form 8283,tax-return-8283,1,1,2
+Tax Return,Form 982,tax-return-982,1,1,2
+Tax Return,Form 8938,tax-return-8938,1,1,2
+Tax Return,Form 8958,tax-return-8958,1,1,2
+Tax Return,Form 8990,tax-return-8990,1,1,2
+Tax Return,Form 8828,tax-return-8828,1,1,2
+Tax Return,Form 8379,tax-return-8379,1,1,2
+Tax Return,Form 8611,tax-return-8611,1,1,2
+Tax Return,Form 2210-F,tax-return-2210f,1,1,2
+Tax Return,Form 8919 (Family Head),tax-return-8919-taxpayer,1,1,4
+Tax Return,Form 8919 (Spouse),tax-return-8919-spouse,1,1,3
+Tax Return,Form 4137 (Family Head),tax-return-4137-taxpayer,1,1,4
+Tax Return,Form 4137 (Spouse),tax-return-4137-spouse,1,1,3
+Tax Return,Schedule H (Family Head),tax-return-schedule-h-taxpayer,1,1,4
+Tax Return,Schedule H (Spouse),tax-return-schedule-h-spouse,1,1,3
+Tax Return,Schedule 2,tax-return-schedule2,1,1,2
+Tax Return,Form 8863,tax-return-8863,1,1,2
+Tax Return,Form 8801,tax-return-8801,1,1,2
+Tax Return,Form 8396,tax-return-8396,1,1,2
+Tax Return,Form 8911,tax-return-8911,1,1,2
+Tax Return,Schedule A (Form 8911),tax-return-8911sa,1,1,4
+Tax Return,Form 8912,tax-return-8912,1,1,2
+Tax Return,Form 3800,tax-return-3800,1,1,2
+Tax Return,Form 7210,tax-return-7210,1,1,2
+Tax Return,Form 8881 (Family Head),tax-return-8881-taxpayer,1,1,4
+Tax Return,Form 8881 (Spouse),tax-return-8881-spouse,1,1,3
+Tax Return,Form 6765 (Family Head),tax-return-6765-taxpayer,1,1,4
+Tax Return,Form 6765 (Spouse),tax-return-6765-spouse,1,1,3
+Tax Return,Form 8941 (Family Head),tax-return-8941-taxpayer,1,1,4
+Tax Return,Form 8941 (Spouse),tax-return-8941-spouse,1,1,3
+Tax Return,Form 8826 (Family Head),tax-return-8826-taxpayer,1,1,4
+Tax Return,Form 8826 (Spouse),tax-return-8826-spouse,1,1,3
+Tax Return,Form 8844 (Family Head),tax-return-8844-taxpayer,1,1,4
+Tax Return,Form 8844 (Spouse),tax-return-8844-spouse,1,1,3
+Tax Return,Form 8933,tax-return-8933,1,1,2
+Tax Return,Form 7207,tax-return-7207,1,1,2
+Tax Return,Form 4136,tax-return-4136,1,1,2
+Tax Return,Form 8615,tax-return-8615,1,1,2
+Tax Return,Schedule A (Form 4136),tax-return-4136sa,1,1,4
+Tax Return,Form 172,tax-return-172,1,1,2
+Tax Return,Form 8834,tax-return-8834,1,1,2
+Tax Return,Form 8859,tax-return-8859,1,1,2
+Tax Return,Schedule R,tax-return-schedule-r,1,1,2
+Tax Return,Form 5695,tax-return-5695,1,1,2
+Tax Return,Schedule A (Form 8936),tax-return-8936sa,1,1,4
+Tax Return,Form 5329 (Spouse),tax-return-5329-spouse,1,1,3
+Tax Return,Form 2106,tax-return-2106,1,1,2
+Tax Return,Form 3903,tax-return-3903,1,1,2
+Tax Return,Form 4797,tax-return-4797,1,1,2
+Tax Return,Form 6252,tax-return-6252,1,1,2
+Tax Return,Form 8824,tax-return-8824,1,1,2
+Tax Return,Form 6781,tax-return-6781,1,1,2
+Tax Return,Form 4684,tax-return-4684,1,1,2
+Tax Return,Schedule E,tax-return-schedule-e,1,1,2
+Tax Return,Schedule SE (Family Head),tax-return-schedule-se-taxpayer,1,1,4
+Tax Return,Schedule SE (Spouse),tax-return-schedule-se-spouse,1,1,3
+Tax Return,Schedule C,tax-return-schedule-c,1,1,2
+Tax Return,Form 2555 (Family Head),tax-return-2555-taxpayer,1,1,4
+Tax Return,Form 2555 (Spouse),tax-return-2555-spouse,1,1,3
+Tax Return,Form 4563 (Family Head),tax-return-4563-taxpayer,1,1,4
+Tax Return,Form 4563 (Spouse),tax-return-4563-spouse,1,1,3
+Tax Return,Form 5074,tax-return-5074,1,1,2
+Tax Return,Form 8689,tax-return-8689,1,1,2
+Tax Return,Form 1062,tax-return-1062,1,1,2
+Tax Return,Schedule A (Form 1062),tax-return-1062sa,1,1,4
+Tax Return,Form 8833,tax-return-8833,1,1,2
+Tax Return,Form 4547,tax-return-4547,1,1,2
+Tax Return,Form 8853,tax-return-8853,1,1,2
+Tax Return,Form 8889,tax-return-8889,1,1,2
+Tax Return,Form 8962,tax-return-8962,1,1,2
+Tax Return,Form 1116 ({…}),tax-return-1116-${idx},1,1,3
+Tax Return,Form 1116,tax-return-1116-0,1,1,2
+Tax Return,Schedule 8812,tax-return-schedule8812,1,1,2
+Tax Return,Schedule EIC,tax-return-schedule-eic,1,1,2
+Tax Return,Form 8880,tax-return-8880,1,1,2
+Tax Return,Form 4868,tax-return-4868,1,1,2
+Tax Return,Form 8959,tax-return-8959,1,1,2
+Tax Return,Form 8862,tax-return-8862,1,1,2
+Tax Return,Form 8862 statement,tax-return-8862-statement,1,1,3
+Tax Return,Form 2210,tax-return-2210,1,1,2
+Tax Return,Form 8888,tax-return-8888,1,1,2

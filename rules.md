@@ -864,3 +864,8 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   `niitBusinessUse` = active_business, or safe_harbor_rental with real estate professional = Yes, is nonpassive (same rule as
   Form8960OtherDispositions.qualifies). An inherited item is always held more than one year (Form4684SectionB.heldOverOneYear, also the
   Section A personal part). A rental home with no personal days is still a split row at 100%: basis = cost - depreciation.
+- **One form, two screens (2026-12-14, Form 8853):** a screen may show part of a saved form - its Clear all and hidden-field clearing touch
+  only its own keys, a shared opening answer is worked out from both parts (utils/msa-ltc-parts.ts), "saved" / "answered" are judged per
+  part, the old form id stays a working screen. A situation whose screen moved keeps its frozen formIds and is remapped in
+  SCENARIO_SCREEN_IDS. A statement figure that fills a blank is shown under the box it fills ("Left blank, the return uses $X"), never
+  copied into it. TaxReturnComputeService has 28 constant-pool entries left (32,439 of 32,467): new logic goes in small classes.

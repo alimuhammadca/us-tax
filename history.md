@@ -1,3 +1,24 @@
+## 2026-12-14T03:30:00Z
+- **Form 8853 as two screens (owner N-38 (a), (b); no migration).** "Archer and Medicare Advantage accounts" (old id `msa-ltc-*`, so saved
+  links and messages still land) and "Long-term care payments" (new `long-term-care-*`), each "Form 8853" on the second line, one saved form;
+  each screen's opening answer, Clear and Clear all touch only its own keys; the HSA screen links to the Archer screen (the sidebar is A-Z,
+  so it is not literally beside the HSA). Joint return, the same insured (SSN) on both spouses' first Sections C with no shares typed: ONE per
+  diem limit (Instructions for Form 8853, Multiple Payees), split in proportion to the payments (the IRS text does not say how to split
+  between the spouses), reimbursements = the larger of the two entries: 365 x $430 = 156,950; 120,000 + 100,000 -> taxable 34,391 + 28,659 =
+  63,050 (was 0); notice FORM_8853_JOINT_PER_DIEM_LIMIT_SHARED. New stops: FORM_8853_MONTHS_ELIGIBLE_NEEDED_{TAXPAYER|SPOUSE} (money put in,
+  not eligible every month, month count blank - would give the full-year limit; can be overridden; required mark on the month count) and
+  W2_CODE_R_FORM_8853_MISSING (Form W-2 code R with the Archer screen not Yes; cannot be overridden). Form 1099-SA code 2 also reduces
+  Form 5329 line 39 when no excess is typed; "excess taken out by the due date" asked once; Form 5498-SA listed; lines 18 / 19 shown as the
+  return fills them (not copied); relevance by statement boxes (W-2 code R, the Archer / Medicare Advantage box, per diem / box 2); help
+  corrected from the 2026 instructions; result line from the worked-out return. Fixed on review of the screenshots: the "Left blank, the
+  return uses $X" note for box 1 / box 2 sat under "Amounts paid back for that care" and read as a reimbursement - it now sits under the box
+  it fills (e2e check added). Constant pool of TaxReturnComputeService now 32,439 of the 32,467 limit (28 left). Tests: backend suite
+  6,819 pass (Form8853HouseholdTest 9); UI unit suite 2,278 pass; ng build 10.73 MB; e2e one at a time, all green: msa-ltc-two-screens 6
+  (new), msa-ltc-screen 3, archer-msa-excess-contributions-ui 1, ltc-reimbursement-line24-ui 1, line8853-msa-ltc 3, owner-approved-fields-w6
+  7, low-medium-g3 12, form5498sa-archer-line2-and-hsa-check 1, hsa-screen 3, owner-approved-fields-w5 6, batch-609-sweep 4,
+  form5329-parts-ii-vi-vii-ix-persistence 4, stage2d-statement-and-return-fills 4. Names: names.json and lang_sidebar.csv updated, gen.py
+  output identical to the merged files. Not deployed.
+
 ## 2026-12-14T02:00:00Z
 - **Damaged or stolen business property - screen review (V749; owner answers N-38 (c), (d)).** Owner C1: the recurring-casualty stop
   (`FORM_4684_PASSIVE_RECURRING_CASUALTY_OUT_OF_SCOPE`, cannot be overridden) applies only to property in a passive activity - skipped for a

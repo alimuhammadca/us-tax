@@ -333,10 +333,18 @@
  {
   "section": "Incomes",
   "before": "Archer MSA / LTC (Form 8853)",
-  "after": "Medical savings accounts and long-term care insurance",
+  "after": "Archer and Medicare Advantage accounts",
   "verdict": "rename",
   "form": "Form 8853",
-  "why": "Spells out two abbreviations."
+  "why": "Owner 2026-12-13: Form 8853 split into two screens; this one is the Archer MSA and Medicare Advantage MSA part, next to the HSA screen."
+ },
+ {
+  "section": "Incomes",
+  "before": "Long-term care payments (Form 8853)",
+  "after": "Long-term care payments",
+  "verdict": "rename",
+  "form": "Form 8853",
+  "why": "Owner 2026-12-13: the long-term care part of Form 8853 (Section C, Form 1099-LTC) is its own screen under income."
  },
  {
   "section": "Incomes",

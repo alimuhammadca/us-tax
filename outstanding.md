@@ -382,6 +382,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-48 Child and dependent care: what waits (2026-12-14) - OWNER DECISIONS and TO-DO.
     N-49 Jobs and wages (W-2): what waits (2026-12-14) - low, TO-DO.
     N-50 Owner follow-ups (adoption, Archer box, citizenship, Trump account for a non-dependent): what waits (2026-12-14) - low.
+    N-51 Schedule C follow-ups (line 1 from the forms, at-risk per business, Form 4361): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -686,6 +687,15 @@ N-50. **Owner follow-ups of 2026-12-14 (adoption N9, Archer box, six citizenship
     (c) yamls/10-income-adjustments-{taxpayer,spouse}.yaml still list archerMsaDeductionLine23 - remove. TO-DO.
     (d) The relationship list follows the Instructions for Form 4547; a ward never gets line 7 (the screen says so).
     (e) Old saved 'us' citizenship values are asked again (not in production).
+N-51. **Schedule C follow-ups - what waits** (history 2026-12-15T00:30:00Z; V760; answers N-44 (a) / (b)).
+    (a) Built closest to the IRS text - morning review: V760 adds formsAmountNotBusinessIncome, which was not in the brief (IRS wins).
+        Example: $25,000 Form 1099-K, $21,000 personal items sold at a loss, a $1,500 camera sold at a gain -> type $1,500; line 1 $2,500.
+    (b) Form 4361 is still asked on Self-employment tax: special cases when no business says Yes - keep (IRS: it covers ministerial
+        wages and the housing allowance too).
+    (c) A carryover typed on one business stops last year's whole bridged total. DONE in part (add-on): last year's total is shown
+        beside each business's box. Recommendation: keep as is.
+    (d) yamls: grossReceiptsOrSales meaning, formsAmountNotBusinessIncome, drop priorYearBusinessAtRiskCarryforward. TO-DO.
+    (e) Cleanup: SeCarryMfs (retired) lists the old key; GamblingBusinessW2g reads only the typed box. TO-DO.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

@@ -1,3 +1,19 @@
+## 2026-12-15T00:30:00Z
+- **Schedule C follow-ups (owner answers N-44 (a) / (b); V760).** (a) Line 1 = the Forms 1099-NEC / 1099-K read for the business
+  (listed read-only on the business's page with Open links; one business: all of the person's less the Form 1099-K personal items; two or
+  more: the forms chosen for it) + "Income not on a Form 1099-NEC or 1099-K" (grossReceiptsOrSales - the SAVED FIELD'S MEANING CHANGED):
+  Form 1099-NEC $6,000 + $1,500 typed = $7,500. V760.2 adds "Part of these forms that is not income of this business"
+  (pf_business_activity.forms_amount_not_business_income; a personal item sold at a gain goes on Form 8949; a form issued in error):
+  $25,000 Form 1099-K, $21,000 personal items at a loss, a $1,500 camera at a gain -> type $1,500, line 1 $2,500. The forms are no
+  longer copied into the box; the per-business "forms chosen > its line 1" test is gone; SCHEDULE_C_1099_NEC_STATEMENT_* and
+  SCHEDULE_C_GROSS_RECEIPTS_1099_MISMATCH reworded (no new codes). (b) The at-risk carryover is typed per business only; V760.1 drops the
+  household box (pf_se_tax_options.prior_year_business_at_risk_carryforward); Self-employment tax: special cases shows the total read-only
+  with a link; last year's total bridges in memory only when no business has its own amount, and the business's page says "$X carried
+  from 2025 - enter each business's part" beside each box (add-on, note only). Form 4361: a business Yes is the person's approval
+  (MinisterBusinessForm4361) - $10,000 ministry fees with only the business answer was taxed $1,413, now exempt; the person-level
+  question stays for a minister with no such business. New classes BusinessAtRiskCarry, MinisterBusinessForm4361;
+  ScheduleCFollowUpsTest (9). Found while merging: a business the screen adds by itself from the Forms 1099 on file opened straight on its own page (it is blank now that the forms are not copied into the box), skipping the list and its "Answered Yes because ..." reason - it stays on the list again; two new bridge e2e tests showed a profit and so needed the Form 2210 prior-year answer; one e2e pin read a blank box as null where the saved form leaves it out. Tests: backend suite 6,866 pass (2 skipped, 876 classes; constant-pool guard passes); UI unit suite 2,473 pass; e2e one at a time, all 23 green: schedule-c-followups (3), business-income-screen (4), schedule-c-elections (2), schedule-c-redesign (6), additional-deductions-screen (5), at-risk-per-activity-carryforward (3), business-at-risk-carryforward-bridge (5), schedule-c-compute (5), schedule-c-1099k-cogs (1), additional-deductions-tips-per-business (1), owner-answers-batch1207 (4), batch-134-97-13 (3), medicaid-waiver (52), business-income-save-load (2), personal-forms-show-saved-data (7), se-tax-options-screen (2), se-tax-options-save-load (2), schedule-se-clergy-church (4), schedule-se-clergy-line2 (2), se-clergy-notary-optional (4), form1040-line27b-clergy (2), batch-133-52-11-33 (4), stage2-prior-year-carries (4). Not deployed.
+
 ## 2026-12-15T00:00:00Z
 - **Owner follow-ups (N-38 (u); V759).** (1) Adoption N-37 (a) / N9: Form 8839 line 5 takes off this year's Form W-2 code T only
   when the adoption is final (line 5 then holds this year's costs; Instructions for Form 8839 (2026) line 5). $6,000 paid in 2025, $5,000

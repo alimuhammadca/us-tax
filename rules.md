@@ -914,3 +914,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   us_citizen / us_national / lpr; Form 4547 line 7: us_citizen only; an old 'us' is never a citizen. Form 4547 for a child who is not
   your dependent: personal form trump-account-children; listing the child is the election; a child whose SSN is also a dependent is
   taken from Dependents.
+- **Schedule C line 1 (2026-12-14, V760):** statement amounts are never copied into a saved box; line 1 = forms read for the business
+  (BusinessStatementLinks.line1 / the screen's line1Shown) - formsAmountNotBusinessIncome (floor 0) + grossReceiptsOrSales + Form
+  1099-MISC box 3 picks; statutory employee: typed, else statutory W-2 box 1. Backend and screen use the same total. A statement
+  amount shown on an input screen is read-only with an Open link and is added, not copied; the box asks only for what is not on the forms.
+- **Per-activity carryovers and person-level statuses (2026-12-14):** a carryover the IRS attributes to an activity is typed on that
+  activity only; a household total is shown read-only; a bridged total is used only when no activity has its own amount. A per-business
+  yes/no that implies a person-level IRS status (Form 4361) sets it in memory; the person-level question stays when the status covers
+  income outside the businesses.

@@ -922,3 +922,9 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   activity only; a household total is shown read-only; a bridged total is used only when no activity has its own amount. A per-business
   yes/no that implies a person-level IRS status (Form 4361) sets it in memory; the person-level question stays when the status covers
   income outside the businesses.
+- **Depreciation (2026-12-14, V755):** an earlier-year asset's blank bonusDepreciationElected means the special allowance WAS taken
+  (BonusElection.claimedEarlier); this year's blank = claimed; a fixture that wants none says false. A blank Used for, date placed in
+  service, which activity (2+ of that kind) and a vehicle's business use with only business miles are non-overrideable stops
+  (DepreciationRequiredAnswers); DepreciationAssetInputs works business use out from the miles and puts 25 / 50-year property on
+  straight line before any figure reads an asset. assetKind is screen-only; the return reads period, method, convention. An election on
+  an earlier-year fact defaults to what the law did automatically and is asked as "did you elect out" (Yes / No).

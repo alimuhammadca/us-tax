@@ -383,6 +383,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-49 Jobs and wages (W-2): what waits (2026-12-14) - low, TO-DO.
     N-50 Owner follow-ups (adoption, Archer box, citizenship, Trump account for a non-dependent): what waits (2026-12-14) - low.
     N-51 Schedule C follow-ups (line 1 from the forms, at-risk per business, Form 4361): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
+    N-52 Equipment, vehicles and buildings (depreciation): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -600,6 +601,7 @@ N-38. **Owner answers 2026-12-13 for the next screens (researched first: IRS tex
     (w) Income earned while living abroad (Form 2555), 2026-12-14 night: NEW FIELDS approved - waiver departure date, combat zone answer, several housing locations, Form 2555 lines 6 / 8a / 9 / 12 / 14 / 15, wages and business for one person; line 20a becomes GROSS business income; suggest the best 12-month period (user confirms); show exclusion vs credit, user picks.
     (x) Sale of your home, 2026-12-14 night: NEW FIELDS approved - typed sale price when there is no Form 1099-S; the spouse's own earlier-sale date; depreciation before May 7, 1997 (also Form 4797 follow-up (a)). Your own earlier-excluded-sale answer REQUIRED when the sale has a gain. Spouse-tab row "Sale of your spouse's home" on separate returns. Settled: "every statement entered" check removed (dividends decision); the "I sold my home" situation maps to Sale of your home.
     (y) OWNER ANSWERS 2026-12-15 early: NEW FIELDS approved - full birth date for typed EIC children; "which farm" on Form 1099-MISC; "owned with your spouse" per casualty item (half each on separate returns, Pub. 547); Form 2555 explanation text per person (Claiming Waiver / line 15c); restricted stock dividends "of that, qualified". Schedule H STAYS under Incomes (owner, differs from both competitors). Combat pay: widen the About you help for hazardous-duty / direct-support code Q; replace the typed combat pay box on Child and dependent care with "add the Form W-2" (field delete); show the four combinations on a joint return when both spouses have code Q. Casualty: IRS day split for mixed-use property CONFIRMED (N-39 (b) superseded); section 1033 questions for a personal main home lost in a disaster. Schedule C: show last year's bridged at-risk total beside each business's box.
+    (z) Health savings account (Form 8889), 2026-12-15: NEW FIELDS approved - inherited HSA with the value on the date of death; "for which year?" on Form 1099-SA code 2; a deemed-distribution tick (code 5). DELETE the typed HSA deduction box on IRA, student loan and other deductions (column dropped). The HSA screen STAYS under Incomes.
     (e) Found while checking: `line8-other-incomes.spec.ts` pinned 365 where the app gives 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0. Pins updated to 375; not run yet.
 N-39. **Damaged or stolen business property - what waits after the screen review of 2026-12-14** (history 2026-12-14T02:00; N-38 (c), (d) BUILT).
     (a) One merged "Something was damaged or stolen" screen (event, then items, then use) replacing the casualty part of Standard or itemized deductions - changes where the personal figures are saved; both competitors use one topic. Recommendation: yes, as its own job, with the UI event block (cards grouped by event; today each card carries its event with a "same event" default).
@@ -696,6 +698,19 @@ N-51. **Schedule C follow-ups - what waits** (history 2026-12-15T00:30:00Z; V760
         beside each business's box. Recommendation: keep as is.
     (d) yamls: grossReceiptsOrSales meaning, formsAmountNotBusinessIncome, drop priorYearBusinessAtRiskCarryforward. TO-DO.
     (e) Cleanup: SeCarryMfs (retired) lists the old key; GamblingBusinessW2g reads only the typed box. TO-DO.
+N-52. **Depreciation - what waits after the screen review of 2026-12-14** (history 2026-12-15T01:00:00Z; V755). Built closest to the IRS text -
+    morning review:
+    (1) Assets placed in service before 09/28/2017: a blank special-allowance answer stays "not taken".
+    (2) 50-year railroad grading: no special allowance and no section 179.
+    (3) "Which business" with exactly ONE activity of that kind is filled in, not a stop (you said a blank stops - this differs
+        literally; with two or more it stops).
+    (4) The inside-improvement kind is straight line.
+    (5) The result line shows section 179 before the business income limit.
+    Left open: A-11 the joint mid-quarter test (Pub. 946 is not on disk); amortized costs behind their own Yes / No and a shared vehicle
+    record need your decision; yaml catch-up; re-check the kinds and the 2026 rates when the 2026 Instructions for Form 4562 and Pub. 946
+    are out.
+    Wording (seen on the screen at merge): an asset's result line says "(bonus $3,000)" where the screen's questions say "special
+    depreciation allowance" - use one word. TO-DO.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

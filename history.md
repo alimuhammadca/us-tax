@@ -1,3 +1,19 @@
+## 2026-12-15T01:00:00Z
+- **Equipment, vehicles and buildings (depreciation) - screen review (owner answers 2026-12-14; V755).** "What kind of asset is it?"
+  (19 kinds from the 2025 Instructions for Form 4562 columns (d)-(f)) sets the recovery period, method and convention, saved (V755
+  pf_depreciation_asset.asset_kind, screen-only) and changeable with Change. FIGURE CHANGE: an earlier-year asset's special allowance now
+  counts as taken unless the filer elected out (Instructions for Form 4562: "unless you elected not to claim it";
+  BonusElection.claimedEarlier - placed after 09/27/2017, not 27.5 / 31.5 / 39 / 50-year, not listed property used 50% or less in the
+  first year) - a 2025 $10,000 computer no longer depreciates again in 2026 ($3,200 before); asked as "Did you elect out ... in {year}?".
+  Four blanks stop the return and cannot be overridden (DEPRECIATION_ASSET_USED_FOR_MISSING / _DATE_MISSING / _ACTIVITY_MISSING /
+  _BUSINESS_USE_MISSING, _TAXPAYER / _SPOUSE): Used for, the date placed in service, which business / farm / rental (two or more), a
+  vehicle's business use when its miles can't give it. Business use worked out from the miles when blank (SUV 6,000 of 10,000 miles =
+  60%); 25 / 50-year property straight line (50-year mid-month, no special allowance); a roof / HVAC / fire / security improvement on a
+  commercial building takes section 179, never a residential building (ReferenceData SECTION_179_SUV_CAP). The assets as a list with
+  each asset's deduction from the last worked-out return; "Add asset" on each business, farm, rental and farm-rental page; section 179
+  left out for rentals; GAA and MFS share below the list; help sources relabelled (2025 i4562, Rev. Procs. 2025-32 / 2026-15).
+  DEPRECIATION_MACRS_PENDING reworded. Found while merging: an asset with a blank "Used for" made the whole return fail (HTTP 500 - the Form 4797 Part IV step asked a fixed set whether it holds a blank), so the new stop never reached the filer; fixed with a test. Two e2e fixes: the farm rental barn of 2025 now says it elected out (else the A-1 change leaves it nothing to depreciate), and the new spec waits for the kind list to close before its forced click on the date box (the click landed on the list's next row and picked "Car"). Tests: backend suite 6,876 pass (2 skipped, 877 classes; constant-pool guard passes) plus the new DepreciationBlankUsedForComputeTest (1); UI unit suite 2,491 pass; e2e one at a time, all 30 green: depreciation-screen-review (4), depreciation-asset-screen (3), open-questions-b79-depreciation-checkboxes (1), form-4562-elections (2), form6251-amt-depreciation-line2l (4), casualty-destroyed-asset-stops-depreciating (1), open-questions-b80-part-iv-activity-routing (2), open-questions-b114-part-iv-basis-increase (2), schedule-c-depreciation (12), depreciation-asset-save-load (2), personal-forms-show-saved-data (7), open-questions-b122-form4562-section-b (1), open-questions-b112-form4562-part-v (1), open-questions-b76-form4562-line14 (1), schedule-f-depreciation (4), asset-cost-carry-later-year (2), depreciation-earlier-from-prior-year-and-sale (1), se-asset-double-match (1), mfs-depreciation-home-office-and-optimizer-se (2), business-property-sales-screen (2), form4797-redesign (9), business-casualties-redesign (5), schedule-c-redesign (6), business-income-screen (4), rental-income-screen (3), farm-income-screen (4), farm-rental-screen (3), qbi-ubia-recovery-window-dropoff (3), low-medium-g3 (12), se-bonus-cutover (1). Not deployed.
+
 ## 2026-12-15T00:30:00Z
 - **Schedule C follow-ups (owner answers N-44 (a) / (b); V760).** (a) Line 1 = the Forms 1099-NEC / 1099-K read for the business
   (listed read-only on the business's page with Open links; one business: all of the person's less the Form 1099-K personal items; two or

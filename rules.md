@@ -894,3 +894,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   section that needs a particular statement is shown when THAT statement is on file (or a value is saved), not for any statement of the
   same family (employer shares: Form W-2, 3921, 3922 or a Form 1099-R with box 6); dependent wording lives in a small class keyed on
   dependentOwnReturn (DependentCapitalMessages), never in new flag codes.
+- **Age at the end of the year (2026-12-14):** a qualifying-child age test uses the age reached on January 1 of the next year
+  (EicInputs.ageAtYearEnd / childAgeAtYearEnd; UI utils/tax-age.ageAtEndOfTaxYear) from the full date of birth whenever one is saved
+  (Dependents, a dependent's own children); never subtract birth years when a full date is available. A screen whose answers the engine
+  already rules unusable is not listed; saved answers keep it listed with a note.

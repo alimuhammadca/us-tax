@@ -1,3 +1,22 @@
+## 2026-12-14T22:30:00Z
+- **"<name>'s children" on a dependent's tab - screen review (own-children-dependent; no migration), and the household earned income
+  credit age fix (N-42 (a)).** The screen (sidebar row renamed "<first name>'s children", owner 2026-12-14; names.json + gen.py) is listed
+  only while the dependent's own return is prepared AND the dependent can't be your qualifying child (2026 Instructions for Form 1040, EIC
+  Step 3 question 6), or while it holds saved answers (with a note when opened anyway). Questions use the child's name; the student question
+  only at 19-23 (owner: keep), the disabled question only at 19 or older or when the child is not younger than the dependent; SSN and date
+  of birth masked; a warning when the SSN is one of your dependents; Great-grandchild / Grandnephew / Grandniece in the list; last name
+  pre-filled; a summary line per card. **Ages by the IRS January 1 rule** (2026 Instructions for Form 1040, line 16: "a child born on
+  January 1, 2008, is considered to be age 19 at the end of 2026"): (a) the dependent's own return - Mia born 01/01/2008, not a student,
+  wages 5,000, one son -> EIC 1,709 (was 0: she was taken as 18 and so someone's qualifying child); the child's age from the full date;
+  (b) the HOUSEHOLD earned income credit (owner 2026-12-14, apply now): a dependent on the Dependents list is aged from the full date of
+  birth (`EicInputs.fromDependent` passes it; UI utils/eic-child.ts uses tax-age) - a son born 01/01/2008, not a student, wages 25,000 ->
+  not a qualifying child, EIC 0 (the birth year gave 18 and a one-child credit); born 01/02/2008 still counts. Typed rows on the Earned
+  income credit screen keep the year only (no date field). Found while merging: a dependent's own return with only a Form 1099-NEC was
+  stopped by SCHEDULE_C_MATERIAL_PARTICIPATION_MISSING (line G blank on the business the calculation builds from the form - the
+  dependent's tab has no Self-employment screen to answer it); that built business now says materially participated, as before the
+  line G stop (12,000 of 1099-NEC pay -> SE tax 1,695 again). The e2e own-children-dependent-redesign used a p-select name the PrimeNG
+  21 host does not carry (fixed to #relationship_0). Tests: backend suite 6,821 pass (2 skipped, 872 classes; new EicHouseholdJanuaryFirstAgeTest 2, EicInputsTest +1, OwnChildrenDependentReviewTest 7); UI unit suite 2,404 pass; e2e one at a time, all green: own-children-dependent-redesign (4), ty2026-ui-dependent-tab (5), dependent-screens-redesign (5), dependent-own-inputs (4), dependent-own-eic-ineligible (1), earned-income-credit-screen (3), eic-investment-income-tiers (3). Not deployed.
+
 ## 2026-12-14T22:00:00Z
 - **Sales of investments and property on a dependent's tab - screen review (capital-gain-loss-dependent; no migration).** The
   dependent's tab now has its own copy of the screen (form-capital-gain-loss-dependent; the household screen keeps its parts). A1 the note

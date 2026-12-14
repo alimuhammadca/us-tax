@@ -117,7 +117,7 @@
  {
   "section": "Personal",
   "before": "Own children",
-  "after": "<first name>'s own children",
+  "after": "<first name>'s children",
   "verdict": "rename",
   "form": "",
   "why": "On a dependent's tab it is unclear whose children are meant."

@@ -1,3 +1,21 @@
+## 2026-12-15T01:30:00Z
+- **Dividend income screen review and Sale of your home follow-ups (V756; owner N-38 (o), (x), N-46 (b)).** Dividends: dividends not
+  on a Form 1099-DIV are one row per payer, each on its own Schedule B line 5 entry ($400 Family Co. + $1,600 Broker X with $1,000
+  qualified -> line 3b 2,000, line 3a 1,000); restricted stock dividends already in wages come off line 3b, and "Of that, qualified (in
+  box 1b)" (756.3, owner's answer to open question 1) comes off line 3a (Pub. 525) - box 1a 2,400 / box 1b 2,000 with $800 restricted,
+  $500 of it qualified: line 3b 1,600, line 3a 1,500; a blank qualified part takes nothing off box 1b (line 3a still capped at line 3b);
+  Form 4952 line 4b leaves out only the qualified part too. Box 5 dividends on shares held 45 days or less are left out of Form 8995 line
+  6 (34-day IRS example; note DIVIDEND_199A_HOLDING_PERIOD_FIGURED_*); the nominee "Will you" questions became an information line;
+  "Have you entered every ...?" removed on Dividend income, Interest income and Sales of investments and property - the stop fires only
+  for a Yes with nothing entered (per person for dividends); a Schedule K-1 alone answers the dividend question, the PTEP block kept on a
+  No; Part III no longer triggered by a nominee amount; a nominee Yes with no amount counts as No; Schedule B labels no longer say
+  "taxpayer"; "look correct" questions removed; rare cases under Less common situations ticks; result line from the worked-out return;
+  one shared screen base (forms/dividend-income-screen.ts) with thin taxpayer / spouse subclasses. Sale of your home: a typed sale price
+  when there is no Form 1099-S (reported only if some gain is taxed - FIGURE NOTE: before, such a sale was silently left out); the
+  spouse's own earlier-sale date (250,000 x 181/730 = 61,986.30); depreciation before May 7, 1997 (also on Form 4797); your own
+  earlier-sale answer required with a gain (HOME_SALE_OWN_EARLIER_SALE_UNANSWERED, cannot be overridden); "Sale of your spouse's home" on
+  separate returns (names.json after_spouse + gen.py); "I sold my home" opens Sale of your home. Found while merging: the dependent's copy of Sales of investments (merged earlier today) still asked "Have you entered every ...?" with a required mark and reworded the stop this build removes (the backend did not compile) - the question, its mark and the rewording are gone there too, and the spouse's earlier-sale box is hidden on a dependent's tab. e2e pins brought up to date: the new dividend spec answers Schedule B Part III (dividends over $1,500 - the stop cannot be overridden); two capital-gain-loss-screen tests no longer expect the confirmation; home-sale-screen answers the now-required earlier-sale question; the separate-returns test opens the sidebar section; one help-text pin. Tests: backend suite 6,896 pass (2 skipped, 880 classes; constant-pool guard and ScreenNamesDrift pass - TaxReturnComputeService about 32,240 entries of 32,467); UI unit suite 2,508 pass; e2e one at a time, all 24 green: dividend-income-v756 (4), home-sale-followups-v756 (5), dividend-income-screen (3), line3ab-dividend-income (16), open-questions-b84-spouse-upload-gate (4), capital-gain-loss-screen (6), capital-gain-loss-dependent-redesign (5), line7ab-capital-gain-loss (12), line2ab-interest-income (14), line2ab-interest-income-low (3), batch-606-followups (5), batch-8-9-90-93-39 (4), owner-answers-d26-batch2 (6), form4952-line4a-from-statements (2), home-sale-screen (4), investments-redesign (6), form4797-redesign (9), section121-joint-spouse-days (2), open-questions-b90-section121-preview (3), mfs-spouse-dividend-income (2), open-questions-b87-schedule-b-payer-names (1), owner-approved-fields-w1 (8), schedule3-credits-sum-line20 (2), line16-tax (25). Not deployed.
+
 ## 2026-12-15T01:00:00Z
 - **Equipment, vehicles and buildings (depreciation) - screen review (owner answers 2026-12-14; V755).** "What kind of asset is it?"
   (19 kinds from the 2025 Instructions for Form 4562 columns (d)-(f)) sets the recovery period, method and convention, saved (V755

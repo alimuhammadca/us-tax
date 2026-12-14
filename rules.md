@@ -928,3 +928,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   (DepreciationRequiredAnswers); DepreciationAssetInputs works business use out from the miles and puts 25 / 50-year property on
   straight line before any figure reads an asset. assetKind is screen-only; the return reads period, method, convention. An election on
   an earlier-year fact defaults to what the law did automatically and is asked as "did you elect out" (Yes / No).
+- **Opening questions and statement confirmations (2026-12-14, V756):** an opening question never traps income that arrives on another
+  statement (Schedule K-1 dividends count as dividends on file). No "have you entered every statement" confirmations - the list of
+  statements is the check; a Yes with nothing entered is the only stop (Dividend income, Interest income, Sales of investments and
+  property - the household copies AND the dependent's copy).

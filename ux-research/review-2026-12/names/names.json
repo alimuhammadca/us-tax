@@ -246,6 +246,7 @@
   "section": "Incomes",
   "before": "Sale of your home",
   "after": "Sale of your home",
+  "after_spouse": "Sale of your spouse's home",
   "verdict": "keep",
   "form": "",
   "why": "Owner 2026-12-14: home sales are their own screen (one per joint return, the tests asked for each spouse); they left Sales of investments and property."

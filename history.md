@@ -1,3 +1,25 @@
+## 2026-12-15T02:30:00Z
+- **Farm screens review (Schedule F, Form 4835, Schedule J; V758).** Farm income and Farmland rented for a share of the crop: a
+  list with one page per farm / farm rental. "Which farm is this for?" on Forms 1099-G (boxes 7 / 9), 1099-PATR, CCC 1099-A and
+  (add-on, 758.4) Form 1099-MISC box 9 crop insurance (farm_key, FarmStatementLinks): each statement fills exactly one farm or farm
+  rental - the one it names, else the person's only one - and an unanswered one with two or more places stops the return
+  (FARM_STATEMENT_NOT_LINKED_*, can be overridden). One farm + one farm rental with a $7,000 box 9 linked to the rental -> Form 4835
+  line 5a 7,000, Schedule F line 6a blank. Market gain (Form 1099-G box 9) on Schedule F 4a / 4b and Form 4835 3a / 3b. "Did you choose
+  to report CCC loans as income?" per farm and farm rental. Stops: blank line E (SCHEDULE_F_MATERIAL_PARTICIPATION_MISSING_*, cannot be
+  overridden), July-December miles (can be overridden), the farm vehicle first-year / lease rule, Form 4835 line A blank with a loss
+  (FORM4835_ACTIVE_PARTICIPATION_MISSING_*, cannot be overridden). Start-up costs counted once on farms; the prepaid supplies test counts
+  section 179; a former passive activity's loss allowed up to this year's income (Schedule C and F); Form 1099-MISC royalties never
+  covered by a farm rental. D10: section 179 for a crop-share landlord's assets through the shared section 179 limits (dollar limit and
+  business income limit across businesses, farms and farm rentals; a second pass of the work-out puts the allowed share on Form 4835
+  line 12) - $20,000 grain bin with $60,000 wages -> all 20,000 allowed, line 12 20,000; $25,000 grain bin, no wages, business income
+  20,000 -> 20,000 allowed, 5,000 carried. The depreciation screen asks section 179 for a farm rental, not a cash rental. Schedule J:
+  2023 MFJ 24% base tax 32,580; a blank base-year income or tax stops the return (SCHEDULE_J_BASE_YEAR_MISSING, cannot be overridden);
+  "used averaging that year?" per year; one Form 2555 question; a spouse copy for separate returns (new form id
+  farm-income-averaging-spouse, in the names table); elected income checked against farm income and prefilled net of the SE deduction
+  part; carried "(n)" / "-0-" read. V758: farm_key on se_1099_g / _ptr / _a / _misc; ccc_loans_election on pf_farm_activity and
+  pf_farm_rental_activity; pf_schedule_j base_yearN_used_schedule_j and filed_form_2555 (base_yearN_filed_form_2555 dropped). Merge checks: the section 179 share handed to the second pass is pass state, so another return worked out in between (the other spouse's separate return) runs in a clean frame and cannot take it - FarmRentalSection179OtherReturnTest (same farm rental name, same side: his line 12 gets 0, hers 20,000). The depreciation screen keeps its redesign and asks section 179 for a crop-share farm rental, not a cash rental (section179Asked; a saved amount stays visible). e2e brought to the list-then-page screens: eight older specs open the farm / farm rental page (and its Less common group) before reading a box, read the person from the line under the title, pick the activity by its plain words, and pin the new wording ("Put off to 2027", the Save line naming only line E); sidebar-relevant-screens counts 7 Personal rows (the Trump account row of merge 5).
+  Tests: backend suite 6,945 pass (2 skipped, 885 classes; all guards; FarmScreensRedesignTest, FarmRentalAssetsTest D10 cases, new FarmRentalSection179OtherReturnTest 3); UI unit suite 2,548 pass; e2e one at a time, all 34 green: farm-screens-redesign (6), schedule-j-farm-income-averaging (4), farm-income-screen (4), farm-rental-screen (3), farm-income-save-load (2), farm-rental-save-load (2), personal-forms-show-saved-data (7), sidebar-relevant-screens (1), form4835-farm-rental (3), form4835-ein-qjv (2), form4835-simplifications (3), stage2d-statement-and-return-fills (4), depreciation-asset-screen (3), depreciation-screen-review (4), schedule-f-compute (3), schedule-f-depreciation (4), schedule-f-ein-weather-livestock (1), farm-at-risk-carryforward, batch-44-41-89-123 (4), crop-deferral-carryforward-bridge, qbi-farm-aggregation, form2210f-farmer-fisher (1), schedule-se-crp-line1b (2), sold-farm-rental-prior-loss (4), owner-approved-fields-w3a (6), k1-re-professional-niit-safe-harbor (2), batch-609-sweep (4), low-medium-g1 (6), open-questions-b109-2024-farmer-test (2), prior-year-carryovers-onboarding (5), schedule-c-redesign (6), schedule-c-elections (2), at-risk-schedule-c-f (4), stage2c-ira-pension-carries (5). Not deployed.
+
 ## 2026-12-15T02:00:00Z
 - **Income earned while living abroad (Form 2555) - screen review (V763).** Screen redesigned: pay first (wages, a business abroad -
   its GROSS income - or both), then "What to leave out of tax" as two named choices with the 5-year revocation note, the result from the

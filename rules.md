@@ -947,3 +947,12 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - **Two-treatment elections (2026-12-14):** a choice between two treatments the IRS leaves to the filer (exclusion vs credit) is two
   named rows; the comparison comes from the worked-out return (both ways, not saved) - never browser arithmetic - and a choice that
   binds later years carries that note next to it.
+- **Farm statements (2026-12-14, V758):** Forms 1099-G box 7 / 9, 1099-PATR, CCC 1099-A and 1099-MISC box 9 are placed by
+  FarmStatementLinks: the farmKey link (F:... / FR:...), else the person's only farm or farm rental; never fill a farm from a statement
+  that names another place. A blank participation answer that changes the figures stops the return (Schedule C line G, Schedule F line E
+  always; Form 4835 line A only with a loss or a carried passive loss). The spouse's Schedule J copy is read only on a separate return;
+  a joint return has one Schedule J. Farm rental assets (farm_rental) use the business depreciation engine; only a cash rental (rental)
+  uses the rental engine. A farm rental's section 179 joins the aggregate limit through FarmRentalSection179 (join before
+  computeScheduleC, rerun after it); never allocate section 179 to a farm rental outside that path. Its share crosses passes of ONE
+  return only: it is pass state (ComputeState.local), so another return worked out in between runs in a clean frame
+  (FarmRentalSection179OtherReturnTest).

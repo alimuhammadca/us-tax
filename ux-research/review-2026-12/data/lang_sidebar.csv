@@ -30,7 +30,7 @@ Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse,0,0,2
 Incomes,Rental & royalty income,rental-income-taxpayer;rental-income-spouse,0,0,3
 Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse,1,0,4
 Incomes,Farm income (Schedule F),farm-income-taxpayer;farm-income-spouse,1,0,4
-Incomes,Farm income averaging (Schedule J),farm-income-averaging-taxpayer,1,0,5
+Incomes,Farm income averaging (Schedule J),farm-income-averaging-taxpayer;farm-income-averaging-spouse,1,0,5
 Incomes,Farm rental (Form 4835),farm-rental-taxpayer;farm-rental-spouse,1,0,4
 Incomes,Self-employment tax options,se-tax-options-taxpayer;se-tax-options-spouse,0,0,3
 Incomes,Depreciable assets (Form 4562),depreciation-asset-taxpayer;depreciation-asset-spouse,1,0,4

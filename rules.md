@@ -908,3 +908,9 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   on employment-income-*, merged into a fresh read of that form on save; Jobs and wages shows it as a fact with a link and passes the
   keys through. A stop whose resolution names a screen a dependent's tab lacks is reworded in DependentMissingW2. Optional ticks save
   false when unticked under wages = Yes, so the "no W-2" stop still fires.
+- **Owner follow-ups (2026-12-14, V759):** Form 8839 line 5 - this year's employer adoption benefits come off line 5 only when it
+  holds this year's costs (adoption final). Schedule 1 line 23 (Archer MSA) comes only from Form 8853 line 5; no typed box. A dependent's
+  citizenship is one of six saved values - dependency test: all but other; credits: the first four; Schedule 3-A qualified alien:
+  us_citizen / us_national / lpr; Form 4547 line 7: us_citizen only; an old 'us' is never a citizen. Form 4547 for a child who is not
+  your dependent: personal form trump-account-children; listing the child is the election; a child whose SSN is also a dependent is
+  taken from Dependents.

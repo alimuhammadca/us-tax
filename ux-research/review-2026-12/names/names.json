@@ -74,6 +74,14 @@
  },
  {
   "section": "Personal",
+  "before": "Trump account for a child who isn't your dependent",
+  "after": "Trump account for a child who isn't your dependent",
+  "verdict": "keep",
+  "form": "Form 4547",
+  "why": "Owner N-41 (c), 2026-12-14 (V759): Form 4547 for a child who is not your dependent, on the Family Head's tab - Instructions for Form 4547: 'you do not have to have claimed the child as your dependent'."
+ },
+ {
+  "section": "Personal",
   "before": "Address",
   "after": "Your address",
   "after_spouse": "Your spouse's address",

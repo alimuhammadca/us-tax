@@ -1,3 +1,16 @@
+## 2026-12-15T00:00:00Z
+- **Owner follow-ups (N-38 (u); V759).** (1) Adoption N-37 (a) / N9: Form 8839 line 5 takes off this year's Form W-2 code T only
+  when the adoption is final (line 5 then holds this year's costs; Instructions for Form 8839 (2026) line 5). $6,000 paid in 2025, $5,000
+  paid in 2026 all by the employer, not final: line 5 $6,000 (was $1,000). (2) Archer MSA N-40 (d): the duplicate box on IRA, student loan
+  and other deductions is deleted (V759.1); Schedule 1 line 23 is only Form 8853 line 5; the two clash messages are gone. (3) Dependent's
+  tab N-41: six citizenship answers saved as their own values (us_citizen / us_national / lpr / resident_alien / canada_mexico / other);
+  Form 4547 line 7 (pilot $1,000) for a U.S. citizen only (Noa, a U.S. national, and Lia, a green card holder, born 2026: line 6, no
+  line 7). New screen "Trump account for a child who isn't your dependent" (Form 4547; V759.2 pf_trump_account_child; Instructions for
+  Form 4547: "you do not have to have claimed the child as your dependent"), a Form 4547 per child through the dependent rules; the
+  sidebar row added to names.json / lang_sidebar.csv and generated. Own tax return shows "From the statements on file, <name> probably
+  must file / probably does not need to file" against the 2026 Chart B limits ($1,350 / $16,100 / earned + $450; +$2,050 at 65 or
+  blind). At merge: two e2e pins fixed (six citizenship answers in dependent-screens-redesign; a PrimeNG select reached by its id in form-4547-trump-account). Tests: backend suite 6,857 pass (2 skipped, 875 classes; constant-pool and ScreenNamesDrift guards pass); UI unit suite 2,467 (2,466 pass in the full run; the unsaved-changes dialog focus test failed once there and passes alone, 3 of 3 - a timing flake); e2e one at a time, green: line1f-adoption-benefits (22), form8839-adoption-credits (19), form-4547-trump-account (4), dependent-screens-redesign (6), line10-income-adjustments (20), msa-ltc-two-screens (6), msa-ltc-screen (3), dependent-married (2), dependent-own-inputs (4), dependent-screen (5), form8862-credits-after-disallowance (6), owner-answers-d26-batch5 (6), person-tabs-labels (2), review26h-validations (3), review26j-reachability (4), ssn-not-valid-for-employment (2), ty2026-ui-dependent-tab (5), ty2026-ui-previews (6); personal-per-person-forms still 3 of 7 failing for the reasons in N-49 (d). Not deployed.
+
 ## 2026-12-14T23:30:00Z
 - **Jobs and wages (W-2) - screen review (employment-taxpayer / -spouse / -dependent; no migration, no new saved field).** One
   component for all three (the spouse copy is a wrapper); the person's Forms W-2 listed (box 1, box 2, Open, Add a Form W-2) with notes

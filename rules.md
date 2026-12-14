@@ -956,3 +956,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   computeScheduleC, rerun after it); never allocate section 179 to a farm rental outside that path. Its share crosses passes of ONE
   return only: it is pass state (ComputeState.local), so another return worked out in between runs in a clean frame
   (FarmRentalSection179OtherReturnTest).
+- **Casualties (2026-12-14, V761):** personal and business casualty items are entered only on Something was damaged or stolen
+  (business-casualties-*). A row is an item; its event's answers are copied on every item of the event (the UI groups rows by them).
+  usedIn = personal -> Form 4684 Section A via PersonalCasualties (in memory into the old Standard-or-itemized casualty keys;
+  additionalCasualtyEvents rows carry extra items in casualtyEventItems); every other use -> Section B as before. A personal item needs
+  a declared-disaster answer when it has figures (blank stops the return, FORM_4684_BUSINESS_CASUALTY_INCOMPLETE). Never read personal
+  casualty figures from the saved Standard or itemized deductions form - they are not saved there any more. A jointly owned personal
+  item (ownedWithSpouse) is entered once; on a separate return PersonalCasualties halves it and MfsFormScoper adds the other spouse's
+  joint items (PersonalCasualties.forSeparateReturn). Section A gains honour a personal item's section 1033 replacement cost.

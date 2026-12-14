@@ -1,3 +1,26 @@
+## 2026-12-15T02:45:00Z
+- **Something was damaged or stolen - one casualty screen (V761; owner N-39 (a), (c), (g), N-38 (u), (v)).** The casualty part of
+  Standard or itemized deductions and Damaged or stolen business property are one screen (form ids business-casualties-*), event first:
+  what happened (fire / storm / flood / theft / other), its name, declared disaster (No / federal + FEMA number / State), date, then the
+  items lost in it with their use (personal, business, farm, rental, investment, employee). One row per item carries its event's answers;
+  a personal item is usedIn = personal. PersonalCasualties moves the personal items, in memory, into the casualty details Form 4684
+  Section A / Schedule A already read, so the same facts give the same figures (Form4684SectionATest A-D re-entered: 10,000 gain / 3,000
+  netted / 19,900 / 23,900). A personal item outside a declared disaster: a note and no figures unless it brings a gain (a screen-only
+  question) or another personal item has one (line 14). One event = one $100 on a joint return across both tabs; a spouse's items only
+  on a joint return. Section 1033: replacement description and date saved and printed in the notice. Mixed example: storm DR-4865, car
+  30,000 / 25,000 / 5,000 / 8,000 -> Section A line 18 6,600; machine 12,000, insurance 5,000 -> Section B line 38a -7,000; AGI 53,000.
+  Standard or itemized deductions: a pointer line, the standard-deduction election only with a qualified disaster loss on the new screen,
+  theft from an investment stays. V761: new casualty_kind, replacement_description, replacement_date; qualified dates, ZIP and collectible
+  moved; 18 pf_standard_deductions casualty columns and pf_casualty_event / pf_casualty_item dropped (entities deleted); 761.3
+  owned_with_spouse.
+  Add-on (owner answers 2026-12-14): a personal item with a gain can postpone it (section 1033, Pub. 547) - Section A line 4 = min(gain,
+  received - replacement cost): home 200,000 / 260,000 replaced for 240,000 -> 20,000 reported, 40,000 postponed; "Is it owned jointly by
+  both spouses?" - half on each separate return, the other spouse's joint items brought onto each separate return: a joint car on
+  separate returns -> line 12 5,900 (+ the spouse's joint sofa 750 = 6,650); per-item holding periods on Section A: car 4,000 long + TV
+  1,000 short -> Schedule D line 4 1,000 (was 5,000); no stop for a personal item without figures.
+  **IRS text over the owner answer N-39 (b)** (see N-56 (a)): the day split for a rental home used personally is kept. Merge checks: Sale of your home asks about an earlier sale of your own (HOME_SALE_OWN_EARLIER_SALE_UNANSWERED, and its required mark) only when the answer can change the figure - the 2-out-of-5-years test is met, or a reduced exclusion is claimed (a reason or a typed amount); a sale with neither has no exclusion to lose. Three line12e tests still opened the casualty part of Standard or itemized deductions: they now seed and check Something was damaged or stolen (No clears every saved item; a saved item reopens with Yes).
+  Tests: backend suite 6,963 pass (886 classes, all guards; HomeSaleFollowUpsTest theEarlierSaleAnswerStopsTheReturnOnlyWhenItCanChangeTheFigure new); UI unit suite 2,558 (the two Form 8949 fit tests time out only under the combined load, pass alone); e2e one per call, split over two accounts side by side, all 23 specs green: something-damaged-or-stolen (5), business-casualties-redesign (5), business-casualties-screen (2), business-casualties-form-4684-section-b (6), form4684-section-a-preview-and-gain (2), open-questions-batch-1018-ui (11), owner-approved-fields-v390 (3) / w1 (8) / w2 (7) / w3b (6), home-sale-screen (4), home-sale-followups-v756 (5), line12e-standard-deductions (45), schedule-a-itemized (18), schedule-a-disaster-theft-short-held-ui (3), standard-deductions-screen (2), rental-home-casualty-split (3), stage2h-casualty-personal-part-and-8379 (2), owner-answers-q84-q88 (4), casualty-destroyed-asset-stops-depreciating (1), casualty-partly-destroyed-asset-split (1), form8960-line5b-installment-exchange-casualty (3), asset-cost-carry-later-year (2). Not deployed.
+
 ## 2026-12-15T02:30:00Z
 - **Farm screens review (Schedule F, Form 4835, Schedule J; V758).** Farm income and Farmland rented for a share of the crop: a
   list with one page per farm / farm rental. "Which farm is this for?" on Forms 1099-G (boxes 7 / 9), 1099-PATR, CCC 1099-A and

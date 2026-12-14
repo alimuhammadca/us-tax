@@ -350,10 +350,10 @@
  {
   "section": "Incomes",
   "before": "Business casualties and thefts (Form 4684)",
-  "after": "Damaged or stolen business property",
+  "after": "Something was damaged or stolen",
   "verdict": "rename",
   "form": "Form 4684",
-  "why": "\"Casualties\" is IRS wording."
+  "why": "One screen for personal and business property (owner N-39 (a), 2026-12-14)."
  },
  {
   "section": "Incomes",

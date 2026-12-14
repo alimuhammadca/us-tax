@@ -387,6 +387,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-53 Dividend income and Sale of your home follow-ups: what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-54 Income earned while living abroad (Form 2555): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-55 Farm screens (Schedule F, Form 4835, Schedule J): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
+    N-56 Something was damaged or stolen: what waits (2026-12-14) - one IRS-over-owner item for morning review, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -774,6 +775,20 @@ N-55. **Farm screens review - what waits** (history 2026-12-15T02:30:00Z; V758).
     spouse yaml); (f) D10: a carryover-in (Form 4562 line 10) weighted onto a farm rental when it is the only section 179 participant
     shows the activity "schedule_f" on Form 4562 - check the printed form; (g) SCHEDULE_F_STATEMENTS_SEVERAL_FARMS_* is no longer raised
     (its UI rows are harmless leftovers - remove).
+N-56. **Something was damaged or stolen - what waits after the merge** (history 2026-12-15T02:45:00Z; V761).
+    (a) **IRS text over the owner answer N-39 (b) - morning review.** The answer (use the 14-day / 10% rule to decide whether a rental
+        home's casualty is split) came from a question that wrongly tied that rule to the casualty split. The 2026 draft Form 4684
+        Section B text on file says property "used partly in a trade or business and partly for personal purposes" is figured with "the
+        personal part in Section A and the business part in Section B" - no day threshold - and Pub. 527 divides by days for any personal
+        use. So the day split is KEPT and the help corrected. Example: a cottage rented 300 days and used personally 10 days, loss 30,000:
+        300 / 310 = 96.77% -> 29,032 in Section B, 3.23% -> 968 in Section A (the 14-day rule would have put all 30,000 in Section B).
+        Pub. 527 is not on file - fetch it into docs/books/2026.
+    (b) The "gain elsewhere" check sees only this tab's items.
+    (c) An item's stop names "item N" by its row on that tab; Section B's "property N" counts business rows only.
+    (d) MixedUseSplit still seeds a spouse's mixed-use personal part on a non-joint primary return (older behaviour).
+    (e) The repair-cost-for-decline shortcut has no box (values before / after only).
+    (f) yamls (both business-casualties files): the event fields, usedIn "personal", collectible, replacement fields, ownedWithSpouse;
+        the standard-deductions yaml drops the personal casualty fields. TO-DO.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

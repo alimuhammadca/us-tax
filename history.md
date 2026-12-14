@@ -1,3 +1,24 @@
+## 2026-12-14T16:00:00Z
+- **Self-employment and business (Schedule C) - screen review (V751; owner answers 2026-12-14).** A list of the person's businesses (name,
+  profit or loss from the last worked-out return, what still stops the return, Edit, Remove) with one page per business (same saved rows).
+  A blank line G (materially participated) stops the return (SCHEDULE_C_MATERIAL_PARTICIPATION_MISSING_*, cannot be overridden); blank
+  July-December business miles at the standard mileage rate stop it (SCHEDULE_C_JULY_DECEMBER_MILES_MISSING_*, can be overridden; 0 is an
+  answer; 12,000 miles left blank gave $8,700, half after July 1 gives $8,910). V751: "Which business is this for?" on each Form 1099-NEC /
+  1099-K when the person has two or more businesses (business_key in the tips link format; follows a rename), filling that business's
+  blank gross receipts and held against its own line 1. Line 1 statement check: the statutory-employee Schedule C left out, only real Form
+  1099-NEC box 1a counted (Form 1099-MISC 5 / 6 and bartering rows were counted before), the screen and the calculation use one total.
+  Start-up costs typed in Other expenses AND amortized under code 195 / 248 stop the return (SCHEDULE_C_STARTUP_COSTS_TWICE_*; deducted
+  twice before), a note otherwise. Business code search over the 2026 chart (304 codes; the 541430 example is 541400; 999000 fallback).
+  Home office square feet only for the simplified method. Cash-first accounting method asked, never pre-ticked. Rare situations behind one
+  disclosure that opens only on an answer that says the situation applies (found while merging: Yes to "all of the investment at risk" used
+  to open it and No did not). Wording: sales tax, box 1a, fishing-vessel meals, MFS QBI thresholds $201,775 / $276,775, Form 2555. e2e seeds:
+  withScheduleCSeedDefaults fills line G Yes and July-December miles 0 only when a seed leaves the key out. Tests: backend suite 6,850;
+  UI unit suite 2,335; e2e 18 specs one at a time, all green (schedule-c-redesign 6, business-income-screen 4, section481a-spread 3,
+  schedule-c-elections 2, business-income-save-load 2, personal-forms-show-saved-data 7, business-income-qjv-render, open-questions-b118,
+  b121, b68, owner-answers-d26-batch2, batch3, batch-125-106-120-124-94, employment-note-form-links, medicaid-waiver-screen,
+  uncollected-ss-medicare-screen, home-office-screen, stage2-prior-year-carries, section461l-ebl-becomes-nol-bridge,
+  qbi-loss-carryforward-bridge). Not deployed.
+
 ## 2026-12-14T14:00:00Z
 - **A child's interest and dividends on your return (Form 8814) - screen review, with the owner's three answers of 2026-12-14** (no migration).
   Figure defects fixed: (a) the election is refused when the child has ANY other income statement (Form 1099-B, -NEC, -K, -R, W-2G, ...), not

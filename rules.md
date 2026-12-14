@@ -884,3 +884,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   UI form8814ParentsChild). Any child statement of other income blocks the election. An election entry needs the child's SSN; seeds of
   child-interest-dividends must carry childSsn. Married filing separately: the custodial parent considered unmarried elects regardless of
   income, otherwise the higher taxable income. The screen is listed on a dependent's tab only while it can apply or holds a Yes.
+- **Schedule C (2026-12-14):** a Form 1099-NEC / 1099-K names its business with businessKey ("C:name:<businessName>", else "C:<index>");
+  BusinessStatementLinks reads it; one business is never asked. Line G and July-December miles at the standard rate are required (blank
+  stops the return); new seeds must give them. Only true Form 1099-NEC box 1a counts for the line 1 statement. A "Less common" group opens by
+  itself only on an answer that says its situation applies.

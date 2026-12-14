@@ -1,3 +1,17 @@
+## 2026-12-14T23:30:00Z
+- **Jobs and wages (W-2) - screen review (employment-taxpayer / -spouse / -dependent; no migration, no new saved field).** One
+  component for all three (the spouse copy is a wrapper); the person's Forms W-2 listed (box 1, box 2, Open, Add a Form W-2) with notes
+  for box 10, code T, code Q, box 8, box 13 and a blank box a; "Anything unusual about your pay?" optional ticks (missing W-2, household
+  work, prison wages, deferred pay with box 11 blank) plus link ticks to Tips, Form 8919 and Other pay. D1 a Form 4852-only prison-wages
+  pick now saves its amount (line 8u, no earned income credit; $8,000 was on line 1a). D2 a household row with federal withholding
+  leaves line 1b and stops until its W-2 or Form 4852 is entered (HOUSEHOLD_WITHHOLDING_NEEDS_W2_TAXPAYER / _SPOUSE, cannot be
+  overridden; Instructions for Schedule H: an employer who withholds must give a W-2 - $2,500 nanny pay with $200 withheld was counted
+  twice, $5,000). D3 chapter 11 asked on About you / About your spouse, and for a dependent on the dependent's Own tax return (same
+  saved keys on the Employment form; reworded on a dependent's own return by DependentMissingW2). D4 the family / student question
+  follows Schedule H Line A, age parts by date of birth ($4,000 example: no $306 Form 8919 tax). D5 / D6 per-person W-2 count on the
+  spouse copy; D7 contractor rows drop the withholding answer; D8 money boxes min 0; D9 chapter 11 its own question. At merge: the wages question says "in 2026" instead of "during the tax year"; employment-help-screen leaves the screen through the "Leave without saving?" dialog its own Yes opens; rule-17-non-overrideable-ui pins the messages' current words (CP2000, "you would overpay").
+  Tests: backend suite 6,846 pass (2 skipped, 874 classes; constant-pool guard passes); UI unit suite 2,453 pass; e2e one at a time: employment-redesign (8), employment-form4852-inmate-link (22), employment-note-form-links (4), employment-help-screen (2), line1b-household (15), w2-required-employment (2), line1a-carveouts (10), line1a-form4852 (6), owner-answers-q63-q69 (5), owner-approved-fields-w0 (6), mfs-spouse-form4852 (2), rule-17-non-overrideable-ui (2), dependent-screens-redesign (5) green; NOT green and not from this merge (left, N-49 (d)): personal-per-person-forms 3 of 7, line1z-total-wages 2 of 10. Not deployed.
+
 ## 2026-12-14T23:00:00Z
 - **Child and dependent care (Form 2441) - screen review (V762; numbered V754 on its branch, renumbered at merge because V754 was
   taken by the Form 8949 box check).** V762: combat pay answers for the benefits (per person), last year's care details (Worksheet A),

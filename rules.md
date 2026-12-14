@@ -902,3 +902,9 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   28; lines 4 / 5 each use their own earned income base (taxable benefits included); combat pay is asked twice per person (benefits,
   line 19; and the credit, lines 4 / 5); the IRS code words are choices on the screen and the calculation writes the word; the person
   and provider checks live in ChildCareRules.
+- **Household withholding (2026-12-14):** a household employer who withheld federal income tax must give a W-2 (Instructions for
+  Schedule H); that pay is never on line 1b - it comes from the W-2 or a Form 4852 (line 1a, withholding line 25a).
+- **Chapter 11 (2026-12-14):** a person-level fact - About you / About your spouse / a dependent's Own tax return ask it; its keys stay
+  on employment-income-*, merged into a fresh read of that form on save; Jobs and wages shows it as a fact with a link and passes the
+  keys through. A stop whose resolution names a screen a dependent's tab lacks is reworded in DependentMissingW2. Optional ticks save
+  false when unticked under wages = Yes, so the "no W-2" stop still fires.

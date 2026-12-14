@@ -380,6 +380,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-47 Sales of investments on a dependent's tab: what waits (2026-12-14) - low, TO-DO.
     N-42 <name>'s children on a dependent's tab, and the EIC January 1 age (2026-12-14) - low, TO-DO.
     N-48 Child and dependent care: what waits (2026-12-14) - OWNER DECISIONS and TO-DO.
+    N-49 Jobs and wages (W-2): what waits (2026-12-14) - low, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -664,6 +665,16 @@ N-48. **Child and dependent care (Form 2441) - what waits after the screen revie
     (j) yamls/1e childcare yaml is behind. TO-DO.
     (k) TELL OWNER: the LAFCP choice reads "A provider abroad with no U.S. number" (IRS wording, accepted N-38 (u)); the two new output
         columns keep the statement text.
+N-49. **Jobs and wages (W-2) - what waits after the screen review of 2026-12-14** (history 2026-12-14T23:30:00Z).
+    (a) yamls/1a-employment-income-taxpayer.yaml: add householdEmployers[], inmateWageW2Ids, inmateForm4852Indices, inmateWagesAmount,
+        nqdcBlankBox11Amount; isMissingW2 required -> false; chapter 11 fields now asked on About you. TO-DO.
+    (b) Pub. 926 (2026) is not on file - re-check the household employee thresholds when it is.
+    (c) Owner answers applied: a dependent's chapter 11 on Own tax return; the employer-name match is kept.
+    (d) e2e failing on main, not from this merge (seen 2026-12-14 at the merge): personal-per-person-forms - the dependent page object
+        waits for an "About ..." heading but a new dependent's screen is "Add a dependent" (since the dependent's tab review, cd81008e),
+        the UI-typed identity test never saves an address / digital asset answer (stops that cannot be overridden), and the Form 4852
+        spouse 1099-R line 8a check; line1z-total-wages - two tests look for the old adoption finality radio (adoptionFinalByTaxYearEnd0)
+        that the adoption screen review replaced. TO-DO (spec updates).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

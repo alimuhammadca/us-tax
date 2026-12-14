@@ -1,3 +1,25 @@
+## 2026-12-14T14:00:00Z
+- **A child's interest and dividends on your return (Form 8814) - screen review, with the owner's three answers of 2026-12-14** (no migration).
+  Figure defects fixed: (a) the election is refused when the child has ANY other income statement (Form 1099-B, -NEC, -K, -R, W-2G, ...), not
+  only a Form W-2 - "The child's only income was from interest and dividends, including capital gain distributions and Alaska Permanent Fund
+  dividends" ($4,000 dividends + a $200 sale: was $1,300 on Schedule 1 and $135 tax; now no Form 8814 and a stop naming Form 1099-B); (b) only
+  the child's parents can elect - son, daughter, child (adopted counts), stepchild; a grandparent, sibling, aunt, uncle or FOSTER parent cannot
+  (owner 2026-12-14, after checking the IRS texts and both competitors: the 2026 Form 8615 instructions, "the term 'child' includes a legally
+  adopted child and a stepchild"; FORM8814_CHILD_NOT_QUALIFYING); (c) a noncustodial parent after a Form 8332 release cannot elect on a joint,
+  single or head of household return; on married filing separately the higher taxable income elects, EXCEPT that a parent who lived apart for
+  the last 6 months, paid more than half the cost of the home and had the child more than half the year ("considered unmarried", i8814
+  "Parents not living together") elects whatever the incomes (Form8814Parent.custodialConsideredUnmarried; FORM8814_PARENT_NOT_ELIGIBLE);
+  (d) a child with no SSN runs the age test by name, then stops with FORM8814_CHILD_SSN_MISSING (overridable). Messages name the screen. Screen:
+  what we found first with the $1,350 / $13,500 cases (reference data FORM8814_*), statement values with Change, rare amounts in a closed
+  group, result line from the worked-out return, No points to About {first}. Listed on a dependent's tab only while it can apply or holds a Yes;
+  a saved No no longer keeps it listed while the dependent files their own return. Pub. 929 is no longer published (irs.gov 404). e2e seeds of
+  child-interest-dividends now carry a childSsn (57 places). Found while merging: the screen's rare-amount boxes came from a getter that built
+  new objects each check, so *ngFor re-created them endlessly and the page froze (every later e2e crashed) - memoized, with a unit test; one
+  e2e test counted items in a collapsed sidebar section - it now opens the section. Tests: backend suite 6,839; UI unit suite 2,317; e2e
+  child-interest-dividends-redesign 6, child-interest-dividends-screen 2, line8814-child-interest-dividends 40, line8814-statement-driven 18,
+  form8814-dependent-own-mutual-exclusion 2, kiddie-income-screen 4, sidebar-relevant-screens 1, dependent-screens-redesign 5,
+  dependent-screen 5, checklist-home 5. Not deployed.
+
 ## 2026-12-14T08:00:00Z
 - Verification of the dependent's tab screen review (entry below) before commit: backend suite 6,825 pass; UI unit suite 2,289 pass;
   backend restarted, V750 ran; e2e one at a time, all green (21 specs, 66 tests): dependent-screens-redesign 5, dependent-screen 5,

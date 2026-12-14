@@ -880,3 +880,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   citizen / national / green card; the qualified-alien follow-up only with the own return. A pre-set answer (own support "We assumed No")
   is saved only by Save and its note stays until the user picks an answer. A dependent's own return: RequiredBlanks checks only the
   address and the digital assets answer there (DependentOwnReturnAnswers, both non-overrideable), the parents' answer is never copied.
+- **Form 8814 (2026-12-14):** "your child" = son, daughter (incl. legally adopted) or stepchild - no foster child (Form8814Parent.parentsChild;
+  UI form8814ParentsChild). Any child statement of other income blocks the election. An election entry needs the child's SSN; seeds of
+  child-interest-dividends must carry childSsn. Married filing separately: the custodial parent considered unmarried elects regardless of
+  income, otherwise the higher taxable income. The screen is listed on a dependent's tab only while it can apply or holds a Yes.

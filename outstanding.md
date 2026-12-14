@@ -374,6 +374,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-39 Damaged or stolen business property: what waits after the screen review (2026-12-14) - OWNER DECISIONS and TO-DO.
     N-40 Form 8853 follow-ups after the two-screen split (2026-12-14) - OWNER DECISIONS and TO-DO.
     N-41 The dependent's tab: About <name>, Own tax return, Trump account (screen review 2026-12-14) - OWNER DECISIONS and TO-DO.
+    N-43 Form 8814: what waits after the screen review (2026-12-14) - low, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -599,6 +600,9 @@ N-41. **The dependent's tab - "About <name>" / "Add a dependent", and the new "O
     (g) **Less common situations holds the "Could someone else also claim <name>?" question for every age.** The review put it there; for a child of divorced parents it is common. Recommendation: keep it there (it opens by itself on a Yes) - the Form 8332 questions stay in "Living with you".
     (h) **The old toggle panel component** (components/dependent-own-toggle-panel.component.ts and its spec) is no longer used; deleting files was not allowed in this session. Recommendation: delete both.
     (i) **"Next for <name>" links** under About <name> open the Own tax return and Trump account screens (D7: one place to add a dependent, the top button - the other screens only link to it; nothing new added there). Recommendation: keep.
+N-43. **Form 8814 - what waits after the screen review of 2026-12-14** (history 2026-12-14T14:00; N-38 (k) BUILT).
+    (a) The other-spouse custodial exception reads your spouse's "paid more than half the cost of the home", which Marital and filing status asks your spouse only when your spouse chooses head of household; without it the higher-income test decides. Recommendation: leave (rare).
+    (b) The yaml (yamls/child-interest-dividends.yaml) is stale: title, description (the entry is kept, electsForm8814 true / false), labels, and three missing fields (childNomineeAdjustmentLine2b, childK1PtepOrdinaryDividends, childK1PtepQualifiedDividends). TO-DO.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

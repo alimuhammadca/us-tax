@@ -1,6 +1,8 @@
 ﻿section,label,form_ids,has_form_number,only_form_number,words
 Personal,Identification,identification-taxpayer;identification-spouse,0,0,1
 Personal,Dependent,dependent,0,0,1
+Personal,Own tax return,own-return-dependent,0,0,3
+Personal,Trump account,trump-account-dependent,0,0,2
 Personal,Address,address-taxpayer;address-spouse,0,0,1
 Personal,Filing status,filing-status;filing-status-spouse,0,0,2
 Personal,Digital assets,digital-assets-taxpayer;digital-assets-spouse,0,0,2

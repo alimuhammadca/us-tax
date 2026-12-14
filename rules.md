@@ -869,3 +869,14 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   part, the old form id stays a working screen. A situation whose screen moved keeps its frozen formIds and is remapped in
   SCENARIO_SCREEN_IDS. A statement figure that fills a blank is shown under the box it fills ("Left blank, the return uses $X"), never
   copied into it. TaxReturnComputeService has 28 constant-pool entries left (32,439 of 32,467): new logic goes in small classes.
+- **The dependent's tab (2026-12-14, screen review D1-D7, N-36 (8)):** "About <name>" holds only the dependent's facts; "Own tax return"
+  (`own-return-dependent`: the dependent_own switch on Save, the own return's mailing address and digital assets answer, last year's Form
+  2210 figures) and "Trump account" (`trump-account-dependent`, Form 4547 - the ADULT's election) are their own screens. Every screen that
+  saves the dependent record sends the whole record back (the PUT replaces it): re-read it just before saving and change only your keys
+  (trumpAccount, ownReturn). The own-return input screens (utils/dependent-screens.ts DEPENDENT_OWN_RETURN_SCREENS) are listed in EVERY
+  build only while the own return is on or one holds saved answers; About and "A child's interest and dividends" always. Trump account
+  is listed only while trumpAccountAsked (born after December 31 of tax year - 17: the election is made in the filing year) or an
+  election is saved. One citizenship question on `citizenship` + `usCitizenNationalOrQualifiedAlien` (CITIZENSHIP_CHOICES): 'us' + Yes =
+  citizen / national / green card; the qualified-alien follow-up only with the own return. A pre-set answer (own support "We assumed No")
+  is saved only by Save and its note stays until the user picks an answer. A dependent's own return: RequiredBlanks checks only the
+  address and the digital assets answer there (DependentOwnReturnAnswers, both non-overrideable), the parents' answer is never copied.

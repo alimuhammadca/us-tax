@@ -1,3 +1,50 @@
+## 2026-12-14T08:00:00Z
+- Verification of the dependent's tab screen review (entry below) before commit: backend suite 6,825 pass; UI unit suite 2,289 pass;
+  backend restarted, V750 ran; e2e one at a time, all green (21 specs, 66 tests): dependent-screens-redesign 5, dependent-screen 5,
+  dependent-own-inputs 4, dependent-own-w2-tips-savers-blind 3, checklist-home 5, dependent-partial-save-and-dependent-filer 2,
+  line19-child-tax-credit 6, earned-income-credit-screen 3, form-4547-trump-account 2, dependent-own-kiddie-tax 8, dependent-own-basic 1,
+  dependent-married 2, dependent-own-eic-ineligible 1, dependent-own-self-employment 2, form8615-sibling-28-rate-gain 1,
+  multi-return-full-household 1, tax-return-8615-preview 1 (and the agent's runs before V750). Found while verifying: (1) a DEFECT - when
+  the household address could not be read, the dependent's saved digital assets answer was dropped with it and the dependent's return
+  stopped although the question was answered; the two are now read separately (DependentOwnInputs; unit test
+  aFailedAddressReadKeepsTheDigitalAssetsAnswer); (2) the e2e test of the stop read the HOUSEHOLD calculation, which never includes a
+  dependent's own return - it now works out the dependent's own return (/api/tax-return/compute/{id}: 409 with the stop, then 200 once
+  answered); (3) two unit-test households gave their dependents' own returns no answers (ComputeFanoutHousehold, Review26rScenarioUTest).
+  Not done: the unused components/dependent-own-toggle-panel.component.ts and its spec were left in place (the agent's delete was refused
+  by the owner's permission settings).
+
+## 2026-12-14T06:00:00Z
+- **The dependent's tab: "About <name>" / "Add a dependent" redesigned, "Own tax return" and "Trump account" split off (screen review
+  D1-D7, owner N-36 (8); V750 - backend restart needed; not committed).** About holds only the dependent's facts: identity card first
+  (title "Add a dependent" on a new record, age shown under the date of birth), the rest only after a date of birth; "Did <name> live with
+  you all of 2026?" Yes / No, months after No (same saved months); ONE citizenship question - four answers on the existing `citizenship` +
+  `usCitizenNationalOrQualifiedAlien` (citizen / national / green card = 'us' + Yes; the six-answer version needs a saved value: N-41 (a));
+  the qualified-alien follow-up only with the own return; "Not valid for employment" not asked of a citizen or for an ITIN; own support
+  pre-set No ("We assumed No - change it if wrong") for a child under 19 / full-time student under 24 with no income statement on file,
+  saved by Save; disability under 19, marriage under 16, blindness, a death, "someone else could claim" and the custodial parent's own
+  Form 8332 release in a closed "Less common situations" group that opens on a Yes; one boxed result line; a dependent brought in from
+  last year's return says so with "Remove <name>"; "Next for <name>" links. "Own tax return" (`own-return-dependent`): "Does <name> need to
+  file a tax return?" - the existing dependent_own switch, applied on Save (No asks before stopping), 2026 Chart B figures ($1,350 /
+  $16,100 / earned up to $15,650 + $450) in the hint and help; with Yes the household's mailing address (changeable) and the dependent's
+  own digital assets answer (saved in dependent.own_return_json, V750) and last year's Form 2210 figures (moved from About). "Trump account"
+  (`trump-account-dependent`, Form 4547) asks you as the adult making the election; listed only for a child born after December 31, 2009
+  (the 2026 election is made in 2027 - the old rule asked about a child born in 2009 and then refused; fixed in trumpAccountAsked) or with
+  a saved election; state and country pick lists. D2: the own-return input screens (jobs, tips, Medicaid waiver, contractor pay,
+  investments, kiddie income, IRA deductions, Schedule 1-A, estimated payments, own children) are listed in every build only while the own
+  return is on or the screen holds answers; an empty input section is not shown on a dependent's tab. New stops on a dependent's own return
+  (non-overrideable, linked to Own tax return): DEPENDENT_OWN_DIGITAL_ASSETS_UNANSWERED, DEPENDENT_OWN_MAILING_ADDRESS_MISSING
+  (DependentOwnReturnAnswers; RequiredBlanks no longer skips a dependent's return for these two). Messages now name the Own tax return /
+  Trump account screens (married own return, Form 2210 last-year figures, Form 4547 who-elects); FORM_4547_NOTHING_TO_ELECT and
+  _RELATIONSHIP_TO_SPOUSE link to Trump account. Help corrected: the own-return help said a return is needed above $2,700 of unearned
+  income (that is Form 8615) - Chart B is $1,350; residency help quotes temporary absence, born / died, adoption / foster, kidnapped child
+  and the nights rule. Names: "Own tax return", "Trump account" (Form 4547) via names.json + gen.py (UI table, ScreenNames). Screenshots
+  1366 / 1920 looked at: fixed the SSN label wrap, months / money boxes at full width, help icons at the far right on the two new
+  screens, the empty Deductions / Applications headers, the pilot note shown for a child born outside 2025-2028, and opening Less common
+  counting as an unsaved edit. Tests: Karma 201 (dependent screens, shell, flag links, all-components, yes-no guard); backend guards green
+  (BlockingFlagMessages, NonOverrideableFlagMessages, FlagFormLinksDrift, RequiredFieldErrors, YearFreeFieldNames, ScreenNamesDrift,
+  constant pool, FlagWordsGuard); ng build 10.78 MB; + DependentOwnReturnAnswersTest 5, RequiredBlanksTest 15, Review26gDependentOwnInputsTest 13; e2e green
+  before V750: dependent-screens-redesign 4 (the V750 test waits for the restart), dependent-screen 5, form-4547-trump-account 2,
+  ssn-not-valid-for-employment 2, prior-year-tax-worksheet 4 and 22 more (see N-41). Owner questions: outstanding.md N-41.
 ## 2026-12-14T03:30:00Z
 - **Form 8853 as two screens (owner N-38 (a), (b); no migration).** "Archer and Medicare Advantage accounts" (old id `msa-ltc-*`, so saved
   links and messages still land) and "Long-term care payments" (new `long-term-care-*`), each "Form 8853" on the second line, one saved form;

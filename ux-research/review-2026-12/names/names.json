@@ -58,6 +58,22 @@
  },
  {
   "section": "Personal",
+  "before": "Own tax return",
+  "after": "Own tax return",
+  "verdict": "keep",
+  "form": "",
+  "why": "Owner 2026-12-14 (D1/D2): the dependent's own return switch on its own screen; the dependent's own-return screens are listed only after Yes."
+ },
+ {
+  "section": "Personal",
+  "before": "Trump account",
+  "after": "Trump account",
+  "verdict": "keep",
+  "form": "Form 4547",
+  "why": "Owner 2026-12-14 (D1): the Form 4547 election (the parent's) on its own screen on the dependent's tab."
+ },
+ {
+  "section": "Personal",
   "before": "Address",
   "after": "Your address",
   "after_spouse": "Your spouse's address",

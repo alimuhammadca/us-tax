@@ -890,3 +890,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   itself only on an answer that says its situation applies.
 - **Form 4797 (2026-12-14):** A sale paid over several years keeps its Form 6252 answers on the installment row with the same description and date sold; Form 4797 skips the sale. Section 1244 stock is entered only on Sales of investments and property. The earlier-years section 1231 losses are asked once per joint return (Family Head copy). A prefill copies the date acquired (not placed in service) and the business-use percentage.
 - **Sales of investments (2026-12-14):** one component in parts (keepOtherParts on save); a removed question keeps its saved key set on save; a joint blank that raises an exclusion fails closed ($250,000) and stops while it matters. A CHECK constraint on a saved code must allow every value the screen offers (CapitalTransactionBoxVocabularyTest).
+- **Dependent capital screen (2026-12-14):** when a household screen moves into parts, a dependent's copy is its own component; a
+  section that needs a particular statement is shown when THAT statement is on file (or a value is saved), not for any statement of the
+  same family (employer shares: Form W-2, 3921, 3922 or a Form 1099-R with box 6); dependent wording lives in a small class keyed on
+  dependentOwnReturn (DependentCapitalMessages), never in new flag codes.

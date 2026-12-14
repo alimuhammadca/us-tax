@@ -377,6 +377,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-43 Form 8814: what waits after the screen review (2026-12-14) - low, TO-DO.
     N-44 Schedule C: what waits after the screen review (2026-12-14) - OWNER DECISIONS and TO-DO.
     N-46 Form 4797 and Sales of investments: what waits (2026-12-14) - TO-DO.
+    N-47 Sales of investments on a dependent's tab: what waits (2026-12-14) - low, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -635,6 +636,11 @@ N-46. **Form 4797 and Sales of investments - what waits after the screen reviews
     (a) Form 4797: Form 4797 follow-ups: (a) depreciation before May 7, 1997 not split out for the home sale exclusion (needs a field); (b) a "business-type Form 1099-S" trigger is impossible from the form; (c) yaml catch-up for business-property-sales-* and installment-sales-*; (d) only manual Form 8949 rows can be marked section 1244 (a Form 1099-B sale cannot); (e) 2026 line 27 qualified production property waits for the 2026 instructions (item 83).
     (b) Investments: answered 2026-12-14 night in N-38 (x) - TO BUILD: typed home sale price with no Form 1099-S, the spouse's own earlier-sale date, depreciation before May 7, 1997, your own earlier-sale answer required with a gain, "Sale of your spouse's home" on separate returns, "every statement entered" check removed, the "I sold my home" situation mapped to Sale of your home. Kept: no saved tick for futures.
     (c) Tell the owner: V754 was used for the box A-L check (childcare's planned V754 renumbered at its merge); the Form 4797 installment_sale field was taken as implied by "fold installment sales in"; business_use_percent also serves equipment and vehicles.
+N-47. **Sales of investments and property on a dependent's tab - what waits after the screen review of 2026-12-14** (history 2026-12-14T22:00:00Z).
+    (a) The household component (form-capital-gain-loss) still has dependentId branches no tab uses now - remove them. TO-DO.
+    (b) Sticky footer, reading column and relabels from the review page are not done. TO-DO.
+    (c) yamls/7ab capital gain yaml lacks qofPriorDeferrals and involuntaryConversionIsLongTerm. TO-DO.
+    (d) DONE at merge (owner 2026-12-14): a Form 1099-R with box 6 opens "Employer shares sold"; the closed "Less common situations" group is kept.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

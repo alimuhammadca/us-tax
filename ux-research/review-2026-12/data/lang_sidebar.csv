@@ -22,7 +22,9 @@ Incomes,IRA income,ira-income-taxpayer;ira-income-spouse,0,0,2
 Incomes,Pension withdrawals,pension-annuity-income-taxpayer;pension-annuity-income-spouse,0,0,2
 Incomes,Social Security benefits,social-security-benefits-taxpayer;social-security-benefits-spouse,0,0,3
 Incomes,Capital gain/loss,capital-gain-loss-taxpayer;capital-gain-loss-spouse;capital-gain-loss-dependent,0,0,2
-Incomes,Installment sales (Form 6252),installment-sales-taxpayer;installment-sales-spouse,1,0,4
+Incomes,Sale of your home,home-sale-taxpayer;home-sale-spouse,0,0,4
+Incomes,Futures and straddles,futures-straddles-taxpayer;futures-straddles-spouse,1,0,3
+Incomes,Opportunity fund investments,opportunity-funds-taxpayer;opportunity-funds-spouse,1,0,3
 Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse,0,0,2
 Incomes,Rental & royalty income,rental-income-taxpayer;rental-income-spouse,0,0,3
 Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse,1,0,4

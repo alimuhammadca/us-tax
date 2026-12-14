@@ -236,11 +236,27 @@
  },
  {
   "section": "Incomes",
-  "before": "Installment sales (Form 6252)",
-  "after": "Sales paid over several years",
-  "verdict": "rename",
-  "form": "Form 6252",
-  "why": "Plain description; the form number moves to the small line."
+  "before": "Sale of your home",
+  "after": "Sale of your home",
+  "verdict": "keep",
+  "form": "",
+  "why": "Owner 2026-12-14: home sales are their own screen (one per joint return, the tests asked for each spouse); they left Sales of investments and property."
+ },
+ {
+  "section": "Incomes",
+  "before": "Futures and straddles",
+  "after": "Futures and straddles",
+  "verdict": "keep",
+  "form": "Form 6781",
+  "why": "Owner 2026-12-14: the Form 6781 part left Sales of investments and property; listed only when a statement, a tick or saved answers point to it."
+ },
+ {
+  "section": "Incomes",
+  "before": "Opportunity fund investments",
+  "after": "Opportunity fund investments",
+  "verdict": "keep",
+  "form": "Form 8997",
+  "why": "Owner 2026-12-14: the Qualified Opportunity Fund part (Form 8997) left Sales of investments and property; listed only when a statement, a tick or saved answers point to it."
  },
  {
   "section": "Incomes",

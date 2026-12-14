@@ -898,3 +898,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   (EicInputs.ageAtYearEnd / childAgeAtYearEnd; UI utils/tax-age.ageAtEndOfTaxYear) from the full date of birth whenever one is saved
   (Dependents, a dependent's own children); never subtract birth years when a full date is available. A screen whose answers the engine
   already rules unusable is not listed; saved answers keep it listed with a note.
+- **Form 2441 (2026-12-14, V762):** one form per joint return - the spouse's tab is a pointer; column (d) is the full cost less line
+  28; lines 4 / 5 each use their own earned income base (taxable benefits included); combat pay is asked twice per person (benefits,
+  line 19; and the credit, lines 4 / 5); the IRS code words are choices on the screen and the calculation writes the word; the person
+  and provider checks live in ChildCareRules.

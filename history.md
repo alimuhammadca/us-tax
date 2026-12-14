@@ -1,3 +1,26 @@
+## 2026-12-14T23:00:00Z
+- **Child and dependent care (Form 2441) - screen review (V762; numbered V754 on its branch, renumbered at merge because V754 was
+  taken by the Form 8949 box check).** V762: combat pay answers for the benefits (per person), last year's care details (Worksheet A),
+  full care cost per person and a disabled nondependent, the provider's address in parts, how the provider is identified and the
+  due-diligence note; output columns out_form_2441.prior_year_care_details_json and out_form_2441_care_provider.due_diligence_note keep the
+  statement text. One Form 2441 per return: on a joint return the spouse's tab only points to the Family Head's screen. Stops that cannot be
+  overridden: a qualifying person with no SSN (D1: "Grandma" $3,000 gave $1,050 with no stop), yourself on a return that is not joint
+  (D2), a nondependent who is not disabled, a child or a disabled spouse who lived with you half the year or less (D4, D16); a provider
+  with no number / address / line 1d answer stops but can be overridden (D9); Worksheet A details missing is a notice. Figures: D3 your
+  mother, pension 8,000, care 4,000 -> credit 1,050 (a disabled nondependent by the gross income test); D5 Worksheet A line 7 uses the 2025
+  spouse, $210 -> 0; D6 wages 1,000, Form W-2 box 10 5,000, care 8,000 -> credit 700 (was 350: line 4 now includes the taxable benefits);
+  D12 two children, FSA 7,500 -> line 3 1,000 (was 0: column (d) is the full cost less line 28); N-36 (11) (b) spouse combat pay 1,000 +
+  code Q 2,000, benefits 2,000 -> all excluded, line 5 stays 1,000. IRS code words (Tax-Exempt / LAFCP / See Attached Statement) are
+  choices on the screen; the owner accepted the IRS wording "A provider abroad with no U.S. number" for LAFCP (N-38 (u); LAFCP is for
+  filers living abroad, Instructions for Form 2441 line 1c). Pinned figures changed: OwnerAnswersQ63To69Test line 4 60,000 -> 61,000; e2e
+  line1e-dependent-care 40,000 -> 41,600. Found while merging: (1) a provider with no number could never be saved - the worked-out
+  return's out_form_2441_care_provider.identifying_number was VARCHAR(11) and the IRS word ("See Attached Statement") is longer; V762.5
+  widens it to 32 (the e2e D9 case failed with "value too long"); (2) the employer-benefits question read "Did you employer help pay ...";
+  it now reads "Did your employer" ("your or your spouse's" on a joint return, "your spouse's" on the spouse's copy); (3) three
+  line1e-dependent-care tests type identity on the screens and never saved an address or the digital asset answer, so the stops that
+  cannot be overridden kept the Compute button from posting - the spec's compute helper now fills those blanks (seedRequiredBlanks), and
+  it opens the care screen on the Family Head's tab (the spouse's tab only points there now). Tests: backend suite 6,838 pass (2 skipped, 873 classes); UI unit suite 2,421 pass; e2e one at a time, all green: childcare-redesign (10), childcare-screen (4), line1e-dependent-care (25), figure-fixes-n32-a (2), owner-answers-q63-q69 (5), open-questions-b99-kiddie-age-ui (5), mfs-spouse-childcare-credit (4), form2441-mfs-spouse-earned-income-blocks (2), form2441-earned-income-1g-1h (1), dcap-partnership-line24 (3), low-medium-a1 (11), low-medium-g2 (7), owner-approved-fields-w0 (6), filing-status-household-facts (13), schedule3-credits-sum-line20 (2), ty2026-ui-previews (6), review26h-validations (3), person-tabs-labels (2), yes-no-control-guard (1), adoption-screen (6). Not deployed.
+
 ## 2026-12-14T22:30:00Z
 - **"<name>'s children" on a dependent's tab - screen review (own-children-dependent; no migration), and the household earned income
   credit age fix (N-42 (a)).** The screen (sidebar row renamed "<first name>'s children", owner 2026-12-14; names.json + gen.py) is listed

@@ -385,6 +385,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-51 Schedule C follow-ups (line 1 from the forms, at-risk per business, Form 4361): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-52 Equipment, vehicles and buildings (depreciation): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-53 Dividend income and Sale of your home follow-ups: what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
+    N-54 Income earned while living abroad (Form 2555): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -605,6 +606,9 @@ N-38. **Owner answers 2026-12-13 for the next screens (researched first: IRS tex
     (z) Health savings account (Form 8889), 2026-12-15: NEW FIELDS approved - inherited HSA with the value on the date of death; "for which year?" on Form 1099-SA code 2; a deemed-distribution tick (code 5). DELETE the typed HSA deduction box on IRA, student loan and other deductions (column dropped). The HSA screen STAYS under Incomes.
     (aa) IRA, student loan and other deductions, 2026-12-15: FIELD DELETES approved - line 24j housing box, the legacy line 12 total, the typed early-withdrawal penalty, the line 24f box (filled from Form W-2 code H), the typed IRA "amount to deduct" (line 20 worked out from the contribution). Jury pay given to the employer asked beside the jury pay on Other income. Keep Yes / No per part (no tick-list).
     (ab) Territory income (Form 4563 / Puerto Rico), 2026-12-15: NEW FIELDS approved - Puerto Rico 2-year question, excluded business gross income; NEW STATEMENT Form W-2CM; DELETE the total override and the unused day counts / employment dates; a full-year Guam / CNMI / USVI resident STOPS with "file with the territory".
+    (ac) Installment sales (Form 6252, part of Sale of business or rental property), 2026-12-15: NEW FIELDS approved - note sold / cancelled / taken back; "used for" on other sales rows; interest on the note (carried to Schedule B); the AMT profit share. Last year's figures carry in and are shown with Change. Form 6252 line 19 carries SIX decimal places (owner, differs - I recommended 4).
+    (ad) Interest income, 2026-12-15: NEW FIELDS approved - per-payer rows for interest with no form; borrower's name on a gift loan; adjustments tied to one statement; an other-adjustment row. DELETE six unread answers. Schedule B Part III STAYS on Interest income as explicit Yes / No.
+    (ae) IRA distributions, 2026-12-15: KEEP two sidebar screens, rebuild per statement. DELETE the "entered every statement" keys, the "did you prepare the statement?" keys (statements shown instead), the year-end value / returned contributions asked twice (kept on IRA distributions), the three special-notation keys. NEW FIELDS approved - RMD waiver amount and reason; inherited IRA (spouse or not, year of death); HSA funding from a SEP / SIMPLE.
     (e) Found while checking: `line8-other-incomes.spec.ts` pinned 365 where the app gives 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0. Pins updated to 375; not run yet.
 N-39. **Damaged or stolen business property - what waits after the screen review of 2026-12-14** (history 2026-12-14T02:00; N-38 (c), (d) BUILT).
     (a) One merged "Something was damaged or stolen" screen (event, then items, then use) replacing the casualty part of Standard or itemized deductions - changes where the personal figures are saved; both competitors use one topic. Recommendation: yes, as its own job, with the UI event block (cards grouped by event; today each card carries its event with a "same event" default).
@@ -725,6 +729,26 @@ N-53. **Dividend income screen review and Sale of your home follow-ups - what wa
     Not done: one "Interest and dividends" sidebar group (your call); holding-period rows from Form 1099-B; a PFIC spouse nonexcess
     distribution under the Family Head (not traced). yaml catch-up for 3ab-dividend-income-* (incl.
     restrictedStockQualifiedDividendsInWages), capital-gain-loss and business-property-sales. TO-DO.
+N-54. **Form 2555 screen review - what waits** (history 2026-12-15T02:00:00Z; V763). Built closest to the IRS text - morning review:
+    (1) D5 - subtract line 50 too? Built: IRA compensation less line 45 only (Pub. 590-A: amounts you "exclude"; the housing deduction is
+        a deduction). Example: self-employed 100,000 net, line 45 60,000, line 50 5,000 -> compensation 40,000 (not 35,000).
+        Recommendation: keep.
+    (2) D11 treaty list (Form2555Checks.TREATY_COUNTRIES) is from memory - Table 3 (IRS.gov/TreatyTables) and Notice 2026-25 are not on
+        disk; put them in docs so the list and the locality figures can be checked (advisory only).
+    (3) ANSWERED and BUILT (add-ons): the "Claiming Waiver" / line 15c statement text, its preview page, the mark and the page in the
+        saved PDF.
+    (4) The comparison works the whole return out twice (about 2x one work-out). Recommendation: keep it on the button only, as built.
+    (5) Line 2b on separate returns is shown only on the Family Head's copy (16-tax-taxpayer is one value) - confirm how the spouse's
+        separate return reads line 2b.
+    (6) "Keep it taxable" also drops the housing exclusion in the comparison (no Form 2555 at all). Recommendation: keep - a
+        housing-only Form 2555 can still be chosen on the screen.
+    (7) Built at merge, for your review: the stop FORM_2555_WAGES_NOT_IN_INCOME cannot be overridden and measures only Forms W-2 box 1,
+        Form 4852 line 7a and the foreign-employer rows of Other pay that counts as wages. Pay that is in income through another entry
+        (for example household wages with no Form W-2) would be stopped - the way out is to answer No only if it is in no entry. Say
+        if another entry should count.
+    Also: Form 2555 lines 2, 4a, 5a-e, 11, 21-22, 25 are still not asked (not approved); D5 was traced for the IRA deduction cap and
+    IraExcessCompensation only - the saver's credit and Form 8606 are not traced; separate-return legs are not compared (household
+    return only); Pub. 54 best-period text is not on disk (the suggestion follows Form 2555 line 16 and lines 31 / 38 only).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

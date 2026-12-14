@@ -1,3 +1,44 @@
+## 2026-12-15T02:00:00Z
+- **Income earned while living abroad (Form 2555) - screen review (V763).** Screen redesigned: pay first (wages, a business abroad -
+  its GROSS income - or both), then "What to leave out of tax" as two named choices with the 5-year revocation note, the result from the
+  last worked-out return and "Compare the two choices" (the return worked out both ways, nothing saved - POST
+  /api/tax-return/foreign-income-choices), the housing exclusion / deduction asked on its own, then "Do you qualify?" with a suggested
+  12-month period from the trips ("Use these dates"), the whole-calendar-year check for bona fide residence, the waiver only when the
+  time test is short (with the date of leaving), "Your residence abroad" (lines 12, 14, 15), "Where you lived and worked" (combat zone,
+  Cuba only when named, line 9, line 8 second household), "Housing abroad" (several places), a closed "Less common" group. Tax home filled
+  from a foreign mailing address; a foreign address lists the screen (relevance fact livesAbroad).
+  Figures (2026 Form 2555 / instructions): D1 housing exclusion or deduction without the foreign earned income exclusion (Part VII blank;
+  150,000 wages, housing 40,000 -> line 36 18,606, line 45 18,606); D2 line 20a = gross business income, Schedule C expenses come off once
+  on line 44 (gross 150,000 / expenses 50,000 / half SE tax 7,065 -> line 44 50,560, line 45 82,340); D3 bona fide residence must include
+  a whole calendar year (FORM_2555_BONA_FIDE_YEAR_PENDING_*, can be overridden); D4 the waiver counts only the days before leaving
+  (01/01-07/19 = 200 days, line 39 0.548, line 42 72,829; a blank date stops, FORM_2555_WAIVER_DEPARTURE_DATE_MISSING_*, cannot be
+  overridden); D5 excluded pay is not IRA compensation (Form2555Compensation.less); D6 Form 1116 line 12 / line 1a use line 27 and line
+  45; D7 U.S. trips and their U.S. business income (120,000 -> 110,000); D8 combat zone exception; D9 several housing places (Tokyo 200
+  days + unlisted 165 = 54,899; days over line 31 stop, FORM_2555_HOUSING_PLACES_DAYS_OVER_*, cannot be overridden); D10 line 2b on the
+  spouse copy; D11 treaty-country notice; line 6 revocation 5-year stop (FORM_2555_EXCLUSION_REVOKED_*); EIC barred by the housing
+  deduction alone.
+  V763.1: pf_foreign_earned_income gross income (the net column DROPPED; saved key foreignSelfEmploymentNetIncome ->
+  foreignSelfEmploymentGrossIncome), waiver departure date, combat zone, housing places, lines 6 / 8 / 9 / 12 / 14 / 15;
+  out_form_2555.general_info. V763.2 (owner-approved add-on): one statement per person for the explanations Form 2555 asks to be attached
+  (waiver of the time requirements, line 15c visa limit) - asked only then, at most 5,000 characters, shown as an attached statement page
+  after the Form 2555 preview and quoted in a notice (FORM_2555_ATTACHED_STATEMENT_*). Save as PDF of Form 2555 prints "Claiming Waiver"
+  in the top margin of page 1 when the waiver is claimed and appends the attached statement page (pure-pdf-preview gained an optional
+  appendPages input). TaxReturnComputeService: populateForm2555* / form2555Worksheet are one-line calls to Form2555Build; the two section
+  911 Form 1116 methods delegate to Form2555ForeignTax.
+  **Found while merging - Form 2555 excluded pay that was not in income (the same on main before this merge, by the code).** The screen
+  asks "Is this pay already on a Form W-2 or another income entry on this return?"; only a No adds the pay on Form 1040 line 1h. With the
+  answer blank or Yes and no Form W-2 entered, $90,000 of pay gave Form 2555 line 45 = 90,000 and Form 1040 line 9 = -90,000 with no
+  message (and, kept taxable, no income and no tax at all). Now (Form2555WagesInIncome): a blank answer with pay typed stops the return
+  (FORM_2555_WAGES_ON_W2_UNANSWERED_*); a Yes with less wage income on the return for that person than the pay typed stops it
+  (FORM_2555_WAGES_NOT_IN_INCOME_*, naming both amounts); neither can be overridden; and the wages Form 2555 uses are limited to the
+  person's wage income on the return (Forms W-2 box 1, Form 4852 line 7a, the foreign-employer rows of Other pay that counts as wages) -
+  Yes with a $60,000 Form W-2 and $90,000 typed: line 45 60,000, line 9 0 (was -30,000). The question carries the required mark. Also
+  found: with the new kind of pay "both" the wages not on a Form W-2 never reached line 1h (fixed, Form2555Build.hasWages); the spouse's
+  copy said "Do you qualify?" / "Where you lived and worked" (now names the spouse); the comparison showed "-" for a return with no tax
+  (now $0.00; with a stop it says the checklist still has things to fix). Checked in a browser: "Claiming Waiver" sits in the top
+  margin above the form header on screen and in the saved PDF, the statement page wraps with no cut-off text, the saved PDF has the
+  extra page (4 pages), "Compare the two choices" answers. e2e seeds: twelve specs typed foreign wages and left the question blank - each now answers it (Yes where a Form W-2 covers the pay, No where none does), the old "blank counts as Yes" test now expects the stop, and the line 2b spec opens the closed Less common group. Tests: backend suite 6,922 pass (2 skipped, 883 classes; constant-pool, ScreenNamesDrift, FlagFormLinksDrift, FlagWordsGuard, NonOverrideableFlagMessages pass; new Form2555WagesInIncomeTest 6, ForeignWagesBothKindLine1hTest 2, ForeignIncomeScreenReviewTest 18); UI unit suite 2,534 pass; e2e one at a time with ONE runner, all 28 green: foreign-income-screen-review-2026-12 (6), foreign-income-screen (4), owner-approved-fields-w5 (6), stage2g-form2555-line44-and-1116-sdtw (2), foreign-business-2555-and-child-k1 (2), form2555-foreign-earned-income (9), form2555-foreign-wages-income-flow (3), form2555-full-days-figured (2), foreign-income-feitw-line2b (1), mfs-spouse-foreign-earned-income (2), open-questions-b82-spouse-form2555-joint (2), owner-approved-fields-v389 (6), owner-approved-fields-w2 (7), line16-tax (25), line27a-earned-income-credit (38), line28-actc-schedule8812 (29), schedule8812-line2b-form2555 (2), form5329-excess-contribution-refine (3), stage2c-ira-pension-carries (5), line10-income-adjustments (20), open-questions-b32-b35-b36-b39-b40-b46 (6), batch-611-sweep (3), wired-form-previews-render (3), attached-forms-previews (2), line12e-standard-deductions (46), line8863-education-credits (26), open-questions-b85-line1h-type (1), open-questions-batch47 (9). Not deployed.
+
 ## 2026-12-15T01:30:00Z
 - **Dividend income screen review and Sale of your home follow-ups (V756; owner N-38 (o), (x), N-46 (b)).** Dividends: dividends not
   on a Form 1099-DIV are one row per payer, each on its own Schedule B line 5 entry ($400 Family Co. + $1,600 Broker X with $1,000

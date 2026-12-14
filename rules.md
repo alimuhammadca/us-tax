@@ -932,3 +932,18 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   statement (Schedule K-1 dividends count as dividends on file). No "have you entered every statement" confirmations - the list of
   statements is the check; a Yes with nothing entered is the only stop (Dividend income, Interest income, Sales of investments and
   property - the household copies AND the dependent's copy).
+- **Form 2555 never excludes pay that is not in income (2026-12-14):** every reader gets the answers through
+  TaxReturnComputeService.foreignEarnedIncomeBareKeys, which limits the wages to the person's wage income on the return
+  (Form2555WagesInIncome); a blank or wrong "already on a Form W-2" answer is a stop. e2e seeds with foreign wages must answer
+  foreignWagesAlreadyInIncome (true with a Form W-2 that covers the pay, false with none).
+- **Form 2555 (2026-12-14, V763):** filed when the person claims the foreign earned income exclusion OR the housing exclusion /
+  deduction (Form2555Build.applies); without the exclusion Part VII stays blank and line 42 is 0. Build every Form 2555 (filed,
+  worksheet, line 50) through Form2555Build - never re-assemble it in TaxReturnComputeService. Line 20a is the GROSS business income;
+  the business expenses come off only through line 44 (Form2555Line44Fill) - never feed a net profit into line 20a. Any "compensation"
+  figure (IRA, Roth, Form 5329, 529-to-Roth) goes through Form2555Compensation.less when Form 2555 applies. Income earned in the United
+  States on business (line 18 col (f) / line 14 col (d)) comes off line 27 unless the U.S. workday split is used. An explanation Form
+  2555 asks to be attached (waiver, line 15c) is the person's one attachedStatement; it is asked only while Form2555Statement.purpose
+  says the form wants it, and reaches the return through general_info "statement".
+- **Two-treatment elections (2026-12-14):** a choice between two treatments the IRS leaves to the filer (exclusion vs credit) is two
+  named rows; the comparison comes from the worked-out return (both ways, not saved) - never browser arithmetic - and a choice that
+  binds later years carries that note next to it.

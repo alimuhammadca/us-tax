@@ -1,3 +1,21 @@
+## 2026-12-15T09:40:00Z
+- **Lump-sum retirement payout (born before 1936), Form 4972: screen review (V775).** Cards, one per lump sum, each with a name;
+  the birth fact from About you; one fact per question with no form / part / line numbers, stopping at the first answer that rules
+  the form out; the kinds that can't use the form as a tick list (the ticked kind is saved and named in the message); "Show the
+  tax each way" (POST /api/tax-return/lump-sum-choices: the return worked out in memory for neither / 20% only / 10-year only /
+  both, lowest marked, nothing pre-set, nothing saved). Fixed: the annuity value (box 8a) was divided by box 8b twice - the screen
+  now keeps box 8a as printed (R1); lines 5a and 5b each refused every payout - 5a now counts only for an own-plan payout, 5b only
+  for a beneficiary (R2); a lump sum beside a Simplified Method or General Rule annuity left its after-tax contributions on line
+  5b - Form 4972 is now worked out before lines 5a / 5b and its Forms 1099-R are left out of them (R3); a Form 1099-R the return
+  treats as an IRA's could be chosen (R4); an empty Form 4972 joined the return (R5); an alternate payee's form printed No on
+  lines 3 and 4 (R6); the payer of a 2026 Form 1099-R showed as "Payer" (R8); a spouse's message opened the Family Head's screen
+  (R9); and a lump sum that was the only income never reached Form 1040 line 16. The four saved copies of the Form 1099-R boxes
+  are deleted. The sidebar lists the screen only with saved answers or a non-IRA total-distribution Form 1099-R; the pension
+  screen links to it. The Form 4972 calculation moved out of TaxReturnComputeService (Form4972Compute).
+  Merge: two Forms 1099-R combined on one Form 4972 left the first one on line 5b (fixed, pinned); the PSO exclusion beside a Form 4972
+  payout re-pinned 420 -> 380 (N-71 (7)); e2e specs moved to a blank line 5b and the production sidebar rule (Form 1099-R picked).
+  Tests: backend 7341 run, 0 failed (2 skipped); UI 2904 passed; ngc clean; e2e lump-sum-screen 3, form4972-more-than-one-participant 2, line5abc-pension-withdrawals 36, line4972-lump-sum-distribution 10, form4972-8863-preview-render 6, mfs-spouse-lump-sum-distribution 2, owner-approved-fields-w5 6, batch-133-52-11-33, form1116-lump-sum-category, line16-tax, form-checkbox-reload-persistence, yes-no-control-guard, pension-income-screen, pension-per-annuity-ui, mfs-spouse-pension-income all passed. Not deployed.
+
 ## 2026-12-15T05:50:00Z
 - **A filled box never cuts its value off (Form 2555 line 1; N-65 (12) fixed).** A value wider than its box is printed smaller - not
   below 60 % on the screen preview and 6 pt in the saved PDF - and, if it still cannot fit, on two lines inside the same box; the

@@ -1082,3 +1082,9 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - **Flag code literals.** The message lints find a non-overrideable flag only as `new TaxReturnFlag("CODE", ..., true)` with the code
   written out, and `FlagFormLinksDriftTest` reads a flag expression up to its first semicolon - keep a "; " separator out of the
   expression (build the list in a variable first), or `.withFormId(...)` is not seen.
+- **Form 4972 (2026-12-15, V775):**
+  - Form 4972 is worked out BEFORE Form 1040 lines 5a / 5b (`Form4972Compute.all`); a Form 1099-R taxed there is skipped by the pension loop (`Form4972OffLine5.skips`) and, with the 20% choice alone, only box 2a - box 3 (plus NUA Worksheet line F) is put back. Never add a lump sum to the pension lines and subtract it afterwards.
+  - The Form 4972 amounts always come from the chosen Form 1099-R; the screen saves no copy of a statement box. The annuity value box holds box 8a as printed - only the calculation divides by box 8b, once.
+  - Form 4972 line 5a applies only to a payout that is not a beneficiary's, line 5b only to a beneficiary's; ask each only then.
+  - A Form 1099-R that `IraDistributionRouting.isIra` puts on lines 4a / 4b can never be on Form 4972 - use that one test wherever a statement is offered or checked for it.
+  - A "show the result each way" comparison works from the saved answers through a stand-in on COPIES (`ComputeState.local()`), saves nothing, pre-sets nothing, and has a test that the saved forms are unchanged afterwards.

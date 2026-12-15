@@ -400,6 +400,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-65 Income earned while living abroad (Form 2555), second review: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-69 Low-income housing credit to pay back (Form 8611): 7 open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-70 Mortgage subsidy to pay back (Form 8828): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-71 Lump-sum retirement payout (Form 4972): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1064,6 +1065,21 @@ N-70. **Form 8828 screen review - what waits** (history 2026-12-15T05:45:00Z; no
         sentence can be checked on disk (both were read on the web).
     Not done: the casualty screen sentence pointing here (branch screen-cas2); Form 8396 in the year of sale (no IRS sentence on file
     says the carryforward ends). TO-DO.
+N-71. **Lump-sum retirement payout (Form 4972) - what waits** (history 2026-12-15T09:40:00Z; V775). Built closest to the IRS text - morning review:
+  1. **Line 5a on the printed form for a beneficiary.** We no longer ask a beneficiary about an earlier use for their own plan, so the printed line 5a is blank for them (the paper form asks everyone). Recommendation: ask it of a beneficiary as an information-only question that never refuses ("It doesn't affect this payout"), so the line prints. Example: Ann inherits her father's balance and once used the form for her own plan - today line 5a prints blank; with the question it prints Yes and the form is still used.
+  2. **The earlier-use question for an alternate payee.** Neither line 5a ("your own plan") nor 5b ("as a beneficiary") names a spouse under a court order; the rule is "only once for each plan participant". Built: asked as "an earlier payout for this plan member", saved in the 5a answer, and a Yes refuses. Recommendation: keep. Example: a former wife who used the form in 2010 for an earlier payout from the same husband's plan is refused now.
+  3. **A typed annuity value with several Forms 1099-R for one plan member.** The box is filled from the FIRST statement's box 8a and a filled box wins over the statements, so a second combined statement's box 8a is not added. Recommendation: make the box read-only from the statements (or drop it) - it only repeats box 8a. Example: statement A box 8a 12,000 and statement B box 8a 3,000, both ticked: line 11 uses 12,000, not 15,000, unless the box is cleared.
+  4. **The comparison on separate returns.** It works the household's (joint or Family Head's) return out; for a spouse filing separately it answers "worked out on the joint return only". Recommendation: accept for now. Example: married filing separately, the spouse's lump sum - no table, the two questions still work.
+  5. **What "lowest" means.** I marked the smallest (amount owed - refund) on the whole return rather than the smallest Form 4972 tax, because the payout also moves taxable social security and credits. Recommendation: keep. Example (a), no other income: the special tax "both" is 24,180 but taxing 120,000 at ordinary rates plus 6,000 at 20% may owe less - the table shows which.
+  6. **Early-distribution additional tax.** A code 1 / S statement on Form 4972 stays in the Form 5329 base (the Form 1040 instructions count the amount "on Form 4972"). Beside a Simplified Method annuity its share of the tax-free part is slightly off. It cannot arise for a real Form 4972 payout (the plan member is 90 or more, a beneficiary's code is 4). Recommendation: leave.
+  7. **Found at the merge - the PSO exclusion beside a Form 4972 payout.** A retired public safety officer's $500 premium
+     exclusion (section 402(l)) now comes off the early-distribution base in full when the statement is taxed on Form 4972 (no
+     part of it is on lines 5a / 5b any more): line5abc test 10% tax 420 -> 380. Whether the exclusion reaches a Form 4972 amount
+     at all is not settled by the texts on file; built as the code now does it.
+  8. **Fixed at the merge:** two Forms 1099-R combined on one Form 4972 - the first one stayed on line 5b (30,000) because the
+     combined pick replaced its id; every combined statement now stays named (unit test in OwnerApprovedFieldsW5Test).
+  Also: the two 4972-lump-sum-distribution-*.yaml files are behind; lines/forms/4972.md is the 2025 text (box 8a / 8b for line 11);
+  the help still cites Pub. 575 (2024).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

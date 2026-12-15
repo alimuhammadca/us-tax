@@ -411,6 +411,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-77 Social Security benefits screen build (lump-sum comparison, per-return worksheets, box 2 required): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-78 Morning review fixes (rva: territory joint return, IRA, Form 2555, Medicaid waiver; V787): open questions Q-rva-1..8 (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-79 Morning review batch 8 build (N-72 (3), N-74 (4), N-73 (6), N-77 (5)): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-80 Morning review fixes (rvb: like-kind, home sale, Form 8828, Form 4972, passive credits, Form 8611; V788): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -981,14 +982,14 @@ N-68. **Property swaps (Form 8824) - what waits** (history 2026-12-15T05:00:00Z;
         links to the right screen). Keep?
     (d) The disaster answer: only the one-year outer limit is checked; the 120 days / the disaster's own extension period and "the
         due date of the return including extensions" are not. Reverse exchanges: Yes passes both dates with no limit check.
-    (e) Home-sale exclusion: $500,000 is used on every joint return (both spouses' use is not asked); no 2-of-5-year check and no
+    (e) BUILT 2026-12-16 (rvb, N-80): Home-sale exclusion: $500,000 is used on every joint return (both spouses' use is not asked); no 2-of-5-year check and no
         check against Sale of your home. A home got in a like-kind exchange and sold within five years (section 121(d)(10)) is not checked.
     (f) Section 179 on improvement property given up is filled as depreciation above straight line (section 1250 rule on line 21);
         the section 1245 treatment of the section 179 part is not applied to an exchange.
     (g) Carried-over row when less than the whole old building carries (more land received): cost and depreciation taken are scaled;
         straight line then runs on the scaled cost, slightly off remaining basis / remaining period.
     (h) "It is not on that screen" saves no link, so FORM_8824_ASSET_NOT_LINKED (can be passed) can still appear for a same-named asset.
-    (i) A blank "both real property" Yes / No still passes (the screen lists it under Still to answer). Make it a stop?
+    (i) BUILT 2026-12-16 (rvb, N-80): A blank "both real property" Yes / No still passes (the screen lists it under Still to answer). Make it a stop?
     (j) "Actively run business" is still asked (not derived from the activity).
     (k) yaml catch-up: like-kind-exchanges-*.yaml lacks linkedAssetKey, landBasisGivenUp, landValueReceived, receivedProperties,
         deadlineExtendedByDisaster, receivedPropertyDepreciated, exchangeGroups, the value "personal"; the spouse yaml lacks every
@@ -1068,17 +1069,17 @@ N-70. **Form 8828 screen review - what waits** (history 2026-12-15T05:45:00Z; no
         lines 19 / 20 may stay blank. Recommendation: keep.
     (2) A date of sale before the loan closed, or outside the tax year, STOPS the return (the investigation proposed a note).
         Example: sale typed 08/20/2025 on a 2026 return -> "is not in 2026 ... or answer No to the first question". Recommendation: keep.
-    (3) Unmarried co-owners: "Your share of this sale (%)" on Sale of your home is shown only on separate returns, so two unmarried
+    (3) BUILT 2026-12-16 (rvb, N-80): Unmarried co-owners: "Your share of this sale (%)" on Sale of your home is shown only on separate returns, so two unmarried
         owners at 50% each still report the whole Form 1099-S on Schedule D and on Form 8828 line 9. Showing the share box for every
         filing status needs no new field (the column exists, V668) but changes Sale of your home and Schedule D - your call.
         Example: box 2 420,000, 50% owner -> line 9 should be 210,000.
-    (4) Sale exactly on the 9th anniversary of the loan: built (review V50) as past the period; section 143(m)(2)(B) excepts "any
+    (4) BUILT 2026-12-16 (rvb, N-80): Sale exactly on the 9th anniversary of the loan: built (review V50) as past the period; section 143(m)(2)(B) excepts "any
         disposition which is more than 9 years after the testing date", so the anniversary day itself is arguably still inside.
         One day; not changed. Recommendation: leave, or move the cut-off by one day.
     (5) A subsidized home given away in the same year another main home is sold: with one home sale on file the screen reads that
         sale. The user would have to answer for the gift on paper. Very rare; a "this is not the home I sold" choice would fix it
         (no new field if it clears the address). Recommendation: wait for a real case.
-    (6) FIELD DELETE (owner): the dead column `pf_line16_tax.schedule2_line13b_recapture_federal_mortgage_subsidy` (the typed
+    (6) BUILT 2026-12-16 (rvb, N-80): FIELD DELETE (owner): the dead column `pf_line16_tax.schedule2_line13b_recapture_federal_mortgage_subsidy` (the typed
         "Other taxes" box retired 2026-11-07) and its dead read in TaxReturnComputeService - not deleted.
     (7) yaml catch-up for `yamls/8828-mortgage-subsidy-recapture.yaml`: the gate question as on the screen; `owner` (separate returns
         only); required: subsidyType, propertyAddress, closingDate, and - when no home sale exists - saleDate, line9SalesPrice,
@@ -1089,9 +1090,9 @@ N-70. **Form 8828 screen review - what waits** (history 2026-12-15T05:45:00Z; no
     Not done: the casualty screen sentence pointing here (branch screen-cas2); Form 8396 in the year of sale (no IRS sentence on file
     says the carryforward ends). TO-DO.
 N-71. **Lump-sum retirement payout (Form 4972) - what waits** (history 2026-12-15T09:40:00Z; V775). Built closest to the IRS text - morning review:
-  1. **Line 5a on the printed form for a beneficiary.** We no longer ask a beneficiary about an earlier use for their own plan, so the printed line 5a is blank for them (the paper form asks everyone). Recommendation: ask it of a beneficiary as an information-only question that never refuses ("It doesn't affect this payout"), so the line prints. Example: Ann inherits her father's balance and once used the form for her own plan - today line 5a prints blank; with the question it prints Yes and the form is still used.
+  1. BUILT 2026-12-16 (rvb, N-80): **Line 5a on the printed form for a beneficiary.** We no longer ask a beneficiary about an earlier use for their own plan, so the printed line 5a is blank for them (the paper form asks everyone). Recommendation: ask it of a beneficiary as an information-only question that never refuses ("It doesn't affect this payout"), so the line prints. Example: Ann inherits her father's balance and once used the form for her own plan - today line 5a prints blank; with the question it prints Yes and the form is still used.
   2. **The earlier-use question for an alternate payee.** Neither line 5a ("your own plan") nor 5b ("as a beneficiary") names a spouse under a court order; the rule is "only once for each plan participant". Built: asked as "an earlier payout for this plan member", saved in the 5a answer, and a Yes refuses. Recommendation: keep. Example: a former wife who used the form in 2010 for an earlier payout from the same husband's plan is refused now.
-  3. **A typed annuity value with several Forms 1099-R for one plan member.** The box is filled from the FIRST statement's box 8a and a filled box wins over the statements, so a second combined statement's box 8a is not added. Recommendation: make the box read-only from the statements (or drop it) - it only repeats box 8a. Example: statement A box 8a 12,000 and statement B box 8a 3,000, both ticked: line 11 uses 12,000, not 15,000, unless the box is cleared.
+  3. BUILT 2026-12-16 (rvb, N-80): **A typed annuity value with several Forms 1099-R for one plan member.** The box is filled from the FIRST statement's box 8a and a filled box wins over the statements, so a second combined statement's box 8a is not added. Recommendation: make the box read-only from the statements (or drop it) - it only repeats box 8a. Example: statement A box 8a 12,000 and statement B box 8a 3,000, both ticked: line 11 uses 12,000, not 15,000, unless the box is cleared.
   4. **The comparison on separate returns.** It works the household's (joint or Family Head's) return out; for a spouse filing separately it answers "worked out on the joint return only". Recommendation: accept for now. Example: married filing separately, the spouse's lump sum - no table, the two questions still work.
   5. **What "lowest" means.** I marked the smallest (amount owed - refund) on the whole return rather than the smallest Form 4972 tax, because the payout also moves taxable social security and credits. Recommendation: keep. Example (a), no other income: the special tax "both" is 24,180 but taxing 120,000 at ordinary rates plus 6,000 at 20% may owe less - the table shows which.
   6. **Early-distribution additional tax.** A code 1 / S statement on Form 4972 stays in the Form 5329 base (the Form 1040 instructions count the amount "on Form 4972"). Beside a Simplified Method annuity its share of the tax-free part is slightly off. It cannot arise for a real Form 4972 payout (the plan member is 90 or more, a beneficiary's code is 4). Recommendation: leave.
@@ -1147,12 +1148,12 @@ N-67. **Low-income housing credit (Forms 8586, 8609-A, 8582-CR) - what waits** (
   2. *A passive 4d row typed on the General business credit screen* is still limited by the tax on net passive income only (no
      special allowance) - the right home for such a credit is now this feature's line 3b. Recommend a notice pointing there (added
      with the screen, slice 3).
-  3. *Which tax method for line 35.* The worksheet says "the Tax Table, Tax Computation Worksheet, or other appropriate method you
+  3. BUILT 2026-12-16 (rvb, N-80): *Which tax method for line 35.* The worksheet says "the Tax Table, Tax Computation Worksheet, or other appropriate method you
      used". Built: the ordinary rate tax on taxable income, as the app already does for line 6. For a return taxed through the
      qualified dividends worksheet the true figure can differ. Example: taxable income 300,000 of which 100,000 is long-term gain -
      the last 25,000 of ordinary income may sit in a lower bracket than the ordinary-rate function assumes. Recommend one later
      change for line 6 and line 35 together.
-  4. *When Form 8582-CR is prepared.* Built: only when the return has a passive low-income housing credit (the brief's scope). The
+  4. BUILT 2026-12-16 (rvb, N-80): *When Form 8582-CR is prepared.* Built: only when the return has a passive low-income housing credit (the brief's scope). The
      form is due for ANY passive credit; a return whose only passive credit is, say, a K-1 code K credit still gets none. Example:
      a passive K-1 disabled access credit of 2,000 with no housing credit - limited as before, no Form 8582-CR printed. Recommend
      printing it for every passive credit as a follow-up (the lines are already filled from the same figures).
@@ -1172,7 +1173,7 @@ N-67. **Low-income housing credit (Forms 8586, 8609-A, 8582-CR) - what waits** (
   10. *A typed "credit not allowed in earlier years" on separate returns* goes on the Family Head's return only (it is one
       household amount). Recommend a "whose" picker later if anyone needs it.
   11. *Line 17* (decision 7): typed, 0 accepted - built as decided; the 0.8750 example of the instructions is still unreconciled.
-  12. *An older typed owner card.* Built: it still computes as typed. The strict reading ("every owner building must be picked")
+  12. BUILT 2026-12-16 (rvb, N-80): *An older typed owner card.* Built: it still computes as typed. The strict reading ("every owner building must be picked")
       would stop such a return. Example: a seed with `fromK1: false` and its own address but no building on the credit screen - today
       Form 8611 is worked out; strictly it would say "choose it under Which building?". Recommend keeping the lenient rule until the
       old fixtures are rewritten, then making the pick required.
@@ -1190,9 +1191,9 @@ N-67. **Low-income housing credit (Forms 8586, 8609-A, 8582-CR) - what waits** (
   - 10: with the other business credits (Deductions), listed from a K-1 credit code, saved answers, an owner building on the
     pay-back screen or "show all"; one link line on Rental property.
   - 11: the lost carry of OTHER passive K-1 credits is not built - text for `outstanding.md` below.
-  Found at the merge: (14) a household going from a joint return to separate returns loses the unallowed passive credit and the
+  Found at the merge: (14) BUILT 2026-12-16 (rvb, N-80): a household going from a joint return to separate returns loses the unallowed passive credit and the
   building history (PriorReturnOfThisReturn.remap drops owner-less records when a separate return reads a joint prior year; both
-  carries are owner-less) - give the records an owner or split them. (15) Other passive K-1 credits: the part not allowed this year is
+  carries are owner-less) - give the records an owner or split them. (15) BUILT 2026-12-16 (rvb, N-80): Other passive K-1 credits: the part not allowed this year is
   announced but not saved (K1PartIIICredits.limit, K1VehicleCredits.limit, Form8911Business.limitPassive) - widen the
   lihcPassiveUnallowed record to them; Form 8582-CR is printed only with a passive low-income housing credit. (16) Not built: credit
   for additions in years 11-15; Form 3800 Part V per entity; publicly traded partnerships; interests acquired before 1990; the
@@ -1392,6 +1393,19 @@ N-79. **Morning review batch 8 - what waits** (history 2026-12-15T23:20:00Z; V78
      not asked).
   Leftovers: yamls/5abc-pension-annuity-income-*.yaml statementAnswers row + `is403b` + rmdPaidNothing403bBalance (showIf rmdPlanPriorYearEndBalance > 0); yamls other-incomes-dependent: the line 24a
   question (saved on income-adjustments-dependent); yamls/6abcd: the "Less common situations" group. Not edited (notes files).
+N-80. **Morning review fixes, builder rvb - what waits** (history 2026-12-16T00:10:00Z; V788). Built closest to the IRS text:
+  (1) N-68 (e): BUILT 2026-12-15 (V788): the dates lived there, the earlier-sale answer and the spouse's use are asked on the
+      swap when no Sale of your home row matches. Open: a reduced exclusion (section 121(c) reason) for such a swapped home.
+  (2) N-70 (3): with no Form 1099-S the typed price is your part; the share box is hidden then (non-separate). Dependent copy unchanged.
+  (3) N-67 (14): an unasked building on a joint return is "both": half each of its unallowed credit, its history kept on each
+      separate return; the earlier years' part split like this year's. Recommendation: keep.
+  (4) N-67 (15): the carried passive credit is a passive Form 3800 Part IV row (and Form 8582-CR line 4b); what is still not allowed
+      after that rides the Schedule 1 general business credit rows (no owner). Form 8834 stays typed.
+  (5) N-67 Q-3: BUILT 2026-12-15 - every line 16 method (FEIT worksheet, Form 8615, Schedule J too).
+  (6) N-71 (3): BUILT 2026-12-15 (V788) - pf_lump_sum_distribution.current_actuarial_value dropped.
+  (7) N-68 (i): stop only in the year of the swap. Recommendation: keep.
+  (8) FIXED 2026-12-15: a home on both Sale of your home and Property swaps was reported twice - now once, on Form 8824 (notice
+      FORM_8824_HOME_SALE_REPORTED_ON_SWAP).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

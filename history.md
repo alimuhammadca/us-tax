@@ -1,3 +1,31 @@
+## 2026-12-16T00:10:00Z
+- **Morning review fixes, builder rvb (owner answers 2026-12-15; V788).** N-68 (i): a blank "Are both properties real
+  property?" on Property swaps stops the return in the year of the swap (FORM_8824_REAL_PROPERTY_UNANSWERED, cannot be overridden;
+  required mark on the screen). N-68 (e): the home-sale exclusion inside a swap follows section 121 (ExchangeHomeTests) - the 2-of-5
+  ownership / use test and the 2-year rule read from Sale of your home when the same home is there (no exclusion when either fails),
+  $500,000 on a joint return only when the spouse also lived there 2 of 5 years, section 121(d)(10) for a home got in an earlier swap
+  (a carried-over asset) less than 5 years before. N-70 (3): "Your share of this sale (%)" on every filing status (Form1099SShare);
+  box 2 420,000 at 50% -> Form 8949 and Form 8828 line 9 210,000. N-70 (4): Form 8828 - a sale ON the 9th anniversary is still inside
+  the period (section 143(m)(2)(B) "more than 9 years"). N-70 (6): the dead Schedule 2 line 13b read removed (the column went in V782).
+  N-71 (1): a beneficiary is asked Form 4972 line 5a as information only. N-71 (3): the annuity value is read only from the statements
+  (box 8a of every combined Form 1099-R added), read-only on the screen. N-67 (4) / (15): Form 8582-CR for every passive credit; the
+  disallowed part of every passive Schedule K-1 credit is saved (PassiveCreditCarry, kind passiveCreditUnallowed) and comes back next
+  year as a passive General business credit row of its line (Form 8582-CR line 4b); a typed passive row wins. N-67 (14): owners on the
+  carried housing credit, K-1 year and building year records (one unallowed record per spouse; "both" kept on each separate return).
+  N-67 Q-3: Form 8582-CR lines 6 and 35 use line 16's QDCG / Schedule D Tax Worksheet (PassiveCreditTax) - 300,000 with 100,000 gain:
+  line 35 6,000, not 8,750. N-67 Q-12: a Form 8611 owner card must pick its building (old fixtures rewritten).
+  Follow-ups (V788): Property swaps asks the dates you lived in the home, whether you excluded gain on another home sold in the 2 years before (a Yes: no exclusion), and on a joint return whether your spouse lived there when the
+  home-sale exclusion is claimed and the home is not on Sale of your home - 730 days owned and lived in within the 5 years before the
+  swap, else no exclusion; blank dates or a blank earlier-sale answer stop the return (FORM_8824_HOME_TESTS_MISSING). A home that is both swapped and on Sale of your
+  home is reported once, on Form 8824 (the Sale of your home row is left off Form 8949 with a notice). pf_lump_sum_distribution.
+  current_actuarial_value dropped. Form 8582-CR lines 6 / 35 use line 16's method in every case (FEIT worksheet, Form 8615, Schedule J
+  included) - Form 2555 pin: line 35 8,000.
+  Merge: stale e2e updated - lihc-credit-screen (the per-spouse lihcPassiveUnallowed records add up to 102,000 / 108,000),
+  open-questions-b28 (picks the building), lump-sum-screen (line 5a now asked of a beneficiary, kept as answered), and a
+  section121-home-sale-exclusion seed that lacked the V756 earlier-sale answer. Checked in the browser: the swap card's Home sale
+  exclusion with the two dates and the earlier-sale question (required marks).
+  Tests: backend 7509 run, 0 failed (2 skipped); UI 3044 passed; ngc clean; V788 ran at restart; e2e 35 specs, 125 tests passed (passive-credit-carry-bridge, the like-kind, home-sale, Form 8828, Form 4972, lihc and Form 3800 / K-1 credit specs, tax-return-forms-in-return). Not deployed.
+
 ## 2026-12-15T23:20:00Z
 - **Morning review, batch 8 (owner answers; screen-rvc, V789).** (1) N-72 (3) a dependent's jury pay given to an employer (Schedule 1 line
   24a) is asked on the dependent's own Other income beside the dependent's jury pay; it is saved on the dependent's own "IRA, student loan

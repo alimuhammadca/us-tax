@@ -1255,3 +1255,21 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   The owning screen hands the key back untouched on its own save.
 - A screen of rare items is listed in production only from the statements those items come from (pointer or STATEMENT_SCREENS), never
   for everyone.
+- Passive credits (2026-12-15, N-67): the part of a passive Schedule K-1 credit not allowed is SAVED - the housing credit (4d) as
+  lihcPassiveUnallowed (next year's Form 8582-CR line 3b), every other line as passiveCreditUnallowed (PassiveCreditCarry: next year a
+  passive row of its line on general-business-credit-{owner}, in memory under priorUnallowedPassiveCredits; Form3800Carryforward.plan
+  adds it; a typed passive row of the same line wins). A new passive Part III source must fill Credit.passiveBefore / passiveAllowed
+  and, if it is a K-1 code, be in PassiveCreditCarry.codesOf.
+- Carry records that belong to a person carry "owner" ("taxpayer" / "spouse"; "both" for a low-income housing building of both spouses
+  or whose owner a joint return did not ask). PriorReturnOfThisReturn.remap keeps "both" on every return; an owner-less record is
+  dropped by a separate return reading a joint one - so never write a person's carry without an owner.
+- Form 4972 line 11 is read only from the statements (box 8a, combined entries added); currentActuarialValue is not read.
+- Form 8611: a building you own is always picked (lihcBuildingBin); a typed-address owner card stops the return.
+- Form 8828: the recapture period ends the day AFTER the 9th anniversary of the closing (section 143(m)(2)(B)).
+- Form1099SShare applies the share on every filing status; only the other spouse's statement is separate-return only.
+- Form 8582-CR is printed for any passive credit; lines 6 and 35 refigure line 16 by ITS method at the lower taxable income
+  (PassiveCreditTax -> Form1062Compute.taxWithoutGain) - never call TaxRateSchedules.tax2026 directly for a passive-credit tax.
+- A home given up in a like-kind exchange is reported once, on Form 8824: ExchangeHomeTests.withoutSwappedHomes drops the matching
+  Sale of your home row from Schedule D; the section 121 tests come from that row, else from the swap's own dates (V788).
+- Section 121 full exclusion = HomeSaleFollowUps.section121Eligible (2-of-5 met AND no gain excluded on another home in the 2 years
+  before); Sale of your home and a swapped home both use it - never write the test a second time.

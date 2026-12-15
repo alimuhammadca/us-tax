@@ -1,3 +1,21 @@
+## 2026-12-15T05:00:00Z
+- **Property swaps (like-kind exchange, Form 8824) - screen review (V772; owner answers 2026-12-15).** Fifteen defects fixed. A blank
+  value received, adjusted basis or (business use) depreciation is no longer worked out as $0: each stops the return. Every stop that
+  left an exchange out of the return can no longer be overridden (26 codes) - an overridden stop used to drop the exchange with no
+  Form 8824 and no gain; an unanswered "How was the exchange done?" on a delayed swap is now such a stop; a missed 45- / 180-day
+  deadline passes only with the new disaster-extension answer (Rev. Proc. 2018-58 section 17, one-year outer limit checked). V772:
+  the exchange is linked to its asset on Equipment, vehicles and buildings (depreciation) by id (new asset key) - the asset is treated
+  as disposed of on the date transferred without editing that screen, and its depreciation, basis (cost x business use -
+  depreciation + the land typed) and depreciation above straight line are read from it; the land part of each side; the value of each
+  property received (basis split by value); the disaster answer. "Add the property received" builds the carried-over basis on the old
+  schedule plus the extra basis as new property (never the election), and the carried-over row starts in the month received - a
+  $250,000 27.5-year building swapped in July: $4,924 + $4,167 = one year's $9,091 (was $4,924 + $9,091). A note with exchange
+  expenses over the cash: Form 6252 reports $50,000, not $60,000 (line 5 is the boot before expenses, expenses on line 11), and the
+  note's Form 6252 keeps its record for next year. A loss on personal-use other property is not deducted. The home-sale exclusion is
+  limited to $250,000 / $500,000. A replacement that arrives next year is offered on next year's screen. Screen: section 1043 as its
+  own card, a No keeps the swaps, closed Less common group, result line, "Enter this as a sale", linked asset picker. Merge checks in the browser: the asset key stays the same across saves (3e78ae50-... before and after a re-save) and the swap's link saves with it; "Enter this as a sale" writes one row on Sale of business or rental property and says so. The TODO(verify) is done on the screen (the qualified intermediary choice row). Five older tests followed the reviewed screen: the identification date is asked once the swap is a delayed one, the recapture amounts sit in the swap's Less common group, the method is a list of choice rows, the not-an-exchange wording, and the stops that cannot be overridden come back with the 409.
+  Tests: backend suite 7,149 pass (2 skipped, 897 classes; all guards); UI unit suite 2,828; e2e one per call over two accounts, all 18 specs green: like-kind-exchanges-screen-review-2026-12 (3), like-kind-exchanges-form-8824 (14), like-kind-exchanges-screen (4), ty2026-ui-capital-property (3), exchange-asset-and-amt-ftc-carryover (2), form4797-installment-likekind (2), form8824-groups-liabilities-and-partly-home (2), form8824-note-unrecaptured-and-disposed-asset (2), form8960-line5b-installment-exchange-casualty (3), low-medium-b (5), open-questions-b10-b14-b26-b31-b45 (6), owner-answers-q84-q88 (4), owner-approved-fields-w4 (4), stage2c-ira-pension-carries (5), depreciation-asset-screen (3), depreciation-screen-review (4), sidebar-relevant-screens (1). Not deployed.
+
 ## 2026-12-15T04:45:00Z
 - **Sales paid over several years (Form 6252) - screen review (V769).** Thirteen defects fixed. An inherited property paid over several
   years was taxed twice and as ordinary income ($200,000 ordinary plus $53,336 short-term; now $53,333 section 1231 gain once). A sale's

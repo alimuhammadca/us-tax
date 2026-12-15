@@ -1023,3 +1023,18 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   the record the worked-out return keeps (InstallmentCarry, kind "i6252"); a typed value on the row wins, and the screen must not prefill
   "payments before" or the profit share when a record exists. Deemed payments go into the record's "ahead"; later real payments count
   only above it. A blank "paid this year" is not 0: it stops the return (can be overridden).
+- **Property swaps (Form 8824, 2026-12-15, V772):**
+  - Every blocking flag raised in Form8824Compute / ExchangeMethod / ExchangeBlanks that leaves the exchange out of the return must be
+    in NonOverrideableFlags (LikeKindExchangeReview2026Test scans the source). A new one says "open the Property swaps ... screen".
+  - A like-kind exchange is tied to the asset given up by linkedAssetKey = the asset row's assetKey (AssetKeys keeps keys across saves).
+    Every writer of depreciation-asset-* must send each row's assetKey back. Never match an exchange to an asset by description when a
+    key is present.
+  - The linked asset is dated disposed only in the copy the return reads (LikeKindAssetLink, like CasualtyDisposedAssets); the saved
+    asset is not changed. Next year's depreciation carry drops last year's linked assets (UI: exchangedAssetKeys).
+  - A carried-over row (likeKindCarryoverBasis) holds the date received in dateAcquired; in that year its depreciation is the year's
+    amount x (12.5 - month) / 12 (mid-month), the mirror of the disposal-year fraction.
+  - "Add the property received" writes the layers the worked-out Form 8824 carries (Form8824.screen.received.layers); the screen does
+    not work out a basis itself.
+  - A blank value received, adjusted basis or business-use depreciation on an exchange is not 0. Test seeds: a delayed exchange needs
+    exchangeMethod, a business exchange needs depreciationAllowed (0 for land).
+  - Form 6252 row of an exchange note: selling price = the boot before exchange expenses, expenses on line 11.

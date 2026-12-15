@@ -396,6 +396,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-62 IRA, student loan and other deductions from income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-63 IRA withdrawals: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-64 Sales paid over several years (Form 6252): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-68 Property swaps (like-kind exchange, Form 8824): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -946,6 +947,28 @@ N-64. **Sales paid over several years (Form 6252) - what waits** (history 2026-1
   answers are not kept while a linked sale is on the return; Amounts from earlier years does not name a sale still being paid;
   like-kind exchange notes keep their own record; a note disposition on Form 4797 is a synthesized amount (check how it prints);
   installment-sales yamls are stale.
+N-68. **Property swaps (Form 8824) - what waits** (history 2026-12-15T05:00:00Z; V772). Built closest to the IRS text - morning review:
+    (a) TELL OWNER: the link by id needed a fifth column, pf_depreciation_asset.asset_key (a row id for the asset list).
+    (b) TELL OWNER: every stop that drops an exchange is now non-overrideable (26 codes), not only the four named.
+    (c) "Enter this as a sale" is not offered for "held mainly to sell" and "only a personal home" (not Form 4797 property; the card
+        links to the right screen). Keep?
+    (d) The disaster answer: only the one-year outer limit is checked; the 120 days / the disaster's own extension period and "the
+        due date of the return including extensions" are not. Reverse exchanges: Yes passes both dates with no limit check.
+    (e) Home-sale exclusion: $500,000 is used on every joint return (both spouses' use is not asked); no 2-of-5-year check and no
+        check against Sale of your home. A home got in a like-kind exchange and sold within five years (section 121(d)(10)) is not checked.
+    (f) Section 179 on improvement property given up is filled as depreciation above straight line (section 1250 rule on line 21);
+        the section 1245 treatment of the section 179 part is not applied to an exchange.
+    (g) Carried-over row when less than the whole old building carries (more land received): cost and depreciation taken are scaled;
+        straight line then runs on the scaled cost, slightly off remaining basis / remaining period.
+    (h) "It is not on that screen" saves no link, so FORM_8824_ASSET_NOT_LINKED (can be passed) can still appear for a same-named asset.
+    (i) A blank "both real property" Yes / No still passes (the screen lists it under Still to answer). Make it a stop?
+    (j) "Actively run business" is still asked (not derived from the activity).
+    (k) yaml catch-up: like-kind-exchanges-*.yaml lacks linkedAssetKey, landBasisGivenUp, landValueReceived, receivedProperties,
+        deadlineExtendedByDisaster, receivedPropertyDepreciated, exchangeGroups, the value "personal"; the spouse yaml lacks every
+        V405 / V544 field; title, gate label (literal years) and "required: true" on the gate are stale. depreciation-asset yaml: assetKey.
+    (l) N4, the AMT adjusted basis of the property given up: not approved, not asked.
+    (m) FORM_8824_BASIS_SPLIT_BY_VALUE has a row in flag-form-links.ts but is not raised - remove the row.
+    (n) AMT, the 20% deduction's UBIA carry-over, state rules, the line 11c / multi-asset / election statements as attachments: not looked at.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

@@ -1176,3 +1176,14 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   the screen is answered No.
 - A home used personally (Pub. 527 Worksheet 5-1): lines 2a-2d are deductible in full even above the rent (line 2e); only line 4
   and line 6 amounts are limited, so a line 2 excess is a Schedule E loss (not passive - i8582). Never floor the home's net at 0.
+- Social Security (2026-12-15): lump-sum election: never chosen for the user - the screen shows both results (SsLumpSumChoice) and the saved
+  electsLumpSumElectionMethod is the choice; the election is used only when it lowers line 6b (Pub. 915).
+- Pub. 915 Worksheet 2 / 3 run once per earlier RETURN (SsLumpSum.groups): same year + joint that year, else same year + person.
+  Years 1984 - last year only; before 1994 = Worksheet 3. A blank earlier filing status is this year's; a blank "left out" is 0.
+- The Pub. 590-A IRA phase-out runs whenever a covered person claims a deduction, Social Security or not (never gate it on 6b).
+- A Social Security repayment over $3,000 is deducted only for the part included in an earlier year's income (refigure), or
+  taken as the section 1341 credit - never the full excess by default, never both.
+- Form SSA-1099 / RRB-1099 box 2 is required: a statement with an amount and no SSN belongs to nobody and stops the return; never
+  assign it to the Family Head.
+- A Social Security repayment on a joint return after separate earlier returns is refigured per spouse (share by each one's
+  negative box 5), each on that spouse's own earlier figures; one remedy per share.

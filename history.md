@@ -1,3 +1,36 @@
+## 2026-12-15T19:45:00Z
+- **Social Security benefits screen build (lines 6a-6d), V786.**
+  One component for both tabs (the spouse's copy is person="spouse"). The lump-sum election (Form 1040 line 6c) is shown BOTH
+  ways before the answer - "Show both results" works the return out in memory with No and with Yes (line 6b, 6c, tax, refund),
+  nothing pre-set or saved (SsLumpSumChoice, POST /api/tax-return/social-security-lump-sum-choices); revoking needs IRS consent.
+  Pub. 915 Worksheet 2 / 3 once per earlier RETURN (SsLumpSum): two back payments for one year on one return are one worksheet
+  (A2); a year before 1994 uses Worksheet 3 (50% only), years outside 1984 - last year stop (A7); the earlier year's income is
+  one AGI box (prior_year_agi_for_recompute); a blank earlier status = this year's and a blank "left out" = 0, no stop (A4); the
+  "left out" list names Form 8815 bond interest and 2018-2020 student loan interest / tuition (A3).
+  A1: the IRA deduction phase-out runs whenever a covered person claims a deduction - also when a Social Security record has
+  line 6b = 0 (repayments, exempt benefits). Single, wages 150,000, 401(k), IRA 7,500, box 5 -4,000: deduction 0 (was 7,500).
+  A5: the repayment section shows from the RETURN's box 5 (SSA-1099 + RRB-1099, both spouses on a joint return) on the Family
+  Head's screen; without last year's figures the return stops (non-overrideable) instead of deducting the full excess.
+  V786 deletes: the statement received / entered / "entered every form" answers (the stop rests on a statement on file;
+  MISSING_UPLOADED_SSA_1099 / _RRB_1099 gone), the 3 SSI columns, the manual line 7a / 8 overrides (and their advisory), the
+  "notice shows each year" answer, the earlier year's income / adjustments pair.
+  New flag SOCIAL_SECURITY_LUMP_SUM_YEAR_NOT_ALLOWED (non-overrideable); reworded: ..._PRIOR_YEAR_REPORTED_REQUIRED,
+  ..._PRIOR_YEAR_DEFAULTS_APPLIED (only an earlier separate return's lived-together blank), ..._EXCESS_REPAYMENT_*,
+  SOCIAL_SECURITY_STATEMENT_UPLOAD_REQUIRED, SOCIAL_SECURITY_LINE6D_MFS_RESIDENCE_INCONSISTENT.
+  A dependent's own Form SSA-1099 (child's SSN) is on the dependent's own return and not the parent's (traced, pinned).
+  Follow-up (owner): a joint 2026 return after SEPARATE 2025 returns asks each spouse's own 2025 figures (the spouse's on the
+  spouse's Social Security screen; the spouse's 2025 AGI saved in refund-and-amount-owed-spouse.priorYearAgi) and refigures each
+  spouse's share of the repayment on that spouse's return (SsRepaymentSplit); deduction vs credit compared per share, never both.
+  -$2,000 each after two single 2025 returns: two refigures of $2,000 (500 included / $50 credit each).
+  Follow-up (owner): box 2 of Form SSA-1099 / RRB-1099 is required - a blank one stops the return (SSA_1099_BENEFICIARY_SSN_BLANK /
+  RRB_1099_RECIPIENT_ID_BLANK, non-overrideable) and no longer falls back to the Family Head (line 6a and line 25b).
+  Merge: stale e2e updated - two lump-sum seeds lacked the earlier year's AGI (now 0 other income + 3,000 taxable benefits = 3,000,
+  Pub. 915 WS2 line 3), a gate label and a message text were reworded by the build, the statement list's new box 5 total row
+  counted as a statement, and the follow-up spec's W-2 lacked boxes 2-6 (Form 2210 stop on a blank 2025 tax). Checked in the
+  browser: "Show both results" shows 15,975 / 10,350 and $2,371 / $1,699 and sends no save (no PUT / POST other than the
+  comparison itself).
+  Tests: backend 7462 run, 0 failed (2 skipped); UI 3025 passed (two Form 8949 fit tests and a dialog focus test time out on this machine under load - unchanged code, rAF-based; pass in the earlier runs); ngc clean; V786 ran at restart; e2e 20 specs passed (line6abcd-social-security-benefits 27, line25abcd-withholding 22, social-security-screen 6, social-security-screen-build-2026-12-15 5 and the rest). Not deployed.
+
 ## 2026-12-15T18:30:00Z
 - **"Self-employment tax: special cases" (Schedule SE; Schedule 1 lines 15-17) screen review (V785).** A minister or church employee
   paid only by Form W-2 now reaches the screen: a Form W-2 with box 1 but boxes 3 and 5 blank lists it, Jobs and wages points to it and the

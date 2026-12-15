@@ -408,6 +408,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-74 Pensions, 401(k) and annuities (one card per Form 1099-R): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-75 Rental property and royalties screen review (V784): page-polish leftovers and open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-76 Self-employment tax: special cases (Form 4361 split, church W-2 picks, section 179 / farm at-risk carryovers): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-77 Social Security benefits screen build (lump-sum comparison, per-return worksheets, box 2 required): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1338,6 +1339,21 @@ N-76. **Self-employment tax: special cases - what waits** (history 2026-12-15T18
     answer decides; not in production, no data copy (owner rule 2026-11-14).
   - Shell fallback label "Self-employment tax options" (shell.component.ts) and several e2e sidebar regexes still say "Self-employment tax
     options"; the generated name is "Self-employment tax: special cases".
+N-77. **Social Security benefits - what waits** (history 2026-12-15T19:45:00Z; V786). Built closest to the IRS text - morning review.
+  Open questions:
+  1. Separate earlier returns for a joint repayment: BUILT by the owner's follow-up (per-spouse refigure, SsRepaymentSplit).
+  2. **A blank year on a back-payment row now stops the election** (it decides Worksheet 2 vs 3 and which return's figures). Recommendation: keep.
+  3. A Form SSA-1099 with no SSN: BUILT by the follow-up (box 2 required, a blank one stops the return; no Family Head fallback).
+  4. **Dropping `has_uploaded_at_least_one_ssa_or_rrb_statement`** read as part of the approved "entered" columns - confirm.
+  5. **"Less common situations" tick list (D-9)** not built - three rare sections stay visible; decide on the review page.
+  Leftovers:
+  - "Less common situations" tick list (D-9) not built; intro contrast (D-18) not measured.
+  - yamls/6abcd-social-security-benefits-*.yaml: drop receivedSsa1099 / uploadedSsa1099 / receivedRrb1099 / uploadedRrb1099 /
+    hasUploadedAtLeastOneSsaOrRrbStatement / confirmAllReceivedSsaRrbStatementsUploaded / the SSI keys / manualCapitalGainLossLine7a /
+    manualOtherIncomeLine8 / hasLumpSumAllocationByYear / lumpSumDetails.owner (UI) / priorYearOtherIncomeForRecompute /
+    priorYearAdjustmentsForRecompute; add lumpSumDetails.priorYearAgiForRecompute, ssRepaidPriorYearTaxExemptInterest,
+    ssRepaidPriorYearLivedApartAllYear.
+  - Re-check the 2026 Pub. 915 Worksheet 2 line 4 year list against the PDF when it is on disk (read through a page summary).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

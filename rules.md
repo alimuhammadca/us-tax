@@ -1018,3 +1018,8 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   statement's entryId (the statement entry's id); the four person totals are their sums. A statement the IRS asks for is written by the
   return (IraStatements, RmdPartIX) - no screen asks whether it was "prepared". A plan's and the IRAs' required minimums are separate on
   Form 5329 Part IX. A returned contribution is entered once, on the deductions screen; the December 31 value once, on IRA withdrawals.
+- **Form 6252 (2026-12-15, V769):** line 19 is carried to SIX decimal places (tests pin "0.550000"). A sale paid over several years
+  that is entered on Sale of business or rental property is read from THAT sale (InstallmentLinkedSale). Next year's figures come from
+  the record the worked-out return keeps (InstallmentCarry, kind "i6252"); a typed value on the row wins, and the screen must not prefill
+  "payments before" or the profit share when a record exists. Deemed payments go into the record's "ahead"; later real payments count
+  only above it. A blank "paid this year" is not 0: it stops the return (can be overridden).

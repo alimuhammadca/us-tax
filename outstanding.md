@@ -395,6 +395,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-61 Interest income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-62 IRA, student loan and other deductions from income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-63 IRA withdrawals: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-64 Sales paid over several years (Form 6252): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -928,6 +929,23 @@ N-63. **IRA withdrawals - what waits** (history 2026-12-15T04:30:00Z; V771). Que
   (k) Not built: Form 8915-F and the three-year spread of a qualified disaster distribution; a beneficiary's own required minimum; Form
       8606 line 6 adjusted for a recharacterization after year end; a 60-day rollover check; a dependent's own return has no screen for
       an IRA Form 1099-R answer. The 2026 instructions on file are IRS drafts; Pub. 590-A / 590-B are the 2025 editions.
+N-64. **Sales paid over several years (Form 6252) - what waits** (history 2026-12-15T04:45:00Z; V769). Built closest to the IRS text - morning
+  review:
+  (a) **"Note sold / cancelled / taken back" is four saved columns** (case, date, amount, costs), not one: Form 8949 needs the date,
+      Pub. 537 the amount and costs.
+  (b) **Form 6252 line 2a prints "INHERITED"** for inherited property (the Form 4797 instruction; the Form 6252 text is silent).
+  (c) **Later years also stop on a blank "paid this year"** ("If you didn't receive any payments during this tax year, enter zero").
+      Example: a carried lot with the box left blank used to show $0 income silently.
+  (d) **Investment property's line 26 goes to Schedule D**, not Form 4797 line 4 (2025 Instructions for Form 4797) - recheck against the
+      2026 instructions when published.
+  (e) Section 1038 "payments received or considered received" uses Form 6252 lines 22 + 23 (Pub. 537 not read word for word).
+  (f) The second gate question shows unanswered after reload when only one kind of row exists; a No on one gate question while the
+      other is Yes leaves that kind's rows on the return with a note.
+  Also waiting: an inherited property under "Other sales" has no "inherited" answer (a new field); real estate taken back - the three
+  conditions are in the choice's wording, not asked one by one; the interest "same amount" rule; "Other sales" rows under two No
+  answers are not kept while a linked sale is on the return; Amounts from earlier years does not name a sale still being paid;
+  like-kind exchange notes keep their own record; a note disposition on Form 4797 is a synthesized amount (check how it prints);
+  installment-sales yamls are stale.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

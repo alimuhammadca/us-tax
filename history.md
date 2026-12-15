@@ -1,3 +1,18 @@
+## 2026-12-15T04:45:00Z
+- **Sales paid over several years (Form 6252) - screen review (V769).** Thirteen defects fixed. An inherited property paid over several
+  years was taxed twice and as ordinary income ($200,000 ordinary plus $53,336 short-term; now $53,333 section 1231 gain once). A sale's
+  Form 4797 entry is now the one a sale reported in full gets, so a building's bonus / section 179 / accelerated depreciation is
+  recaptured on line 12 (a $100,000 fully bonused improvement: $80,000), a rental's recapture is not Schedule C income, timber, farm
+  animals and sections 1252 / 1254 / 1255 follow their own rules, and a sale with no gain follows the full-sale rules. Later years read
+  last year's worked-out Form 6252 (profit share, payments so far, depreciation, deemed payments, line 12, line 25 left, AMT share)
+  wherever the row is blank - shown on the screen with Change; a typed value wins. A deemed payment is taxed once. A blank "paid this
+  year" stops the return (FORM_6252_PAYMENTS_BLANK, can be overridden); a blank date acquired on an other sale stops it
+  (FORM_6252_DATE_ACQUIRED_MISSING, cannot). Line 19 at six decimal places (0.666667; $80,000 of payments gives $53,333, was $53,336).
+  V769: the note sold / cancelled / the property taken back (four columns: case, date, amount, costs), "used for" on other sales,
+  interest on the note carried to Schedule B once, the AMT profit share. Screen: two short gate questions, one "What did you sell?"
+  list, an earlier-year card with one box, a Less common part, a result line; a sale still being paid lists the screen next year. Merge checks: the two TODO(figures) were worked by hand - the note's interest is the return's only interest, so Form 1040 line 2b is 1,200 (Instructions for Form 6252: interest is reported as interest income); the two-year test now seeds the 2025 return's own identity, filing status and stop answers before it is worked out. Looked at: the carried sale shows last year's figures on one line with Change opening the boxes. The screen list keeps all three new facts (living abroad, a territory address, a sale still being paid).
+  Tests: backend suite 7,130 pass (2 skipped, 895 classes; all guards); UI unit suite 2,780 (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts, all 17 specs green: installment-sales-screen-review-2026-12 (3, incl. the two-year carry), installment-sales-form-6252, form4797-redesign, open-questions-b37-installment-sale-link, section453a-later-year-interest, form8960-line5b-installment-exchange-casualty, form4797-installment-likekind, business-property-sales-screen, business-property-sales-form-4797, owner-approved-fields-w2 / w3a / w4, stage2e-statement-and-return-fills, stage2c-ira-pension-carries, form8824-note-unrecaptured-and-disposed-asset, sidebar-relevant-screens. Not deployed.
+
 ## 2026-12-15T04:30:00Z
 - **IRA withdrawals (Form 1040 lines 4a / 4b / 4c, Form 8606, Form 5329) - screen review, rebuilt per statement (V771).** One
   component for you and your spouse, built per statement: each IRA Form 1099-R is a card that says what its box 7a code means; codes G,

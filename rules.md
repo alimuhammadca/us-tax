@@ -1143,3 +1143,14 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - An "Or:" box that gives way to detailed inputs must be named (screen note + advisory), never dropped silently.
 - Schedule 2 line 13h: never let a typed amount replace the 20% worked out from code Z / box 15. The typed row is only the section
   409A interest, and it is added.
+- Pensions (2026-12-15): a pension Form 1099-R's answers are per statement (statementAnswers rows on the pension form; its worksheet is the stream row with
+  form1099RId = that statement). Nothing person-wide reduces a statement's taxable amount or its Form 5329 base.
+- A direct rollover (code G / H) is a rollover by its code; code G with box 2a > 0 is a rollover to a Roth (taxable). A rollover's Roth
+  part is inside the rollover - never subtract it twice.
+- A pension code 1 / S owes the 10% unless an exception is chosen on its card - no question, no stop. A stop whose override would drop
+  a tax is not overridable (FORM5329_REQUIRED_FOR_EARLY_DISTRIBUTION).
+- A blank box 2a is never silently fully taxable: the card must say the cost (worksheet) or "nothing paid in".
+- The plan and IRA required-minimum waivers share one reason (rmdWaiverReason on the IRA form); no explanation is ever written for
+  the filer.
+- The public safety officer exclusion reduces only line 5b or line 1h - never a Form 4972 amount.
+- A pick list / card list shows only the statements the screen owns (IraDistributionRouting.isIra mirrored in the UI).

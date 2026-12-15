@@ -405,6 +405,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-67 Low-income housing credit (Forms 8586, 8609-A, 8582-CR): 13 open questions and the decisions as built (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-72 Other pay that counts as wages (line 1h split) and Other income (Schedule 1 Part I): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-73 Other taxes (rare cases) screen review (Schedule 2 rows, asked once, ECR moved): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-74 Pensions, 401(k) and annuities (one card per Form 1099-R): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1239,9 +1240,35 @@ N-73. **Other taxes (rare cases) screen review - what waits** (history 2026-12-1
      "asked once". Example: Family Head participated (-30,000), spouse did not (-8,000): enter -30,000 only (help says so).
   4. **Form 1062 both spouses elect, different answers** - one Form 1062; any No wins. IRS text silent on two elections on one return.
   5. **1291TAX per fund on screen** (A5 second half) - not shown; recommend the same "worked out" note per card after a compute.
-  Found at the merge: (a) a return with no income has no line 16 at all (computeLine16 stops when line 15 is blank), so a
-  typed education credit recapture, section 962 / 1291TAX / 965(i) tax is dropped for such a return (Form 4972 already has the
-  same special case) - rec.: work line 16 box 3 out with taxable income 0. The other-tax-items-screen spec now seeds a W-2.
+  Found at the merge: (a) FIXED 2026-12-15T17:10:00Z (with the Pensions merge): a return with no income had no line 16 at all
+  (computeLine16 stopped when line 15 was blank), so an education credit to pay back, section 962 / 1291TAX / 8978 / 965(i)
+  tax or a Form 8814 child tax was dropped; now line 16 is worked out from a taxable income of 0 (Line16TaxForms.anyBox3;
+  TaxReturnComputeServiceTest.line16BoxThreeTaxIsOwedWithNoIncome: no wages, $1,500 ECR -> line 16 1,500, box 3 ECR;
+  other-tax-items-screen e2e covers it with no income).
+N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:00Z; V783). Built closest to the IRS text - morning review.
+  Open questions:
+  1. Storage ADAPTED: worksheets stay in pf_pension_annuity_stream (one per statement) and the code 3 / 8 / P answers stay on the
+     other-earned-income form - not new row keys. Rec: keep (no duplicate storage). Example: a code 3 card's "before the minimum age"
+     answer is still saved under disabilityPensions.entries of other-earned-income.
+  2. NUA "lump sum" read as box 2b "total distribution" (Pub. 575 speaks of a lump-sum distribution). Rec: keep; example: box 6 $20,000 on
+     a partial payout - no choice offered, 5b = box 2a.
+  3. A dependent's plan RMD waiver: hidden (no IRA form to hold the shared reason). Rec: keep until a dependent IRA screen exists.
+  4. 403(b) aggregation (i5329: 403(b)s may combine): not offered; each plan alone can only raise a shortfall. Rec: ask "Is this a 403(b)?"
+     only if the owner wants it (would be a row key).
+  5. FORM5329_REASON_MISSING for an IRA early distribution is no longer answered by a pension's "no exception" (more correct; an IRA
+     seed with only pension answers now stops). Rec: keep.
+  6. A Form 4972 statement's card still offers a rollover amount (it reduces that statement's 10% base); a rollover usually disqualifies
+     Form 4972 - the Form 4972 screen owns that test. Rec: keep.
+  Leftovers:
+  - 403(b) contracts may aggregate their minimums (i5329 Part IX); the cards treat every plan on its own (conservative). Add a "403(b)"
+    answer per card? (rec. later, owner).
+  - The NUA choice is asked on a "total distribution" (box 2b) as the stand-in for a lump-sum distribution (Pub. 575 uses lump-sum).
+  - A dependent's plan RMD waiver is not offered (no IRA form for a dependent to hold the shared reason).
+  - yamls/5abc-pension-annuity-income-*.yaml: replace the deleted keys with statementAnswers (the row keys above), annuityStreams (one per
+    statement, method none/simplified/general), the dependent copy, the rmdPlanPriorYearEndBalance meaning (plans that paid nothing);
+    lines_2026/5b.md / 5c.md: A-1 / A-3 notes. Not edited (notes files).
+  - The old person-wide compute path remains for forms without statementAnswers (only old unit tests); remove it when those tests are
+    converted.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

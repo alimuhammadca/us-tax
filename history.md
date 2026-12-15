@@ -1,3 +1,27 @@
+## 2026-12-15T17:10:00Z
+- **"Pensions, 401(k) and annuities" (Form 1040 lines 5a / 5b / 5c) rebuilt, one card per Form 1099-R (V783).** Each pension
+  Form 1099-R and Form RRB-1099-R is a card: what was put into another plan or an IRA (and its Roth part), the tax-free part on that
+  statement's own worksheet (Simplified Method, General Rule, or "all taxable"), the reasons the 10% additional tax doesn't apply (a list
+  in words, an amount each), the premiums of a retired public safety officer, the employer-stock choice (a total distribution only) and
+  the plan's December 31 balance; code 3 / 8 / P statements carry their line 1h questions. One component for you / your spouse / a
+  dependent (new copy; the dependent's code 3 / 8 / P cards moved to it). Figures: a direct rollover is never taxed at box 1 beside an
+  annuity (A-1), each statement's rollover / exception / PSO reduces only its own 10% base (A-2), code G with a taxable box 2a is a Roth
+  rollover (A-3), Form 8880 takes a Roth rollover once (A-4), a pension's 10% is the default and the early stop (IRA only now) cannot be
+  overridden (A-6), a plan RMD waiver needs the reason shared with the IRA screen (A-7), a worksheet on a statement counted elsewhere is
+  ignored (A-8), a blank box 2a stops for the cost (A-13), each plan's minimum is met only by its own payments (A-15), the PSO exclusion
+  never reaches a Form 4972 amount (N-71 (7)). Deleted: the "before 59 1/2?" and "taxable amount not determined?" questions, the statement
+  received / uploaded answers and their stops, the person totals and the single-pension worksheet, pf_other_earned_income.pso_taxpayer_*.
+  Merge: last year's recovered annuity cost did not reach a statement card's worksheet (the carry is keyed by the payer's name,
+  which a card worksheet only gets later in the compute) - PriorYearCarryC now holds it under that name and PensionStreams applies
+  it (PriorYearCarryCTest; stage2c two-year e2e 11,000). The IRA withdrawals screen read the return last worked out once and could
+  miss it after a reload - it re-reads when the return arrives (ira-income-v771 e2e, flaky before). N-73 (a) fixed here: a box 3
+  tax, Form 8814 or Form 4972 with no income still makes line 16 ($1,500 ECR -> line 16 1,500, unit + e2e). Form 4972 re-pin
+  confirmed: i5329 (2026) line 1 counts the "early distributions includible in income" and its Tip leaves the part rolled over out,
+  so 4,500 - 200 = 4,300 x 10% = 430; the PSO exclusion is not on a Form 4972 amount (the Form 1040 instructions put it on line
+  5b). Stale tests updated: save-partial (cards left Other pay), form5329 spouse (the "no exception" confirmation is gone),
+  yes-no guard floor (278 controls after the two Pensions copies became one), and three spec slips. Names: pension-annuity-income-dependent.
+  Tests: backend 7408 run, 0 failed (2 skipped) + the carry fix's tests; UI 2993 passed; ngc clean; e2e tsc-checked; V783 ran at restart; e2e 54 specs, 303+ tests passed (line5abc-pension-withdrawals 33, line1h-other-earned-income 47, pensions-cards-v783 8, ira-withdrawals-v771-api 7, stage2c-ira-pension-carries 5 and the rest). Not deployed.
+
 ## 2026-12-15T16:20:00Z
 - **Other taxes (rare cases) screen review (16-tax-taxpayer / 16-tax-spouse), V782.**
   Owner answers 2026-12-15: Form 8960, the Schedule 2 lines and the education credit to pay back are asked ONCE per return, on the

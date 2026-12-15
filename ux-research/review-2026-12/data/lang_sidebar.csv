@@ -20,7 +20,7 @@ Incomes,Other earned income,other-earned-income;other-earned-income-spouse;other
 Incomes,Interest income,interest-income-taxpayer;interest-income-spouse,0,0,2
 Incomes,Dividend income,dividend-income-taxpayer;dividend-income-spouse,0,0,2
 Incomes,IRA income,ira-income-taxpayer;ira-income-spouse,0,0,2
-Incomes,Pension withdrawals,pension-annuity-income-taxpayer;pension-annuity-income-spouse,0,0,2
+Incomes,Pension withdrawals,pension-annuity-income-taxpayer;pension-annuity-income-spouse;pension-annuity-income-dependent,0,0,2
 Incomes,Social Security benefits,social-security-benefits-taxpayer;social-security-benefits-spouse,0,0,3
 Incomes,Capital gain/loss,capital-gain-loss-taxpayer;capital-gain-loss-spouse;capital-gain-loss-dependent,0,0,2
 Incomes,Sale of your home,home-sale-taxpayer;home-sale-spouse,0,0,4

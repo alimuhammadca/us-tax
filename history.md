@@ -1,3 +1,22 @@
+## 2026-12-15T17:50:00Z
+- **Rental property and royalties (Schedule E Part I, Form 8582) screen review (V784).** The questions about all rentals moved after the
+  properties into their own section; the Yes / No that lists the properties has no Clear any more (Clear + Save used to delete every
+  property). Fixed: Schedule E line 22 / 25 now show a prior-year loss allowed in a profit year (i8582 p.15: lines 24 + 25 = 26); a home used
+  personally prints the Worksheet 5-1 allowed amounts (line 18 = line 6e, operating lines cut to 4f, line 20 = what is deducted); a blank "How
+  are the expenses below entered?" with personal-use days and a blank "Did you take part in managing it?" on a rental with a loss or a carried
+  loss now stop the return (cannot be overridden); "rented for less than a fair rent" and "Passive income not entered anywhere else" deleted
+  (the days alone decide; the typed passive income reached no line); the qualified business income safe harbor is asked per property
+  (royalties, homes used personally and rentals to your own business never count) and its Rev. Proc. 2019-38 statement is printed after
+  Schedule E, with the section 469(c)(7)(A) election statement; an installment sale of a whole rental releases the suspended losses by gain
+  recognized / unrecognized gain (IRC 469(g)(3)); the other person's Form 1098 named by first name. New classes RentalRequiredAnswers,
+  RentalHomePrint, RentalSafeHarbor, RentalInstallmentRelease; RentalPassiveNotes deleted.
+  Merge: Pub. 527 (2025) Worksheet 5-1 line 2d / 2e - advertising, commissions and management fees of a home used personally come
+  off the rent in full before the line 4 limit (they were limited with the operating expenses) - N-75 (4) fixed with a unit test;
+  RENTAL_ONE_ACTIVITY_ELECTION_STATEMENT given its flag-form-links row (FlagFormLinksDriftTest); rental-annual-totals-split's blank
+  "how entered" test now expects the new stop. Checked in the browser and in the saved PDF: Schedule E (advertising 400 printed in
+  full, the operating lines cut to 4f) and the attached safe-harbor statement page.
+  Tests: backend 7423 run, 0 failed (2 skipped); UI 3003 passed; ngc clean; V784 ran at restart; e2e 57 specs, 185 tests passed (schedule-e-rental-income 11, rental-screen-review-2026-12-15 4, rental-income-screen 3, rental-199a-safe-harbor 2 and every spec that saves a rental). Not deployed.
+
 ## 2026-12-15T17:10:00Z
 - **"Pensions, 401(k) and annuities" (Form 1040 lines 5a / 5b / 5c) rebuilt, one card per Form 1099-R (V783).** Each pension
   Form 1099-R and Form RRB-1099-R is a card: what was put into another plan or an IRA (and its Roth part), the tax-free part on that

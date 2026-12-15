@@ -1154,3 +1154,13 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   the filer.
 - The public safety officer exclusion reduces only line 5b or line 1h - never a Form 4972 amount.
 - A pick list / card list shows only the statements the screen owns (IraDistributionRouting.isIra mirrored in the UI).
+- Rental property and royalties (2026-12-15): Schedule E line 22 is each property's Form 8582 Part VIII allowed loss even in a profit year
+  (i8582 p.15); a home used personally prints the Worksheet 5-1 allowed amounts (Pub. 527 lines 2e / 4f / 6e - RentalHomePrint). A blank
+  active participation with a loss or a carried loss, and a blank "how entered" with personal-use days, are non-overrideable stops
+  (RentalRequiredAnswers - the Form 4835 line A rule). The day counts alone decide a 280A home (no below-market answer). The QBI safe
+  harbor is per property (`qbiSafeHarbor`, RentalSafeHarbor): royalties, homes used personally and self-rentals never count; the screen-
+  level `claims199aRentalSafeHarbor` is legacy (read only to fill blanks). An installment sale releases suspended losses by the Form 6252
+  ratio (RentalInstallmentRelease). Statements attached to Schedule E travel as `statement_*` keys in the Schedule E fields and are
+  printed after the form.
+  Worksheet 5-1 line 2d (advertising, commissions, management fees) comes off the rent before the line 4 limit and prints in full
+  (RentalHomePrint.direct / DIRECT_LINES).

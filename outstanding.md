@@ -406,6 +406,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-72 Other pay that counts as wages (line 1h split) and Other income (Schedule 1 Part I): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-73 Other taxes (rare cases) screen review (Schedule 2 rows, asked once, ECR moved): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-74 Pensions, 401(k) and annuities (one card per Form 1099-R): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-75 Rental property and royalties screen review (V784): page-polish leftovers and open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -646,6 +647,7 @@ N-38. **Owner answers 2026-12-13 for the next screens (researched first: IRS tex
     (at) Rental property and royalties (Schedule E), 2026-12-15: blank participation STOPS the return with a loss (like farm rentals); IRS split method only; NEW FIELD approved - the QBI 250-hour safe harbor per property (with the statement); DELETE the "passive income not entered anywhere else" and "below fair rent" questions.
     (au) 2026-12-15: the old pso_* columns (unread since the PSO question moved to the Pensions cards) - DELETE approved, with the Pensions build. CORRECTION 2026-12-15: the open question was Schedule 2 LINE 13h (section 409A nonqualified deferred compensation), not line 17c - main session described the wrong line. Line 17c was already right (sum of W-2 box 12 codes A / B / M / N for both spouses, printed on 17c). Owner then chose the IRS way for 13h: 20% of every Form W-2 code Z / Form 1099-MISC box 15 amount for both spouses, worked out, PLUS a typed section 409A(a)(1)(B)(ii) interest amount (the part no form shows); the typed box asks only the interest.
     (av) Self-employment tax: special cases, 2026-12-15: farm at-risk carryover per farm only (typed total deleted); the Form 4361 question on each business SPLIT into ministry income / approved Form 4361 (new field); church employee income picked from the W-2 (new field, typed copy deleted); foreign-government pay as a Yes on the Other pay foreign-employer row (new field, typed amount deleted); the section 179 carryover as one box on Depreciable assets; two retired columns deleted.
+    (aw) Social Security benefits, 2026-12-15: the lump-sum election is SHOWN BOTH WAYS and the user chooses (owner, differs - I recommended applying it automatically when lower); REMOVE the "entered every Form SSA-1099 / RRB-1099" question and its columns; DELETE three dead SSI columns, two retired manual overrides and the unread "notice shows each year" question; earlier-year income asked in one box.
     (e) Found while checking: `line8-other-incomes.spec.ts` pinned 365 where the app gives 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0. Pins updated to 375; not run yet.
 N-39. **Damaged or stolen business property - what waits after the screen review of 2026-12-14** (history 2026-12-14T02:00; N-38 (c), (d) BUILT).
     (a) One merged "Something was damaged or stolen" screen (event, then items, then use) replacing the casualty part of Standard or itemized deductions - changes where the personal figures are saved; both competitors use one topic. Recommendation: yes, as its own job, with the UI event block (cards grouped by event; today each card carries its event with a "same event" default).
@@ -1269,6 +1271,35 @@ N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:
     lines_2026/5b.md / 5c.md: A-1 / A-3 notes. Not edited (notes files).
   - The old person-wide compute path remains for forms without statementAnswers (only old unit tests); remove it when those tests are
     converted.
+N-75. **Rental property and royalties - what waits** (history 2026-12-15T17:50:00Z; V784). Built closest to the IRS text - morning review.
+  Not built: A14 (Form 1099-MISC box 1 / 2 above the rents / royalties typed - advisory), REMIC under "Less common", per-property "Less
+  common" disclosure with a rent-less-expenses result line and page total, collapsed saved properties, an address State list, whole-dollar
+  money boxes, help texts under 80 words. Open (recommendations in the build report): (1) safe-harbor enterprises grouped per rental
+  category - keep; (2) triple net lease has no answer of its own - keep the wording; (3) the active-participation required mark is a
+  typed-costs heuristic - accept; (4) Worksheet 5-1 line 2d - FIXED at the merge (below); (5) installment sale: ratio release always applies with a Form 6252 match - keep. Also:
+  the spouse's separate-return leg raises the new stops with the _TAXPAYER code (as Form 4835's).
+  Open questions as built:
+  1. Safe-harbor enterprises: built one enterprise per person per rental category (residential / commercial / other), the 250 hours
+  counted per enterprise (the question says "with your other rentals of the same kind"). Rev. Proc. 2019-38 lets a filer treat each
+  property as its own enterprise or group them (all residential together, all commercial together). Recommend keep the grouping (TurboTax
+  "Yes, for an enterprise that includes ..."); a per-property enterprise choice would be a new field. Example: two houses with 150 hours
+  each - grouped 300 hours qualifies; separate they don't.  2. A triple net lease has no answer of its own; the safe-harbor question says
+  "Answer No for a triple net lease". Recommend keep (no field). If the owner wants it enforced, a "Is it a triple net lease?" Yes / No
+  per property would be a new field.  3. Required mark for active participation is shown when typed costs exceed the rent (depreciation
+  and a linked Form 1098 are not known on the screen), so a loss made only by depreciation stops the return without the mark beforehand.
+  Recommend accept (the stop message names the property) - the farm rental screen does the same.  4. Pub. 527 Worksheet 5-1 line 2d
+  expenses (advertising, rental agency fees, commissions) deducted in full before the rent limit - not built; recommend a small follow-up
+  fix (figures change only for a home used personally with such expenses).  5. A7 year of sale: should the overall-gain / overall-loss
+  test use the gain recognized this year (Form 6252 line 24) rather than the full Form 4797 gain? Built: with a Form 6252 match the ratio
+  release always applies (469(g)(3) "losses allocable"), no overall-gain test. Recommend keep.
+  Fixed at the merge: (4) Pub. 527 (2025) Worksheet 5-1 instructions, line 2d - "Enter the total of your rental expenses that are
+  directly related only to the rental activity ... include rental agency fees, advertising, office supplies" - and line 2e - "You
+  can deduct the amounts on lines 2a, 2b, 2c, and 2d as rental expenses even if your rental expenses are more than your rental
+  income": advertising (line 5), commissions (line 8) and management fees (line 11) now come off the rent before the line 4 limit
+  and print in full (RentalScreenReviewTest.worksheet51Line2dAdvertisingIsNotLimitedByTheRent: rent 3,000, interest 1,000,
+  advertising 400 -> line 3 1,600; utilities 960 + repairs 640; advertising 400, was 333). Supplies (line 15) stay limited - the
+  box does not say whether they are office supplies. Still open: the engine floors a home's net at 0, so lines 2a-2d above the
+  rent are not deducted as a loss although line 2e says they can be (pre-existing for 2a / 2b; rec. allow the line 2e excess).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

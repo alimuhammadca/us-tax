@@ -409,6 +409,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-75 Rental property and royalties screen review (V784): page-polish leftovers and open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-76 Self-employment tax: special cases (Form 4361 split, church W-2 picks, section 179 / farm at-risk carryovers): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-77 Social Security benefits screen build (lump-sum comparison, per-return worksheets, box 2 required): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-78 Morning review fixes (rva: territory joint return, IRA, Form 2555, Medicaid waiver; V787): open questions Q-rva-1..8 (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -787,7 +788,7 @@ N-54. **Form 2555 screen review - what waits** (history 2026-12-15T02:00:00Z; V7
         separate return reads line 2b.
     (6) "Keep it taxable" also drops the housing exclusion in the comparison (no Form 2555 at all). Recommendation: keep - a
         housing-only Form 2555 can still be chosen on the screen.
-    (7) Built at merge, for your review: the stop FORM_2555_WAGES_NOT_IN_INCOME cannot be overridden and measures only Forms W-2 box 1,
+    (7) BUILT 2026-12-15 (rva, V787, N-78): Built at merge, for your review: the stop FORM_2555_WAGES_NOT_IN_INCOME cannot be overridden and measures only Forms W-2 box 1,
         Form 4852 line 7a and the foreign-employer rows of Other pay that counts as wages. Pay that is in income through another entry
         (for example household wages with no Form W-2) would be stopped - the way out is to answer No only if it is in no entry. Say
         if another entry should count.
@@ -881,7 +882,7 @@ N-59. **Health savings account (Form 8889) screen review - what waits** (history
   (j) yamls not edited: 8889-hsa (monthlyCoverage, inheritedHsa), 10-income-adjustments (delete hsaDeductionLine13), Form 1099-SA
       (excessContributionsYear, deemedDistribution).
 N-60. **Income earned in a U.S. territory - what waits** (history 2026-12-15T03:45:00Z; V767). Built closest to the IRS text - morning review:
-  (a) **Joint return, one spouse a full-year resident of Guam / the Northern Mariana Islands / the U.S. Virgin Islands.** Built: a U.S.
+  (a) BUILT 2026-12-15 (rva, V787, N-78): **Joint return, one spouse a full-year resident of Guam / the Northern Mariana Islands / the U.S. Virgin Islands.** Built: a U.S.
       joint return on both incomes, the resident's territory Form W-2 on line 1a with its box 2 on Form 5074 / 8689, and a notice of the
       Pub. 570 ch. 3 rule ("file your return ... with the jurisdiction where the spouse who has the greater adjusted gross income ...
       would have to file if you were filing separately"). The app does not compare the two AGIs and does not stop when the resident
@@ -924,9 +925,9 @@ N-62. **IRA, student loan and other deductions from income - what waits** (histo
   (c) **A blank alimony recipient SSN can be overridden**, a blank agreement date cannot.
   (d) **A typed Form 8606 line 1 smaller than the phased-out part** stays as typed on this screen's own build (7,500 put in, 1,020
       allowed, 3,000 typed: line 1 3,000; the IRS figure is 6,480). IRA withdrawals (V771) settles it by the Form 8606 line 1 sentence.
-  (e) **An earlier excess absorbed by this year's unused room cannot be deducted** (Pub. 590-A allows it); the message says the return
+  (e) BUILT 2026-12-15 (rva, V787, N-78): **An earlier excess absorbed by this year's unused room cannot be deducted** (Pub. 590-A allows it); the message says the return
       does not do it. Rare.
-  (f) **Line 24f "25% of your compensation"** is read per Form W-2 (that employer's box 1). Example: W-2 A 10,000 with code H 4,000 and
+  (f) BUILT 2026-12-15 (rva, V787, N-78): **Line 24f "25% of your compensation"** is read per Form W-2 (that employer's box 1). Example: W-2 A 10,000 with code H 4,000 and
       W-2 B 90,000 -> 2,500 today, 4,000 if read as all the person's pay.
   (g) Contributions to both a traditional and a Roth IRA on a joint return: the worksheet sends the filer to Pub. 590-A; the traditional
       deduction ignores the Roth amount except through the spousal compensation rule.
@@ -949,7 +950,7 @@ N-63. **IRA withdrawals - what waits** (history 2026-12-15T04:30:00Z; V771). Que
   (g) Roth cards ask "put back" and "HSA" only, not "to charity" (a QCD from a Roth IRA is legal but rare).
   (h) The Trump account "$5,000" on the card is typed in the template (no reference key); the Trump account card is still on this
       screen for a minor Family Head or spouse.
-  (i) "More than one rollover in the 12 months before" is not saved (no field): a Yes with the earlier date blank is blank again on
+  (i) BUILT 2026-12-15 (rva, V787, N-78): "More than one rollover in the 12 months before" is not saved (no field): a Yes with the earlier date blank is blank again on
       reopening.
   (j) Old totals with no IRA statement are kept, shown in a note, and wiped only by a confirmed No to the opening question.
   (k) Not built: Form 8915-F and the three-year spread of a qualified disaster distribution; a beneficiary's own required minimum; Form
@@ -995,9 +996,9 @@ N-68. **Property swaps (Form 8824) - what waits** (history 2026-12-15T05:00:00Z;
     (m) FORM_8824_BASIS_SPLIT_BY_VALUE has a row in flag-form-links.ts but is not raised - remove the row.
     (n) AMT, the 20% deduction's UBIA carry-over, state rules, the line 11c / multi-asset / election statements as attachments: not looked at.
 N-65. **Form 2555 second review - what waits** (history 2026-12-15T05:15:00Z; V773). Built closest to the IRS text - morning review:
-    (1) `bf_nonresident_statement_no_tax` (the old combined line 13 answer) is no longer asked or read, but its column stays - its
+    (1) BUILT 2026-12-15 (rva, V787, N-78): `bf_nonresident_statement_no_tax` (the old combined line 13 answer) is no longer asked or read, but its column stays - its
         delete was not in the approved list. Recommendation: drop it (one changeset, entity field and two mapper lines).
-    (2) A3 - a business that Form 2555 uses but that is NOT marked "income from outside the United States" (the only business of a
+    (2) BUILT 2026-12-15 (rva, V787, N-78): A3 - a business that Form 2555 uses but that is NOT marked "income from outside the United States" (the only business of a
         person, the question left blank) still gets the QBI deduction. Example: one unmarked design studio netting 110,000, Form 2555
         self-employed: Form 2555 takes its gross as line 20a, and Form 8995 still gives 20%. Recommendation: stop the return until the
         question is answered when Form 2555 uses the business (a required answer - no new field).
@@ -1016,7 +1017,7 @@ N-65. **Form 2555 second review - what waits** (history 2026-12-15T05:15:00Z; V7
         matching instead.
     (6) New stops that CAN be overridden: the tax home country, the housing costs, line 13b after a Yes on 13a. Say if any should not
         be overridable. The earlier decision "a worked-out total under 330 full days is a warning, not a failed test" is unchanged.
-    (7) N-54 (7) stays as recorded: pay that is in income through an entry the stop does not measure (household wages with no Form
+    (7) BUILT 2026-12-15 (rva, V787, N-78): N-54 (7) stays as recorded: pay that is in income through an entry the stop does not measure (household wages with no Form
         W-2, for example) is still stopped when entered as "already on a Form W-2", and would be in income twice if entered as "on no
         form". Recommendation: let the first amount also count line 1b household wages of that person.
     (8) The revocation statement's sentence is ours (the IRS prescribes no wording): "I revoke my choice to claim the foreign earned
@@ -1103,13 +1104,13 @@ N-71. **Lump-sum retirement payout (Form 4972) - what waits** (history 2026-12-1
   the help still cites Pub. 575 (2024).
 N-66. **Pay for caring for someone at home (Medicaid waiver) - what waits** (history 2026-12-15T10:20:00Z; V777). Built closest to the IRS text -
   morning review:
-  (a) **The old screen-wide tick column** (pf_medicaid_waiver.notice_2014_7_home_sharing_exception_applies) is no longer asked or read.
+  (a) BUILT 2026-12-15 (rva, V787, N-78): **The old screen-wide tick column** (pf_medicaid_waiver.notice_2014_7_home_sharing_exception_applies) is no longer asked or read.
       Recommend: delete it (a field delete). Example: a return saved last month with that tick and two payments answered No - both are
       taxed until the tick is put on the payment it belongs to.
   (b) **A part-year stay**: Yes + "only part of the year" + the pay for the time apart, which is taxed. Example: $15,000, moved in
       April 1, $4,000 for January-March -> $11,000 not taxed, $4,000 taxed.
   (c) **Form 1099-K is not a source** (the IRS text names Forms W-2, 1099-MISC and 1099-NEC only).
-  (d) **Taxable line 1d pay is not IRA compensation** today (nonW2Compensation has no line 1d term). Example: $9,000 on a Form
+  (d) BUILT 2026-12-15 (rva, V787, N-78): **Taxable line 1d pay is not IRA compensation** today (nonW2Compensation has no line 1d term). Example: $9,000 on a Form
       1099-NEC for care outside the home, no other pay, a $5,000 contribution - today an excess. Recommend: count it.
   (e) **FIXED AT THE MERGE (coordinator, 2026-12-15): a blank "lived with you?" never excludes.** The builder's notes said pay with
       no form is taxed until answered, but the code taxed only an explicit No - a blank no-form payment was left out of income (a
@@ -1124,7 +1125,7 @@ N-66. **Pay for caring for someone at home (Medicaid waiver) - what waits** (his
       worksheet's $2,211.
   (h) A dependent's comparison needs the dependent's own return to be set up (else "nothing to compare").
   (i) Section Clear buttons are kept on every section and payment (checklist item 15).
-  (j) Older rows with no link are still accepted from the API and held to their statement when one matches; later, make a Form W-2 /
+  (j) BUILT 2026-12-15 (rva, V787, N-78): Older rows with no link are still accepted from the API and held to their statement when one matches; later, make a Form W-2 /
       1099 row with no link a stop. MEDICAID_WAIVER_LINE1D_TAXABLE_OVERLAPS_W2_BOX1_* now applies only to such rows.
   (k) The three comparison panels (Combat pay, Form 2555, Medicaid waiver) are three implementations - fold into one.
   (l) yamls (1d-medicaid-waiver-payments-*) and lines/1d.md are out of date.
@@ -1359,6 +1360,27 @@ N-77. **Social Security benefits - what waits** (history 2026-12-15T19:45:00Z; V
     priorYearAdjustmentsForRecompute; add lumpSumDetails.priorYearAgiForRecompute, ssRepaidPriorYearTaxExemptInterest,
     ssRepaidPriorYearLivedApartAllYear.
   - Re-check the 2026 Pub. 915 Worksheet 2 line 4 year list against the PDF when it is on disk (read through a page summary).
+N-78. **Morning review fixes, rva - what waits** (history 2026-12-15T22:10:00Z; V787). Built closest to the IRS text - morning review.
+  - Q-rva-1 (N-60 (a)): equal separate AGIs - the text says "greater"; built: no greater one -> the U.S. joint return (as before).
+    Example: both $50,000 -> U.S. return with the notice. Recommendation: keep.
+  - Q-rva-2 (N-60 (a)): "AGI as if filing separately" is the full separate-return work-out (MFS rules apply - e.g. Social Security base
+    $0 when they lived together, the MFS IRA phase-out). If a separate view cannot be worked out, the return keeps the U.S. joint return
+    and its notice (logged). Recommendation: keep.
+  - Q-rva-3 (N-62 (f)): "your compensation" built as box 1 of all the person's Forms W-2 (the plan is an employer plan); self-employment
+    earnings and pay with no Form W-2 are not counted. Example: W-2 $10,000 code H $4,000 + Schedule C $90,000 -> $2,500.
+    Recommendation: keep unless the owner wants all IRA-type compensation.
+  - Q-rva-4 (N-62 (e)): following the Form 5329 line 10 + Form 8606 line 1 texts literally, an absorbed excess that the income phase-out
+    leaves undeducted lands on Form 8606 line 1 as a nondeductible contribution (worksheet line 11 less line 12). Example: covered by a
+    plan, phased out to 0, 1,000 absorbed -> 8606 line 1 includes 1,000. Recommendation: keep (IRS text).
+  - Q-rva-5 (N-63 (i)): the "put into a 401(k) or another retirement plan at work" answer does not exempt the rollover from the one-per-
+    year check (that question also means "completed next year"). Recommendation: split later if it matters.
+  - Q-rva-6 (N-65 (2)): the screen's required mark appears for the only business even when its net is a loss (the return does not stop
+    then - Form 2555 does not use a loss); and with line 20a typed no stop is raised although the QBI double benefit can still occur.
+    Recommendation: keep; revisit with N-65 (2)'s QBI rule.
+  - Q-rva-7 (N-65 (7)): on a community-property separate return the line 1b wages are counted as entered (not after the split), like the
+    Forms W-2. Recommendation: keep.
+  - Q-rva-8 (N-66 (d)): the taxed line 1d pay counts for BOTH the deductible and the contribution limit (it is in gross income).
+    Recommendation: keep.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

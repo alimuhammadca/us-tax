@@ -1187,3 +1187,63 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   assign it to the Family Head.
 - A Social Security repayment on a joint return after separate earlier returns is refigured per spouse (share by each one's
   negative box 5), each on that spouse's own earlier figures; one remedy per share.
+- Territory joint return (N-60 (a), 2026-12-15): with exactly one spouse a full-year Guam / CNMI / USVI resident, the return compares each
+  spouse's AGI from that spouse's own separate-return view (community property off, the resident's income from everywhere counted); the
+  resident's GREATER AGI stops the return (file with the territory); equal or smaller -> the U.S. joint return. The views run only in that
+  case (TerritoryJointAgi, once per pass).
+- IRA prior-year excess (N-62 (e)): the absorbed part (smaller of Form 5329 line 10 and line 9 less lines 11 and 12) is added to the
+  worksheet's contribution line - never typed by the user; the worksheet limits and the phase-out then decide the deduction.
+- Line 24f (N-62 (f)): 25% of the box 1 pay of ALL the person's Forms W-2, then $7,000.
+- One-rollover rule (N-63 (i)): the saved Yes / No decides; No never reads a leftover earlier date; Yes needs both dates (a stop
+  otherwise).
+- Medicaid waiver rows (N-66 (j)): a row with source Form W-2 / 1099-MISC / 1099-NEC must carry sourceStatementEntryId; e2e seeds must
+  seed the statement and link it.
+- Unit tests that call a pass-state helper outside a compute (Form2555WagesInIncome.measure, IraDifficultyOfCare.note*) wrap it in
+  ComputeState.isolate() / restore() - a leftover value broke Form2555LocalityTest when run after it.
+- A blocking message must not contain ";" before its .withFormId( - FlagFormLinksDriftTest reads the statement only up to the first
+  semicolon.
+- Territory joint return (N-60 (a), 2026-12-15): with exactly one spouse a full-year Guam / CNMI / USVI resident, the return compares each
+  spouse's AGI from that spouse's own separate-return view (community property off, the resident's income from everywhere counted); the
+  resident's GREATER AGI stops the return (file with the territory); equal or smaller -> the U.S. joint return. The views run only in that
+  case (TerritoryJointAgi, once per pass).
+- IRA prior-year excess (N-62 (e)): the absorbed part (smaller of Form 5329 line 10 and line 9 less lines 11 and 12) is added to the
+  worksheet's contribution line - never typed by the user; the worksheet limits and the phase-out then decide the deduction.
+- Line 24f (N-62 (f)): 25% of the box 1 pay of ALL the person's Forms W-2, then $7,000.
+- One-rollover rule (N-63 (i)): the saved Yes / No decides; No never reads a leftover earlier date; Yes needs both dates (a stop
+  otherwise).
+- Medicaid waiver rows (N-66 (j)): a row with source Form W-2 / 1099-MISC / 1099-NEC must carry sourceStatementEntryId; e2e seeds must
+  seed the statement and link it.
+- Unit tests that call a pass-state helper outside a compute (Form2555WagesInIncome.measure, IraDifficultyOfCare.note*) wrap it in
+  ComputeState.isolate() / restore() - a leftover value broke Form2555LocalityTest when run after it.
+- A blocking message must not contain ";" before its .withFormId( - FlagFormLinksDriftTest reads the statement only up to the first
+  semicolon.
+- Territory joint return (N-60 (a), 2026-12-15): with exactly one spouse a full-year Guam / CNMI / USVI resident, the return compares each
+  spouse's AGI from that spouse's own separate-return view (community property off, the resident's income from everywhere counted); the
+  resident's GREATER AGI stops the return (file with the territory); equal or smaller -> the U.S. joint return. The views run only in that
+  case (TerritoryJointAgi, once per pass).
+- IRA prior-year excess (N-62 (e)): the absorbed part (smaller of Form 5329 line 10 and line 9 less lines 11 and 12) is added to the
+  worksheet's contribution line - never typed by the user; the worksheet limits and the phase-out then decide the deduction.
+- Line 24f (N-62 (f)): 25% of the box 1 pay of ALL the person's Forms W-2, then $7,000.
+- One-rollover rule (N-63 (i)): the saved Yes / No decides; No never reads a leftover earlier date; Yes needs both dates (a stop
+  otherwise).
+- Medicaid waiver rows (N-66 (j)): a row with source Form W-2 / 1099-MISC / 1099-NEC must carry sourceStatementEntryId; e2e seeds must
+  seed the statement and link it.
+- Unit tests that call a pass-state helper outside a compute (Form2555WagesInIncome.measure, IraDifficultyOfCare.note*) wrap it in
+  ComputeState.isolate() / restore() - a leftover value broke Form2555LocalityTest when run after it.
+- A blocking message must not contain ";" before its .withFormId( - FlagFormLinksDriftTest reads the statement only up to the first
+  semicolon.
+- Territory joint return (N-60 (a), 2026-12-15): with exactly one spouse a full-year Guam / CNMI / USVI resident, the return compares each
+  spouse's AGI from that spouse's own separate-return view (community property off, the resident's income from everywhere counted); the
+  resident's GREATER AGI stops the return (file with the territory); equal or smaller -> the U.S. joint return. The views run only in that
+  case (TerritoryJointAgi, once per pass).
+- IRA prior-year excess (N-62 (e)): the absorbed part (smaller of Form 5329 line 10 and line 9 less lines 11 and 12) is added to the
+  worksheet's contribution line - never typed by the user; the worksheet limits and the phase-out then decide the deduction.
+- Line 24f (N-62 (f)): 25% of the box 1 pay of ALL the person's Forms W-2, then $7,000.
+- One-rollover rule (N-63 (i)): the saved Yes / No decides; No never reads a leftover earlier date; Yes needs both dates (a stop
+  otherwise).
+- Medicaid waiver rows (N-66 (j)): a row with source Form W-2 / 1099-MISC / 1099-NEC must carry sourceStatementEntryId; e2e seeds must
+  seed the statement and link it.
+- Unit tests that call a pass-state helper outside a compute (Form2555WagesInIncome.measure, IraDifficultyOfCare.note*) wrap it in
+  ComputeState.isolate() / restore() - a leftover value broke Form2555LocalityTest when run after it.
+- A blocking message must not contain ";" before its .withFormId( - FlagFormLinksDriftTest reads the statement only up to the first
+  semicolon.

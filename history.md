@@ -1,3 +1,24 @@
+## 2026-12-15T22:10:00Z
+- **Morning review fixes (rva build; V787).** Owner answers of 2026-12-15 built: (1) N-60 (a) a joint return where one spouse was a bona
+  fide resident of Guam / CNMI / USVI all year compares the two AGIs worked out as if filing separately (Pub. 570 ch. 3, community
+  property not used); the resident's greater AGI stops the return (TERRITORY_JOINT_RETURN_FILES_WITH_TERRITORY, cannot be overridden) -
+  Ana $70,000 Guam / Ben $40,000 Ohio stops, reversed is the U.S. joint return (TerritoryJointAgi: two separate-return views, only in that
+  case). (2) N-62 (f) Schedule 1 line 24f: 25% of the box 1 pay of all the person's Forms W-2 ($4,000 instead of $2,500 in the review's
+  example), $7,000 cap kept. (3) N-62 (e) an earlier traditional IRA excess absorbed by this year's unused room goes on IRA Deduction
+  Worksheet line 11a/11b (Instructions for Form 5329 line 10; Pub. 590-A Worksheet 1-5) - 5,000 put in + 1,000 carried -> line 20 6,000,
+  Form 5329 line 14 0 (IraPriorExcessDeduction). (4) N-63 (i) new saved answer pf_ira_income.ira_more_than_one_rollover: No ignores an
+  earlier date, Yes with a blank date stops (IRA_ROLLOVER_EARLIER_DATE_MISSING_*); a second 60-day IRA rollover inside 12 months is taxed
+  and its redeposit is a contribution (Pub. 590-A). Also fixed: a cleared rollover amount on a reopened IRA withdrawals screen came back
+  on Save. (5) N-65 (2) the business Form 2555 uses must answer "income from outside the United States"
+  (FORM_2555_BUSINESS_FOREIGN_SOURCE_UNANSWERED_*, cannot be overridden; required mark on the business screen). (6) N-65 (7) / N-54 (7)
+  the Form 2555 "on a Form W-2" check counts line 1b household wages. (7) N-66 (d) Medicaid waiver pay taxed on line 1d is IRA
+  compensation ($9,000 Form 1099-NEC + $5,000 contribution: no excess). (8) N-66 (j) a Form W-2 / 1099 waiver payment row with no
+  statement link stops the return (MEDICAID_WAIVER_ROW_NOT_LINKED_*, cannot be overridden; e2e seeds linked). (9) Deleted:
+  pf_foreign_earned_income.bf_nonresident_statement_no_tax, pf_medicaid_waiver.notice_2014_7_home_sharing_exception_applies.
+  Merge: checked in the browser - a joint Guam household (Ana $70,000 Guam, Ben $40,000 Ohio): Compute return shows the stop with both
+  separate AGIs and the Guam Department of Revenue and Taxation (answer in under a second with the two nested separate views).
+  Tests: backend 7479 run, 0 failed (2 skipped; full suite in scratch); UI all pass except the three known load-sensitive tests (two Form 8949 fit, one dialog focus - unchanged code); ngc clean; V787 ran at restart; e2e 24 specs, 159 tests passed (territory-income-screen, ira-one-rollover-per-year-ui, the four Medicaid waiver specs, the Form 2555 / Form 5329 / IRA specs, line6abcd-social-security-benefits 27). Not deployed.
+
 ## 2026-12-15T20:30:00Z
 - **N-67 (19) found: the flaky low-income housing credit recapture e2e was the spec reading the wrong save, not a screen defect.**
   Reproduced cold (fresh backend; 2 of 3 runs failed) with every PUT of form-8611 logged: Enter in the date box saves partially

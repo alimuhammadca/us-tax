@@ -1,3 +1,10 @@
+## 2026-12-15T05:50:00Z
+- **A filled box never cuts its value off (Form 2555 line 1; N-65 (12) fixed).** A value wider than its box is printed smaller - not
+  below 60 % on the screen preview and 6 pt in the saved PDF - and, if it still cannot fit, on two lines inside the same box; the
+  form's layout is unchanged (pure-pdf-preview fitFieldValue; pdf-acroform.utils fitFieldToBox, used by every Save as PDF). A
+  120-character Tokyo address on Form 2555 line 1 now prints whole (7.1 pt, one line) where it was cut at "Higashi-Shimb".
+  Tests: field-fit.spec.ts (4); UI unit suite 2,944 pass; checked in the browser and in the saved PDF. Not deployed.
+
 ## 2026-12-15T05:45:00Z
 - **Mortgage subsidy to pay back (home sold) - Form 8828 - screen review (no migration).** The sale is entered once, on Sale of your
   home: Form 8828 reads the home's date sold, sale price (the Form 1099-S with the same address, or the price typed there), selling

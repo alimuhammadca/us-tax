@@ -1005,9 +1005,11 @@ N-65. **Form 2555 second review - what waits** (history 2026-12-15T05:15:00Z; V7
         foreign pay in 2024-2025, foreign pay kept taxable in 2026 -> a revocation now.
     (11) One trip with dates worth 40 full days and no typed total passes with a warning (the earlier decision). Keep, or stop
         when the user confirms the trips are complete.
-    (12) Found at the merge: Form 2555 line 1 is filled with the whole foreign address of the return, but the preview one-line
-        box cuts a long one off at its right edge (a 120-character Tokyo address showed up to "Higashi-Shimb"). Shrink the text
-        to the box as the Form 8949 preview does, or print the rest as a continuation line.
+    (12) FIXED AT THE MERGE (coordinator, 2026-12-15): Form 2555 line 1 holds the whole foreign address, but the preview box and the
+        saved PDF cut a long one off at the box edge. Every filled box now fits its value without a layout change: printed smaller
+        (not below 60 % in the preview, 6 pt in the PDF) and, if it still cannot fit, on two lines inside the same box
+        (pure-pdf-preview fitFieldValue, pdf-acroform.utils fitFieldToBox). The 120-character Tokyo address prints whole at 7.1 pt
+        on one line in the saved PDF; Karma field-fit.spec.ts pins the shrink, the two-line wrap and the address.
     Update to N-54: item (7) - see N-65 (7); "blank counts as a claim" in N-54 no longer holds (a blank choice stops the return).
 N-69. **Form 8611 screen review - what waits** (history 2026-12-15T05:30:00Z; V774). Built closest to the IRS text - morning review. The
   2026-12-08 note Q-R26e-ui-5 ("do not change the Form 8611 screen") was REPLACED 2026-12-15 - the owner asked for the review.

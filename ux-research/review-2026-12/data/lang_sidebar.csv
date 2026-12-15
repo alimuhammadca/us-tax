@@ -16,7 +16,7 @@ Incomes,Uncollected Social Security,uncollected-ss-medicare-taxpayer;uncollected
 Incomes,Combat pay,combat-pay-taxpayer;combat-pay-spouse,0,0,2
 Incomes,Child and dependent care,childcare-expenses;childcare-expenses-spouse,0,0,4
 Incomes,Adoption expenses,adoption-expenses;adoption-expenses-spouse,0,0,2
-Incomes,Other earned income,other-earned-income;other-earned-income-spouse,0,0,3
+Incomes,Other earned income,other-earned-income;other-earned-income-spouse;other-earned-income-dependent,0,0,3
 Incomes,Interest income,interest-income-taxpayer;interest-income-spouse,0,0,2
 Incomes,Dividend income,dividend-income-taxpayer;dividend-income-spouse,0,0,2
 Incomes,IRA income,ira-income-taxpayer;ira-income-spouse,0,0,2
@@ -26,7 +26,7 @@ Incomes,Capital gain/loss,capital-gain-loss-taxpayer;capital-gain-loss-spouse;ca
 Incomes,Sale of your home,home-sale-taxpayer;home-sale-spouse,0,0,4
 Incomes,Futures and straddles,futures-straddles-taxpayer;futures-straddles-spouse,1,0,3
 Incomes,Opportunity fund investments,opportunity-funds-taxpayer;opportunity-funds-spouse,1,0,3
-Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse,0,0,2
+Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse;other-incomes-dependent,0,0,2
 Incomes,Rental & royalty income,rental-income-taxpayer;rental-income-spouse,0,0,3
 Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse,1,0,4
 Incomes,Farm income (Schedule F),farm-income-taxpayer;farm-income-spouse,1,0,4

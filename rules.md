@@ -1127,3 +1127,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - generate-semantic-from-map.js: a Yes / No radio group that is ONE PDF field with two unnamed boxes takes a LIST in the map
   (["itemC_yes", "itemC_no"]) - one CSV row per box. Both generators read USTAX_IRS_FORMS_DIR / USTAX_PDFS_DIR / USTAX_UI_DIR.
 - A migration after V467 uses DEFAULT NOW() for TIMESTAMPTZ (TimestamptzDefaultMigrationTest).
+- Other pay / Other income (2026-12-15): a typed box next to a figure the app works out from statements is a TOTAL that is never below the statements (8b, line 7, 8v) or is not used
+  at all when the worked-out figure exists (8q, 8d/8e/8f); it never adds on top silently. A typed line 4 next to a worked-out Form 4797 stops.
+- A Form 1099-MISC box 3 lands on its own Schedule 1 line once, by the statement's "What is this?" answer (box3Kind); typed 8g / 8i / 8m are
+  income with no form.
+- Form 1099-R questions that route a payment to line 1h are asked per statement on the Pensions screen (a dependent: on the dependent's Other pay
+  screen); the answers stay on the other-earned-income form. The public safety officer exclusion is asked once (Pensions) and shared ($3,000
+  per person, line 1h first).
+- Per person on a joint return: corrective-distribution netting, insolvency (Pub. 4681 Example 3), a typed line 1.

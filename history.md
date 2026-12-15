@@ -1,3 +1,24 @@
+## 2026-12-15T15:40:00Z
+- **Other pay that counts as wages (line 1h, split) and Other income (Schedule 1 Part I): two neighbouring screens (V780, V781).** "Other pay that counts as wages" (Form 1040 line 1h) is split: the Form
+  1099-R questions moved to the Pensions, 401(k) and annuities screen, one card per Form 1099-R (code 3 disability before the plan's minimum
+  retirement age - all, none, or part of the year with the amount paid before it; code 8 / P refunds - April 15 and the loss on a refunded excess
+  deferral, which goes on Schedule 1 line 8z as "Loss on Excess Deferral Distribution"); the retired public safety officer exclusion is asked once,
+  on Pensions, for both lines. The smaller screen keeps strike pay, pay from an employer abroad with no W-2 ("FEC", now IRA compensation),
+  sick or disability pay with no form (new) and the plan limits (the 403(b) 15-year rule only with a code E/BB deferral). A dependent has an own
+  copy (with the dependent's Form 1099-R cards). Corrective distributions are netted per person; "PSO $X" and "FEC" stay on the printed line;
+  the screen is listed only when a W-2 plan code or a Form 1099-MISC box 3 points to it. "Other income" (Schedule 1 Part I): one component for
+  you / your spouse / a dependent (new copy); "What is this?" per Form 1099-MISC box 3 (Alaska PFD 8g, prize 8i, Olympic 8m, other 8z); the
+  typed 8d / 8e / 8f / line 5 / 8p boxes, the statement Yes / No, the "entered every form" stop, 7 dead columns and the typed line 24c box are
+  gone; insolvency is per person; a state refund with blank 2025 Schedule A figures stops; typed line 7 / 8v are totals never below the forms;
+  typed 8z tax recoveries share the Pub. 525 limit with line 1; a worked-out 8q (even $0) wins; the NOL is imported only when neither spouse
+  typed 8a; a typed line 1 replaces only that person's part.
+  Merge: the two new dependent e2e tests clicked a sidebar row inside the collapsed Incomes section and the sick-pay check used an
+  "_input" selector (spec slips, fixed); open-questions-b3-b33-b38 B38 was stale since the IRA withdrawals review (V771: Form 8606
+  line 1 now comes from the contribution on the deductions screen) - it now seeds the $7,000 contribution (covered, MAGI over the
+  $81,000-$91,000 phase-out, line 1 7,000, line 4b 0). Names: other-earned-income-dependent and other-incomes-dependent added to the
+  names table (lang_sidebar.csv).
+  Tests: backend 7377 run, 0 failed (2 skipped); UI 2968 passed; ngc clean; e2e tsc-checked; V780 and V781 ran at restart; e2e 46 specs, 345 tests passed (other-pay-split 4, other-income-review 3, line1h-other-earned-income 47, line12e-standard-deductions 45, line27a-earned-income-credit 38, line8-other-incomes 28, employment-form4852-inmate-link 22, line10-income-adjustments 20, schedule-e-rental-income 11, line1z-total-wages 10 and 36 more). Not deployed.
+
 ## 2026-12-15T11:30:00Z
 - **Low-income housing credit - Forms 8586, 8609-A and 8582-CR (V778, V779).** New feature on top of the Form 8611 review,
   built in four slices. IRS texts: Form 8586 Rev. 12-2026; Form 8609-A Rev. 12-2008 with instructions Rev. 12-2025; Form 8609 Rev.

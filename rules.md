@@ -1038,3 +1038,24 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   - A blank value received, adjusted basis or business-use depreciation on an exchange is not 0. Test seeds: a delayed exchange needs
     exchangeMethod, a business exchange needs depreciationAllowed (0 for land).
   - Form 6252 row of an exchange note: selling price = the boot before exchange expenses, expenses on line 11.
+- **Form 2555 pay is two amounts (V773).** `foreignWagesOnW2Amount` must be covered by the person's wage income on the return
+  (Form2555WagesInIncome: Forms W-2 box 1 by box a, Form 4852 line 7a, foreign-employer rows of Other pay that counts as wages);
+  `foreignWagesNotOnW2Amount` goes to Form 1040 line 1h once. Never read either key directly for a Form 2555 figure - read the pay
+  through `Form2555WagesInIncome.pay(bare)` on answers that went through `TaxReturnComputeService.foreignEarnedIncomeBareKeys` (it caps
+  the first amount at the wage income the return holds). A test or seed that types foreign wages must also seed where they are in income.
+- **Whose Form W-2 for Form 2555: one rule on both sides** - backend `Form2555WagesInIncome.owner`, UI `form2555W2Owner`. Box a decides;
+  no usable number is the Family Head's only when the return has no spouse number; otherwise the return stops and asks for the number.
+  Change both together.
+- **A blank choice is never an election.** `Form2555Build.claimsFeie` is true only for a saved Yes; every Form 2555 seed (unit and e2e)
+  must answer `claimsForeignEarnedIncomeExclusion`, and a physical presence seed needs `ppFullDaysAbroad` or trips with dates and a
+  12-month period (365 days, 366 with a February 29 inside).
+- **A business abroad has no QBI.** A Schedule C business / QJV half / Schedule F farm with `foreignSourceIncome` Yes is left out of the
+  QBI activities (`ForeignBusinessQbi`); its share of the half-SE / line 16 / line 17 deductions stays with it.
+- **One list for the Form 2555 localities' countries.** The backend's `Form2555Locality.countriesOf` (aliases + Hong Kong / Gibraltar) is
+  sent as reference data `FOREIGN_HOUSING_LOCALITY_COUNTRIES`; the UI's built-in copy in `data/foreign-housing-localities.ts` is a
+  fallback only - a new alias goes in both, and both pin the same table in their tests.
+- **"Compare the two choices" never saves**, and a screen must not blank answers that a what-if comparison or a later change of mind
+  needs just because their card is hidden (normalizeForSave keeps the test / residence / where-you-lived answers while the pay is kept
+  taxable). A comparison row whose form is stopped shows the stop, not amounts.
+- **New printed Form 2555 values go in `out_form_2555.general_info`** (line10Ended, line13a / line13b, line17, line18Note, line19,
+  line20a / line20b as printed, revocation) - no output column per printed line.

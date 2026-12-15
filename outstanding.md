@@ -397,6 +397,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-63 IRA withdrawals: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-64 Sales paid over several years (Form 6252): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-68 Property swaps (like-kind exchange, Form 8824): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-65 Income earned while living abroad (Form 2555), second review: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -969,6 +970,43 @@ N-68. **Property swaps (Form 8824) - what waits** (history 2026-12-15T05:00:00Z;
     (l) N4, the AMT adjusted basis of the property given up: not approved, not asked.
     (m) FORM_8824_BASIS_SPLIT_BY_VALUE has a row in flag-form-links.ts but is not raised - remove the row.
     (n) AMT, the 20% deduction's UBIA carry-over, state rules, the line 11c / multi-asset / election statements as attachments: not looked at.
+N-65. **Form 2555 second review - what waits** (history 2026-12-15T05:15:00Z; V773). Built closest to the IRS text - morning review:
+    (1) `bf_nonresident_statement_no_tax` (the old combined line 13 answer) is no longer asked or read, but its column stays - its
+        delete was not in the approved list. Recommendation: drop it (one changeset, entity field and two mapper lines).
+    (2) A3 - a business that Form 2555 uses but that is NOT marked "income from outside the United States" (the only business of a
+        person, the question left blank) still gets the QBI deduction. Example: one unmarked design studio netting 110,000, Form 2555
+        self-employed: Form 2555 takes its gross as line 20a, and Form 8995 still gives 20%. Recommendation: stop the return until the
+        question is answered when Form 2555 uses the business (a required answer - no new field).
+    (3) B1 - the revocation covers the foreign earned income exclusion only. Dropping a housing exclusion claimed in an earlier year is
+        not treated as a revocation ("You must revoke separately a choice to exclude foreign earned income and a choice to exclude
+        foreign housing amounts", Pub. 54 - not on disk). The screen has no "housing was claimed before" answer; it would need one.
+        Recommendation: leave until Pub. 54 is on disk.
+    (4) Community property on a separate return (review A5, "not verified"): the stop now measures the Form W-2 as entered, so the
+        earner is no longer stopped, but Form 2555 uses no more than the wages that return holds after the split. Example: 90,000
+        Form W-2, split 50 / 50: the earner's return excludes 45,000; the other 45,000 is taxed on the spouse's return. i2555: "The
+        amount of the exclusion is not affected by the income-splitting provisions of community property laws." Recommendation: decide
+        whether the earner's Form 2555 should exclude the whole 90,000 against a return that holds 45,000 (it would go negative) or
+        the spouse's half should carry its share of the exclusion; until then the built rule never excludes pay that is not in income.
+    (5) The screen no longer matches a Form W-2 to a person by NAME on this screen (owner rule 2026-11-05 was "SSN, then name"). The one
+        rule the owner asked for is box a only, because the return matches by number only. Say if the return should learn name
+        matching instead.
+    (6) New stops that CAN be overridden: the tax home country, the housing costs, line 13b after a Yes on 13a. Say if any should not
+        be overridable. The earlier decision "a worked-out total under 330 full days is a warning, not a failed test" is unchanged.
+    (7) N-54 (7) stays as recorded: pay that is in income through an entry the stop does not measure (household wages with no Form
+        W-2, for example) is still stopped when entered as "already on a Form W-2", and would be in income twice if entered as "on no
+        form". Recommendation: let the first amount also count line 1b household wages of that person.
+    (8) The revocation statement's sentence is ours (the IRS prescribes no wording): "I revoke my choice to claim the foreign earned
+        income exclusion (Form 2555, Foreign Earned Income), beginning with tax year 2026." Say if it should read differently.
+    (9) Not on disk, not fetched: Pub. 54, Notice 2026-25 and the treaty table (N-54 (2) stands). No fix in this build rests on them.
+    (10) Revocation trigger: built as "filed Form 2555 for an earlier year = Yes" (any earlier year), not only last year's return
+        (the choice "remains in effect for that year and all future years unless it is revoked"). Example: Form 2555 in 2023, no
+        foreign pay in 2024-2025, foreign pay kept taxable in 2026 -> a revocation now.
+    (11) One trip with dates worth 40 full days and no typed total passes with a warning (the earlier decision). Keep, or stop
+        when the user confirms the trips are complete.
+    (12) Found at the merge: Form 2555 line 1 is filled with the whole foreign address of the return, but the preview one-line
+        box cuts a long one off at its right edge (a 120-character Tokyo address showed up to "Higashi-Shimb"). Shrink the text
+        to the box as the Form 8949 preview does, or print the rest as a continuation line.
+    Update to N-54: item (7) - see N-65 (7); "blank counts as a claim" in N-54 no longer holds (a blank choice stops the return).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

@@ -1,3 +1,36 @@
+## 2026-12-15T05:15:00Z
+- **Income earned while living abroad (Form 2555) - second review, fix build (V773).** A second, independent review of the
+  rebuilt screen (screen_form2555_second_review.md) found 9 defects that change a figure or a printed line, 7 that do not, and 5 wording
+  items; all are fixed. Owner answers 2026-12-15: two new pay amounts, lines 13a / 13b as two answers, delete the residence-or-presence
+  country, warn and confirm on a revocation and add its statement, one rule for a Form W-2 with no SSN.
+  **Pay (A5 / A6, V773):** the pay box and "Is this pay already on a Form W-2?" are replaced by two amounts - foreign pay already on a
+  Form W-2 on this return (it must be covered by the person's wage income: Forms W-2 box 1 by box a, Form 4852 line 7a, foreign-employer
+  rows of Other pay that counts as wages; else FORM_2555_WAGES_NOT_IN_INCOME_*, cannot be overridden) and foreign pay on no Form W-2
+  (Form 1040 line 1h, once). 60,000 on a Form W-2 + 40,000 on no form is line 1z 100,000 (one box answered No gave 160,000). A Form W-2
+  counts for the person whose SSN is in box a; with no usable number it is the Family Head's only when the return has no spouse
+  number, otherwise FORM_2555_W2_OWNER_UNKNOWN_* asks for the number (the same rule on the screen, which no longer matches by name).
+  **Stops (Form2555RequiredAnswers):** a blank choice is not an election (A8, FORM_2555_CHOICE_UNANSWERED_*); a typed physical presence
+  period that is not 12 months in a row (A2, FORM_2555_PERIOD_NOT_12_MONTHS_* - 01/01/2025-12/31/2026 excluded 100,000 where
+  08/05/2025-08/04/2026 gives 216 days and 78,677); physical presence with no day count (A7, FORM_2555_FULL_DAYS_MISSING_*) - these
+  three cannot be overridden; the tax home country, the housing costs and line 13b after a Yes on 13a (can be overridden).
+  **Figures:** a business answered "income from outside the United States" gets no QBI deduction (A3, ForeignBusinessQbi; 2026
+  Instructions for Form 8995: QBI doesn't include "Income that isn't effectively connected with the conduct of a trade or business
+  within the United States") - the review's return (b) now has line 15 44,118 and line 16 7,215 (it was 35,294 / 5,274); Hong Kong and
+  Gibraltar reach their own housing limits (A4; return (a) in Hong Kong: line 29b 114,300, line 16 $0), and the screen's locality list
+  now comes from the backend's list (GET /api/reference-data FOREIGN_HOUSING_LOCALITY_COUNTRIES); with the waiver under the physical
+  presence test the day of leaving is not counted (B5: 01/01-07/19 = 199 days, 72,431 - it was 200 / 72,829); income earned in the
+  United States on a trip / visit row comes off and the workday split is then not applied as well (B3); 365 is no longer hard-coded
+  (B6). **Comparison (A1 / B7):** "Compare the two choices" saves nothing; the screen keeps the hidden test answers while the pay is
+  kept taxable; a row whose Form 2555 is stopped shows "Can't be worked out yet" with the reason; the forced choice no longer reaches a
+  dependent's own return. **Revocation (B1):** keeping the pay taxable after an earlier Form 2555 warns with the 5-year rule, asks to
+  confirm, and adds the statement (FORM_2555_REVOCATION_STATEMENT_*; printed after Form 2555, or after Form 1040 when no Form 2555 is
+  left). **Printed (A9, no layout change):** line 19 adds up to lines 24 / 26, lines 13a / 13b, "Continues" on line 10, the no-travel
+  sentence on line 18, lines 1 and 17, line 29a blank for an unlisted place, lines 34 / 35 skipped for all self-employment income,
+  dates as MM/DD/YYYY. **V773:** pf_foreign_earned_income drops foreign_wages_amount, foreign_wages_already_in_income,
+  bf_residence_or_presence_country and adds foreign_wages_on_w2_amount, foreign_wages_not_on_w2_amount,
+  bf_nonresident_statement_submitted, bf_required_to_pay_foreign_income_tax; out_form_2555 drops bf_residence_or_presence_country. Merge checks: the two changed pins were checked by hand against the 2026 Instructions for Form 2555 - a full day is midnight to midnight, so the day of leaving does not count (01/01-07/18 = 199 days, 0.545 x 132,900 = 72,431); line 29a is left blank unless the place is listed in Notice 2026-25 (Tokyo City yes, Thailand / France no). In the browser: Compare the two choices sends no save and leaves the saved answers unchanged; keeping the pay taxable after an earlier Form 2555 asks to confirm the revocation (5 years). Specs: the Hong Kong test answers Schedule B Part III (its 9,000 of interest needs it), the deleted residence country is no longer expected, the not-converted note names the pay on no Form W-2, and line13b answers the stopping blanks (its tests seed identity by hand).
+  Tests: backend suite 7,175 pass (2 skipped, 898 classes; all guards); UI unit suite 2,846, the whole suite run at the merge (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts, all 36 specs green: foreign-income-second-review-2026-12 (7), foreign-income-screen-review-2026-12 (6), foreign-income-screen (4), form2555-foreign-earned-income, form2555-foreign-wages-income-flow, form2555-full-days-figured, foreign-income-feitw-line2b, mfs-spouse-foreign-earned-income, the b32 / b82 / b85 open-question specs, schedule8812-line2b-form2555, stage2g-form2555-line44-and-1116-sdtw, foreign-business-2555-and-child-k1, attached-forms-previews, the two form1116 specs, line28-actc-schedule8812 (29), line27a-earned-income-credit (38), line12e-standard-deductions (45), batch-611-sweep (3), foreign-assets-screen (6), form5329-excess-contribution-refine (3), line16-tax (25), line8863-education-credits (26), open-questions-batch47 (9), owner-approved-fields-v389 / w2 / w5, wired-form-previews-render (3), line10-income-adjustments (20), stage2c-ira-pension-carries (5), and the QBI specs line13b-additional-deductions (26), qbi-8995a-carryforward-and-integrity, stage2j-form8995a-columns. Not deployed.
+
 ## 2026-12-15T05:00:00Z
 - **Property swaps (like-kind exchange, Form 8824) - screen review (V772; owner answers 2026-12-15).** Fifteen defects fixed. A blank
   value received, adjusted basis or (business use) depreciation is no longer worked out as $0: each stops the return. Every stop that

@@ -390,6 +390,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-56 Something was damaged or stolen: what waits (2026-12-14) - one IRS-over-owner item for morning review, TO-DO.
     N-57 Combat pay screen: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-58 Nanny and other household employees (Schedule H): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-59 Health savings account (Form 8889): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -826,6 +827,27 @@ N-58. **Nanny and other household employees (Schedule H) - what waits** (history
   is_credit_reduction_state; (k) a one-state California filer with line 12 No - check Worksheet 2 with a case; (l) "Same employees as
   2025?" carry-over; (m) whether Form 2441 adds the employer's share of employment taxes to care expenses (not traced); (n) Pub. 926
   (2026) is not on disk.
+N-59. **Health savings account (Form 8889) screen review - what waits** (history 2026-12-15T03:30:00Z; V766). Built closest to the IRS text -
+  morning review:
+  (a) **A blank code 5 tick counts as deemed** (a blank is ON). IRS: "Any deemed distribution will not be treated as used to pay
+      qualified medical expenses". Example: code 5 $1,000, medical costs $3,000 against $3,000 taken out -> $1,000 taxed + $200.
+  (b) **An inherited HSA plus an own HSA give ONE Form 8889** with both (the IRS asks for a separate Form 8889 for each and a
+      controlling one). Part I is kept when the person has own coverage or contributions. Rare; owner decision.
+  (c) **A code 2 Form 1099-SA with no year answer stops the return**, even with no excess left this year (one click on the form fixes
+      it; an override = an earlier year's money).
+  (d) Married, last-month rule, self-only on December 1 after family months, 55 or older: line 7 counts the chart's family months only
+      (family January-June + self-only December: line 3 4,825, line 7 500); an unmarried person in the same case gets 5,400.
+  (e) "Death of HSA account beneficiary" across the top of Form 8889 is not printed (no layout change); the note says to write it on
+      a paper return.
+  (f) A typed "taken back out" amount and a "current" code 2 form are added together; a cross-check stop would be one more flag.
+  (g) A disability / death amount and a code 5 amount on one return: the coded amount shelters only the part of line 16 that is not
+      the deemed amount (the IRS text does not say how to order them).
+  (h) Head of household "considered unmarried" counts as unmarried for the $9,750 chart amount.
+  (i) The 2026 Instructions for Forms 8889 and 5329 on file are IRS drafts (July 21, 2026); Pub. 969 is the 2025 edition - re-check
+      Form8889Limit, HsaPayouts and data/hsa-help.ts when the final texts are on file. HsaLastMonthRule.redetermined still uses the
+      plain chart amounts. Line 4 does not include the other spouse's Archer MSA on a separate return.
+  (j) yamls not edited: 8889-hsa (monthlyCoverage, inheritedHsa), 10-income-adjustments (delete hsaDeductionLine13), Form 1099-SA
+      (excessContributionsYear, deemedDistribution).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

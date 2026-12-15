@@ -978,3 +978,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   overridden (SCHEDULE_H_QUARTER_ANSWER_CONFLICT), not silently rewritten. On a joint return there is one screen on the Family Head
   tab; the spouse whose EIN it is owns the copy (a jointly issued EIN -> the primary); at most two Schedules H. All Schedule H flags
   open schedule-h-taxpayer. Every e2e or scenario seed that files a Schedule H carries employerEin.
+- **Health savings account (Form 8889) - 2026-12-15 (V766):** Schedule 1 line 13 has ONE source, Form 8889 line 13 of each person
+  (HsaMsaRules.hsaDeduction); no screen takes a typed HSA deduction. Part I is worked out in Form8889Limit, Part II inputs in HsaPayouts -
+  not in TaxReturnComputeService. The limit is always the Line 3 Limitation Chart month by month; "eligible all year" (the last-month
+  rule, or all year with a change) compares the chart with the December 1 limit and takes the greater. Spouses with separate HSAs share
+  only the family limit of the months either had family coverage. An exception to the 20% tax that comes from a statement (Form 1099-SA
+  code 3 or 4, an inherited account) covers only that statement's amount. A screen never fills a box from a statement and then saves it
+  as if typed when the return makes the same fill itself: show it read-only with Change. An answer about ONE statement is saved on the
+  statement and asked under its boxes.

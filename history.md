@@ -1,3 +1,23 @@
+## 2026-12-15T03:30:00Z
+- **Health savings account (Form 8889) screen review (V766).** The limit (lines 3 to 8) moved to Form8889Limit and is worked by the
+  2026 Instructions for Form 8889 (IRS draft, July 21, 2026): the Line 3 Limitation Chart month by month ($4,400 / $8,750; $5,400
+  self-only at 55; $9,750 family only when unmarried and 55); with the last-month rule or a change of coverage, the greater of the chart
+  and the December 1 limit (family January-June + self-only on December 1 gave $8,750, now $4,742); spouses share only the family
+  limit of the months of family coverage (8 months = $5,833, $2,917 each - it was $4,375 each); line 7 by the Additional Contribution
+  Amount Worksheet; line 4 includes the spouse's Archer MSA with family coverage; a blank coverage choice with contributions stops the
+  return (FORM_8889_COVERAGE_NEEDED_*, cannot be overridden - it was silently self-only). Part II moved to HsaPayouts: a Form 1099-SA
+  with code 3 or 4 takes only its own amount out of the 20% tax (one such form exempted all of line 16); code 4 with box 4 puts box 4 on
+  line 14a and the rest on Schedule 1 line 8z; code 5 is a deemed distribution that medical costs cannot cover; excess employer
+  contributions are measured after an IRA transfer. V766: an inherited HSA (no / spouse / other) with the value on the date of death;
+  on Form 1099-SA, under the boxes, which year a code 2 return belongs to and the deemed-distribution tick for code 5. The typed HSA
+  deduction on "IRA, student loan and other deductions" is deleted with its column (pf_income_adjustments.hsa_deduction_line13); that
+  section shows the last worked-out figure and a link. Screen: plan / money put in / money taken out / one closed "Less common
+  situations" group; statement amounts read-only with Change; the year-end value is Form 5498-SA box 5 plus box 3 and is no longer saved
+  as if typed. Flags: new FORM_8889_COVERAGE_NEEDED_*, HSA_INHERITED_VALUE_NEEDED_* (cannot be overridden), FORM_1099_SA_EXCESS_YEAR_NEEDED_*,
+  HSA_DEEMED_DISTRIBUTION_*, HSA_INHERITED_NOTE_*; removed SCHEDULE1_LINE13_HSA_DEDUCTION_EXCEEDS_MAX_* and
+  HSA_EXCESS_WITHDRAWN_MAY_REPEAT_1099SA_CODE_2_*. Merge checks: the D11 e2e picks Form 1099-SA on Your tax statements before opening it (the Tax Statements section lists only the statements picked). Looked at with a Form W-2 code W and a code 2 Form 1099-SA: the year question sits under the boxes.
+  Tests: backend suite 7,016 pass (2 skipped, 890 classes; all guards); UI unit suite 2,630 (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts: hsa-screen-review (7), hsa-screen (4), hsa-last-month-rule (2), hsa-last-month-rule-line18-from-prior-year (1), line8889-hsa (5), hsa-excess-withdrawn-by-due-date-ui (1), form5498sa-archer-line2-and-hsa-check (1), stage2d-statement-and-return-fills (4), income-adjustments-screen (3), line10-income-adjustments (20), ira-income-screen (4), line8853-msa-ltc (3), msa-ltc-screen (3), msa-ltc-two-screens (6), owner-approved-fields-w5 (6), form5329-parts-ii-vi-vii-ix-persistence (4), yes-no-control-guard (1), low-medium-g3 (12), statement-saved-message (1), dependent-statement-picker (1). Not deployed.
+
 ## 2026-12-15T03:15:00Z
 - **Nanny and other household employees (Schedule H) screen review (no migration).** Joint return: ONE screen on the Family
   Head tab asks "Who is the employer?" (whose employer identification number: You / Your spouse / Each of you) and saves to that

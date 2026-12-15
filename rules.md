@@ -1135,3 +1135,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   screen); the answers stay on the other-earned-income form. The public safety officer exclusion is asked once (Pensions) and shared ($3,000
   per person, line 1h first).
 - Per person on a joint return: corrective-distribution netting, insolvency (Pub. 4681 Example 3), a typed line 1.
+- Other taxes (rare cases): return-level items (Form 8960 lines, Schedule 2 rows / 13z list, education credit recapture) come from the
+  Family Head's copy only on a joint return (Line16TaxForms.RETURN_LEVEL_KEYS); never sum, OR or coalesce them with the spouse's copy.
+  A spouse copy holding them raises OTHER_TAXES_SPOUSE_COPY_NOT_USED. Per-person items: 962 (worked out per copy, Section962Tax),
+  PFIC funds, Form 8978, 965(i), Form 1062 (answers from electing copies, a No wins).
+- A new Schedule 2 line typed on that screen = a new Kind in Schedule2LineRows.KINDS + SCHEDULE_2_KINDS (UI) - not a new column.
+- An "Or:" box that gives way to detailed inputs must be named (screen note + advisory), never dropped silently.
+- Schedule 2 line 13h: never let a typed amount replace the 20% worked out from code Z / box 15. The typed row is only the section
+  409A interest, and it is added.

@@ -1,3 +1,24 @@
+## 2026-12-15T16:20:00Z
+- **Other taxes (rare cases) screen review (16-tax-taxpayer / 16-tax-spouse), V782.**
+  Owner answers 2026-12-15: Form 8960, the Schedule 2 lines and the education credit to pay back are asked ONCE per return, on the
+  Family Head's tab; PFIC funds, the section 962 election, Form 8978 and section 965(i) stay per person. A spouse copy that still
+  holds return-level amounts is not used and a stop names them (OTHER_TAXES_SPOUSE_COPY_NOT_USED, overrideable).
+  The 22 Schedule 2 boxes are rows (V782, schedule2_lines_json {kind, amount, detail}): kind = 2026 Schedule 2 line (1d-1y, 7, 8, 10, 12,
+  13a, 13g-13n, 19a, 19b; 13z keeps its list), detail = Form 4255 boxes / IRS code / type. 1y and 13a print one item per code.
+  22 box columns + 8 retired columns dropped; OtherTaxItems deleted.
+  Education credit recapture moved to College tuition credits (same saved keys on the line 16 row; typed override kept; the amount
+  figured from Form 1098-T box 4 shown).
+  Defects fixed: a spouse's blank copy turned a No into Yes (962 section 250: $100,000 NCTI now $21,000 not $12,600; Form 1062
+  long-term; ECR); Form 8960 lines dropped silently; line 10 negative ("Enter amounts on line 10 as a positive number"); "Or:" boxes
+  ignored silently (now a note and SECTION_962_ / FORM_8621_TYPED_AMOUNT_NOT_USED); figured ECR not shown; stale compute comments.
+  Section 962 worked out per person (Section962Tax). Schedule 2 line 13h = 20% of both spouses' Form W-2 code Z / Form 1099-MISC
+  box 15 (worked out) plus the section 409A interest typed on the Family Head's copy (owner 2026-12-15, 2026 i1040gi line 13h). Line 16 arithmetic unchanged
+  (12,575 / 84,704 / 16,712 pinned in Line16HandExamplesTest).
+  Merge: FlagFormLinksDriftTest passes with both screens in (SCHEDULE1_LINE8D_TYPED_NOT_USED is gone with screen-inc); stale
+  OtherTaxItems comments in TaxReturnComputeService corrected; other-tax-items-screen's ECR check needed income (a return with no
+  income has no line 16 - N-73 (a)).
+  Tests: backend 7387 run, 0 failed (2 skipped; full suite in scratch with screen-inc); UI 2984 passed (one focus test flaky under load, passes alone); ngc clean; V782 ran at restart; e2e 24 specs, 169 tests passed (line12e-standard-deductions 45, line8-other-incomes 28, line16-tax, other-tax-items-screen 3, mfs-spouse-line16-tax, open-questions-b72 / b73 / b74 / b53, education-credit-recapture-screen, education-credits-screen 6, foreign-assets-screen 6 and the rest). Not deployed.
+
 ## 2026-12-15T15:40:00Z
 - **Other pay that counts as wages (line 1h, split) and Other income (Schedule 1 Part I): two neighbouring screens (V780, V781).** "Other pay that counts as wages" (Form 1040 line 1h) is split: the Form
   1099-R questions moved to the Pensions, 401(k) and annuities screen, one card per Form 1099-R (code 3 disability before the plan's minimum

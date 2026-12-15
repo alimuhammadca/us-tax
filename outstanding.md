@@ -404,6 +404,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-66 Pay for caring for someone at home (Medicaid waiver): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-67 Low-income housing credit (Forms 8586, 8609-A, 8582-CR): 13 open questions and the decisions as built (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-72 Other pay that counts as wages (line 1h split) and Other income (Schedule 1 Part I): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-73 Other taxes (rare cases) screen review (Schedule 2 rows, asked once, ECR moved): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1219,6 +1220,28 @@ N-72. **Other pay that counts as wages (line 1h split) and Other income - what w
   - FEC record address (Pub. 4164 12.1.1) waits for e-file (owner).
   - Docs: yamls/1h-other-earned-income.yaml (V400 keys + the split + V780 fields), yamls other-incomes (deleted keys, box3Kind, dependent copy),
     lines/1h.md (2026: 8r tip, Trump TA, figures, FEC is a Pub. 4164 designation) not edited here (notes files).
+N-73. **Other taxes (rare cases) screen review - what waits** (history 2026-12-15T16:20:00Z; V782). Built closest to the IRS text - morning review.
+  Follow-ups:
+  1. yamls/16-tax-taxpayer.yaml is stale (A6): header still says 962/1291TAX/8978/965INC are not computed; title "Other tax items";
+     no Form 8978, 965(i), Form 1062 sale date / Schedule A, fund cards; Schedule 2 now rows (schedule2Lines); ECR moved to education
+     credits. Refresh from the screen (agent may not edit yamls).
+  3. Open: Form 8978 "raises / lowers" toggle over the signed box (UI only) - not built.
+  4. Open: show each PFIC fund's worked-out 1291TAX on its card (as ECR now is) - not built.
+  5. Open: Form 1062 on a joint return when both spouses elect with different answers - one Form 1062 is worked out; a No wins.
+  6. Relevance: list Other taxes (rare cases) in production for a K-1 (1065 / 1120-S) or a foreign-payer 1099-DIV (investigation D).
+  7. The spouse's College tuition credits screen on her own return shows no figured ECR (only the Family Head's return is read).
+  8. The compute's internal Schedule 2 keys keep 2025 numbers (schedule2Line17h...); in memory only now - rename when convenient.
+  Open questions:
+  1. Line 13h on a joint return: SETTLED by the owner (20% worked out for both spouses plus the typed interest).
+  2. **Spouse copy leftover stop - blocking but overrideable** - built so (a stale MFS leftover may be intentionally ignored).
+     Recommend: keep; if the owner wants it non-overrideable, add it to NonOverrideableFlags (message already says where to go).
+  3. **Form 8960 line 5c on a joint return** - one line 5c and one participation answer ("the owner"); the per-owner split is gone with
+     "asked once". Example: Family Head participated (-30,000), spouse did not (-8,000): enter -30,000 only (help says so).
+  4. **Form 1062 both spouses elect, different answers** - one Form 1062; any No wins. IRS text silent on two elections on one return.
+  5. **1291TAX per fund on screen** (A5 second half) - not shown; recommend the same "worked out" note per card after a compute.
+  Found at the merge: (a) a return with no income has no line 16 at all (computeLine16 stops when line 15 is blank), so a
+  typed education credit recapture, section 962 / 1291TAX / 965(i) tax is dropped for such a return (Form 4972 already has the
+  same special case) - rec.: work line 16 box 3 out with taxable income 0. The other-tax-items-screen spec now seeds a W-2.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

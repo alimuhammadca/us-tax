@@ -1088,3 +1088,20 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   - Form 4972 line 5a applies only to a payout that is not a beneficiary's, line 5b only to a beneficiary's; ask each only then.
   - A Form 1099-R that `IraDistributionRouting.isIra` puts on lines 4a / 4b can never be on Form 4972 - use that one test wherever a statement is offered or checked for it.
   - A "show the result each way" comparison works from the saved answers through a stand-in on COPIES (`ComputeState.local()`), saves nothing, pre-sets nothing, and has a test that the saved forms are unchanged afterwards.
+- **Medicaid waiver (2026-12-15, V777):**
+  - A row that comes from a tax statement holds a link to its statement entry (`sourceStatementEntryId`) and is worked out from the
+    statement, not from a typed copy of its boxes. What is typed on the row can never be more than the statement shows: over it, the
+    return stops (cannot be overridden) and uses the statement's amount. Statement ids are per form - match (source type, id), never
+    the id alone (MedicaidWaiverRows, MedicaidWaiverRowAmounts; Form 8919 rows V599).
+  - Rows that an opening answer hides are not read by the return - by any reader. Every reader of a screen's rows goes through one
+    "rows that count" function (MedicaidWaiverRows.active).
+  - A what-if comparison works the return out in memory with a stand-in registered as ComputeState.local() (pass state - a nested
+    compute of another return must not see it), replaces only the one answer in a COPY of the form, takes the screen's own copy in
+    the request body and saves nothing. It uses the same paid-access check and one-at-a-time rule as /compute.
+  - A screen may start rows from statements only on its first visit (nothing saved for the screen yet). After that a removed row
+    stays removed; the statement is offered as a fact with an Add button.
+  - Medicaid waiver pay left out of income is not compensation for a deductible IRA contribution and raises the limit for a
+    nondeductible one (Pub. 590-A, "Difficulty of care payments"; IraDifficultyOfCare).
+  - The IRA deduction (IraLine20) reads IraExcessCompensation's deductible figure ([2] / [3]: less the waiver pay left out of
+    income inside box 1); the contribution limit ([0] / [1]) adds the excluded pay outside box 1. Both after the Form 2555
+    reduction and before the spousal step.

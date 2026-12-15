@@ -401,6 +401,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-69 Low-income housing credit to pay back (Form 8611): 7 open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-70 Mortgage subsidy to pay back (Form 8828): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-71 Lump-sum retirement payout (Form 4972): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-66 Pay for caring for someone at home (Medicaid waiver): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1080,6 +1081,39 @@ N-71. **Lump-sum retirement payout (Form 4972) - what waits** (history 2026-12-1
      combined pick replaced its id; every combined statement now stays named (unit test in OwnerApprovedFieldsW5Test).
   Also: the two 4972-lump-sum-distribution-*.yaml files are behind; lines/forms/4972.md is the 2025 text (box 8a / 8b for line 11);
   the help still cites Pub. 575 (2024).
+N-66. **Pay for caring for someone at home (Medicaid waiver) - what waits** (history 2026-12-15T10:20:00Z; V777). Built closest to the IRS text -
+  morning review:
+  (a) **The old screen-wide tick column** (pf_medicaid_waiver.notice_2014_7_home_sharing_exception_applies) is no longer asked or read.
+      Recommend: delete it (a field delete). Example: a return saved last month with that tick and two payments answered No - both are
+      taxed until the tick is put on the payment it belongs to.
+  (b) **A part-year stay**: Yes + "only part of the year" + the pay for the time apart, which is taxed. Example: $15,000, moved in
+      April 1, $4,000 for January-March -> $11,000 not taxed, $4,000 taxed.
+  (c) **Form 1099-K is not a source** (the IRS text names Forms W-2, 1099-MISC and 1099-NEC only).
+  (d) **Taxable line 1d pay is not IRA compensation** today (nonW2Compensation has no line 1d term). Example: $9,000 on a Form
+      1099-NEC for care outside the home, no other pay, a $5,000 contribution - today an excess. Recommend: count it.
+  (e) **FIXED AT THE MERGE (coordinator, 2026-12-15): a blank "lived with you?" never excludes.** The builder's notes said pay with
+      no form is taxed until answered, but the code taxed only an explicit No - a blank no-form payment was left out of income (a
+      fail-open default; Notice 2014-7 excludes only care of someone who lived in the provider's home). Now a blank answer on pay
+      with no form is taxed on line 1d with a notice saying what to answer (MEDICAID_WAIVER_HOME_ANSWER_NEEDED_*, not a stop); on a
+      payment from a statement the blank still stops the return (MEDICAID_WAIVER_HOME_ANSWER_MISSING_*, cannot be overridden). Unit
+      test aBlankHomeAnswerOnPayWithNoFormIsTaxedWithANotice (12,000 on no form, blank: line 1d 12,000, AGI 12,000; Yes: excluded).
+      22 older unit fixtures that meant qualified pay now answer Yes on the row.
+  (f) **First visit**: a Form W-2 with code II starts its payment and answers the opening question Yes with the reason shown (saved
+      only by Save).
+  (g) **With Yes the app still takes the larger earned income credit** (B18, unchanged). Example (c): Yes shows $4,427, not the
+      worksheet's $2,211.
+  (h) A dependent's comparison needs the dependent's own return to be set up (else "nothing to compare").
+  (i) Section Clear buttons are kept on every section and payment (checklist item 15).
+  (j) Older rows with no link are still accepted from the API and held to their statement when one matches; later, make a Form W-2 /
+      1099 row with no link a stop. MEDICAID_WAIVER_LINE1D_TAXABLE_OVERLAPS_W2_BOX1_* now applies only to such rows.
+  (k) The three comparison panels (Combat pay, Form 2555, Medicaid waiver) are three implementations - fold into one.
+  (l) yamls (1d-medicaid-waiver-payments-*) and lines/1d.md are out of date.
+  (m) **FIXED AT THE MERGE: the first visit never started the code II payment.** GET /api/personal/{form} answers 200 with
+      `data: {}` for a form never saved, so the screen took every visit as a later one: the Form W-2 was only offered behind "Add
+      this pay". `neverSaved()` now treats {} as a first visit (Karma test; e2e R6). Other screens that test "saved === null" may
+      have the same gap - not checked.
+  (n) **Re-pinned at the merge:** the builder's comparison test assumed no credit either way; with Yes the $18,000 is earned
+      income for the no-child credit (born 1990): 664 - 7.65% x (18,025 - 10,860) = 116, refund 416 (No: 300).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

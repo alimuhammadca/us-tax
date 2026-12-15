@@ -1,3 +1,32 @@
+## 2026-12-15T10:20:00Z
+- **Pay for caring for someone at home (Medicaid waiver) - payments from statements, both results before the choice (V777).** Screen review of medicaid-waiver-taxpayer / -spouse / -dependent (Form 1040 line 1d, Schedule 1 line 8s). 2026 Instructions for
+  Form 1040 (IRS draft of Nov 24, 2026), Notice 2014-7, the IRS questions and answers on it, Pub. 590-A (2025 edition).
+  One component for you, your spouse and a dependent (`form-medicaid-waiver-taxpayer` with `person`; the spouse file is a wrapper).
+  One payment per statement, linked to its statement entry (`sourceStatementEntryId`, as Form 8919 rows, V599). The statement's
+  boxes are shown read-only; the return works a linked payment out FROM the statement (W-2 box 12 code II, the Form 1099 box), so a
+  payment can never count more than its statement, the right Form W-2 of two from one employer is read, and a corrected W-2 is
+  followed. Stops that cannot be overridden: MEDICAID_WAIVER_ROW_OVER_STATEMENT_*, _ROW_STATEMENT_MISSING_*, _HOME_ANSWER_MISSING_*.
+  Each payment has its own "Did the person live with you?" and its own "still not taxed for another reason" tick
+  (`notTaxedForAnotherReason`). Deleted: the note, the row's typed copy of W-2 box 12 code II, the screen-wide "lived in your home"
+  answer and its stop (MEDICAID_WAIVER_NOTICE_2014_7_HOME_SHARING_VIOLATION_*, MEDICAID_WAIVER_CODE_II_MISSING_QUALIFIED_*).
+  A waiver Form 1099-NEC / 1099-MISC is no longer read into Schedule C line 1 of the person's one business (IRS Q&A 13); the
+  Schedule C page says "not counted here - it is Medicaid waiver pay".
+  Payments hidden by "received = No" or "through my own home-care business" no longer keep a payer's Form 1099 off line 8z or out
+  of the "no business" check; the screen keeps them and says the return does not use them.
+  IRA (Pub. 590-A, "Difficulty of care payments"): waiver pay left out of income inside W-2 box 1 is not compensation for a
+  deductible contribution; pay left out of income outside box 1 raises the contribution limit (`IraDifficultyOfCare`).
+  The choice to count the pay as earned income: shown only with untaxed pay, nothing pre-set, "leave this as No" removed; "Show
+  both results" works the return out with Yes and with No in memory (POST /api/tax-return/medicaid-waiver-choices,
+  `MedicaidWaiverChoice`) and saves nothing; new advisory MEDICAID_WAIVER_CHOICE_WOULD_RAISE_EIC.
+  A Form W-2 with box 12 code II lists the screen in the production sidebar, and Jobs and wages carries a one-line note.
+  "How were you paid?" replaces the sole-proprietor Yes / No (the same saved answer); head counts only for two or more people; no
+  count pill; help icons are buttons.
+  V777: + pf_medicaid_waiver_entry.source_statement_entry_id, .not_taxed_for_another_reason; - .notes, .w2_box12_code_ii_amount,
+  pf_medicaid_waiver.lives_with_care_recipient.
+  Merge: a blank home answer on pay with no form is taxed with a notice (N-66 (e)); the first visit now starts the code II payment
+  (GET answers {} for a never-saved form - N-66 (m)); older e2e seeds answer the home question on each payment.
+  Tests: backend 7341 run, 0 failed (full suite in scratch, with Form 4972 and the low-income housing credit); UI 2926 passed; ngc clean; e2e medicaid-waiver-screen-review 11, medicaid-waiver-ported-figures 11, statement-w-2-ssn-missing, line1d-medicaid-waiver-2026, screen-clear-reset, w2-count-per-person, yes-no-control-guard, mfs-spouse-medicaid-waiver, employment-redesign, employment-note-form-links, sidebar-relevant-screens, open-questions-b16-b18, owner-answers-q63-q69, line1z-total-wages, line1e-dependent-care, line8-other-incomes, schedule-se-line2-additions, business-income-screen, schedule-c-redesign / compute / se-tax, w2-required-employment, mfs-spouse-employment all passed. Not deployed.
+
 ## 2026-12-15T09:40:00Z
 - **Lump-sum retirement payout (born before 1936), Form 4972: screen review (V775).** Cards, one per lump sum, each with a name;
   the birth fact from About you; one fact per question with no form / part / line numbers, stopping at the first answer that rules

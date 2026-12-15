@@ -1247,3 +1247,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   ComputeState.isolate() / restore() - a leftover value broke Form2555LocalityTest when run after it.
 - A blocking message must not contain ";" before its .withFormId( - FlagFormLinksDriftTest reads the statement only up to the first
   semicolon.
+- 403(b) minimums are combined (i5329 Part IX Tip): the cards answered "Is this a 403(b)?" Yes and the 403(b) part of the paid-nothing
+  balance (rmdPaidNothing403bBalance, capped at that balance) are one group - minimums added, the cards' payments counted up to the
+  group total. Every other employer plan's minimum is met only by that plan's own payments.
+- An answer asked on one screen but saved on another person's form (jury pay given -> income adjustments) is written by reading that
+  form, changing the one key and saving it back; a dependent's copy is the dependent's entry of the envelope, the other entries sent back.
+  The owning screen hands the key back untouched on its own save.
+- A screen of rare items is listed in production only from the statements those items come from (pointer or STATEMENT_SCREENS), never
+  for everyone.

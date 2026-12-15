@@ -410,6 +410,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-76 Self-employment tax: special cases (Form 4361 split, church W-2 picks, section 179 / farm at-risk carryovers): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-77 Social Security benefits screen build (lump-sum comparison, per-return worksheets, box 2 required): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-78 Morning review fixes (rva: territory joint return, IRA, Form 2555, Medicaid waiver; V787): open questions Q-rva-1..8 (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-79 Morning review batch 8 build (N-72 (3), N-74 (4), N-73 (6), N-77 (5)): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1211,7 +1212,7 @@ N-72. **Other pay that counts as wages (line 1h split) and Other income - what w
   1. Dependent's Form 1099-R cards: on the dependent's Other pay screen (built) vs a new dependent Pensions screen. Rec: keep - a dependent with a
      code-3 pension is rare; example: a disabled adult dependent's code-3 Form 1099-R card appears on "Other pay that counts as wages" on their tab.
   2. Delete `pso_taxpayer_eligible / _elects / _premiums` (unread). Rec: yes.
-  3. A dependent's jury pay given to an employer (24a) is not asked on the dependent's Other income (the jury-pay helper writes only you/spouse
+  3. BUILT 2026-12-15 (screen-rvc, N-79): A dependent's jury pay given to an employer (24a) is not asked on the dependent's Other income (the jury-pay helper writes only you/spouse
      adjustments). Rec: add later if wanted; example: a dependent with $300 jury pay all given back pays tax on $300.
   4. Insolvency per person relies on per-person line 8c; with a business/farm 1099-C on a joint return the cap uses the business debt noted on that
      person's copy only (in-memory key) - a spouse's business debt with the other spouse insolvent may still be under-excluded. Rec: per-person
@@ -1240,7 +1241,7 @@ N-73. **Other taxes (rare cases) screen review - what waits** (history 2026-12-1
   3. Open: Form 8978 "raises / lowers" toggle over the signed box (UI only) - not built.
   4. Open: show each PFIC fund's worked-out 1291TAX on its card (as ECR now is) - not built.
   5. Open: Form 1062 on a joint return when both spouses elect with different answers - one Form 1062 is worked out; a No wins.
-  6. Relevance: list Other taxes (rare cases) in production for a K-1 (1065 / 1120-S) or a foreign-payer 1099-DIV (investigation D).
+  6. BUILT 2026-12-15 (screen-rvc, N-79): Relevance: list Other taxes (rare cases) in production for a K-1 (1065 / 1120-S) or a foreign-payer 1099-DIV (investigation D).
   7. The spouse's College tuition credits screen on her own return shows no figured ECR (only the Family Head's return is read).
   8. The compute's internal Schedule 2 keys keep 2025 numbers (schedule2Line17h...); in memory only now - rename when convenient.
   Open questions:
@@ -1264,7 +1265,7 @@ N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:
   2. NUA "lump sum" read as box 2b "total distribution" (Pub. 575 speaks of a lump-sum distribution). Rec: keep; example: box 6 $20,000 on
      a partial payout - no choice offered, 5b = box 2a.
   3. A dependent's plan RMD waiver: hidden (no IRA form to hold the shared reason). Rec: keep until a dependent IRA screen exists.
-  4. 403(b) aggregation (i5329: 403(b)s may combine): not offered; each plan alone can only raise a shortfall. Rec: ask "Is this a 403(b)?"
+  4. BUILT 2026-12-15 (screen-rvc, N-79): 403(b) aggregation (i5329: 403(b)s may combine): not offered; each plan alone can only raise a shortfall. Rec: ask "Is this a 403(b)?"
      only if the owner wants it (would be a row key).
   5. FORM5329_REASON_MISSING for an IRA early distribution is no longer answered by a pension's "no exception" (more correct; an IRA
      seed with only pension answers now stops). Rec: keep.
@@ -1351,9 +1352,9 @@ N-77. **Social Security benefits - what waits** (history 2026-12-15T19:45:00Z; V
   2. **A blank year on a back-payment row now stops the election** (it decides Worksheet 2 vs 3 and which return's figures). Recommendation: keep.
   3. A Form SSA-1099 with no SSN: BUILT by the follow-up (box 2 required, a blank one stops the return; no Family Head fallback).
   4. **Dropping `has_uploaded_at_least_one_ssa_or_rrb_statement`** read as part of the approved "entered" columns - confirm.
-  5. **"Less common situations" tick list (D-9)** not built - three rare sections stay visible; decide on the review page.
+  5. BUILT 2026-12-15 (screen-rvc, N-79): **"Less common situations" tick list (D-9)** not built - three rare sections stay visible; decide on the review page.
   Leftovers:
-  - "Less common situations" tick list (D-9) not built; intro contrast (D-18) not measured.
+  - BUILT 2026-12-15 (screen-rvc, N-79): "Less common situations" tick list (D-9) not built; intro contrast (D-18) not measured.
   - yamls/6abcd-social-security-benefits-*.yaml: drop receivedSsa1099 / uploadedSsa1099 / receivedRrb1099 / uploadedRrb1099 /
     hasUploadedAtLeastOneSsaOrRrbStatement / confirmAllReceivedSsaRrbStatementsUploaded / the SSI keys / manualCapitalGainLossLine7a /
     manualOtherIncomeLine8 / hasLumpSumAllocationByYear / lumpSumDetails.owner (UI) / priorYearOtherIncomeForRecompute /
@@ -1381,6 +1382,16 @@ N-78. **Morning review fixes, rva - what waits** (history 2026-12-15T22:10:00Z; 
     Forms W-2. Recommendation: keep.
   - Q-rva-8 (N-66 (d)): the taxed line 1d pay counts for BOTH the deductible and the contribution limit (it is in gross income).
     Recommendation: keep.
+N-79. **Morning review batch 8 - what waits** (history 2026-12-15T23:20:00Z; V789). N-72 (3), N-74 (4), N-73 (6) and N-77 (5) are BUILT.
+  Open questions:
+  1. SETTLED 2026-12-15 (owner): the part in 403(b) contracts of the paid-nothing balance is asked and joins the 403(b) group (V789).
+  2. "Foreign payer" read as: the Form 1099-DIV payer's address has lines but no U.S. state code and ZIP code. A U.S. fund that paid foreign
+     tax (box 7 / box 8) does not list the screen (that is the foreign tax credit). Rec: keep. Example: "Maple Fund plc, Dublin 2,
+     Ireland" lists it; "Intl Index Fund, Malvern, PA 19355" with $120 foreign tax does not.
+  3. The 403(b) answer is asked only with a plan balance (the only thing it changes). Rec: keep (S: a question the return never reads is
+     not asked).
+  Leftovers: yamls/5abc-pension-annuity-income-*.yaml statementAnswers row + `is403b` + rmdPaidNothing403bBalance (showIf rmdPlanPriorYearEndBalance > 0); yamls other-incomes-dependent: the line 24a
+  question (saved on income-adjustments-dependent); yamls/6abcd: the "Less common situations" group. Not edited (notes files).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

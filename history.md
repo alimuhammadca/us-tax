@@ -1,3 +1,22 @@
+## 2026-12-15T23:20:00Z
+- **Morning review, batch 8 (owner answers; screen-rvc, V789).** (1) N-72 (3) a dependent's jury pay given to an employer (Schedule 1 line
+  24a) is asked on the dependent's own Other income beside the dependent's jury pay; it is saved on the dependent's own "IRA, student loan
+  and other deductions from income" copy (no new field) and the dependent's own return reads it (DependentOwnInputs.withJuryPayGiven;
+  capped at the dependent's line 8h). (2) N-74 (4) "Is this a 403(b)?" on each Pensions Form 1099-R card (saved on the card row, `is403b`,
+  with the plan's balance; no migration): 403(b) required minimums are added and may be met from any of them (2026 Instructions for Form
+  5329, Part IX Tip; Pub. 575), other plans stay plan by plan - two 403(b)s 4,000 + 3,000 with 7,000 from one: nothing short; with a
+  401(k): 3,000 short. (3) N-73 (6) "Other taxes (rare cases)" is listed in production for a partnership / S corporation Schedule K-1 or a
+  Form 1099-DIV whose payer address is outside the United States (utils/other-taxes-pointers.ts). (4) N-77 (5) the Social Security
+  screen's three rare sections are in a closed "Less common situations" group that opens by itself while it holds a value. Follow-up
+  (owner, same day): under the Pensions screen's balance of the employer plans that paid nothing, "Of that balance, the part in 403(b)
+  contracts" (new saved amount, V789: pf_pension_annuity_income.rmd_paid_nothing_403b_balance); that part's minimum joins the 403(b)
+  group, so a 403(b) with no Form 1099-R can be met by another 403(b)'s payment - A paid 7,000 against 4,000, B paid nothing with a 3,000
+  minimum entered as the 403(b) part: nothing short; without it: 3,000 short, $750.
+  Merge: two e2e 403(b) checks expected a Form 5329 when nothing is short (none is prepared then) - they now check the
+  absent tax and the PENSION_PLAN_RMD_FIGURED note. Checked in the browser: the 403(b) question on a Pensions card and the closed
+  "Less common situations" group on Social Security benefits.
+  Tests: backend 7489 run, 0 failed (2 skipped); UI 3039 passed; ngc clean; V789 ran at restart; e2e 16 specs, 107 tests passed (morning-review-2026-12-15-rvc 5, pensions-cards-v783 8, line6abcd-social-security-benefits 27, social-security-screen / -treaty, the Form 5329 and income-adjustment specs). Not deployed.
+
 ## 2026-12-15T22:10:00Z
 - **Morning review fixes (rva build; V787).** Owner answers of 2026-12-15 built: (1) N-60 (a) a joint return where one spouse was a bona
   fide resident of Guam / CNMI / USVI all year compares the two AGIs worked out as if filing separately (Pub. 570 ch. 3, community

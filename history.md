@@ -1,3 +1,14 @@
+## 2026-12-15T20:30:00Z
+- **N-67 (19) found: the flaky low-income housing credit recapture e2e was the spec reading the wrong save, not a screen defect.**
+  Reproduced cold (fresh backend; 2 of 3 runs failed) with every PUT of form-8611 logged: Enter in the date box saves partially
+  (the PUT then has line 11 blank - it had not been typed yet), Enter in the interest box saves again (300), and the Save click
+  saves a third time (300). The spec armed waitForResponse just before the click, so when the first PUT's answer came back late
+  it read that body (line 11 null) although the screen and the server held 300 - the last PUT always carries what is on the screen
+  (QueuedSave; Karma form-form-8611.queued-save.spec pins that order). Fix: the spec's save() waits for the PUT sent by the click
+  (waitForRequest), not for any answer. lihc-recapture-screen 8 of 8 passed (3 from a cold start, 5 warm on both lanes). Also
+  seen (dev mode only, not a save problem): NG0100 ExpressionChangedAfterItHasBeenChecked once on the Form 8611 screen.
+  Tests: e2e only (no code change). Not deployed.
+
 ## 2026-12-15T19:45:00Z
 - **Social Security benefits screen build (lines 6a-6d), V786.**
   One component for both tabs (the spouse's copy is person="spouse"). The lump-sum election (Form 1040 line 6c) is shown BOTH

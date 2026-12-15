@@ -1,3 +1,22 @@
+## 2026-12-15T04:30:00Z
+- **IRA withdrawals (Form 1040 lines 4a / 4b / 4c, Form 8606, Form 5329) - screen review, rebuilt per statement (V771).** One
+  component for you and your spouse, built per statement: each IRA Form 1099-R is a card that says what its box 7a code means; codes G,
+  Q, 4, Y, N / R, 8 and P ask nothing, codes 1 / 2 / 7 (and Roth J / T) ask what was done with the money. The answers are saved per
+  statement (statementAnswers, approved N-38 (al)) and as the person totals. Hand-off with "IRA, student loan and other deductions": the
+  part of a contribution the income limit leaves undeducted is Form 8606 basis for the same year's withdrawal (the return is worked out
+  a second time with the deduction fixed - IraDeductionPass; the modified AGI uses Pub. 590-B Worksheet 1-1); a charity transfer is
+  reduced by the contribution deducted this year at 70 1/2 or older; the typed line 1 is the choice "not to deduct" and no longer wins
+  over the income limit (7,500 put in, 1,020 allowed, 5,000 typed -> line 1 6,480); the December 31 value is asked once (here) and
+  feeds Form 5329 line 17. Figures fixed: a Roth-to-Roth rollover is not taxed; a QCD / HSA transfer is limited to the untaxed money;
+  earnings on a returned excess (code 8) owe no 10%; a rolled-over early distribution is out of its own statement's 10% base; a plan's
+  and the IRAs' required minimums are not netted; Form 5329 line 17 no longer adds the year's contribution to Form 5498 box 5. The
+  statements the IRS asks for (rollover, split-interest QCD, exceptions on line 4b, recharacterization, divorce transfer, the "RC"
+  waiver) are written by the return and shown as attached pages. V771 drops 13 pf_ira_income columns and
+  pf_income_adjustments.traditional_ira_year_end_value; adds statement_answers_json, the waiver amount / reason, the inherited-IRA
+  answers and the ongoing SEP / SIMPLE answer. New stops that cannot be overridden: IRA_HFD_NEEDS_HSA_COVERAGE_*,
+  IRA_RMD_WAIVER_REASON_NEEDED_*. Fixed at the merge (both found by the e2e): (1) an HSA transfer from a SEP or SIMPLE IRA the employer still paid into was taxed only when typed as a total - with the amount on the statement's card (the screen's normal way) the card's answers rebuilt the transfer after it had been taken away, so it was left out of income; IraStatementAnswers now skips the card's HSA amount then (unit test: line 4b 4,400). (2) Pressing Enter in the Year box of a new Roth conversion row saved the screen and the row being typed vanished (rows with no amount are not saved, and the screen then showed only the saved list); the screen now keeps a row still being typed (UI unit test). Specs brought to the reviewed screen: one HSA coverage seed (owner-approved-fields-w1), two label texts, a save before switching tabs on the joint test, the person-tab check. The seven deleted line4abc tests were all of removed features (the exception statement answers, the free line 4c notation, the upload stop).
+  Tests: backend suite 7,104 pass (2 skipped, 894 classes; all guards) plus the new IraWithdrawalsScreenReviewTest case; UI unit suite 2,744 plus the new screen case (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts, all 36 specs on the branch's list green: ira-withdrawals-v771-api (7), ira-income-v771 (4), ira-income-screen (4), line4abc-ira-income, qcd-distribution-date-ui, ira-one-rollover-per-year-ui, early-distribution-exception-limits-ui, open-questions-b117-qcd-age-warning, owner-approved-fields-w1 (8) / w5 (6) / w4 / v389, the Form 5329 specs, mfs-spouse-ira-income (2), ira-rmd-computed-ui, roth-conversion-recapture-ui, roth-magi-conversion-exclusion, stage2c-ira-pension-carries, early-distribution-base-and-ira-prior-excess, ira-excess-withdrawn-by-due-date-ui, owner-answers-d26-batch4, owner-answers-batch-m (5), ira-ss-coordination-pub590a, stage2e-statement-and-return-fills, ty2026-ui-retirement (2), open-questions-b119-community-other-income-split, income-adjustments-v768, income-adjustments-screen, form1098-rental-link-and-5329-lines-12-20, line8889-hsa, hsa-screen, yes-no-control-guard. Not deployed.
+
 ## 2026-12-15T04:15:00Z
 - **IRA, student loan and other deductions from income (Schedule 1 Part II) - screen review, five typed boxes deleted (V768).**
   Schedule 1 line 20 is worked out from the contribution (IraLine20 + the existing phase-out), by the IRA Deduction Worksheet of the

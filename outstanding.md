@@ -394,6 +394,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-60 Income earned in a U.S. territory: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-61 Interest income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-62 IRA, student loan and other deductions from income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-63 IRA withdrawals: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -905,6 +906,28 @@ N-62. **IRA, student loan and other deductions from income - what waits** (histo
   (h) The line 20 result line on the screen is the return's total (both spouses), not each person's part.
   (i) The 2026 Instructions for Form 1040 on file are an IRS draft; Pub. 525 is the 2025 edition; Pub. 970 / Pub. 504 not on file
       (student loan MAGI for a Form 2555 filer not re-read). yamls/10-income-adjustments-*.yaml are stale (text in the build notes).
+N-63. **IRA withdrawals - what waits** (history 2026-12-15T04:30:00Z; V771). Questions 1 and 2 of the build are answered by the owner
+  (N-38 (al): statementAnswers approved; the returned contribution asked on the deductions screen and shown read-only here). Built
+  closest to the IRS text - morning review:
+  (a) **A waiver with no reason stops the return** (cannot be overridden); the IRS asks for "a statement of explanation". Example: 2,000
+      asked to be waived, reason blank -> stopped.
+  (b) **An HSA transfer with no coverage on the HSA screen stops the return** (cannot be overridden): without it neither the limit nor
+      Form 8889 line 10 can be written.
+  (c) With only a plan shortfall typed, Form 5329 shows line 52 = the shortfall and line 53 = 0 (shortfall 2,000 -> 52b 2,000, 53b 0,
+      54b 500); the other choice is a stop until both amounts are entered.
+  (d) The divorce-transfer statement lacks the former spouse's name and SSN (no field); the note asks the filer to add them.
+  (e) Line 4c box 2 (QCD) stays checked when the offset uses up the whole exclusion (4b = 4a).
+  (f) A QCD, a deduction and a phase-out in the same year: the QCD offset uses the first pass's final deduction; the phase-out is not
+      run a third time (the IRS texts give no order; rare).
+  (g) Roth cards ask "put back" and "HSA" only, not "to charity" (a QCD from a Roth IRA is legal but rare).
+  (h) The Trump account "$5,000" on the card is typed in the template (no reference key); the Trump account card is still on this
+      screen for a minor Family Head or spouse.
+  (i) "More than one rollover in the 12 months before" is not saved (no field): a Yes with the earlier date blank is blank again on
+      reopening.
+  (j) Old totals with no IRA statement are kept, shown in a note, and wiped only by a confirmed No to the opening question.
+  (k) Not built: Form 8915-F and the three-year spread of a qualified disaster distribution; a beneficiary's own required minimum; Form
+      8606 line 6 adjusted for a recharacterization after year end; a 60-day rollover check; a dependent's own return has no screen for
+      an IRA Form 1099-R answer. The 2026 instructions on file are IRS drafts; Pub. 590-A / 590-B are the 2025 editions.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

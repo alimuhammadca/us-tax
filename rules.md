@@ -1009,3 +1009,12 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   amount. Lines 18, 24f and 24j have one source each (statements; Form W-2 box 12 code H; Form 2555 line 50); no screen takes a typed
   amount for them. A field shown on a screen other than the one that saves it (jury pay given to an employer, on Other income) is written
   by reading the owning form, changing the one key and saving it back - only when it changed.
+- **IRA withdrawals (2026-12-15, V771):** Form 8606 line 1 is never a typed fact: it is IraLine20.MOST less the final Schedule 1
+  line 20; the amount typed on IRA withdrawals is the choice not to deduct, between the part the income limit leaves undeducted and the
+  contribution. A test or seed that wants basis without a contribution uses line 2 (basisPrevFromPriorYear8606Line14). Schedule 1 line
+  20 and the IRA lines need each other: IraDeductionPass works the return out once more with the deduction fixed when the final
+  deduction moves line 4a / 4b or the early-distribution tax (pass state in ComputeState.local, so a separate-return leg or a
+  dependent's own return worked out in between starts clean). Per-statement answers are statementAnswers rows keyed by the
+  statement's entryId (the statement entry's id); the four person totals are their sums. A statement the IRS asks for is written by the
+  return (IraStatements, RmdPartIX) - no screen asks whether it was "prepared". A plan's and the IRAs' required minimums are separate on
+  Form 5329 Part IX. A returned contribution is entered once, on the deductions screen; the December 31 value once, on IRA withdrawals.

@@ -1,3 +1,19 @@
+## 2026-12-15T04:15:00Z
+- **IRA, student loan and other deductions from income (Schedule 1 Part II) - screen review, five typed boxes deleted (V768).**
+  Schedule 1 line 20 is worked out from the contribution (IraLine20 + the existing phase-out), by the IRA Deduction Worksheet of the
+  2026 Instructions for Form 1040 (IRS draft, November 24, 2026): the smallest of $7,500 ($8,600 at 50), the compensation and the
+  contribution; the part a plan's income limit takes away goes on Form 8606 line 1, the part over the limit to Form 5329 Part III. The
+  typed "amount to deduct" and its column are deleted; a contribution with nothing else typed is now deducted (it was left undeducted).
+  A deduction over the limit or the pay is no longer a message that could be overridden with the amount left as typed (single, 12,000
+  put in: line 20 was 12,000, now 7,500 with Form 5329 270). A person with a Schedule 1 line 16 amount counts as covered by a plan; the
+  plan question is asked of a spouse with no IRA when the other spouse contributes on a joint return (joint, MAGI 260,000: 7,500 was
+  deducted, now 0). Deleted with their columns: the typed early-withdrawal penalty (line 18 only from Forms 1099-INT / 1099-OID /
+  Schedule K-1), the typed foreign housing deduction (line 24j only from Form 2555 line 50), the old single line 12 total, the line 24f
+  box (from Form W-2 box 12 code H, at most the lesser of $7,000 or 25% of that form's pay). New stops: alimony with no agreement date
+  (cannot be overridden) or no recipient SSN, educator expenses with the 900-hour question blank. Jury duty pay given to an employer is
+  asked beside the jury pay on Other income (same saved field). Merge checks: TaxReturnComputeService kept the Form 2555 arguments on IraExcessCompensation.figure (D5) next to the new IraLine20.capAtCompensation lines; the old cap block went. The three saver's credit tier tests in line28 now type wages 2,000 higher, so AGI stays in the tier each one tests (the 2,000 contribution is deducted by itself now); the b102 note names the Marital and filing status screen. Looked at with 12,000 put in: line 20 7,500.
+  Tests: backend suite 7,076 pass (2 skipped, 893 classes; all guards); UI unit suite 2,713 (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts, all 41 specs on the branch's list green: income-adjustments-v768 (6), income-adjustments-screen (3), line10-income-adjustments (20), line10-ira-compensation-cap (3), line11ab-adjusted-gross-income, line28-actc-schedule8812 (29), form8880-rate-boundaries, ira-excess-withdrawn-by-due-date-ui, ira-ss-coordination-pub590a, line27a-earned-income-credit (38), line6abcd-social-security-benefits (27), open-questions-b102-ira-mfs-lived-apart (3), open-questions-b103-mfs-residence-default, schedule3-credits-sum-line20, form5329-excess-contribution-refine, dependent-own-inputs, ty2026-ui-dependent-tab, mfs-spouse-income-adjustments, batch-125-106-120-124-94, batch-611-sweep, form3903-code-p-excess-ui, line12-eligibility-ui, form8880-savings-credit, mfs-spouse-savings-credit, savings-credit-screen, open-questions-b4-b17-b44, the four Form 5329 specs, early-distribution-base-and-ira-prior-excess, form1098-rental-link-and-5329-lines-12-20, open-questions-b95-alimony-line-dates, owner-approved-fields-w2 / w6, owner-answers-d26-batch3, review26j-reachability, stage2e-statement-and-return-fills, line8-other-incomes (31), mfs-spouse-other-incomes (5), roth-magi-conversion-exclusion (2), yes-no-control-guard (1). Not deployed.
+
 ## 2026-12-15T04:00:00Z
 - **Interest income screen review (V770).** Interest income (Family Head and spouse) rebuilt on one shared screen, the way Dividend
   income works: the person's Forms 1099-INT / 1099-OID / 1099-DIV box 12 and Schedule K-1 interest are listed with what the return takes

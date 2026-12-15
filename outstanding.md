@@ -393,6 +393,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-59 Health savings account (Form 8889): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-60 Income earned in a U.S. territory: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-61 Interest income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-62 IRA, student loan and other deductions from income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -886,6 +887,24 @@ N-61. **Interest income screen review - what waits** (history 2026-12-15T04:00:0
   (i) Two people's nominee amounts print as one "Nominee Distribution" row (IRS: "show the total interest you received as a nominee").
   Not verified by the build: the section 7872 rate (3.82%), Pub. 550 / Pub. 1212 not on disk, the community-property split of the new
   statement amounts.
+N-62. **IRA, student loan and other deductions from income - what waits** (history 2026-12-15T04:15:00Z; V768). Built closest to the IRS
+  text - morning review:
+  (a) **A Yes / No per part** (IRA, student loan, educator, alimony) has no saved field, so a "No" is not remembered (the part simply
+      shows empty on reopening). Four booleans only if the owner wants each part closed until answered.
+  (b) **A blank educator 900-hour answer stops the return** (can be overridden): the IRS makes it a condition. Example: $300 typed,
+      question blank -> stopped until answered or overridden.
+  (c) **A blank alimony recipient SSN can be overridden**, a blank agreement date cannot.
+  (d) **A typed Form 8606 line 1 smaller than the phased-out part** stays as typed on this screen's own build (7,500 put in, 1,020
+      allowed, 3,000 typed: line 1 3,000; the IRS figure is 6,480). IRA withdrawals (V771) settles it by the Form 8606 line 1 sentence.
+  (e) **An earlier excess absorbed by this year's unused room cannot be deducted** (Pub. 590-A allows it); the message says the return
+      does not do it. Rare.
+  (f) **Line 24f "25% of your compensation"** is read per Form W-2 (that employer's box 1). Example: W-2 A 10,000 with code H 4,000 and
+      W-2 B 90,000 -> 2,500 today, 4,000 if read as all the person's pay.
+  (g) Contributions to both a traditional and a Roth IRA on a joint return: the worksheet sends the filer to Pub. 590-A; the traditional
+      deduction ignores the Roth amount except through the spousal compensation rule.
+  (h) The line 20 result line on the screen is the return's total (both spouses), not each person's part.
+  (i) The 2026 Instructions for Form 1040 on file are an IRS draft; Pub. 525 is the 2025 edition; Pub. 970 / Pub. 504 not on file
+      (student loan MAGI for a Form 2555 filer not re-read). yamls/10-income-adjustments-*.yaml are stale (text in the build notes).
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

@@ -1001,3 +1001,11 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   interest-income seed that answers the interest question and says nothing about Part III (as the backend unit-test fixture does); a spec
   about the blank passes the keys as null. An adjustment that belongs to one statement is asked under that statement's boxes and saved
   on the statement row.
+- **IRA, student loan and other deductions (2026-12-15, V768):** nobody types Schedule 1 line 20. IraLine20 works it out from
+  traditionalIraContributionAmount; "iraDeductionLine20" / "iraDeductibleMost" are in-memory keys only. A test or spec gives the
+  contribution, never a deduction. Form 8606 line 1 is measured from the smaller of the yearly limit, the compensation and the
+  contribution; the part over the limit is an excess for Form 5329, never basis. The compensation the cap reads is IraExcessCompensation
+  (after the Form 2555 reduction). Covered by a plan = the screen's answer, OR a Form W-2 with box 13 checked, OR a Schedule 1 line 16
+  amount. Lines 18, 24f and 24j have one source each (statements; Form W-2 box 12 code H; Form 2555 line 50); no screen takes a typed
+  amount for them. A field shown on a screen other than the one that saves it (jury pay given to an employer, on Other income) is written
+  by reading the owning form, changing the one key and saving it back - only when it changed.

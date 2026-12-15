@@ -1,3 +1,39 @@
+## 2026-12-15T04:00:00Z
+- **Interest income screen review (V770).** Interest income (Family Head and spouse) rebuilt on one shared screen, the way Dividend
+  income works: the person's Forms 1099-INT / 1099-OID / 1099-DIV box 12 and Schedule K-1 interest are listed with what the return takes
+  from each; interest not on a form is one row per payer (each taxable row its own Schedule B line); the rare situations sit in a closed
+  "Less common situations" group; a result line shows Form 1040 lines 2a / 2b of the last worked-out return. Gone: "Does this amount
+  look correct?", the estimate bar and the progress counter, the business-interest question, the two "reducing ... by premium" questions.
+  New saved fields: interestPayers; giftLoanBorrowerName; otherInterestAdjustmentLabel / Amount; on a Form 1099-INT nomineeInterestAmount,
+  accruedInterestPaidAmount, bondPremiumNotReportedAmount; on a Form 1099-OID nomineeInterestAmount, oidAdjustmentAmount (asked under the
+  statement's boxes). V770 drops six pf_interest_income columns. FIGURE CHANGES: (1) on a joint return the Schedule B subtractions come
+  off the whole return's line 1 subtotal - they came off each person's own interest, so a subtraction typed on one spouse's screen for a
+  statement in the other's SSN was lost (2b 2,550 -> 2,090); (2) Schedule B Part III is three explicit Yes / No answers; a blank is never
+  filed as "No" and stops the return when Part III is required (SCHEDULE_B_PART_III_UNANSWERED, cannot be overridden; line 7b's country
+  too when FinCEN Form 114 is Yes); (3) the "Yes but nothing entered" interest stop is per person; (4) a "reducing by premium" Yes with no
+  amount no longer attaches Schedule B. Printed rows use payer names only (the buyer's name, address and SSN for seller-financed
+  interest; the borrower for a gift loan; Form 1099-OID box 2 in its payer's row). New class InterestScreenRows; the gift-loan method
+  moved to Section7872PartYear. Merge checks: two line2ab tests followed the reviewed screen (the Less common group opens by itself when a situation is saved, so it is opened only when closed; the seller-financed message names "the buyer's address" and "the buyer's SSN").
+  Tests: with the territory screen (same suites: backend 7,055, UI 2,691); e2e one per call over two accounts: interest-income-screen (3), line2ab-interest-income (14), interest-income-spouse-separate-return (2), open-questions-b87-schedule-b-payer-names (1), form8815-parts-and-4952-guide-ui (2), mfs-spouse-interest-income (2), line2ab-interest-income-low (3), line2ab-form8815-fullflow (6), form8815-sidebar (2), open-questions-b84-spouse-upload-gate (4), private-activity-bond-premium (1), tips-deflation (1), dividend-income-screen (3). Not deployed.
+
+## 2026-12-15T03:45:00Z
+- **Income earned in a U.S. territory - screen review (V767).** Screen (Family Head and spouse): one opening question, pre-answered
+  from an address in a territory with the reason shown; the territory as five rows; "a bona fide resident for all of 2026?" decides
+  everything after it. American Samoa Yes: Form 4563 Part I in one card and the income left off. Puerto Rico Yes, or No with the new
+  "resident for the 2 years before moving away" Yes: the income left off. Otherwise a result box: nothing is left off. Guam / Northern
+  Mariana Islands / U.S. Virgin Islands Yes: "file with the territory" and the return stops (TERRITORY_RESIDENT_FILES_WITH_TERRITORY,
+  cannot be overridden); No: the Form 5074 / 8689 card. Form 8898 in a "You also need to do this yourself" box. A full-year resident's
+  Forms W-2AS count as the excluded wages without typing them (worked example: W-2AS 60,000, U.S. interest 5,000, U.S. government pay
+  8,000 -> AGI 13,000, standard deduction 16,100 x 13,000 / 73,000 = 2,867, taxable income 10,133, tax 1,013); Form 4563 line 15 is
+  always lines 7-14 added; the deduction share counts an excluded business / farm at gross income; a full-year resident of any of the
+  five territories has no main home in the United States for the earned income credit. Joint return with one full-year Guam / CNMI /
+  USVI resident: a U.S. joint return on both incomes plus a notice of the larger-income rule (Pub. 570 ch. 3). New statement Form W-2CM
+  (Northern Mariana Islands wages). V767: + bona_fide_resident_two_years_before_move, territory_business_gross_income,
+  territory_farm_gross_income; - total_excluded_income_override, days_in_american_samoa, days_in_us, days_elsewhere, dates_of_employment;
+  se_w2_territory form check takes 'w-2-cm'. New classes TerritoryScreen, Form4563Builder, TerritoryStatementOverlap. Sidebar name
+  "Income earned in a U.S. territory" (names table). Merge checks: the screen list keeps both new facts (a foreign address lists Income earned while living abroad; a territory address lists this screen). A full-year Guam resident gets the 409 with the Guam Department of Revenue and Taxation named; Form W-2CM saves and reopens on the screen. The worked example now answers Schedule B Part III (its 5,000 of interest needs it since the Interest income review). Names table: the screen renamed in names.json; gen.py output equals the branch's hand edits.
+  Tests: backend suite 7,055 pass (2 skipped, 892 classes; all guards) for the territory and interest screens together; UI unit suite 2,691 (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts: territory-income-screen (7), statement-w-2-cm (2), territory-allocation-forms-5074-8689 (3), mfs-spouse-possession-residence-exclusion (2), line6abcd-social-security-benefits (27), schedule-a-territory-income-tax (1), schedule1a-territory-excluded-tips-overtime (1), territory-related-itemized-deductions (3), statement-w-2-pr (3), ctc-settings-screen (2), mfs-spouse-ctc-actc-screening (2), line28-actc-schedule8812 (29), open-questions-b55-schedule8812-lines-1-2 (1), batch-612-sweep (1), batch-613-sweep (4), batch-616-kept-forms (2), wired-form-previews-render (3), additional-deductions-screen (5), personal-form-mapper-roundtrip (13), statement-form-picker (4). Not deployed.
+
 ## 2026-12-15T03:30:00Z
 - **Health savings account (Form 8889) screen review (V766).** The limit (lines 3 to 8) moved to Form8889Limit and is worked by the
   2026 Instructions for Form 8889 (IRS draft, July 21, 2026): the Line 3 Limitation Chart month by month ($4,400 / $8,750; $5,400

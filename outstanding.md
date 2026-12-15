@@ -391,6 +391,8 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-57 Combat pay screen: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-58 Nanny and other household employees (Schedule H): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-59 Health savings account (Form 8889): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-60 Income earned in a U.S. territory: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-61 Interest income: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -622,6 +624,7 @@ N-38. **Owner answers 2026-12-13 for the next screens (researched first: IRS tex
     (ak) Medicaid waiver payments, 2026-12-15: NEW FIELDS approved - each row linked to its statement; "not taxed for another reason" per row. DELETE "Note to self", the row's copy of W-2 box 12 code II, the form-level "lived in your home" answer. The earned-income choice is shown both ways, the user picks.
     (al) IRA distributions build, 2026-12-15: the per-statement answers list (statementAnswers / pf_ira_income.statement_answers_json), added by the builder without prior approval, is APPROVED by the owner. Returned contributions are asked on the deductions screen (as built) and shown read-only on IRA distributions - owner confirmed.
     (am) Low-income housing credit (Forms 8586, 8609-A), 2026-12-15: BUILD EVERYTHING in slices (K-1 path, forms, owner screen, Form 8611 link). Form 8582-CR (passive credit limit): work it out AND print it now (owner, differs - I recommended printing in a later slice). NEW DATA approved: the sidebar screen "Low-income housing credit"; a shared building record; a building you own moves off the Form 8611 screen into it. The IRS PDFs were copied into docs/IRS-Forms/2026 and docs/books/2026 (owner approved).
+    (an) Low-income housing credit build, 2026-12-15: all four slices built on branch screen-lihc (waiting to merge last). NOT BUILT, for the owner: Form 8582-CR for returns whose only passive credits are OTHER credits; Form 3800 Part V rows per entity; publicly traded partnerships; interests acquired before 1990; the credit for additions in years 11-15; the attached schedule for a fifth decreased building; worksheet rows and unused credits on the pay-back card filled from the records; the saved carry for other passive K-1 credits.
     (e) Found while checking: `line8-other-incomes.spec.ts` pinned 365 where the app gives 375 - a stale pin, not a defect: the shared e2e seed now saves filing status Single, so the $16,100 standard deduction leaves no taxable income and the NOL deduction (80% limit, Instructions for Form 172) is 0. Pins updated to 375; not run yet.
 N-39. **Damaged or stolen business property - what waits after the screen review of 2026-12-14** (history 2026-12-14T02:00; N-38 (c), (d) BUILT).
     (a) One merged "Something was damaged or stolen" screen (event, then items, then use) replacing the casualty part of Standard or itemized deductions - changes where the personal figures are saved; both competitors use one topic. Recommendation: yes, as its own job, with the UI event block (cards grouped by event; today each card carries its event with a "same event" default).
@@ -848,6 +851,41 @@ N-59. **Health savings account (Form 8889) screen review - what waits** (history
       plain chart amounts. Line 4 does not include the other spouse's Archer MSA on a separate return.
   (j) yamls not edited: 8889-hsa (monthlyCoverage, inheritedHsa), 10-income-adjustments (delete hsaDeductionLine13), Form 1099-SA
       (excessContributionsYear, deemedDistribution).
+N-60. **Income earned in a U.S. territory - what waits** (history 2026-12-15T03:45:00Z; V767). Built closest to the IRS text - morning review:
+  (a) **Joint return, one spouse a full-year resident of Guam / the Northern Mariana Islands / the U.S. Virgin Islands.** Built: a U.S.
+      joint return on both incomes, the resident's territory Form W-2 on line 1a with its box 2 on Form 5074 / 8689, and a notice of the
+      Pub. 570 ch. 3 rule ("file your return ... with the jurisdiction where the spouse who has the greater adjusted gross income ...
+      would have to file if you were filing separately"). The app does not compare the two AGIs and does not stop when the resident
+      spouse has the larger one. Example: Ana lives all year on Guam and earns $70,000; Ben lives in Ohio and earns $40,000 - by the rule
+      they file with Guam, but the app works out a U.S. joint return and only says so. Decision: stop the return in that case, or keep.
+  (b) Excluded capital gains or rents also entered on a Form 1099-B / 1099-S / the rental screen are still taxed with no notice (only
+      wages, interest and dividends are compared with a statement).
+  (c) Form W-2CM has no IRS PDF ("Forms OS-3710 and W-2CM are not IRS forms"): no export asset, no generated test statement, no upload
+      test with a real image (mapping copied from Form W-2GU).
+  (d) Puerto Rico has no employer list, so U.S. government pay typed as excluded Puerto Rico wages is not caught (American Samoa is).
+  (e) Not prepared: Form 1040-SS, Form 8898, the territory's own return (the screen says so in a "do this yourself" box).
+  (f) Pub. 570 for 2026 returns is not published: the help, the 2-year rule and the tax offices come from the edition for 2025 returns -
+      re-read when the new edition is out.
+  (g) A nonresident alien who is a bona fide resident of a territory (no standard deduction, no joint return) is not handled.
+  (h) yamls: possession-residence-exclusion-taxpayer.yaml is stale and there is no spouse file (text in the build notes).
+N-61. **Interest income screen review - what waits** (history 2026-12-15T04:00:00Z; V770). Built closest to the IRS text - morning review:
+  (a) Form 1099-DIV got no statement-level adjustment (its only interest is box 12, tax-exempt). Example: a joint brokerage account with
+      a sibling - the dividend share is still typed on Dividend income under "nominee".
+  (b) "Tax-Exempt Interest" as the "other" row subtracts from line 2 only; the tax-exempt amount reaches line 2a only through a tax-exempt
+      payer row (the help says so). Example: box 1 shows 1,000 of which 100 is municipal: row "Tax-Exempt Interest -100" and a
+      tax-exempt payer row of 100.
+  (c) Line 7b's country stops the return when FinCEN Form 114 is Yes and no country is typed; a dependent's own return has no country box
+      (Kiddie income) - a new field later.
+  (d) "Did the payer already reduce the interest" is one answer per return, so it also switches off a premium typed on one statement.
+  (e) Subtractions larger than the interest: line 2 is 0 but the rows still show the full subtractions (they do not foot).
+  (f) Part III required marks on the screen use what the screen knows (interest over $1,500, or a Yes); dividends over $1,500 alone do
+      not light the mark - the return's stop still fires and names the answers.
+  (g) The opening question stays even with statements on file (auto-answered, with the reason): a No is how someone says a statement
+      on file is not theirs.
+  (h) The gift loan's borrower name is not required (a blank prints "Below-market loan - borrower not entered").
+  (i) Two people's nominee amounts print as one "Nominee Distribution" row (IRS: "show the total interest you received as a nominee").
+  Not verified by the build: the section 7872 rate (3.82%), Pub. 550 / Pub. 1212 not on disk, the community-property split of the new
+  statement amounts.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

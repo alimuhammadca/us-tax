@@ -398,10 +398,10 @@
  {
   "section": "Incomes",
   "before": "Income earned in a US territory",
-  "after": "Income earned in a US territory",
-  "verdict": "keep",
+  "after": "Income earned in a U.S. territory",
+  "verdict": "rename",
   "form": "",
-  "why": ""
+  "why": "U.S. is written with periods everywhere else (owner word rules; screen review 2026-12-15)"
  },
  {
   "section": "Incomes",

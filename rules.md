@@ -986,3 +986,18 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   code 3 or 4, an inherited account) covers only that statement's amount. A screen never fills a box from a statement and then saves it
   as if typed when the return makes the same fill itself: show it read-only with Change. An answer about ONE statement is saved on the
   statement and asked under its boxes.
+- **U.S. territories (2026-12-15, V767):** territory rules live in TerritoryScreen (backend) and utils/territory-income-screen.ts (UI)
+  and must say the same thing: American Samoa excludes only with "resident all year" = Yes; Puerto Rico also for the part of the year
+  before moving away after at least 2 years there (Pub. 570 ch. 1); Guam, the Northern Mariana Islands and the U.S. Virgin Islands never
+  exclude - a full-year resident files with the territory and the return stops. A new consumer asks TerritoryScreen.excludes /
+  excludedTotal / excludedGross, never the raw keys. Excluded territory income has two totals: NET (Form 4563 line 15 - MAGI add-backs,
+  Schedule SE) and GROSS (Pub. 570 ch. 4 deduction share); never use one for the other. A new territory wage statement reuses
+  se_w2_territory: add its id to the CHECK constraint in the same migration and to every list named in the build notes.
+- **Interest income / Schedule B (2026-12-15, V770):** subtractions under the line 1 subtotal are pooled for the return and floored once
+  (InterestScreenRows.pool) - never per person - and print under the IRS names only ("Nominee Distribution", "Accrued Interest", "ABP
+  Adjustment", "OID Adjustment", "U.S. Savings Bond Interest Previously Reported", "Frozen Deposits"). A Schedule B line 1 row is a
+  payer's name, never "Taxpayer ..." / "Spouse ...". Part III is asked once per return as explicit Yes / No; a blank is never turned into
+  "No" by the screen or the return. **e2e seed default (accepted at the merge):** savePersonalFormApi answers Part III No / No on an
+  interest-income seed that answers the interest question and says nothing about Part III (as the backend unit-test fixture does); a spec
+  about the blank passes the keys as null. An adjustment that belongs to one statement is asked under that statement's boxes and saved
+  on the statement row.

@@ -1,3 +1,33 @@
+## 2026-12-15T11:30:00Z
+- **Low-income housing credit - Forms 8586, 8609-A and 8582-CR (V778, V779).** New feature on top of the Form 8611 review,
+  built in four slices. IRS texts: Form 8586 Rev. 12-2026; Form 8609-A Rev. 12-2008 with instructions Rev. 12-2025; Form 8609 Rev.
+  12-2021 (reference); Form 8582-CR Rev. 12-2024 with instructions Rev. 12-2025; the 2026 DRAFT Form 3800 and Schedule K-1
+  instructions.
+  1 Schedule K-1 codes (Form 1065 box 15 C / D, Form 1120-S box 13 C / D, Form 1041 box 13 C) reach Form 3800 Part III line 4d
+  through LihcK1 / Form8586Compute.join (after Form8611Carry.cut, before Form3800Carryforward.plan); they left K1PartIIICredits;
+  with no building there is no Form 8586 and the entity's EIN is in column (c). The passive part is limited by Form 8582-CR Part IV
+  (LihcPassiveAllowance): the tax on up to $25,000 of income ($12,500 separate and apart; none separate and together), no income
+  phase-out, Form 8582 line 9 taken off, on top of what the other passive credits left of the tax on net passive income. What is
+  not allowed is SAVED (carry record lihcPassiveUnallowed) and is next year's line 3b; a typed amount wins.
+  2 Form 8582-CR is worked out and printed for a passive low-income housing credit (Form8582CrCompute; lines 3a-7, 31-37, with the
+  other passive credits on line 4 from the figures the return already uses) - a Tax Return form on the V387 holder.
+  3 Screen "Low-income housing credit" (Forms 8586 and 8609-A; Family Head tab, Deductions, listed only when relevant): a list of
+  buildings with one page each, the K-1 rows read-only, the result from the last worked-out return. pf_lihc / pf_lihc_building
+  (the shared building record). Form 8609-A per building (Form8609ACompute: items A-E, lines 1-18, first-year months, part-year
+  days, additions with the Line 11 Worksheet, grants, the line 1b and 3a caps, the share, line 17 typed in year 11) and Form 8586
+  lines 1-5; ten stops (all non-overrideable) and eleven notices.
+  4 The pay-back card (Form 8611) PICKS a building you own from the shared record (lihc_building_bin); its address, BIN, date,
+  line 10a election and bonds are read from there (Form8611Shared), with this year's and last year's qualified basis; the line
+  10a column left pf_form_8611_building. K-1 buildings unchanged. One link line on Rental property.
+  Pinned by hand: 2021 building 2,000,000 x .6000 x 9% = 108,000 (lines 3 / 6 / 18, Form 8586 line 5); first year, three months
+  at .6000 -> line 2 .1500, 27,000; partner with 6,000, single, taxable income 150,000 -> line 35 6,000, all allowed, Schedule 3
+  line 6a 6,000; owner, joint, 300,000 -> 6,000 allowed, 102,000 saved; the chain's total = Form 8582-CR line 37 (grid).
+  Merge: the Form 8609-A preview boxes moved by the form's MediaBox origin (generator fixed, elements regenerated); Save as PDF
+  ticks Form 8609-A items C / D / E (one PDF field, two boxes); the six label PDF / CSV files copied to pdfs/; the screen and
+  three Tax Return titles added to the names table. Form 3800 Section C re-pin checked by hand: 22% x 25,000 = 5,500, the 1,500
+  allowed in full.
+  Tests: backend 7341 run, 0 failed (full suite in scratch with the three merges); UI 2946 passed; ngc clean; V778 and V779 ran at restart; e2e lihc-carryforward-bridge (the two-year test), lihc-credit-k1 2, lihc-form-8582cr, lihc-credit-screen 3, lihc-recapture-screen 4 (1 flaky, see N-67 (19)), open-questions-b28-form8611-line4-lookup 2, batch-44-41-89-123 4, carryforward-new-forms-bridge 3, open-questions-b53, general-business-credit-screen 3, form3800-carryforward-by-credit-and-year, tax-return-forms-in-return 4, sidebar-relevant-screens, rental-income-screen 3, estimated-tax-payments-screen 3, form3800-specified-credits-section-c, form8911-business-credit-3800 2, form8911-passive-k1-credit 2, k1-clean-vehicle-credits-3800 2, k1-coded-boxes-11-13-15 5, k1-credits-form3800-part3-lines, own-business-credit-forms 4, ty2026-ui-dependent-tab 5 passed. Not deployed.
+
 ## 2026-12-15T10:20:00Z
 - **Pay for caring for someone at home (Medicaid waiver) - payments from statements, both results before the choice (V777).** Screen review of medicaid-waiver-taxpayer / -spouse / -dependent (Form 1040 line 1d, Schedule 1 line 8s). 2026 Instructions for
   Form 1040 (IRS draft of Nov 24, 2026), Notice 2014-7, the IRS questions and answers on it, Pub. 590-A (2025 edition).

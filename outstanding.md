@@ -402,6 +402,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-70 Mortgage subsidy to pay back (Form 8828): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-71 Lump-sum retirement payout (Form 4972): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-66 Pay for caring for someone at home (Medicaid waiver): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-67 Low-income housing credit (Forms 8586, 8609-A, 8582-CR): 13 open questions and the decisions as built (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1114,6 +1115,75 @@ N-66. **Pay for caring for someone at home (Medicaid waiver) - what waits** (his
       have the same gap - not checked.
   (n) **Re-pinned at the merge:** the builder's comparison test assumed no credit either way; with Yes the $18,000 is earned
       income for the no-child credit (born 1990): 664 - 7.65% x (18,025 - 10,860) = 116, refund 416 (No: 300).
+N-67. **Low-income housing credit (Forms 8586, 8609-A, 8582-CR) - what waits** (history 2026-12-15T11:30:00Z; V778, V779). Built closest to the IRS
+  text - morning review. Open questions Q-LIHC-1 to Q-LIHC-13:
+  1. *Where the earlier years' passive credit shows on Form 3800.* The draft instructions give Part IV columns (d) / (e) for
+     "carryovers subject to the passive activity limits". Built: it joins this year's line 4d row in Part III column (d) (IRC
+     469(b) treats a disallowed credit as a credit of the next year, and it has not started its 20-year clock). The Part II totals
+     (lines 32, 33, 37, 38) are the same either way. Example: 102,000 carried in, no new credit - Part III line 4d shows (d)
+     102,000, (g) 6,000; the other reading would show the same two numbers on Part IV line 4d columns (d), (e). Recommend keeping it
+     unless the final 2026 instructions say otherwise.
+  2. *A passive 4d row typed on the General business credit screen* is still limited by the tax on net passive income only (no
+     special allowance) - the right home for such a credit is now this feature's line 3b. Recommend a notice pointing there (added
+     with the screen, slice 3).
+  3. *Which tax method for line 35.* The worksheet says "the Tax Table, Tax Computation Worksheet, or other appropriate method you
+     used". Built: the ordinary rate tax on taxable income, as the app already does for line 6. For a return taxed through the
+     qualified dividends worksheet the true figure can differ. Example: taxable income 300,000 of which 100,000 is long-term gain -
+     the last 25,000 of ordinary income may sit in a lower bracket than the ordinary-rate function assumes. Recommend one later
+     change for line 6 and line 35 together.
+  4. *When Form 8582-CR is prepared.* Built: only when the return has a passive low-income housing credit (the brief's scope). The
+     form is due for ANY passive credit; a return whose only passive credit is, say, a K-1 code K credit still gets none. Example:
+     a passive K-1 disabled access credit of 2,000 with no housing credit - limited as before, no Form 8582-CR printed. Recommend
+     printing it for every passive credit as a follow-up (the lines are already filled from the same figures).
+  5. *Blank "enter the amount from line ..." lines.* Lines 16, 30 and 32 are left blank when Parts II / III are not completed
+     (line 31 = line 7, line 33 = line 31). The other reading prints -0- on line 32. Recommend the owner looks at the preview once.
+  6. *Worksheets 1-9* are "Keep for your records" - not printed. The unallowed credit per source (Worksheet 7 / 8 shares) is kept in
+     the carry record instead.
+  7. *The month of a sale.* "The owner who has owned the building for the longest period during the month ... If ... the same
+     amount of time ... the seller." Built: the seller holds the building through the day of the change. Example: a 30-day month,
+     sale on the 15th - seller 15 days, buyer 15: the seller's month; on the 14th the buyer's. The IRS example (May 25) fits either
+     way of counting the sale day. Recommend keeping it.
+  8. *Credit for additions after year 10* (and Part II in year 11). Not worked out: the form has no line that removes the original
+     basis's credit after the tenth year, and the instructions give no example. Example: a 2015 building with units added in 2018 -
+     2026 is year 12: the app files Part I only and shows no credit. Recommend leaving it until a filer needs it; say so in help.
+  9. *Item E without last year's figures.* Built: compare with Form 8609 line 8a when last year's Form 8609-A figures are not typed
+     or carried; with neither, No. Example: first year in the app, line 8a 1,200,000, this year 1,100,000 -> Yes. Recommend it.
+  10. *A typed "credit not allowed in earlier years" on separate returns* goes on the Family Head's return only (it is one
+      household amount). Recommend a "whose" picker later if anyone needs it.
+  11. *Line 17* (decision 7): typed, 0 accepted - built as decided; the 0.8750 example of the instructions is still unreconciled.
+  12. *An older typed owner card.* Built: it still computes as typed. The strict reading ("every owner building must be picked")
+      would stop such a return. Example: a seed with `fromK1: false` and its own address but no building on the credit screen - today
+      Form 8611 is worked out; strictly it would say "choose it under Which building?". Recommend keeping the lenient rule until the
+      old fixtures are rewritten, then making the pick required.
+  13. *A building picked for pay-back needs a complete page on the credit screen*, or the return also stops for Form 8609-A
+      (`FORM_8609A_ANSWERS_MISSING`). That follows the IRS rule (Form 8609-A every year of the 15-year compliance period) but is more
+      typing than Form 8611 alone asked before. Example: a building sold in 2026 - its page needs items C and D, the basis and the
+      disposal answers. Recommend keeping it.
+  Decisions 4 and 6-11 as built:
+  - 4: earlier years' credits stay typed on the pay-back card; each year's Form 8609-A figures are kept (`lihcBuildingYear`), and
+    line 1 fills itself only once every earlier credit year is on record.
+  - 6: each Schedule K-1's credit of the year is kept per entity (`lihcK1Year`); nothing reads it yet.
+  - 7: line 17 is typed, 0 accepted, asked only in year 11.
+  - 8: line 3 is held to Form 8609 line 3a whenever 3a is entered, with a notice.
+  - 9: a building of both spouses on separate returns is half the share on each; a blank "Whose is it?" stops both.
+  - 10: with the other business credits (Deductions), listed from a K-1 credit code, saved answers, an owner building on the
+    pay-back screen or "show all"; one link line on Rental property.
+  - 11: the lost carry of OTHER passive K-1 credits is not built - text for `outstanding.md` below.
+  Found at the merge: (14) a household going from a joint return to separate returns loses the unallowed passive credit and the
+  building history (PriorReturnOfThisReturn.remap drops owner-less records when a separate return reads a joint prior year; both
+  carries are owner-less) - give the records an owner or split them. (15) Other passive K-1 credits: the part not allowed this year is
+  announced but not saved (K1PartIIICredits.limit, K1VehicleCredits.limit, Form8911Business.limitPassive) - widen the
+  lihcPassiveUnallowed record to them; Form 8582-CR is printed only with a passive low-income housing credit. (16) Not built: credit
+  for additions in years 11-15; Form 3800 Part V per entity; publicly traded partnerships; interests acquired before 1990; the
+  schedule for a fifth decreased building; the pay-back card's worksheet rows and unused credits from the records. Q-8611-6 is closed
+  (the Rental property link is built).
+  Fixed at the merge: (17) the Form 8609-A preview put every box about 46 pt left and 32 pt low (the 2008 form's MediaBox starts
+  at -46.488, -31.968; the field rects were not moved by it) - generate-elements-from-csv.py now moves them, f8609a_elements.json
+  regenerated, checked in the browser. (18) Save as PDF left Form 8609-A items C, D and E empty: each is ONE PDF field with two
+  boxes ("Yes" / "no"), and "itemC_yes" named no field - fillAcroFormByLeaf now ticks the box of a pair by its on-state (Karma test
+  on the real template; checked in a saved PDF: C Yes, D Yes, E No). (19) Still flaky: lihc-recapture-screen "a recapture code on a
+  Schedule K-1 reaches Form 8611 line 8" saves line 11 interest blank on a cold first attempt (the box shows 300.00), passes on the
+  retry and 4 of 4 when warm - the same symptom seen at the Form 8611 merge; not found.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

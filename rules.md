@@ -1105,3 +1105,25 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   - The IRA deduction (IraLine20) reads IraExcessCompensation's deductible figure ([2] / [3]: less the waiver pay left out of
     income inside box 1); the contribution limit ([0] / [1]) adds the excluded pay outside box 1. Both after the Form 2555
     reduction and before the spousal step.
+- Low-income housing credit (2026-12-15): Schedule K-1 codes C / D (1065 box 15, 1120-S box 13) and 1041 box 13 code C are read
+  ONLY by LihcK1 - never add them back to K1PartIIICredits.LINES (the credit would be counted twice). A new code goes in LihcK1.rows
+  AND utils/lihc-credit-screen.ts K1_CREDIT_BOXES (the screen's rows, the sidebar pointer).
+- Order in TaxReturnComputeService: Form 8611 (Form8611Shared.withBuildings -> Form8611K1.withK1 -> compute), Form8611Carry.cut,
+  Form8586Compute.join (this year's line 4d row), Form3800Carryforward.plan, Form 3800. The line 4d row must join after the cut and
+  before the plan. Form8586Compute.finish runs after Form 3800 (it reads what line 4d used).
+- Passive credits: one figure, Form8834Release.taxOnNetPassiveIncome, is Form 8582-CR line 6 for every passive credit. The
+  low-income housing credit takes its special allowance (line 35) BEFORE the line 6 room; Form3800Carryforward.passiveAllowed leaves
+  the allowance part out. If a rental real estate credit with active participation (Part II) or a rehabilitation credit (Part III)
+  is ever added, LihcPassiveAllowance line I and Form8582CrCompute lines 16 / 30 / 31 / 32 must take them.
+- A passive low-income housing credit that is not allowed is NOT a general business credit carryforward: it is kept as
+  lihcPassiveUnallowed and comes back as Form 8582-CR line 3b. Only the part allowed and not used against tax becomes a 4d row.
+- The Low-income housing credit screen adds nothing up: its result line reads the lihcResult record and Form 8609-A line 18 of
+  the last worked-out return; the list of blanks that stop the return is utils/lihc-credit-screen.ts stillNeeded and must match
+  Form8609ACompute.building.
+- The shared building record is pf_lihc_building. A building you own is linked to the pay-back card by its building identification
+  number (lihc_building_bin), never by row id (the mapper re-inserts the rows on every save).
+- Worked-out decimals on Form 8609-A (lines 2, 9, the line 14 decimal, Line 11 Worksheet line 4) are carried to four places, as the
+  instruction's own 0.0813 / 3 = 0.0271; a typed percentage keeps its places.
+- generate-semantic-from-map.js: a Yes / No radio group that is ONE PDF field with two unnamed boxes takes a LIST in the map
+  (["itemC_yes", "itemC_no"]) - one CSV row per box. Both generators read USTAX_IRS_FORMS_DIR / USTAX_PDFS_DIR / USTAX_UI_DIR.
+- A migration after V467 uses DEFAULT NOW() for TIMESTAMPTZ (TimestamptzDefaultMigrationTest).

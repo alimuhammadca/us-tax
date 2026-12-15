@@ -436,6 +436,14 @@
   "why": "\"Recapture\" is jargon."
  },
  {
+  "section": "Deductions",
+  "before": "Low-income housing credit (Forms 8586 and 8609-A)",
+  "after": "Low-income housing credit",
+  "verdict": "rename",
+  "form": "Forms 8586 and 8609-A",
+  "why": "The form numbers move to the second line."
+ },
+ {
   "section": "Incomes",
   "before": "Mortgage subsidy recapture (Form 8828)",
   "after": "Mortgage subsidy to pay back (home sold)",
@@ -1143,6 +1151,30 @@
   "section": "Tax Return",
   "before": "Form 8611",
   "after": "Form 8611 · Low-income housing credit recapture",
+  "verdict": "title",
+  "form": "",
+  "why": ""
+ },
+ {
+  "section": "Tax Return",
+  "before": "Form 8582-CR",
+  "after": "Form 8582-CR · Passive activity credit limits",
+  "verdict": "title",
+  "form": "",
+  "why": ""
+ },
+ {
+  "section": "Tax Return",
+  "before": "Form 8586",
+  "after": "Form 8586 · Low-income housing credit",
+  "verdict": "title",
+  "form": "",
+  "why": ""
+ },
+ {
+  "section": "Tax Return",
+  "before": "Form 8609-A",
+  "after": "Form 8609-A · Yearly statement for a low-income housing building",
   "verdict": "title",
   "form": "",
   "why": ""

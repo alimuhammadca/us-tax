@@ -59,6 +59,7 @@ Deductions,Home energy credits (Form 5695),energy-credit-taxpayer;energy-credit-
 Deductions,Homebuyer credit repayment (Form 5405),form-5405-taxpayer;form-5405-spouse,1,0,5
 Deductions,Suspended passive losses (Form 8582),passive-activity-carryforward-taxpayer;passive-activity-carryforward-spouse,1,0,5
 Deductions,General business credit (Form 3800),general-business-credit-taxpayer;general-business-credit-spouse,1,0,5
+Deductions,Low-income housing credit (Forms 8586 and 8609-A),low-income-housing-credit,1,0,7
 Deductions,Credit for the elderly or disabled (Schedule R),elderly-disabled-credit-taxpayer;elderly-disabled-credit-spouse,1,0,8
 Deductions,Investment interest (Form 4952),investment-interest-expense-deduction;investment-interest-expense-deduction-spouse,1,0,4
 Deductions,Prior-year minimum tax credit (Form 8801),prior-min-tax-credit-taxpayer;prior-min-tax-credit-spouse,1,0,6
@@ -142,6 +143,9 @@ Tax Return,Form 8990,tax-return-8990,1,1,2
 Tax Return,Form 8828,tax-return-8828,1,1,2
 Tax Return,Form 8379,tax-return-8379,1,1,2
 Tax Return,Form 8611,tax-return-8611,1,1,2
+Tax Return,Form 8582-CR,tax-return-8582cr,1,1,2
+Tax Return,Form 8586,tax-return-8586,1,1,2
+Tax Return,Form 8609-A,tax-return-8609a,1,1,2
 Tax Return,Form 2210-F,tax-return-2210f,1,1,2
 Tax Return,Form 8919 (Family Head),tax-return-8919-taxpayer,1,1,4
 Tax Return,Form 8919 (Spouse),tax-return-8919-spouse,1,1,3

@@ -964,3 +964,17 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   casualty figures from the saved Standard or itemized deductions form - they are not saved there any more. A jointly owned personal
   item (ownedWithSpouse) is entered once; on a separate return PersonalCasualties halves it and MfsFormScoper adds the other spouse's
   joint items (PersonalCasualties.forSeparateReturn). Section A gains honour a personal item's section 1033 replacement cost.
+- **Combat pay (2026-12-15, V757 / V765):** a what-if over a saved answer (work it out both ways) never saves: the backend prepares
+  the return with the answer stood in for (CombatPayCompare - a ComputeState.local() stand-in read where the answer is read) and returns
+  the figures; two people's answers are stood in together (runPairs) and neither is saved. Form 1040 line 1i: elected AND code Q above
+  zero on that person's Forms W-2, else blank (never 0). A Form W-2 belongs to a person by the employee SSN only; a blank number on
+  either side matches nobody. Combat pay counts for Form 2441 only from that person's Form W-2 box 12 code Q; nothing is typed. Every
+  child's age on the earned income credit follows the January 1 rule when a full date is known. "Did you serve in a combat zone": a
+  qualified hazardous duty area counts as a combat zone (Public Law 104-117); only direct support from outside a combat zone, in an
+  area with no combat zone tax benefits, is a No.
+- **Schedule H (2026-12-15):** a filed Schedule H (line A, B or C Yes) must carry the EIN (9 digits) or "Applied For" with the date
+  applied - SCHEDULE_H_EIN_MISSING, cannot be overridden; never accept an SSN in its place. Line C: $4,000 or more of cash wages paid in
+  the year to employees line C counts (not a spouse / child under 21 / parent) proves a quarter of $1,000 - a No is a stop that cannot be
+  overridden (SCHEDULE_H_QUARTER_ANSWER_CONFLICT), not silently rewritten. On a joint return there is one screen on the Family Head
+  tab; the spouse whose EIN it is owns the copy (a jointly issued EIN -> the primary); at most two Schedules H. All Schedule H flags
+  open schedule-h-taxpayer. Every e2e or scenario seed that files a Schedule H carries employerEin.

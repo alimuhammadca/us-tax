@@ -1,3 +1,37 @@
+## 2026-12-15T03:15:00Z
+- **Nanny and other household employees (Schedule H) screen review (no migration).** Joint return: ONE screen on the Family
+  Head tab asks "Who is the employer?" (whose employer identification number: You / Your spouse / Each of you) and saves to that
+  spouse's Schedule H copy - no new field; the spouse tab only points there. Separate returns keep a full screen each. New stops that
+  cannot be overridden: SCHEDULE_H_EIN_MISSING (a filed Schedule H needs the EIN, or "Applied For" with the date) and
+  SCHEDULE_H_QUARTER_ANSWER_CONFLICT (No on line C with $4,000 or more of wages that count - a quarter reached $1,000). Line C is No
+  and not asked when every employee is a spouse, a child under 21 or a parent. Screen: employees first, EIN last and only when
+  Schedule H is filed; "Is this employee related to you?" four rows, nothing pre-chosen; per-employee social security and Medicare
+  amounts; the total is the last worked-out Schedule H line 26; the state card warns without the experience rate; state disability
+  under "Less common situations"; providers marked household employees on Child and dependent care offered in one click; thresholds
+  from reference data (+ FUTA_WAGE_BASE). Fixed: "worked out onNanny" (five retired-amount messages, OtherTaxItems); the
+  flag-form-links SCHEDULE_H_STATE_DISABILITY_PAYMENTS entry hidden in a comment. Jobs and wages: "Paid a nanny or other household
+  worker? That's Nanny and other household employees." under the household work tick, on both tabs. Hand-worked pins: $30,000 nanny
+  line 26 $4,632 (line 2 3,720, line 4 870, line 8 4,590, line 16 42); California (3.4% rate) $4,737. Merge checks: the Jobs and wages pointer sits under the household work tick of the reviewed screen, which now serves both tabs, so one line opens the tab's own Schedule H copy (householdPayerFormId). The state disability test pins whole dollars (841.50 - 153 = 688.50 -> 689; 535.50 -> 536): the return rounds every line.
+  Tests: with Combat pay (same suites: backend 6,987, UI 2,606); e2e one per call over two accounts: household-employees-screen (6), open-questions-b62-household-employees (3), schedule-h-household-employment (3), open-questions-batch47 (9), tax-return-schedule-h-preview (1), batch-109-92-105-40 (4), employment-redesign (8), line1b-household (15), form8396-more-than-one-certificate (1), childcare-screen (4). Not deployed.
+
+## 2026-12-15T03:00:00Z
+- **Combat pay screen review (V757, V765).** One screen for both tabs, titled "Combat pay" as the sidebar; listed in production
+  only when the person's Form W-2 shows box 12 code Q, a tick, or a saved answer. "What each choice does": the earned income credit
+  worked out with and without the person's combat pay by POST /api/tax-return/combat-pay-compare, which prepares the return twice in
+  memory and saves NOTHING (before: it saved Yes, worked out and stored the return, saved No, and wrote the first answer back). The
+  return compared is the one the tab shows (a separate return's own leg); messages that stop the return no longer hide the figures.
+  The user always picks: both figures, one line saying which gives more, nothing pre-set; Your checklist warns while code Q exists and
+  no choice is saved (COMBAT_PAY_CHOICE_NOT_MADE_TAXPAYER / _SPOUSE, advisory). On a joint return where both spouses have code Q the
+  Family Head's screen shows all four pairs (POST /api/tax-return/combat-pay-compare-pairs, nothing saved; each spouse saves their own
+  answer). One "whose Form W-2" rule (employee SSN; blank = nobody) on the screen, the return and Child and dependent care. An election
+  with no code Q leaves Form 1040 line 1i blank (was 0). Child and dependent care no longer takes a typed combat pay amount: Form 2441
+  reads only Form W-2 code Q (FORM_2441_COMBAT_PAY_NOT_ON_W2_*, advisory, with a link to add the Form W-2). About you / About your
+  spouse: a Form W-2 code Q, or the "I served in a combat zone" tick, pre-answers "Did you serve in a combat zone" Yes with the reason,
+  saved only by Save. A child typed on the Earned income credit screen has a full date of birth, so the January 1 age rule applies
+  (V765, pf_eic_qualifying_child.child_date_of_birth). Line 1i moved out of TaxReturnComputeService into CombatPayLine1i. V757 drops
+  pf_combat_pay.combat_pay_total and pf_person_eic_eligibility.elect_nontaxable_combat_pay (dead). Merge checks: About you with a Form W-2 code Q opens pre-answered Yes and leaving it untouched asks nothing (no "Leave without saving?"). The help and the line under the question now follow Public Law 104-117 (a qualified hazardous duty area is a Yes; N-57 (a)). Specs brought up to date: the Form 2441 advisory is read after a worked-out Form 2441 (a qualifying person and a provider); four spouse tests on line 1i and the spouse Form 4852 test say the joint filing status (a blank status is seeded Single); two line 1z adoption tests seed the adoption through the API; the dependent page object follows the reviewed Dependent screen (lived all year, Less common situations) - personal-per-person-forms and line1z-total-wages are green again (N-49 (d)).
+  Tests: backend suite 6,987 pass (2 skipped, 889 classes; all guards, FlagWordsGuardTest included) for combat pay and household employees together; UI unit suite 2,606 (the two Form 8949 fit tests time out only under load and pass alone); e2e one per call over two accounts: combat-pay-screen (8), line1i-combat-pay (15), line1z-total-wages (10), screen-clear-reset (3), mfs-spouse-combat-pay (1), line27a-earned-income-credit (38), line28-actc-schedule8812 (29), line10-ira-compensation-cap (3), figure-fixes-n32-a (2), owner-answers-q63-q69 (5), childcare-redesign (10), childcare-screen (4), combat-zone-checkbox (4), combat-zone-preview-render (1), about-you-screen (3), dob-required (2), personal-form-mapper-roundtrip (13), checklist-flag-links (2), tax-scenarios (7), earned-income-credit-screen (3), personal-per-person-forms (7). Not deployed.
+
 ## 2026-12-15T02:45:00Z
 - **Something was damaged or stolen - one casualty screen (V761; owner N-39 (a), (c), (g), N-38 (u), (v)).** The casualty part of
   Standard or itemized deductions and Damaged or stolen business property are one screen (form ids business-casualties-*), event first:

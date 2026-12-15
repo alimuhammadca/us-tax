@@ -388,6 +388,8 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-54 Income earned while living abroad (Form 2555): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-55 Farm screens (Schedule F, Form 4835, Schedule J): what waits (2026-12-14) - OWNER DECISIONS, TO-DO.
     N-56 Something was damaged or stolen: what waits (2026-12-14) - one IRS-over-owner item for morning review, TO-DO.
+    N-57 Combat pay screen: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-58 Nanny and other household employees (Schedule H): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -789,6 +791,41 @@ N-56. **Something was damaged or stolen - what waits after the merge** (history 
     (e) The repair-cost-for-decline shortcut has no box (values before / after only).
     (f) yamls (both business-casualties files): the event fields, usedIn "personal", collectible, replacement fields, ownedWithSpouse;
         the standard-deductions yaml drops the personal casualty fields. TO-DO.
+N-57. **Combat pay screen review - what waits** (history 2026-12-15T03:00:00Z; V757, V765). The first three questions of the build were answered by
+  the owner on 2026-12-15 and are built (the About you wording, no typed combat pay on Child and dependent care, the four pairs on a
+  joint return).
+  (a) **Qualified hazardous duty area - checked against P.L. 104-117 - confirm with Pub. 3 when on disk - morning review.** The owner
+      answer said a code Q for a qualified hazardous duty area is a No on "Did you serve in a combat zone". Public Law 104-117 treats a
+      qualified hazardous duty area as a combat zone for the section 112 exclusion and the section 7508 later dates, so the merge reworded
+      the help and the pre-answer note: that service is a Yes; only direct support from outside a combat zone, in an area with no combat
+      zone tax benefits, is a No. Example: an Army truck driver in a qualified hazardous duty area with code Q on the Form W-2 keeps the
+      pre-answered Yes and the "Combat zone" box on Form 1040 (later dates to file and pay); a sailor supporting the zone from a port
+      that gets no combat zone tax benefits changes it to No. Changes: the About you / About your spouse input screen (help and the line
+      under the question); no statement or tax-return form changes.
+  (b) **A warning when the earned income credit cannot apply either way** - built closest to the owner's words ("warn while code Q
+      exists and no choice is saved"), so Your checklist warns even then. Recommendation: keep.
+  (c) Pub. 3 and Pub. 596 (2026) are not on disk (docs/books/2026) - add them.
+  (d) yamls not edited: earned-income-credit (add childDateOfBirth; childYearOfBirth follows the date), childcare (remove the typed
+      combat pay amount), 1i-combat-pay (see the build notes).
+N-58. **Nanny and other household employees (Schedule H) - what waits** (history 2026-12-15T03:15:00Z; no migration). Built closest to the IRS
+  text - morning review:
+  (a) **The EIN stop cannot be overridden.** The instructions say you need an EIN to file Schedule H. Example: a $30,000 nanny with the
+      EIN blank stops the return until "12-3456789" is typed, or "Applied for" is ticked with 03/02/2026.
+  (b) **The total is the last worked-out return's figure**, not an estimate in the browser. Example: before working out, "Work out your
+      return to see it."; after, "$4,632 on the last worked-out return".
+  (c) **"Who is the employer?" left blank, then Save**: the answers go to the Family Head's copy (the IRS rule for a jointly issued
+      EIN). Example: Ana and Ben, joint return, Yes and nothing else -> saved on Ana's copy.
+  (d) **Only family employees force line C to No**, even over an old saved Yes. Line C also counts 2025 quarters; someone paid only in
+      2025 is listed with $0 wages to bring the question back. Example: a child under 21 paid $12,000 plus a 2025-only housekeeper ->
+      add the housekeeper with 0.
+  (e) **The pointer on Jobs and wages** says "Nanny and other household employees" (the names-table name), not "Household employees".
+  (f) **A blank relationship is not a stop** (read as not related, the safe side); it is named in the Save line.
+  (g) **Copying a provider from Child and dependent care copies the amount paid**; the screen says to check it is cash wages only.
+  Owner decisions left: (h) move the screen out of Incomes into an "Other taxes you owe" group (it stays under Incomes for now);
+  (i) federal income tax withheld per employee (a new saved field); (j) drop the retired pf_schedule_h columns total_cash_wages_* and
+  is_credit_reduction_state; (k) a one-state California filer with line 12 No - check Worksheet 2 with a case; (l) "Same employees as
+  2025?" carry-over; (m) whether Form 2441 adds the employer's share of employment taxes to care expenses (not traced); (n) Pub. 926
+  (2026) is not on disk.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

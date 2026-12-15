@@ -1164,3 +1164,15 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   printed after the form.
   Worksheet 5-1 line 2d (advertising, commissions, management fees) comes off the rent before the line 4 limit and prints in full
   (RentalHomePrint.direct / DIRECT_LINES).
+- Self-employment special cases (2026-12-15): a carryover that belongs to an activity (Form 6198 at-risk, per business and per farm) is typed only on that activity; a household total
+  is shown read-only and last year's total is bridged in memory only while no activity of either spouse has its own amount (a 0 counts).
+- A household amount (Form 4562 line 10, the section 179 carryover) has ONE box, on the Family Head's copy (each spouse's own copy only on
+  separate returns); the return never adds two copies.
+- An approval that belongs to the person (Form 4361) asked on several businesses: any Yes is the approval, answers that differ stop the
+  return (not overrideable), a blank is not an answer.
+- Pay that is Schedule SE line 2 but wages (minister's salary and housing, foreign-government pay) is never business income: it takes no
+  share of the half SE tax off QBI / the SE retirement limit and is outside the optional methods' "net nonfarm profits" test.
+- A Form W-2 with box 1 but no social security or Medicare wages points to "Self-employment tax: special cases" until it is chosen there or
+  the screen is answered No.
+- A home used personally (Pub. 527 Worksheet 5-1): lines 2a-2d are deductible in full even above the rent (line 2e); only line 4
+  and line 6 amounts are limited, so a line 2 excess is a Schedule E loss (not passive - i8582). Never floor the home's net at 0.

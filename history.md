@@ -1,3 +1,25 @@
+## 2026-12-15T18:30:00Z
+- **"Self-employment tax: special cases" (Schedule SE; Schedule 1 lines 15-17) screen review (V785).** A minister or church employee
+  paid only by Form W-2 now reaches the screen: a Form W-2 with box 1 but boxes 3 and 5 blank lists it, Jobs and wages points to it and the
+  return gives a notice until the W-2 is chosen (example: $45,000 W-2 + $20,000 housing -> $9,184 of SE tax that was silently missing).
+  Church employee income is picked from the Forms W-2 like the minister's wages (the typed amount is gone). The Form 4361 question on each
+  Schedule C business is split into "Is this ministry income?" and "Did the IRS approve your Form 4361?" - a minister without an approved
+  Form 4361 keeps the SE tax ($9,891 in example (b), never $0); two ministry businesses answering differently stop the return. Pay from a
+  foreign government or international organization is a Yes on its foreign-employer row of "Other pay that counts as wages" (U.S. or
+  territory work only) and is wages, not business income: no QBI share of half the SE tax, not in the optional-method profit test. The farm
+  at-risk carryover is typed per farm only and the section 179 carryover is one household box on the Family Head's depreciation screen -
+  neither is ever added from two copies. The notary amount is capped at the Schedule C profit. Questions show only when they can apply
+  (farm method with a farm, nonfarm method and notary with a business, CRP with CRP payments); the two retired line 2 columns are dropped.
+  Merge: open question 3 checked against the 2026 Instructions for Schedule SE - foreign-government pay stays on line 2 under the
+  nonfarm optional method ("Report income from this employment on Schedule SE, line 2"; the optional method "can't report less than
+  your actual net earnings from nonfarm self-employment"; its "net nonfarm profits" are Schedule C line 31 and K-1 box 14 code A only).
+  With it, N-75's remainder fixed: a home used personally is no longer floored at 0 - Pub. 527 Worksheet 5-1 line 2e allows lines
+  2a-2d in full above the rent, only lines 4 and 6 are limited, so the excess is a Schedule E loss (not passive)
+  (RentalScreenReviewTest: rent 3,000, interest + taxes 2,600, advertising + agency fees 900 -> (500); VacationHomeCarryoverTest
+  re-pinned 0 -> (1,000) by the same sentence). Checked in the browser: the split Form 4361 question on a business, the
+  foreign-employer Yes on Other pay, the section 179 carryover box on the depreciation screen.
+  Tests: backend 7441 run, 0 failed after the vacation-home re-pin (2 skipped); UI 3016 passed (two Form 8949 fit tests and a dialog focus test flaky under load in the scratch run, pass alone); ngc clean; e2e tsc-checked; V785 ran at restart; e2e 50 specs, 220 tests passed (se-special-cases-review, se-tax-options-screen, schedule-se-*, se-*, farm and depreciation screens, the vacation-home and rental specs). Not deployed.
+
 ## 2026-12-15T17:50:00Z
 - **Rental property and royalties (Schedule E Part I, Form 8582) screen review (V784).** The questions about all rentals moved after the
   properties into their own section; the Yes / No that lists the properties has no Clear any more (Clear + Save used to delete every

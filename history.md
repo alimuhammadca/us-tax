@@ -1,3 +1,53 @@
+## 2026-12-15T05:45:00Z
+- **Mortgage subsidy to pay back (home sold) - Form 8828 - screen review (no migration).** The sale is entered once, on Sale of your
+  home: Form 8828 reads the home's date sold, sale price (the Form 1099-S with the same address, or the price typed there), selling
+  expenses and basis (cost + improvements - depreciation) - `Form8828HomeSale`; the screen shows them read-only with a Change link and
+  asks them only when there is no home sale (a gift). The home sale wins over figures still saved on the screen (note
+  FORM_8828_HOME_SALE_USED); with two home sales "Which home sale is it?" (saved in the address the screen already had;
+  FORM_8828_WHICH_HOME_SALE, cannot be overridden). A Form 1099-S is used only when its address matches (a lot sold for $50,000 used
+  to become the price of a home given away). Figures (Form 8828 and Instructions, Rev. December 2026 IRS drafts): a blank line 9, 12,
+  19 or 20 stops the return instead of a tax of $0 (bought 03/15/2021, sold 08/20/2026 for 420,000, expenses 25,000, basis 300,000,
+  line 15 92,000, line 16 85,000, line 19 7,500, line 20 80: line 23 6,000 - with line 20 blank it was $0); whole dollars on every
+  line (line 22 printed 2,224.44, Schedule 2 line 13b 2,224); nothing printed past "If a loss, stop here" / "If zero or less, stop
+  here", a loss as (15,000); a date of sale before the loan or outside the year stops the return (FORM_8828_SALE_DATE); the typed
+  holding period percentage is compared with the table of section 143(m)(4)(C)(i) as a warning (100 typed in year 6: tax 7,500, the
+  table says 80). Screen: dates and gain, then "From the notice your lender gave you when you bought the home", the result ("Form 8828
+  is still filed" when nothing is owed), then the paperwork; lines 2a / 2b; "Whose home is it?" only on separate returns; QSML under
+  Less common situations; required marks only on what stops the return. Sale of your home: a pointer note on a home sold less than 9
+  years after the date you got it. The certificate situation no longer lists the screen as a to-do; it is listed when a home sale
+  exists. Messages: "worked out on Mortgage subsidy ..." (space), the certificate advisory names the screen and also reads a home sale
+  with no Form 1099-S. Merge checks: the retired-amount message spacing was already fixed by the Schedule H merge (kept). In the browser the preview of example (b) prints the loss as (15,000) on line 13 and nothing below the line's "stop here".
+  Tests: with Form 8611 (same suites); e2e one per call over two accounts, all green: form8828-mcc-home-sold (3), mortgage-subsidy-screen (4), open-questions-b10-b14-b26-b31-b45 (6), home-sale-screen (4), home-sale-followups-v756 (5), investments-redesign (6), capital-gain-loss-screen (6), mortgage-interest-credit-screen (4), line8396-mortgage-interest-credit (2), mfs-spouse-mortgage-interest-credit (2), line16-tax (25), checklist-flag-links (2). Not deployed.
+
+## 2026-12-15T05:30:00Z
+- **Low-income housing credit to pay back (Form 8611) - screen review (V774).** The owner's 2026-12-08 "do not change the Form 8611
+  screen" (Q-R26e-ui-5) was replaced on 2026-12-15: the screen may change. IRS texts: Form 8611 Rev. December 2021 (the only
+  edition on file); the 2026 DRAFT Schedule K-1 instructions (Forms 1065, 1120-S, 1041).
+  A-1 a recapture on a Schedule K-1 reaches Form 8611 line 8 from the K-1 screens (Form8611K1): Form 1065 box 20 code F / G,
+  Form 1120-S box 17 code E / F, and Form 1041 box 13 code R when the screen says it is this credit. Two groups (partnerships with
+  35 or more partners; all other); the K-1 total less the typed line 8 amounts goes to the one K-1 building with a blank amount;
+  with no building the tax is still charged and the return stops for the address, BIN and date (FORM_8611_K1_BUILDING_MISSING).
+  The screen is listed from a K-1 recapture code (utils/lihc-recapture-pointers.ts) and no longer for every landlord.
+  A-2 the building's unused credits (line 9 + line 13) leave THIS year's general business credit carryforward before Form 3800
+  (rows 4d, 2b, then an unlabelled total; Form8611Carry) - they were allowed on Form 3800 and used on Form 8611 too ($10,000 of
+  credit took $20,000 off the tax); line 15 is added to next year's carryforward with its rows. Form 8611 is now worked out before
+  Form 3800.
+  A-3 blank interest with a recapture on line 10 stops (0 is an answer). A-4 a blank K-1 question, a building with neither line 1
+  nor line 8, a Yes with no building stop. A-5 separate returns: a blank "Whose is it?" stops both returns (it counted as the
+  Family Head's). A-6 lines 4 and 6 print "0" and "333" in their two boxes. A-7 (new field largePartnership) a K-1 from a
+  partnership with 35 or more partners: line 11 "Section 42(j)(5) -0-", no interest asked. A-8 (new field priorRecaptureAmount)
+  line 7 = (line 5 - accelerated credit already recaptured) x line 6. A-9 the date placed in service is required on both paths.
+  A-10 each printed line is rounded before the next. A-11 line 2 above line 1 stops; line 3 never negative. A-12 outside years 2-15
+  or when the additions cover the decrease: no Form 8611 for the building, with a notice. A-13 the hidden typed line 13 deleted.
+  A-14 every Form 8611 stop is non-overrideable.
+  Screen: first question "Do you have to pay back part of a low-income housing tax credit from earlier years?"; each card asks
+  how you know about it, then the amounts, then the building details; the result line comes from the last worked-out return (no
+  arithmetic in the browser); "Still needed before the return can be worked out" per card; one required mark per blank that stops;
+  the Line 2 Worksheet years as one table; help corrected.
+  V774: pf_form_8611_building + large_partnership, prior_recapture_amount, - line13_unused_credits; pf_form_8611 - 13 dead
+  single-building columns. Merge checks: Form 8611 is worked out before Form 3800 (the carryforward cut and line 15 carried with its rows replace the old reduceNextYearCarryforward call). In the browser the preview shows a K-1 code G recapture on line 8 (4,000), interest 300 on line 11 and 4,300 on line 12. Once, in a copy of the K-1 test, the interest typed then saved by Save came back blank in two attempts in a row (the original test passed three times) - a possible race between Enter in the interest box and Save; noted for the morning.
+  Tests: backend suite 7,214 pass (2 skipped, 900 classes; all guards) for Form 8611 and Form 8828 together; UI unit suite 2,871; e2e one per call over two accounts, all specs green: lihc-recapture-screen (4), open-questions-b28-form8611-line4-lookup (2), batch-44-41-89-123 (4), carryforward-new-forms-bridge (3), open-questions-b53-form8978-negative-worksheets, estimated-tax-payments-screen (3), low-medium-g5 (9), open-questions-b64-k1-crp-schedule-se (3), stage2f-form8990-nonbusiness-and-k1-rows (2), ty2026-ui-dependent-tab (5), other-tax-items-screen (3), sidebar-relevant-screens. Not deployed.
+
 ## 2026-12-15T05:15:00Z
 - **Income earned while living abroad (Form 2555) - second review, fix build (V773).** A second, independent review of the
   rebuilt screen (screen_form2555_second_review.md) found 9 defects that change a figure or a printed line, 7 that do not, and 5 wording

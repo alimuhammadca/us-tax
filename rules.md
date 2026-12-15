@@ -1059,3 +1059,26 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   taxable). A comparison row whose form is stopped shows the stop, not amounts.
 - **New printed Form 2555 values go in `out_form_2555.general_info`** (line10Ended, line13a / line13b, line17, line18Note, line19,
   line20a / line20b as printed, revocation) - no output column per printed line.
+- Form 8611 (2026-12-15): a Schedule K-1 recapture code is read by Form8611K1 - never ask for the amount a second time. New codes
+  go in Form8611K1.collect AND utils/lihc-recapture-screen.ts K1_BOXES (the screen's note, the sidebar pointer).
+- Form 8611 runs BEFORE Form 3800 in TaxReturnComputeService: Form8611Carry.cut takes line 9 + line 13 out of the carryforward
+  rows first, and carryLine15 adds line 15 to next year's total and rows together. Do not move it back after Form 3800.
+- A Form 8611 building needs, to compute without a stop: address, BIN, date placed in service, fromK1, interest (0 allowed) and,
+  on a K-1 building, largePartnership or K-1 codes of one kind. Every Form 8611 stop is in NonOverrideableFlags.
+- A flag raised withFormId must not have a semicolon inside its `new TaxReturnFlag(...)` expression before `.withFormId(` -
+  FlagFormLinksDriftTest reads only up to the first semicolon (join lists with a variable separator).
+- The Form 8611 screen adds nothing up: its amounts come from the last worked-out return; the list of blanks that stop the return
+  is utils/lihc-recapture-screen.ts stillNeeded and must match Form8611Compute.compute.
+- **A sale is entered on one screen; other forms read it (Form 8828, 2026-12-15).** A form that needs the figures of a sale (date,
+  price, expenses, basis) reads the row of the screen that owns the sale and shows them read-only with a link; it asks them itself only
+  when no such row exists. The owning screen wins a disagreement, with a note. A statement is matched by address only - never "the only
+  statement". (`Form8828HomeSale`, `utils/mortgage-subsidy-screen.ts`.)
+- **A blank is never a zero in a tax (Form 8828).** A line the tax is multiplied by (lines 19 and 20) or subtracted from (lines 9 and
+  12) stops the return when blank; the worked-out result is null, not 0, until it is typed. Ask for it only on the path the form
+  reaches ("stop here" lines end the requirement).
+- **Nothing is printed past a form's "stop here"; a loss is printed the way the line's label shows it** ("Gain or (loss)" -> parentheses).
+- **A percentage or table the IRS says comes from a third party's notice is checked against the law only as a warning.** Quote the
+  statute in the code comment with the date it was read; the typed figure is used.
+- **Flag code literals.** The message lints find a non-overrideable flag only as `new TaxReturnFlag("CODE", ..., true)` with the code
+  written out, and `FlagFormLinksDriftTest` reads a flag expression up to its first semicolon - keep a "; " separator out of the
+  expression (build the list in a variable first), or `.withFormId(...)` is not seen.

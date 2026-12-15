@@ -398,6 +398,8 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-64 Sales paid over several years (Form 6252): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-68 Property swaps (like-kind exchange, Form 8824): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-65 Income earned while living abroad (Form 2555), second review: what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-69 Low-income housing credit to pay back (Form 8611): 7 open questions (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-70 Mortgage subsidy to pay back (Form 8828): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1007,6 +1009,59 @@ N-65. **Form 2555 second review - what waits** (history 2026-12-15T05:15:00Z; V7
         box cuts a long one off at its right edge (a 120-character Tokyo address showed up to "Higashi-Shimb"). Shrink the text
         to the box as the Form 8949 preview does, or print the rest as a continuation line.
     Update to N-54: item (7) - see N-65 (7); "blank counts as a claim" in N-54 no longer holds (a blank choice stops the return).
+N-69. **Form 8611 screen review - what waits** (history 2026-12-15T05:30:00Z; V774). Built closest to the IRS text - morning review. The
+  2026-12-08 note Q-R26e-ui-5 ("do not change the Form 8611 screen") was REPLACED 2026-12-15 - the owner asked for the review.
+  1. **Q-8611-1 - the formula for a building recaptured before (A-8).** The IRS gives the rule, no formula. Built: line 7 = (line 5
+     - earlier line 7 amounts) x line 6. The other reading scales by the share not yet recaptured. Example: line 5 69,930, earlier
+     recapture 17,982, line 6 .200 -> built 10,390; the other reading 69,930 x .700 x .200 = 9,790. Recommend keeping the built one
+     (it subtracts "that amount", the words of the instruction) until an IRS example is found.
+  2. **Q-8611-2 - line 15 this year or next (A-2).** Built: all of step 1 (line 9 + line 13) leaves this year's Form 3800 and line
+     15 is next year's ("Carry forward ... to the next tax year"). The other reading lets line 15 be used on this year's Form 3800.
+     Example: unused 50,000, line 15 16,700, tax 60,000 - built: Form 3800 uses none of it in 2026 and 16,700 carries to 2027; the
+     other reading uses the 16,700 in 2026. Recommend the built one.
+  3. **Q-8611-3 - Form 1041 box 13 code R.** It is a recapture of ANY credit. Built: it counts as this credit only when the screen
+     has a K-1 building with a blank amount; a blank first question stops the return; a No leaves it out with a notice (the app has
+     no other place that reads code R). Example: code R $900, first question No -> not on Form 8611, a notice tells the user to
+     report it on the form the trust's statement names. Recommend: keep, and later add the other recapture forms (4255, 8834...).
+  4. **Q-8611-4 - where "Section 42(j)(5)" is printed.** The form has no box left of line 11, and the layout may not change. Built:
+     the line 11 box holds "Section 42(j)(5) -0-". Recommend the owner looks at the preview and the PDF export once: the box is 86
+     points wide, and I could not render it.
+  5. **Q-8611-5 - the left box of lines 4 and 6.** Built: "0" left of the printed point and "333" right (so 1.000 is "1" and
+     "000"). The alternative is an empty left box for values under 1. Recommend the built one (no box looks skipped).
+  6. **Q-8611-6 - the screen no longer listed for "rental property".** A direct owner now reaches it from Other taxes (rare
+     cases), "Show all screens", or once it holds answers. Recommend adding a one-line link on the Rental property screen ("Did the
+     building have a low-income housing credit that must be paid back?") when Forms 8586 / 8609-A are built - they will own the
+     building list.
+  7. **Q-8611-7 - the K-1 note on separate returns.** The screen is one per household, so its note shows both spouses' K-1 rows
+     together; the return itself uses each spouse's own K-1s. Example: the spouse's K-1 has code G $4,000 and the building says
+     "You" - both returns stop (the Family Head's for a missing amount, the spouse's for a missing building) until the owner is
+     corrected. Recommend showing the K-1 owner's name in the note in a later pass.
+N-70. **Form 8828 screen review - what waits** (history 2026-12-15T05:45:00Z; no migration). Built closest to the IRS text - morning review:
+    (1) Lines 19 and 20 are required only when the form gets past line 17 (a gain and line 15 above line 16), not for every gain -
+        the form says "If zero or less, stop here" at line 17. Example: gain 95,000, line 15 92,000, line 16 95,000 -> nothing owed,
+        lines 19 / 20 may stay blank. Recommendation: keep.
+    (2) A date of sale before the loan closed, or outside the tax year, STOPS the return (the investigation proposed a note).
+        Example: sale typed 08/20/2025 on a 2026 return -> "is not in 2026 ... or answer No to the first question". Recommendation: keep.
+    (3) Unmarried co-owners: "Your share of this sale (%)" on Sale of your home is shown only on separate returns, so two unmarried
+        owners at 50% each still report the whole Form 1099-S on Schedule D and on Form 8828 line 9. Showing the share box for every
+        filing status needs no new field (the column exists, V668) but changes Sale of your home and Schedule D - your call.
+        Example: box 2 420,000, 50% owner -> line 9 should be 210,000.
+    (4) Sale exactly on the 9th anniversary of the loan: built (review V50) as past the period; section 143(m)(2)(B) excepts "any
+        disposition which is more than 9 years after the testing date", so the anniversary day itself is arguably still inside.
+        One day; not changed. Recommendation: leave, or move the cut-off by one day.
+    (5) A subsidized home given away in the same year another main home is sold: with one home sale on file the screen reads that
+        sale. The user would have to answer for the gift on paper. Very rare; a "this is not the home I sold" choice would fix it
+        (no new field if it clears the address). Recommendation: wait for a real case.
+    (6) FIELD DELETE (owner): the dead column `pf_line16_tax.schedule2_line13b_recapture_federal_mortgage_subsidy` (the typed
+        "Other taxes" box retired 2026-11-07) and its dead read in TaxReturnComputeService - not deleted.
+    (7) yaml catch-up for `yamls/8828-mortgage-subsidy-recapture.yaml`: the gate question as on the screen; `owner` (separate returns
+        only); required: subsidyType, propertyAddress, closingDate, and - when no home sale exists - saleDate, line9SalesPrice,
+        line12AdjustedBasis; line19 / line20 required past line 17; a note that saleDate / line 9 / 10 / 12 are read from Sale of
+        your home when a main-home row exists; lines 2a / 2b; computedOutputs (lines 7, 11, 13, 14, 17, 18, 21-23).
+    (8) Put section 143(m) and Pub. 523 in docs/books so the holding period table and the "file whether at a loss or a gain"
+        sentence can be checked on disk (both were read on the web).
+    Not done: the casualty screen sentence pointing here (branch screen-cas2); Form 8396 in the year of sale (no IRS sentence on file
+    says the carryforward ends). TO-DO.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

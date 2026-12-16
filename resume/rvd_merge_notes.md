@@ -54,7 +54,10 @@ Everything is committed; the last backend commit is a WIP commit (item 7 half do
    (2), Batch113_91_79_132_107Test.thePlanRmdIsTheBalanceOverTheTableIIIDivisor, FirstRmdCarryTest.anEmployerPlanAddsItToo,
    EarlyDistributionBaseAndIraPriorExcessTest (4; RE-PIN theTaxFreePartIsShared...: 10% tax 1,200, was 1,100 - the worksheet belongs to
    one statement, "figure the taxable part of each separately"), Form4972ChoicesTest (fixture keys), Form4972ScreenBuildTest.r3,
-   Form5329AuditFixesTest (2), Form5329MedicalEducationTest (2 - result of the last run not seen before the stop).
+   Form5329AuditFixesTest (2), Form5329MedicalEducationTest.onAJointReturnTheSpousesOwnFormAndLine4Drop (passes).
+   STILL FAILING after conversion: Form5329MedicalEducationTest.exception08IsForIrasOnlyAndAStudentWhoIsNotAChildDoesNotCount -
+   form5329() is null (the code 1 401(k) card with only exception 08 produces no Form 5329; check whether the card fixture's
+   statement id "p401k" matches / why the 10% isn't raised - expected 2,000). PensionScreenCardsTest passes after the 05/08 change.
    REMAINING failing tests to convert (from the full-suite run on this branch):
    - Line5b2026RebuildTest.aSurvivorKeepsTheRetireesAge, .box9bCostAddsBackThePriorRecovery
    - OwnerAnswerFb3EarlyExceptionTest.exceptionAppliesYesWithCode01, .exceptionNumberAloneIsAnAnswer
@@ -87,3 +90,28 @@ outstanding.md: mark N-62 (f) CORRECTED/BUILT (rvd), N-72 (4) BUILT, N-72 leftov
 ## Open questions
 - Exception 08 answered on a plan's card is now ignored silently (IRA only per the Form 5329 text); a notice could be added.
 - Simplified Method line 10 is output only when exactly one statement worksheet uses the Simplified Method (two or more: none).
+
+## PAUSED (2026-12-16, owner pause) - both branches committed and pushed (backend 3e30c7913, UI fdfa2a2f)
+- Items 1-4: DONE (unchanged from above).
+- Item 3 of the resume brief (exception 08 notice): DONE in 3e30c7913 - PensionCards.allowed adds advisory
+  FORM_5329_EXCEPTION_08_IRA_ONLY_<role> (quotes Form 5329 line 2, "the 10% additional tax stays on this plan's distribution").
+  Not yet added: a flag-form-links.ts row for it (UI), BlockingFlagMessages / FlagWordsGuard not run.
+- Item 7: STILL HALF DONE. Since the last notes: Form5329MedicalEducationTest.exception08... converted (reads EarlyTaxProbe - no Form 5329
+  when nothing is excepted on code 1; also asserts the new 08 notice); OwnerAnswerFb3EarlyExceptionTest 2 tests converted to card
+  exceptions (01 + separationYear 2026). These three were edited but NOT re-run.
+  Remaining failing (unchanged): Line5b2026RebuildTest (2), Review26k g6, Review26l fuzz, Review26m l5/l7, Review26n n5, Review26p r1,
+  Review26u w3a/w6, Review26w df9 (2), TaxReturnComputeServiceTest 19 (12 to convert, 7 to delete).
+  Found: ALL person-wide pension validators/preprocessors are dead (their keys are in PensionCards.GONE, stripped in seed):
+  emitAnnuityMethodMutualExclusionFlag, emitSimplifiedMethodInputsMissingFlag (person-wide only; the stream path PensionStreamInputs
+  still raises PENSION_SIMPLIFIED_METHOD_INPUTS_MISSING_* - KEEP that code), emitGeneralRuleRatioOutOfRangeFlag,
+  emitMultiAnnuityBasisRecoveryFlag, emitPsoElectedWithoutPensionIncomeFlag, emitRolloverFlagWithoutAmountFlag (derive sets flag+amount
+  together), withSimplifiedMethodRrbCostAndAge (+ PensionSurvivorAge.annuitantAge), PensionCostFromStatements.withBox9bCost/withPaymentCount,
+  SimplifiedMethodRequired person-wide branch, emitRrbTaxFreePartNotFiguredFlag (empty body). Plan: delete them + calls
+  (TaxReturnComputeService ~18810-18990, 19470-19900), delete the 7 flag tests, remove codes PENSION_ANNUITY_METHOD_BOTH_SELECTED_*,
+  PENSION_GENERAL_RULE_EXCLUSION_RATIO_OUT_OF_RANGE_*, PENSION_BASIS_RECOVERY_PER_ANNUITY_LIMITATION_*, PENSION_PSO_ELECTED_WITHOUT_PENSION_INCOME_*,
+  PENSION_ROLLOVER_FLAG_WITHOUT_AMOUNT_* from NonOverrideableFlags (lines ~268-307) and flag-form-links.ts (~1314-1335); adjust
+  Deferred1FBatch9Test / Stage1StatementFillTest (they call the dead helpers directly).
+  Line5b2026RebuildTest plan: convert to annuityStreams + form1099RId (a typed stream age is kept, so the survivor case gives 16,800 and
+  a blank age 49 -> 17,300); the person-wide SURVIVOR_AGE_KEPT / AGE_FROM_STARTING_DATE flag assertions go with the dead path.
+- Items 5, 6, 8: NOT STARTED (V790 still free).
+- Not run: guards, FlagWordsGuardTest, full suite, ngc, Karma.

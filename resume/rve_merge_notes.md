@@ -77,3 +77,28 @@
   swapped homes). Form 3800 carryforward rows carry an `owner`; bridge-seeded rows carry `carriedIn` and never count as typed."
 - outstanding.md: mark N-73 (4)/Q5, N-75 A14, N-76 leftovers (compare; CRP AQ), N-80 (1), N-80 (4) BUILT 2026-12-16 (rve, V791); new entry N-81
   "rve - what waits": Q1-Q4 above, Form8611Carry owner-less passive rows, guards/suite/e2e not run by the builder.
+
+## PAUSED (merge agent, 2026-12-16, owner pause)
+- State: NOT merged. Main trees are clean and match origin: be 8864a228, ui 271802ed. The rve cherry-picks were applied (no
+  conflicts) and then undone; the stale rve classes and V791 were removed from us-tax-be/target. The screen-rve branches and
+  worktrees (us-tax-be-rve 66411f612, us-tax-ui-rve a2f62fab) are untouched.
+- Checks done on the applied cherry-picks:
+  - ngc --noEmit: no errors (3 existing warnings).
+  - UI full Karma: 3046 pass, 3 fail. All 3 are the known load-flaky tests: the two Form 8949 fit tests and the
+    UnsavedChangesDialog focus test.
+  - Backend full suite: STOPPED partway (157 report files, 790 tests, 0 fail / 0 err). It is NOT complete, so the guard set
+    and FlagWordsGuardTest have not been confirmed.
+- Next:
+  1. Redo the cherry-pick.
+  2. Run the full backend suite with reports cleared, including the guards and FlagWordsGuardTest.
+  3. Restart the backend (V791). Docker Desktop was started; the backend dev server is NOT running. The UI dev server was
+     restarted (ui-dev-12.log).
+  4. Run the e2e specs. None has been run yet: review2-rve-fixes, other-tax-items-screen, medicaid-waiver-screen-review,
+     lump-sum-screen, open-questions-b64-k1-crp-schedule-se, form4797-installment-likekind, like-kind-exchanges-form-8824,
+     like-kind-exchanges-screen, like-kind-exchanges-screen-review-2026-12, rental-income-screen,
+     rental-screen-review-2026-12-15, rental-annual-totals-split, se-tax-options-screen, se-tax-options-save-load,
+     nol-carryforward-bridge, general-business-credit-screen, form3800-carryforward-by-credit-and-year.
+  5. Write the docs with the drafted script scratchpad/docs_rve.py (args: scratchpad dir, UTC time, be sha, ui sha). It makes
+     N-81 (Q1, Q3, Q4 "built closest to the IRS text - morning review"; Q2 accepted) and marks N-73 Q5, N-75 A14,
+     N-76 x2, N-80 (1)/(4) BUILT.
+  6. Then merge screen-rvd after its "FINAL DONE" line.

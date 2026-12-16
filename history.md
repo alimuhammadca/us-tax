@@ -1,3 +1,9 @@
+## 2026-12-16T02:30:00Z
+Backup: the two in-progress build branches of the owner's second review round pushed to GitHub (owner asked; main was already in sync).
+- screen-rve (taxes and property, all 6 items built, V791): backend 66411f612, UI a2f62fab - being merged.
+- screen-rvd (income and pensions, items 1-4 built, item 7 half done, items 5 / 6 / 8 in progress, V790): backend 75c47313f, UI fdfa2a2f.
+- Both branches are deleted from GitHub once merged into main.
+
 ## 2026-12-16T01:40:00Z
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 49690225107 on 8864a228 - revision ca-ustax-be--0000732 serving 100%

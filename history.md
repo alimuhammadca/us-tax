@@ -1,3 +1,12 @@
+## 2026-12-16T01:40:00Z
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows).
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 49690225107 on 8864a228 - revision ca-ustax-be--0000732 serving 100%
+  traffic, image ustax-be:8864a22; /q/health/ready UP (migrations through V789 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 49692433836 on 271802ed - live at https://www.taxbeans.com
+  (bundle main-HNF7L3TD.js, contains "Less common situations").
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped; Azure auto-starts it after 7 days).
+- Not deployed: branches screen-rvd / screen-rve (paused, unmerged). Full e2e regression not run (owner's call).
+
 ## 2026-12-16T00:10:00Z
 - **Morning review fixes, builder rvb (owner answers 2026-12-15; V788).** N-68 (i): a blank "Are both properties real
   property?" on Property swaps stops the return in the year of the swap (FORM_8824_REAL_PROPERTY_UNANSWERED, cannot be overridden;

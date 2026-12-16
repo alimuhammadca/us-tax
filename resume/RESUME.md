@@ -21,3 +21,11 @@ To resume:
 3. Helper scripts used by the merge agent are copied here (e2e.sh, suites.sh, clmerge.py, tokmerge.py, listtail.py, docsutil.py) -
    their paths point at the old session's scratchpad; edit the S= line before using them.
 4. Remove the two worktree pairs after merging (delete the UI node_modules JUNCTION first, never recursively).
+
+## Status at pause (both builders stopped cleanly, nothing uncommitted)
+- screen-rve: ALL 6 items built and committed (V791). Not yet run: guard tests, FlagWordsGuardTest, the full backend suite. Open
+  questions in resume/rve_merge_notes.md (Q2: confirm the output column out_form_1040.tac_form8621_fund_taxes_json). Ready to merge.
+- screen-rvd: items 1-4 DONE (line 24f per employer, insolvency per person, Other pay listing, PSO per plan). Item 7 HALF DONE (WIP
+  commits be 75c47313f / ui fdfa2a2f; about 30 backend tests still fail - list in resume/rvd_merge_notes.md). Items 5 (line 24b beside
+  8l), 6 (dependent RMD waiver reason) and 8 (workplace rollover split) NOT STARTED. V790 still free.
+  Next: finish item 7 (or revert its two WIP commits and merge items 1-4 first), then build 5, 6, 8.

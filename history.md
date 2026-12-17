@@ -1,3 +1,12 @@
+## 2026-12-16T22:20:00-05:00
+Deploy-on-push RE-ENABLED (owner's request; it was disabled 2026-10-12): `backend-deploy.yml` (us-tax-be main 3dae4501f) and
+`azure-static-web-apps.yml` (us-tax-ui main 63dc577c0) now also run on every push to main - a merged pull request is a push to main -
+and can still be run by hand. PR preview deploys stay off. The change itself was pushed with [skip ci], so it deployed nothing.
+- Consequence: the backend workflow's "Ensure prod Postgres is running" step starts pg-ustax-9u14g on every push to main.
+- Slip: the same commit first went onto branch codex/2026-statement-fidelity (be 2563f032a, ui b091e50b), which both repos had been
+  switched to; it was then cherry-picked onto main. The copy on that branch is identical and harmless; left in place.
+- Admin UI (us-tax-admin-ui) workflow not changed (owner named the two).
+
 ## 2026-12-16T02:30:00Z
 Backup: the two in-progress build branches of the owner's second review round pushed to GitHub (owner asked; main was already in sync).
 - screen-rve (taxes and property, all 6 items built, V791): backend 66411f612, UI a2f62fab - being merged.

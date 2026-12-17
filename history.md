@@ -1,3 +1,27 @@
+## 2026-12-17T18:12:54-05:00
+TaxBeans Design System and Shell - Proposal and Plan.pdf, local pilot (Codex). Local feature/taxbeans-design-shell branches from
+codex/2026-statement-fidelity in us-tax-ui (b091e50b), us-tax-be (2563f032a) and the workspace (aac77d9). No remote push or PR.
+
+- us-tax-ui 11bc1347. Self-hosted Inter for the shell and interviews, local DM Sans and Sora for existing styling, design tokens,
+  PrimeNG Aura, form controls, focus, feedback, save and continue, inactivity warning and responsive navigation. See DESIGN-SYSTEM.md.
+- Six stages use the existing eligibility rules. Added stage overviews, topic search, Home and Review views of the checklist,
+  household actions, browser history, linked corrections, a help panel, status indicators and a return-specific result summary.
+  The statement toolbar uses sender hints tied to entry IDs, with numbered fallbacks. Added an external action bar and combined
+  PDF review dialog. The paper form components, tax calculations, PDF generation, payment handling and filing rules were left alone.
+- us-tax-be 6b6f3e47b changes Playwright helpers only. Added stage and household navigation with legacy fallbacks and narrowed
+  TypeScript inference at the JSON transport boundary. No Java application, schema or data changes.
+- Built with npm run build -- --configuration production,docker. Docker Desktop runs us-tax-ui:design-shell as us-tax-ui-local
+  on http://localhost:4200, with nginx forwarding /api and /profiles to us-tax-be-local on us-tax-local. Reused the existing
+  backend on port 8080 and PostgreSQL in nifty_boyd. Verified nginx, database readiness, backend health, protected API through
+  the UI, the deployed JavaScript bytes and public routes in headless Chrome. The build warned about the 11.24 MB initial
+  bundle (6 MB warning threshold), existing Angular template diagnostics and pako CommonJS.
+- Focused Angular tests passed 223, skipped 3. Focused Playwright helper TypeScript check passed. Synthetic Angular layout checks
+  at 1366x768, 1440x900 and 1920x1080 covered Home, Income, Employment, Help, Documents and Review. Corrected the sidebar count
+  wrap, icon contrast and target sizes. The measurements preceded the final Review totals and category labels.
+- Pending acceptance work includes authenticated end-to-end journeys, assistive technology checks and overnight regression and
+  PDF parity comparisons. Review focuses a known field when mapped, otherwise the destination screen. Some existing controls
+  retain component-specific styles. Progress is conservative where the app has no definitive completion rule.
+
 ## 2026-12-16T22:20:00-05:00
 Deploy-on-push RE-ENABLED (owner's request; it was disabled 2026-10-12): `backend-deploy.yml` (us-tax-be main 3dae4501f) and
 `azure-static-web-apps.yml` (us-tax-ui main 63dc577c0) now also run on every push to main - a merged pull request is a push to main -

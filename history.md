@@ -1,3 +1,13 @@
+## 2026-12-18T11:01:36-05:00
+Production release of unsaved edit protection, import review, statement matching and combined PDF integrity.
+- Backend PR https://github.com/alimuhammadca/us-tax-be/pull/4 merged at 241191ec28cbe95e701ec0a52597e49fc1f5ff6c.
+  Azure Container Apps workflow https://github.com/alimuhammadca/us-tax-be/actions/runs/50330312508 succeeded, including its PostgreSQL readiness and backend health checks.
+- UI PR https://github.com/alimuhammadca/us-tax-ui/pull/4 merged at d35dfeeabebbcd0e82596a105cccb63732aa0280.
+  Azure Static Web Apps workflow https://github.com/alimuhammadca/us-tax-ui/actions/runs/50332348486 succeeded. Verified the public version tag d35dfee on www.taxbeans.com,
+  the startup build stamp (main-IAH7ZWSL.js and chunk-2OILHPKD.js) and the review and incomplete-PDF safeguards in chunk-4JEOLVFQ.js.
+- The separate workspace performance pilot b200b163 stayed local. Release checks used public files only.
+  Full regression and broad PDF validation remain pending. No production taxpayer records were used for verification.
+
 ## 2026-12-18T10:40:59-05:00
 Local work on extended scope items 4 through 7. All three repositories use feature/return-integrity-import-performance.
 - Started from main at 3472db4 (workspace), 0b612163 (UI) and bd6433878 (backend). Backend a2d166bd5 adds

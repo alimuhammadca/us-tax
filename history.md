@@ -1,3 +1,10 @@
+## 2026-12-18T12:35:33-05:00
+Production deployment of registration recovery, verification and customer support guidance.
+- Frontend PR https://github.com/alimuhammadca/us-tax-ui/pull/6 merged into main at fed4f72289b2df25f98f912553b7d541ca9dc176. Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50350284365 succeeded.
+- Confirmed the live version fed4f72 at www.taxbeans.com and the startup build stamp (main-6VKC2Z4K.js and chunk-COANGSNA.js). Verified registration recovery and verification messages, the profile, inbox and support guidance in chunk-QAF5HXNE.js, and the deferred statement module chunk-N7ONDCZ4.js.
+- Chrome verified the public sign-in redirect, both forms, disabled empty submissions, legal link destinations and navigation back to sign-in. No credentials were submitted and no account, SMS, support or taxpayer records were created.
+- This releases the local work recorded below. No backend or database changes. The page 12 staff findings remain open. Earlier latency measurements describe UI 96e873f. Full end-to-end regression and broad PDF validation were not run for this release.
+
 ## 2026-12-18T12:17:20-05:00
 Extended Scope pages 8–11 · Local follow-up on feature/account-recovery-latency in us-tax-ui and us-tax.
 - UI 131b00cc separates registration from profile retries. A rejected or interrupted profile save no longer reports successful registration. A password-only account can recover its profile after refresh or sign-in, subject to a confirmed lookup and the same account. Existing email and phone verification gates remain. Resending, verifying and email checks are serialized. Profile, Messages and Support guidance explains verification, sensitive information to omit and where replies appear. No changes to staff tools or backend services.

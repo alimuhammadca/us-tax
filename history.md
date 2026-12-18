@@ -1,3 +1,43 @@
+## 2026-12-18T11:01:36-05:00
+Production release of unsaved edit protection, import review, statement matching and combined PDF integrity.
+- Backend PR https://github.com/alimuhammadca/us-tax-be/pull/4 merged at 241191ec28cbe95e701ec0a52597e49fc1f5ff6c.
+  Azure Container Apps workflow https://github.com/alimuhammadca/us-tax-be/actions/runs/50330312508 succeeded, including its PostgreSQL readiness and backend health checks.
+- UI PR https://github.com/alimuhammadca/us-tax-ui/pull/4 merged at d35dfeeabebbcd0e82596a105cccb63732aa0280.
+  Azure Static Web Apps workflow https://github.com/alimuhammadca/us-tax-ui/actions/runs/50332348486 succeeded. Verified the public version tag d35dfee on www.taxbeans.com,
+  the startup build stamp (main-IAH7ZWSL.js and chunk-2OILHPKD.js) and the review and incomplete-PDF safeguards in chunk-4JEOLVFQ.js.
+- The separate workspace performance pilot b200b163 stayed local. Release checks used public files only.
+  Full regression and broad PDF validation remain pending. No production taxpayer records were used for verification.
+
+## 2026-12-18T10:40:59-05:00
+Local work on extended scope items 4 through 7. All three repositories use feature/return-integrity-import-performance.
+- Started from main at 3472db4 (workspace), 0b612163 (UI) and bd6433878 (backend). Backend a2d166bd5 adds
+  the existing opaque entryId to statement summaries. No schema change. The UI accepts older summaries without
+  guessing an association. The entry endpoint must return the requested ID. Roll out the additive API before the UI.
+- UI 372215bb tracks submitted values before token retrieval, guards reused editors and late saves, and keeps
+  Save and continue on the editor when newer changes are pending. Extraction, creation and deletion do not
+  acknowledge an open statement's edits.
+- Uploads now open a field comparison with no changes selected. The review reads a private draft through the
+  existing statement parsers, including unsaved text buffers. It checks account, year, return, person and entry
+  again on Apply. Missing and unread values cannot overwrite an answer. Later edits survive. No confidence
+  percentages were invented. Save is still explicit. Entry labels use stable, unique IDs.
+- Combined PDF download validates return identity, computation, form list, repeated attachment IDs and
+  copy selectors. A timed-out renderer cannot supply a subsequent request. A missing, unsupported, ambiguous,
+  failed or incomplete render blocks the download. The prior selection is restored where still applicable.
+  Form 1116 is no longer limited to four preview indices. No paper layout or tax calculation was redesigned.
+- Performance details and reproduction commands are in us-tax-ui/performance/workspace-2026-12-18.md.
+  UI 0bfcbdd9 records the decision. Kept the experiment separately on local UI feature/workspace-performance-pilot
+  at b200b163. It defers editors and prepares blank 1040 vectors during idle time. Production builds showed
+  15.8% less Brotli-compressed JS and CSS through workspace entry but 5,891 extra bytes on public startup.
+  The pilot missed the 5% timing limit on Form 1040 preview (+6.7% cold and +6.3% warm). Do not promote it.
+  In 10 cold and 10 warm pairs on loopback, all 40 synthetic combined returns had three pages and both 1040
+  static layers hashed identically. Separate workspace and 1099-INT download recovery checks passed.
+- Checks passed in the production build, Java StatementEntrySummaryTest and ReturnFormListTest (28 passed)
+  and the focused Chrome suite (243 passed on the primary branch, 244 on the pilot, 3 skipped on each). A synthetic two-activity Form 4562 test verified the
+  filled values, page count, order and original selection. Browser comparisons used synthetic data only.
+- Existing Windows Angular watch picked up the UI edits. No backend deployment, cloud extraction, production change,
+  Azure PostgreSQL action, remote push or PR. Full end-to-end regression and broad PDF validation were not run.
+  Unrelated working tree changes and local files were left alone.
+
 ## 2026-12-18T08:21:05-05:00
 Production release of the resizable sidebar, faster startup and statement upload safeguards.
 - Merged UI PR https://github.com/alimuhammadca/us-tax-ui/pull/3 into main at 0b61216397dd413028b4b1b588e478eb8af4e3af.

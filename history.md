@@ -1,3 +1,9 @@
+## 2026-12-18T15:35:00-05:00
+Production deployment of the staff dashboard and performance fixes for Extended Scope pages 12 and 8.
+- Frontend PR https://github.com/alimuhammadca/us-tax-ui/pull/7 merged into main at 97e8532d1e625bcc875c471d85b5ac6aa8f5ec6d. Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50382428447 succeeded.
+- Verified live version 97e8532 at www.taxbeans.com, the startup build stamp (main-HUHAUVSD.js and chunk-Y7UCNFEP.js), dashboard request and draft checks, the shared dependency entry chunk-7NFT2VXT.js, and workspace chunk-E7JWF4LM.js with the preview and PDF changes. Confirmed 59 separate editor imports and fetched 1099-INT module chunk-N7ONDCZ4.js.
+- Chrome verified signed-out redirects from /app and /admin/support, sign-in, registration, disabled empty submissions and legal links. No credentials or real staff messages were submitted. The performance, PDF and delayed-response checks below were local. No production backend or database changes. The full overnight regression and broad PDF suite were not run.
+
 ## 2026-12-18T15:13:09-05:00
 Extended Scope pages 12 and 8 · Local branch feature/staff-dashboard-performance in us-tax-ui and us-tax.
 - UI 880160ed fixes the confirmed support dashboard races. Late replies cannot erase newer drafts or show success on another case. Triage saves update the correct row without taking over the selection. Only the latest queue read controls rows, error and loading state. A filter change clears stale cases and a refresh preserves edits on the current case. Staff permissions and API contracts are unchanged. See us-tax-ui/account-support-review-2026-12-18.md.

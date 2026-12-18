@@ -1,3 +1,18 @@
+## 2026-12-18T11:23:58-05:00
+Production release of individual return loading, error handling and workspace performance changes.
+- UI PR https://github.com/alimuhammadca/us-tax-ui/pull/5 merged to main at 96e873fce5883e4e1bf32cce7956490887e9ae0a. Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50336587800 succeeded.
+- Verified the public version 96e873f at www.taxbeans.com, startup build stamp (main-YF5XQHHX.js and chunk-LLXBPUXY.js), return error and retry messages in chunk-RZGFRIDK.js, and the deferred 1099-INT editor in chunk-SPCQW422.js. Public assets only. No taxpayer data accessed.
+- The local results and UI review below are part of this release. No backend or database changes. The registration and support findings remain open. High-latency testing, full regression and broad PDF validation remain pending.
+- To reverse this UI release, revert the UI merge through a reviewed PR and verify the resulting deployment. A full revert would also remove the new individual return protections, so isolate the loading optimization for any performance-only rollback.
+
+## 2026-12-18T11:07:24-05:00
+Extended Scope pages 4–5, 8 and 9–12 · Local follow-up on feature/return-loading-access-performance in us-tax and us-tax-ui.
+- UI 8914db1c scopes the sidebar, estimate, preview and available downloads to the selected return. A separate or dependent return cannot borrow household figures while its ID or computation is unavailable. Failed reads support retry and a missing saved return offers Compute return. Pending reads and computations are invalidated when the year or session changes. Checked the related backend GET behavior. No backend changes.
+- Reworked the held loading pilot. Selected editors are deferred and blank Form 1040 layers are prepared after an idle fetch. All 373 form tags and their bindings were retained. Production compilation passed. Compressed code through workspace entry decreased 15.98% (2,045,371 to 1,718,581 bytes). Public startup increased 5,998 bytes and requests through entry went from 4 to 26.
+- UI 31170986 includes performance/preview-retest-2026-12-18.md and account-support-review-2026-12-18.md. Local Chrome ran ten cold and ten warm paired visits per build for the full synthetic journey and W-2 bookmark. Median 1040 preview improved from 122.5 to 115 ms cold and 119.5 to 112.5 ms warm. All 40 full journeys produced a three-page PDF and matching blank vector layers. Separate screenshots of both pages matched the baseline. Workspace and deferred 1099-INT reload checks passed. No production timing or full overnight regression.
+- Focused Chrome tests passed 412 checks plus three temporary review probes, with three skipped. The probes confirmed false success after a failed registration profile save, a late staff reply wiping the next case's draft and stale filtered staff rows. Also review SMS resend overlap and sensitive-data guidance. Account and support screens were reviewed only. No real messages or account changes.
+- New work is local only. Windows Angular watch rebuilt. The previous release was separately verified in production and the shared release history merged via us-tax PR #4 at 8b73314. No PR or deployment of this follow-up.
+
 ## 2026-12-18T11:01:36-05:00
 Production release of unsaved edit protection, import review, statement matching and combined PDF integrity.
 - Backend PR https://github.com/alimuhammadca/us-tax-be/pull/4 merged at 241191ec28cbe95e701ec0a52597e49fc1f5ff6c.

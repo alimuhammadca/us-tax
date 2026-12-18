@@ -1,3 +1,15 @@
+## 2026-12-18T08:21:05-05:00
+Production release of the resizable sidebar, faster startup and statement upload safeguards.
+- Merged UI PR https://github.com/alimuhammadca/us-tax-ui/pull/3 into main at 0b61216397dd413028b4b1b588e478eb8af4e3af.
+  Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50302778914 succeeded.
+- Verified www.taxbeans.com/version.json reported 0b61216. The public startup files main-JUAARZR7.js and chunk-W3GOMTHS.js included the matching
+  build stamp and Cancel upload control. The deferred chunk-W3APYVAT.js was accessible and contained Resize sidebar
+  and Upload statement. No production taxpayer data was accessed or changed.
+- The production build passed locally and the focused Chrome suite passed 189 tests with three existing skips.
+  Live Azure extraction and PostgreSQL readback used the local application and generated W-2s as recorded below.
+  Full regression and broad PDF comparison remain pending. No backend changes, database deployment or Azure PostgreSQL
+  state changes were needed. Local main was fast-forwarded. Unrelated working files were excluded from the release.
+
 ## 2026-12-18T07:25:27-05:00
 Live statement extraction and local deployment verification on feature/sidebar-resize, UI 00c692e3.
 - Windows Angular watch/live reload served http://localhost:4200/app and forwarded the API to the running us-tax-be-local

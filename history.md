@@ -1,3 +1,63 @@
+## 2026-12-18T07:25:27-05:00
+Live statement extraction and local deployment verification on feature/sidebar-resize, UI 00c692e3.
+- Windows Angular watch/live reload served http://localhost:4200/app and forwarded the API to the running us-tax-be-local
+  on port 8080. Confirmed its JDBC target is postgres:5432/quarkus on local Docker Desktop and readiness was UP.
+  No backend changes. Used the configured Firebase test account with phone verification and the generated
+  statements_test_files/2026/w-2.pdf. The test isolated navigation preferences and blocked unrelated application writes.
+- First test harness attempt forwarded an empty multipart upload, confirmed by the backend audit (0 bytes, HTTP 400).
+  Removed both temporary entries. Retried with native Chrome uploads and paused only the live responses via DevTools.
+  Two 1,015,120 byte uploads reached Azure Document Intelligence, each HTTP 200 with 24 mapped fields. Checked boxes 1
+  and 2 against w-2.truth.json (85,432.10 and 9,876.54). Three requests in total may count toward test-account usage.
+- Switched from temporary W-2 A to B via the toolbar while the first live response was held. B kept its original wages
+  and both SQL rows stayed unchanged. During the next upload to A, edited wages to 86,432.10. The correction and
+  extracted withholding appeared together. No early write. Verify & Save wrote A once. Local se_w2, API readback and
+  reopening A confirmed 2026 wages 86,432.10 and withholding 9,876.54. B retained its checked values.
+- Deleted only the temporary W-2 entries through the authenticated API and confirmed zero remaining test rows in
+  PostgreSQL. The before/after digest of all pre-existing se_w2 rows matched on both runs. No live taxpayer document,
+  production database, remote Git push, PR, merge or production deployment. The test harness is local in codex-temp.
+
+## 2026-12-17T22:58:46-05:00
+Statement upload ownership (extended scope item 2) on local feature/sidebar-resize, UI 00c692e3, baseline 95146db0.
+- Before the fix, controlled Chrome tests using the W-2 component reproduced both an A response reaching B's next PUT
+  (900 replacing 200) and a manual 52000 correction replaced by 51000. HTTP was intercepted. No real records were written.
+- Only a loaded entry can start an upload. Bind the request to its signed-in user, tax year, return, person/dependent,
+  statement ID, entry ID, form instance and load revision. Check again before HTTP and before applying. Existing entry
+  IDs suffice for new copies. Replaced the shared form-only result signal and removed the obsolete legacy W-2 listener.
+- Abort obsolete requests on navigation, deletion, supersession or teardown. Ignore late successes and errors, including
+  out-of-order entry reads. Added Cancel upload on the loading overlay and a two-minute timeout. Cancel stops the client
+  and discards results. A request already received by the extraction service may still run and count toward its usage limits.
+- Preserve later edits in the model and typed controls, including separate PDF-style input buffers. Extraction no longer
+  acknowledges a save. No statement layout, backend, schema, tax calculation or selective import preview changes.
+- Production build and budgets passed. Focused headless Chrome run passed 189 tests (17 new, three existing skips).
+  Cases include real W-2 input edits, inspected save payloads, scope changes, overlapping requests, retry, deletion,
+  nested rows, unsaved status and clicking Cancel. Synthetic server responses only. No Azure OCR call, live database
+  verification, full regression or broad PDF run. Windows Angular reloaded locally. No remote push or production deployment.
+
+## 2026-12-17T22:36:35-05:00
+Production performance pilot on local feature/sidebar-resize (UI 95146db0, baseline c2b0f7bb).
+- Split the protected /app workspace from startup. Preload static code after a successful SMS send. The existing guards
+  still control activation. Added a loading indicator and manual reload on chunk failure. The first route-only trial
+  delayed instant sign-in by about 0.5 s, which prompted the SMS overlap. No tax form, calculation, API or role changes.
+- Added initial and total JavaScript build limits, a routing test and isolated loopback benchmarks. See us-tax-ui/performance/README.md
+  for the plan, production graph, reproducible commands, full timings and tradeoffs. Normal builds exclude synthetic identity and data.
+- Local Chrome over Brotli 5, 20 cold and 20 warm visits per build per scenario. Startup JS + CSS went from 11.24 MB to
+  1.08 MB decoded and 2,029,098 to 263,116 bytes compressed. Total compressed code increased 9,914 bytes. Median cold sign-in
+  571 to 177 ms. Start through Employment with a fixed simulated one-second SMS pause 2820 to 2039 ms. Warm Verify to
+  Employment rose 25.5 ms (4.8%). Cold existing-session W-2 bookmark 1687 to 1369 ms. No pooled median slowdown exceeded 5%.
+- Production build passed. Focused Chrome tests 172 passed, three already disabled. Both failure/reload checks passed and
+  80 synthetic Form 1040 + Schedule B downloads opened with three pages. No full e2e or PDF content/visual comparison.
+  Before rollout check a slower network, real staging authentication and a complex return. Windows ng serve reloaded on
+  127.0.0.1:4200. No remote push, deployment or Azure changes.
+
+## 2026-12-17T21:58:09-05:00
+Local development setup for feature/sidebar-resize (UI c2b0f7bb). The owner prefers the frontend directly on Windows.
+- Stopped the us-tax-ui-local container. Left us-tax-be-local on port 8080 and PostgreSQL nifty_boyd in Docker Desktop.
+- Started Angular CLI on Windows with ng serve --configuration development --host 127.0.0.1 --port 4200 --watch --live-reload.
+  The existing proxy.conf.mjs forwards /api and /profiles to 127.0.0.1:8080. No project configuration changes.
+- Verified http://localhost:4200/app, the sidebar divider in main.js, API proxy 401 matching the protected endpoint, backend
+  readiness and PostgreSQL. Chrome refreshed automatically on a temporary change to src/index.html. Restored the original bytes.
+  Adding a new file in public alone did not trigger refresh in the test. No remote or production changes.
+
 ## 2026-12-17T21:35:07-05:00
 Restored sidebar resizing on local feature/sidebar-resize branches created from main in us-tax-ui, us-tax-be and us-tax.
 - UI c2b0f7bb. The new shell had dropped the draggable divider. Restored it alongside the expanded desktop sidebar.

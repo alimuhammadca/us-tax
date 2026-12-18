@@ -1,3 +1,10 @@
+## 2026-12-18T11:23:58-05:00
+Production release of individual return loading, error handling and workspace performance changes.
+- UI PR https://github.com/alimuhammadca/us-tax-ui/pull/5 merged to main at 96e873fce5883e4e1bf32cce7956490887e9ae0a. Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50336587800 succeeded.
+- Verified the public version 96e873f at www.taxbeans.com, startup build stamp (main-YF5XQHHX.js and chunk-LLXBPUXY.js), return error and retry messages in chunk-RZGFRIDK.js, and the deferred 1099-INT editor in chunk-SPCQW422.js. Public assets only. No taxpayer data accessed.
+- The local results and UI review below are part of this release. No backend or database changes. The registration and support findings remain open. High-latency testing, full regression and broad PDF validation remain pending.
+- To reverse this UI release, revert the UI merge through a reviewed PR and verify the resulting deployment. A full revert would also remove the new individual return protections, so isolate the loading optimization for any performance-only rollback.
+
 ## 2026-12-18T11:07:24-05:00
 Extended Scope pages 4–5, 8 and 9–12 · Local follow-up on feature/return-loading-access-performance in us-tax and us-tax-ui.
 - UI 8914db1c scopes the sidebar, estimate, preview and available downloads to the selected return. A separate or dependent return cannot borrow household figures while its ID or computation is unavailable. Failed reads support retry and a missing saved return offers Compute return. Pending reads and computations are invalidated when the year or session changes. Checked the related backend GET behavior. No backend changes.

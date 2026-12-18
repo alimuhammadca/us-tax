@@ -1,3 +1,21 @@
+## 2026-12-18T23:30:00-05:00
+Review of the Codex releases (UI PRs #1-#7, backend PRs #2-#4) against the two Dec 17 proposals, then e2e repair for the new shell (Claude).
+- Three read-only reviews: logic changes sound (upload ownership, own-return figures, combined-PDF checks, entry IDs, V792, registration,
+  staff dashboard; no security issue). Open: a save baseline now taken from submitted text (a screen that reformats after save may read
+  unsaved - unverified in a browser), staff reply outcome hidden when the case changes, sign-up retry hides 4xx, the shell replaced the
+  old flow outright (proposal said pilot first), no "Unable to check" text, help not per screen, stale rail status. Speed: start-up cut
+  came in UI #3 (11.2 MB -> 1.1 MB); later "15.6%/16%" figures are through-workspace, start-up bytes rose slightly.
+- e2e baseline on main (7 specs, 40 tests): 19 failed - moved stages, Get started order, removed person-tab buttons, K-1 "#1" -> "· 1",
+  "Save" vs "Save and continue".
+- UI c851bf90 (merged to main, deployed by push): topbar button always named "Compute return" (estimate visible + description), balance
+  due neutral (tb-owed), Home / Review buttons "Compute your return", Get started step bar hidden under the stage rail (the rail drives
+  Next, proposal pp. 7 / 17), Review issue text cleared on leaving. Karma for touched files passes; ngc clean.
+- Backend repo e2e only 6d136ea4b, merged as 64ae48b5b with [skip ci] (no backend deploy, Postgres untouched): stage-aware helpers,
+  household helpers, get-started rewritten for the rail, '#N' -> '· N', exact 'Save' in 215 files. Re-run 38 of 40 measured tests pass.
+- Left: 3 tests hit 429 calculation_running; specs still using old section titles (~14 files) / "Back to Your checklist"; ~15 files click
+  links inside closed stages; 32 heading checks; line1z:208 (W-2 box 12 code Q not seen) and k1-re-professional (field undefined) look
+  like data issues. Full regression not run.
+
 ## 2026-12-18T15:35:00-05:00
 Production deployment of the staff dashboard and performance fixes for Extended Scope pages 12 and 8.
 - Frontend PR https://github.com/alimuhammadca/us-tax-ui/pull/7 merged into main at 97e8532d1e625bcc875c471d85b5ac6aa8f5ec6d. Azure Static Web Apps deployment https://github.com/alimuhammadca/us-tax-ui/actions/runs/50382428447 succeeded.

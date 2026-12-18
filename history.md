@@ -1,3 +1,17 @@
+## 2026-12-17T21:21:01-05:00
+TaxBeans design system and shell deployed to production after the owner approved merging the local pilot.
+- Backend PR https://github.com/alimuhammadca/us-tax-be/pull/3 merged into main at bd6433878. Deployment run
+  https://github.com/alimuhammadca/us-tax-be/actions/runs/50202503139 succeeded. Azure Container Apps revision
+  ca-ustax-be--0000734 served 100% of traffic with image ustax-be:bd64338. Health was Healthy and /q/health/ready was UP before stopping PostgreSQL.
+- Frontend PR https://github.com/alimuhammadca/us-tax-ui/pull/2 merged into main at 01d45733. Deployment run
+  https://github.com/alimuhammadca/us-tax-ui/actions/runs/50202534849 succeeded. Verified www.taxbeans.com/version.json
+  reported 01d4573 and the live main-WJHUO2B2.js contained that build ID and the new topic finder.
+- Verified both local application main branches match their merged commits and the feature trees. The paused screen-rvd
+  and screen-rve branches were left alone. Full regression and PDF comparisons remain pending.
+- The backend workflow started pg-ustax-9u14g in resource group ocr. After both deployments and live checks passed,
+  stopped the Azure PostgreSQL server at the owner's request and verified state Stopped. Database-backed features
+  require a restart. Local Docker services were left running.
+
 ## 2026-12-17T18:12:54-05:00
 TaxBeans Design System and Shell - Proposal and Plan.pdf, local pilot (Codex). Local feature/taxbeans-design-shell branches from
 codex/2026-statement-fidelity in us-tax-ui (b091e50b), us-tax-be (2563f032a) and the workspace (aac77d9). No remote push or PR.

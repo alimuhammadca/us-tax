@@ -1,3 +1,11 @@
+## 2026-12-17T21:35:07-05:00
+Restored sidebar resizing on local feature/sidebar-resize branches created from main in us-tax-ui, us-tax-be and us-tax.
+- UI c2b0f7bb. The new shell had dropped the draggable divider. Restored it alongside the expanded desktop sidebar.
+  Pointer capture tracks fast drags. Width ranges from 240 to 480 px and survives collapse and expand in the same session.
+  The focused divider supports Left and Right in 10 px steps, Home for minimum and End for maximum. Hidden below 960 px and in print.
+- Headless Chrome verified drag, release, bounds, content alignment, collapse and reopen, keyboard, mobile and print with synthetic data.
+  Added a shell regression test. Focused Angular suite passed 224 with three skipped. No backend edits, pushes or deployments.
+
 ## 2026-12-17T21:21:01-05:00
 TaxBeans design system and shell deployed to production after the owner approved merging the local pilot.
 - Backend PR https://github.com/alimuhammadca/us-tax-be/pull/3 merged into main at bd6433878. Deployment run

@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-85 Deductions screens program - owner decisions parked (2026-12-19): items 1-3 so far.
     N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens DONE (merged); leftovers 4-6; full regression not run (7).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
@@ -1432,6 +1433,17 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-85. **Deductions screens program - owner decisions parked (2026-12-19)** (plan resume/deductions_plan.md; reports
+  resume/deductions/). The build carries on without these; answer any time.
+  1. Standard or itemized deductions: add a Schedule A line 8b box for home mortgage interest NOT reported on a Form 1098 (e.g. a
+     loan from the seller - the 2026 Schedule A instructions put it on line 8b with the lender's name, SSN/EIN and address). New
+     saved fields (amount + lender details). Recommend YES. Today the only box replaces the Form 1098 amounts, so the seller-loan
+     case cannot be entered. Example: $6,000 paid to the seller who financed the house - today it can't go on line 8b.
+  2. Standard or itemized deductions: the saved field `section250DeductionAmount` has no screen and nothing reads it. Recommend
+     DELETE (not in production; a field delete needs your yes).
+  3. Tips, overtime, car loan interest and senior deduction: when only the car loan part applies (e.g. the spouse on a separate
+     return), the sidebar still says the full name. Recommend a second name "Car loan interest (Schedule 1-A)" for that case
+     (sidebar name change needs your yes).
 N-84. **Open after the Incomes section (2026-12-19)** (history 2026-12-19T08:00:00-05:00). All 37 Incomes screens on the review page
   (claude.ai artifact "TaxBeans Input Forms Review") are reviewed, built and merged. Still open:
   1. Social Security benefits - owner answers wanted on N-77 item 2 (a blank year on a back-payment row stops the election; recommend

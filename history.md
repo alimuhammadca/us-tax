@@ -1,3 +1,15 @@
+## 2026-12-19T10:30:00-05:00
+Five Dependent-tab income screens reviewed (read-only reports in the session scratchpad); builds started.
+- Reviews: Jobs and wages (5 real), Tips (10 real), kiddie income (9 real - Form 8615 used the filer's income for any dependent),
+  income adjustments (5 real - an excess IRA contribution withdrawn in time still got the 6% tax), additional deductions (8 real).
+- Owner decisions: the dependent's Tips screen is listed only when the dependent's Form W-2 shows tips (Jobs and wages links to it);
+  N-15 (P1) settled "add the screens" - a dependent's own return gets Form 4852, business income / Schedule SE and business property
+  / installment sale screens; kiddie tax for a dependent who is not your child asks for that child's parent's figures (new fields);
+  the dependent's foreign-account questions move to their own card with the Schedule B line 7b country box (new field); Trump
+  account excess questions move to the dependent's Trump account screen.
+- Three builders on branches screen-depc (Jobs and wages, Tips; V797 if needed), screen-depd (dependent business-return screens;
+  V798), screen-depe (kiddie, adjustments, additional deductions; V799).
+
 ## 2026-12-19T08:00:00-05:00
 Deployed the seven Incomes screens and the income-and-pensions round to production and locally.
 - Production: backend-deploy.yml run 50487879141 on 06747d1e9 - revision ca-ustax-be--0000738 100% on ustax-be:06747d1,

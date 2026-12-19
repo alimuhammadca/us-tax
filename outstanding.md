@@ -1439,6 +1439,7 @@ N-84. **Open after the Incomes section (2026-12-19)** (history 2026-12-19T08:00:
   2. Dependent-tab income screens on the review page not yet reviewed: Employment (employment-dependent), Tips (tips-dependent),
      Kiddie income (kiddie-income-dependent), Income adjustments (income-adjustments-dependent), Additional deductions
      (additional-deductions-dependent). IN PROGRESS 2026-12-19 (owner asked).
+     Reviewed 2026-12-19; owner decisions in history 2026-12-19T10:30; N-15 (P1) answered "add the screens". Builds on screen-depc/d/e.
   3. Dependent-tab screens outside income, not yet reviewed: Estimated tax payments (estimated-tax-payments-dependent); Medicaid
      waiver payments and Uncollected Social Security on the dependent's tab are reached from the job-pay screen.
 N-83. **Seven Incomes screens follow-ups (2026-12-18)** (history 2026-12-18T23:30:00-05:00; V794, V795, V796).

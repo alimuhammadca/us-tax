@@ -1,0 +1,13 @@
+# Form 1040 line 1c / Form 4137 on a DEPENDENT's own return ("Tips not counted in {first}'s W-2 pay", dependent's tab).
+# Saved as tip-income-dependent: one envelope keyed by dependent id; the dependent's own return reads it as its tip-income-taxpayer
+# form (DependentLine1Forms). Same sections and fields as 1c-tip-income-taxpayer.yaml, worded about the dependent by name; cards are
+# pre-filled from the dependent's own Forms W-2 (box 7, box 8, box 12 code TP) as on your tab (2026-12-19).
+# Listed (owner 2026-12-19) only when the dependent's own Form W-2 shows tips (box 7, box 8 or code TP above 0) or the screen holds
+# saved answers - and, as every own-return screen, only with the dependent's own return on (D2). Otherwise reached from the
+# "got tips that weren't fully reported" tick on the dependent's Jobs and wages screen.
+name: tip-income-dependent
+title: Tips not counted in {first}'s W-2 pay
+multiplicity: single
+formName: 4137
+category: tipIncome
+sameAs: tip-income-taxpayer

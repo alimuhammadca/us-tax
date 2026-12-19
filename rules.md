@@ -1288,3 +1288,13 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
 - Form 4137 line 10 (2026 instructions): government-employee tips subject only to the 1.45% Medicare tax (medicareOnlyGovernmentTips)
   come off line 6 only for the comparison with line 9; line 6 and line 12 keep the full amount, and the amount is written in as
   "1.45% tips" beside line 10 (Form4137.line10MedicareOnlyTipsWriteIn, V796).
+- A dependent's own-return screen that can only apply with a statement (Tips: a W-2 showing tips; Form 8919: a Form
+  1099-NEC/MISC) is listed only with that statement or saved answers, and stays reachable from its tick on Jobs and wages.
+- A dependent's own copy of a taxpayer screen reuses the component with [dependentId] and an -dependent envelope form id.
+  The mapper saves one row per dependent (dependent_id), and compute reads it through DependentLine1Forms into the -taxpayer slot.
+  Never copy compute.
+- A dependent who is not your/your spouse's child (Form8814Parent.parentsChild false; a blank relationship counts as your
+  child) uses figures typed on kiddie-income-dependent for Form 8615 lines A-C/6/7, never your return (i8615). Two screens share
+  pf_kiddie_income: each saves by a fresh read and merge.
+- A Liquibase formatted-SQL comment line must not begin with a directive word ("-- property", "-- comment", "-- rollback", ...):
+  V798 failed to start on "-- property (Form 4797 ...)" (2026-12-19). Reflow the comment.

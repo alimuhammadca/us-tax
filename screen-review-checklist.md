@@ -885,6 +885,16 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 *From: screen redesign 2026-12-18 (Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and
 straddles, Opportunity funds; outstanding.md N-83).*
 
+## 36. Dependent copies, count chips, shared saved rows (added 2026-12-19 from the five dependent-tab income screens)
+
+- [ ] A count chip at 0 is a fact: neutral colours, never red.
+- [ ] Two screens saving one row: both merge onto a fresh read.
+- [ ] A dependent's copy names the dependent, links only to screens the dependent's tab lists, and skips household-only reads
+      (filing status, last year, the Family Head's assets).
+
+*From: screen builds 2026-12-19 (dependent's Jobs and wages, Tips, Tax on investment income, Foreign accounts and trusts, IRA
+contributions, Car loan interest, Self-employment and business; outstanding.md N-84).*
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |
@@ -987,6 +997,13 @@ straddles, Opportunity funds; outstanding.md N-83).*
 | About <name> / Add a dependent (Personal; dependent's tab) | screen review 2026-12-14: identity card first, the rest after the date of birth; lived-with-you Yes / No then months; one citizenship question; own support pre-set No for a young child with no income statements; disability under 19 and marriage under 16 in Less common situations; boxed result line; Trump account and own return split off; last year's dependents marked with Remove; items 1-34 | 2026-12-14 |
 | Own tax return (Personal; dependent's tab) | screen review 2026-12-14: "Does <name> need to file a tax return?" (the existing switch, on Save; 2026 Chart B in help); own-return screens listed only after Yes; household address (changeable) and the dependent's own digital assets answer, a blank stops that return; last year's Form 2210 figures | 2026-12-14 |
 | Trump account (Personal; dependent's tab) | screen review 2026-12-14: Form 4547 as the adult's election; listed only for a child born after the tax year - 17 or with a saved election; state / country pick lists | 2026-12-14 |
+| Jobs and wages (W-2) (Incomes; dependent's tab) | screen build 2026-12-19: Chart C sentence in help, count chips neutral at 0, Tips tick; item 36 | 2026-12-19 |
+| Tips not counted in {first}'s W-2 pay (Incomes; dependent's tab, tips-dependent) | screen build 2026-12-19: listed only with a W-2 showing tips or saved answers, pre-filled from the dependent's W-2s; item 36 | 2026-12-19 |
+| Tax on {first}'s investment income (Incomes; dependent's tab, kiddie-income-dependent) | reviewed and built 2026-12-19: a non-child dependent's parent figures (V799), hidden when the age rule rules Form 8615 out; item 36 | 2026-12-19 |
+| Foreign accounts and trusts (Incomes; dependent's tab, foreign-accounts-dependent - new) | reviewed and built 2026-12-19: Schedule B Part III off the kiddie screen, line 7b country (V799); item 36 | 2026-12-19 |
+| IRA contributions (Incomes; dependent's tab, income-adjustments-dependent) | reviewed and built 2026-12-19: excess taken out by the due date, a note when no pay is on file | 2026-12-19 |
+| Car loan interest (Deductions; dependent's tab, additional-deductions-dependent) | reviewed and built 2026-12-19: tidied | 2026-12-19 |
+| Self-employment and business, Form 4852, Sale of business or rental property, Forms 4562 / 8829, SE special cases (dependent's tab) | built 2026-12-19 (V798, owner N-15 P1); item 36 | 2026-12-19 |
 | You (legacy screen) | removed - unreachable duplicate of Identification and Address | 2026-11-10 |
 
 Screens reviewed before an item existed may still need it (e.g. item 5 Form names and item 6 Links were added with

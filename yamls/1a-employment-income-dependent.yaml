@@ -1,0 +1,14 @@
+# Form 1040 line 1a/1b on a DEPENDENT's own return (Jobs and wages (W-2), dependent's tab).
+# Saved as employment-income-dependent: one envelope keyed by dependent id; the dependent's own return reads it as its
+# employment-income-taxpayer form (DependentLine1Forms / D-1b-1). Same sections and fields as 1a-employment-income-taxpayer.yaml,
+# worded about the dependent by name. Differences:
+#  - Forms W-2 counted: only those with the dependent's SSN in box a (none while no SSN is saved for the dependent).
+#  - Chapter 11 answers are on the dependent's "Own tax return" screen, not here.
+#  - The inmate tick names Forms W-2 only.
+#  - Listed only once "Own tax return" says the dependent needs a return, or while it holds saved answers (D2, 2026-12-14).
+name: employment-income-dependent
+title: Jobs and wages (W-2) - dependent
+multiplicity: single
+formName: "1040"
+category: income
+sameAs: employment-income-taxpayer

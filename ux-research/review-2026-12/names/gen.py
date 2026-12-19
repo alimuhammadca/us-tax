@@ -12,6 +12,7 @@ for o in rows:
         for i in ids[o['before']]:
             # the spouse's tab speaks about the spouse: a row may carry its own name for the '-spouse' ids (owner 2026-12-12)
             after = o.get('after_spouse', o['after']) if i.endswith('-spouse') else o['after']
+            if i.endswith('-dependent') and o.get('after_dependent'): after = o['after_dependent']
             names[i] = {'name': after.replace('<first name>', '{first}').replace('What happened in 2026', 'What happened in {year}'),
                         **({'form': o['form']} if o['form'] else {})}
 # rows the sidebar builds per copy, not in the name inventory

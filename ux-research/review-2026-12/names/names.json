@@ -142,6 +142,7 @@
   "section": "Incomes",
   "before": "Tips",
   "after": "Tips not counted in your W-2 pay",
+  "after_dependent": "Tips not counted in <first name>'s W-2 pay",
   "verdict": "rename",
   "form": "",
   "why": "The screen is about tips the employer did not report; confirm it covers nothing else."
@@ -287,6 +288,7 @@
   "section": "Incomes",
   "before": "Business income (Schedule C)",
   "after": "Self-employment and business",
+  "after_dependent": "<first name>'s self-employment and business",
   "verdict": "rename",
   "form": "Schedule C",
   "why": "Freelancers do not think of themselves as a \"business\"."
@@ -319,6 +321,7 @@
   "section": "Incomes",
   "before": "Self-employment tax options",
   "after": "Self-employment tax: special cases",
+  "after_dependent": "<first name>'s self-employment tax: special cases",
   "verdict": "rename",
   "form": "",
   "why": "Ministers, church employees and the optional methods; confirm the full scope of the screen."
@@ -327,6 +330,7 @@
   "section": "Incomes",
   "before": "Depreciable assets (Form 4562)",
   "after": "Equipment, vehicles and buildings (depreciation)",
+  "after_dependent": "<first name>'s equipment, vehicles and buildings (depreciation)",
   "verdict": "rename",
   "form": "Form 4562",
   "why": "Leads with the things, keeps the term."
@@ -335,6 +339,7 @@
   "section": "Incomes",
   "before": "Business property sales (Form 4797)",
   "after": "Sale of business or rental property",
+  "after_dependent": "<first name>'s sale of business or rental property",
   "verdict": "rename",
   "form": "Form 4797",
   "why": "Form number moves to the small line."
@@ -359,6 +364,7 @@
   "section": "Incomes",
   "before": "Income adjustments",
   "after": "IRA, student loan and other deductions from income",
+  "after_dependent": "IRA contributions",
   "verdict": "rename",
   "form": "",
   "why": "Names the common items; confirm the list against the screen."
@@ -469,6 +475,14 @@
  },
  {
   "section": "Incomes",
+  "before": "Foreign accounts and trusts",
+  "after": "Foreign accounts and trusts",
+  "verdict": "keep",
+  "form": "Schedule B",
+  "why": "Owner 2026-12-19: Schedule B Part III (foreign accounts, line 7b country, foreign trusts) for a dependent's own return, moved off the kiddie screen."
+ },
+ {
+  "section": "Incomes",
   "before": "Child's int. & dividends",
   "after": "A child's interest and dividends on your return",
   "verdict": "rename",
@@ -479,6 +493,7 @@
   "section": "Deductions",
   "before": "Additional deductions (Schedule 1-A)",
   "after": "Tips, overtime, car loan interest and senior deduction",
+  "after_dependent": "Car loan interest",
   "verdict": "rename",
   "form": "Schedule 1-A",
   "why": "Names the four deductions; confirm all four are on the screen."
@@ -511,6 +526,7 @@
   "section": "Deductions",
   "before": "Home office (Form 8829)",
   "after": "Home office",
+  "after_dependent": "<first name>'s home office",
   "verdict": "number",
   "form": "Form 8829",
   "why": "Form number moves to the small line."
@@ -751,6 +767,7 @@
   "section": "Applications",
   "before": "Missing or wrong W-2 or 1099-R (Form 4852)",
   "after": "My W-2 or 1099-R is missing or wrong",
+  "after_dependent": "<first name>'s W-2 or 1099-R is missing or wrong",
   "verdict": "rename",
   "form": "Form 4852",
   "why": "In the user's own voice."

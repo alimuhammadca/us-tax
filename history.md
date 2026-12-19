@@ -1,3 +1,31 @@
+## 2026-12-19T09:46:33-05:00
+Three dependent-tab screen builds merged into main (screen-depc, screen-depd, screen-depe; changelog V796, V798, V799 - no V797).
+- 2026-12-19 - Dependent's Jobs and wages + Tips (depc). The dependent's Tips screen is listed only when the dependent's own Form W-2
+  shows tips (box 7, box 8 or code TP) or it holds answers (owner); otherwise the Jobs and wages tick opens it. It is now named 'Tips
+  not counted in {first}'s W-2 pay' and pre-filled from the dependent's own W-2s with the picker, which ends a double count of box 8
+  when an EIN was mistyped. Chart C sentence added to the dependent help and the Own tax return hint. The count chips are neutral at
+  0. Household 'no social security tax' reason completed. ALLOCATED_TIPS_INCLUDED_DESPITE_NO now names the dependent / spouse. No
+  migration.
+- 2026-12-19 - V798 (owner N-15 P1): a dependent who files their own return gets Self-employment and business (Schedule C, Schedule SE
+  worked out from it), their own Form 4852 and Sale of business or rental property (Forms 4797 / 6252). pf_business / pf_form4852 /
+  pf_business_property_sale / pf_installment_sale gain dependent_id (owner_role 'dependent', envelope keyed by dependent id).
+  Screens are listed only once the own return is on and a statement or tick makes them apply. The 'not on this tab' notes are now
+  links. Example: Ann, 1099-NEC $3,000 less $900 fuel -> $2,100, SE tax $296. Also Forms 4562 / 8829 and the SE special cases
+  (798.5-798.7), listed once the dependent's Schedule C holds a business; Ann's $300 bike -> line 13, line 31 $1,800, SE tax $254.
+- 2026-12-19 - Dependent tab (screen-depe, V799): the kiddie screen asks a non-child dependent's own parent's figures for Form 8615
+  (FORM_8615_PARENT_FIGURES_NEEDED, blocking, not overrideable); sibling line 7 pools only your own children; a parent's taxable
+  income of 0 still gives Form 8615 with line 6 = 0; Schedule B Part III moved to a new 'Foreign accounts and trusts' screen with
+  the line 7b country; the kiddie screen is hidden when the age rule rules Form 8615 out; Trump account excess questions moved to
+  the Trump account screen; dependent IRA screen: excess taken out by the due date, a note when no pay is on file; car loan screen
+  tidied. Typed parent card: 28% / section 1250 gains, Schedule J lines and other children's parts under Less common situations
+  (V799.2).
+- Merge: V798 failed to start Liquibase (a comment line began "-- property", the formatted-SQL directive trap) - reflowed in main.
+  Sidebar names: names.json gains `after_dependent` (gen.py uses it for '-dependent' ids) and a Foreign accounts and trusts row;
+  lang_sidebar.csv lists the new dependent ids. Backend suite 7,569 pass (2 skipped); UI Karma 3,134 pass; ngc clean; e2e 28
+  specs pass (own servers 8081 / 4300, lane 2) after 7 spec fixes: four pinned replaced behaviour (Form 4852 / Schedule C notes
+  are links now, the kiddie screen hidden by age, the Form 8814 pointer's "you"), three were spec bugs (Incomes section
+  collapsed, GET /api/personal returns { data }, the Trump "already open" question follows Yes to the election). Not deployed.
+
 ## 2026-12-19T13:30:00-05:00
 Dependent-tab builds: status and two more owner decisions.
 - Built and committed on branches (not merged): screen-depc (dependent Jobs and wages + Tips, no migration), screen-depd (dependent

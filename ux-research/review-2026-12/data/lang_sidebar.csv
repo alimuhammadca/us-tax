@@ -28,13 +28,13 @@ Incomes,Futures and straddles,futures-straddles-taxpayer;futures-straddles-spous
 Incomes,Opportunity fund investments,opportunity-funds-taxpayer;opportunity-funds-spouse,1,0,3
 Incomes,Other incomes,other-incomes-taxpayer;other-incomes-spouse;other-incomes-dependent,0,0,2
 Incomes,Rental & royalty income,rental-income-taxpayer;rental-income-spouse,0,0,3
-Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse,1,0,4
+Incomes,Business income (Schedule C),business-income-taxpayer;business-income-spouse;business-income-dependent,1,0,4
 Incomes,Farm income (Schedule F),farm-income-taxpayer;farm-income-spouse,1,0,4
 Incomes,Farm income averaging (Schedule J),farm-income-averaging-taxpayer;farm-income-averaging-spouse,1,0,5
 Incomes,Farm rental (Form 4835),farm-rental-taxpayer;farm-rental-spouse,1,0,4
-Incomes,Self-employment tax options,se-tax-options-taxpayer;se-tax-options-spouse,0,0,3
-Incomes,Depreciable assets (Form 4562),depreciation-asset-taxpayer;depreciation-asset-spouse,1,0,4
-Incomes,Business property sales (Form 4797),business-property-sales-taxpayer;business-property-sales-spouse,1,0,5
+Incomes,Self-employment tax options,se-tax-options-taxpayer;se-tax-options-spouse;se-tax-options-dependent,0,0,3
+Incomes,Depreciable assets (Form 4562),depreciation-asset-taxpayer;depreciation-asset-spouse;depreciation-asset-dependent,1,0,4
+Incomes,Business property sales (Form 4797),business-property-sales-taxpayer;business-property-sales-spouse;business-property-sales-dependent,1,0,5
 Incomes,Like-kind exchanges (Form 8824),like-kind-exchanges-taxpayer;like-kind-exchanges-spouse,1,0,4
 Incomes,Business casualties and thefts (Form 4684),business-casualties-taxpayer;business-casualties-spouse,1,0,6
 Incomes,Income adjustments,income-adjustments-taxpayer;income-adjustments-spouse;income-adjustments-dependent,0,0,2
@@ -53,7 +53,7 @@ Deductions,Additional deductions (Schedule 1-A),additional-deductions-taxpayer;a
 Deductions,Noncash charity (Form 8283),form-8283,1,0,4
 Deductions,Business interest limit (Form 8990),form-8990;form-8990-spouse,1,0,5
 Deductions,Self-employed health insurance and retirement plans,se-deductions-taxpayer;se-deductions-spouse,0,0,6
-Deductions,Home office (Form 8829),home-office-actual-taxpayer;home-office-actual-spouse,1,0,4
+Deductions,Home office (Form 8829),home-office-actual-taxpayer;home-office-actual-spouse;home-office-actual-dependent,1,0,4
 Deductions,Education credits (Form 8863),education-credits-taxpayer;education-credits-spouse,1,0,4
 Deductions,Home energy credits (Form 5695),energy-credit-taxpayer;energy-credit-spouse,1,0,5
 Deductions,Homebuyer credit repayment (Form 5405),form-5405-taxpayer;form-5405-spouse,1,0,5
@@ -84,7 +84,7 @@ Deductions,Standard or itemized deductions,standard-deductions-taxpayer;standard
 Deductions,Foreign tax credit (Form 1116),foreign-tax-credit-taxpayer;foreign-tax-credit-spouse,1,0,5
 Deductions,Retirement savings credit (Form 8880),savings-credit-taxpayer;savings-credit-spouse,1,0,5
 Deductions,Earned income credit,earned-income-credit-taxpayer;earned-income-credit-spouse,0,0,3
-Applications,Missing or wrong W-2 or 1099-R (Form 4852),form4852-taxpayer;form4852-spouse,1,0,8
+Applications,Missing or wrong W-2 or 1099-R (Form 4852),form4852-taxpayer;form4852-spouse;form4852-dependent,1,0,8
 Applications,Extension of time,extension-of-time-taxpayer;extension-of-time-spouse,0,0,3
 Applications,Estimated tax payments,estimated-tax-payments-taxpayer;estimated-tax-payments-spouse;estimated-tax-payments-dependent,0,0,3
 Applications,Credits after disallowance,form8862;form8862-spouse,0,0,3
@@ -94,6 +94,7 @@ Applications,Foreign assets (Form 8938),form-8938,1,0,4
 Applications,Child Tax Credit settings,ctc-actc-screening-taxpayer;ctc-actc-screening-spouse,0,0,4
 Applications,Refund and amount owed,refund-and-amount-owed-taxpayer;refund-and-amount-owed-spouse,0,0,4
 Incomes,Kiddie income,kiddie-income-dependent,0,0,2
+Incomes,Foreign accounts and trusts,foreign-accounts-dependent,0,0,4
 Incomes,Child's int. & dividends,child-interest-dividends,0,0,3
 Personal,Own children,own-children-dependent,0,0,2
 Tax Return,Form 1040,tax-return-1040,1,1,2

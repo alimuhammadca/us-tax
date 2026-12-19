@@ -218,3 +218,5 @@ Cite the rule ids (S1...) in findings. If a form needs something the standard la
   itself must include every part the return uses (limits, timing, earlier years). When it cannot, the screen shows the figures
   of the last worked-out return instead, and "Work out your return to see it" while that is missing or out of date - no
   arithmetic in the browser (S13).
+- S64 A pointer becomes a link (added 2026-12-19 from the dependent's own-return screens, V798): a 'this app has no screen' note is
+  replaced by a link once the screen exists.

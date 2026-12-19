@@ -72,3 +72,53 @@ sections:
         required: false
         label: How the W-2 and 1099 income and withholding were allocated (for the attached statement)
         showIf: isChapter11Debtor == true
+
+  - name: unusualPay
+    title: Anything unusual about your pay?
+    multiplicity: single
+    showIf: hasEmploymentIncome == true
+    fields:
+      - name: inmateWageW2Ids
+        type: list
+        required: false
+        label: Which Forms W-2 hold wages earned while an inmate in a prison or jail (statement entry ids)
+      - name: inmateWagesAmount
+        type: amount
+        required: false
+        label: Inmate wages (Schedule 1, line 8u)
+      - name: nqdcBlankBox11Amount
+        type: amount
+        required: false
+        label: Payout from a nonqualified deferred compensation or nongovernmental section 457 plan in box 1 with box 11 blank (Schedule 1, line 8t)
+
+  - name: householdEmployers
+    title: Household employers who gave no Form W-2
+    multiplicity: multiple
+    showIf: "householdWork == true && householdEmployeeUnderControlTest == true && householdReceivedW2 == false"
+    fields:
+      - name: name
+        type: text
+        required: false
+        label: Employer name
+      - name: wages
+        type: amount
+        required: false
+        label: Wages not reported on a Form W-2 (Form 1040, line 1b)
+      - name: employerTreatedAsContractor
+        type: boolean
+        required: false
+        label: Did this employer pay you as a contractor (Form 1099-NEC / 1099-MISC instead of a W-2)?
+      - name: cashWages
+        type: amount
+        required: false
+        label: Cash part of those wages ($3,000 test, 2026 Instructions for Schedule H)
+        showIf: employerTreatedAsContractor == true
+      - name: familyOrStudentException
+        type: boolean
+        required: false
+        label: Is this employer your spouse, parent (you under 21) or child - or were you under 18 and a student, or household work wasn't your main job?
+        showIf: employerTreatedAsContractor == true
+      - name: federalTaxWithheld
+        type: boolean
+        required: false
+        label: Did this employer withhold federal income tax from your wages? (Yes - the pay comes from the W-2 on line 1a)

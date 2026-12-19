@@ -1,3 +1,12 @@
+## 2026-12-19T13:30:00-05:00
+Dependent-tab builds: status and two more owner decisions.
+- Built and committed on branches (not merged): screen-depc (dependent Jobs and wages + Tips, no migration), screen-depd (dependent
+  Schedule C / Schedule SE, Form 4852, Forms 4797 / 6252 - V798), screen-depe (kiddie parent figures, Foreign accounts and trusts
+  screen, Trump account questions moved, IRA excess withdrawn in time - V799; also Form 8615 line 6 = 0 when the parent's taxable
+  income is 0, per f8615 "If zero or less, enter -0-").
+- Owner: the typed parent's 28% gain, unrecaptured section 1250 gain and Schedule J figures are asked too ("Add the boxes"), and the
+  dependent's tab also gets Form 4562, Form 8829 and SE tax options screens ("Add them now"). Both in progress on depe / depd.
+
 ## 2026-12-19T10:30:00-05:00
 Five Dependent-tab income screens reviewed (read-only reports in the session scratchpad); builds started.
 - Reviews: Jobs and wages (5 real), Tips (10 real), kiddie income (9 real - Form 8615 used the filer's income for any dependent),

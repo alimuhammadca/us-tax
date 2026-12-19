@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-89 Deductions program D5 (Forms 5695, 8936, 8911, 8834) - owner decisions parked (2026-12-19).
     N-88 Deductions program D2 (Forms 8283, 4952, 8995, 8582) - owner decisions parked (2026-12-19).
     N-86 Deductions program D4 (Forms 8962, 1116, 8801, 8396, 8859) - owner decisions parked (2026-12-19).
     N-85 Deductions screens program - owner decisions (2026-12-19): items 1-8 ANSWERED (recommendations), in build.
@@ -1435,6 +1436,16 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-89. **Deductions program D5 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d5_decisions.md).
+  1. Home energy credits (Form 5695): rename the sidebar item "Home clean energy credit (carried over)" - for 2026 the form only
+     carries the 2025 line 16 carryforward (both credits ended for costs after 2025). Recommend YES.
+  2. Form 5695: delete about 60 saved columns for the 2025 Parts I / II that 2026 can never use. Recommend DELETE.
+  3. Clean vehicle credit (Form 8936): on a joint return, show both spouses' vehicles on the Family Head's screen and make the
+     spouse's item a pointer (no new field). The other way - a "whose name is on it" answer per vehicle - needs a new field.
+     Recommend the first. Same question for Form 8911 equipment.
+  4. Older electric vehicle credit (Form 8834): list it with the passive-loss carryover situation instead of the car-buyer
+     situation (the 2026 car buyer should never land there), and add a row on "Amounts carried over from last year" (reverses an
+     earlier "leave it out"). Recommend YES to both.
 N-88. **Deductions program D2 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d2_decisions.md).
   1. Noncash charity (Form 8283): make the list of gifts the ONLY place to enter noncash gifts, deleting the 9 noncash boxes on the
      Standard or itemized deductions screen (both TurboTax and H&R Block do it this way). Field deletes. Recommend YES.

@@ -11,9 +11,9 @@ None of the 33 had been reviewed before 2026-12-19.
 
 | Batch | Screens (form ids) | Investigated | Built (branch) | Merged |
 |---|---|---|---|---|
-| D1 core | standard-deductions-taxpayer, additional-deductions-taxpayer | | | |
+| D1 core | standard-deductions-taxpayer, additional-deductions-taxpayer | 2026-12-19 (13 + 11 real) | screen-dd1 (decisions deductions/d1_decisions.md) | |
 | D2 | form-8283, investment-interest-expense-deduction, qbi-deduction-taxpayer, passive-activity-carryforward-taxpayer | | | |
-| D3 family credits | earned-income-credit-taxpayer, education-credits-taxpayer, savings-credit-taxpayer, elderly-disabled-credit-taxpayer | | | |
+| D3 family credits | earned-income-credit-taxpayer, education-credits-taxpayer, savings-credit-taxpayer, elderly-disabled-credit-taxpayer | 2026-12-19 (5/6/8/9 real) | screen-dd3 (deductions/d3_decisions.md) | |
 | D4 credits | premium-tax-credit-taxpayer, foreign-tax-credit-taxpayer, prior-min-tax-credit-taxpayer, mortgage-interest-credit-taxpayer, carryforward-homebuyer-credit-taxpayer | | | |
 | D5 energy/vehicle | energy-credit-taxpayer, clean-car-credit-taxpayer, alt-fuel-credit-taxpayer, electric-vehicle-credit-taxpayer | | | |
 | D6 SE | se-deductions-taxpayer, home-office-actual-taxpayer, form-8990 | | | |

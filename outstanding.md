@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens in progress.
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1431,6 +1432,15 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-84. **Open after the Incomes section (2026-12-19)** (history 2026-12-19T08:00:00-05:00). All 37 Incomes screens on the review page
+  (claude.ai artifact "TaxBeans Input Forms Review") are reviewed, built and merged. Still open:
+  1. Social Security benefits - owner answers wanted on N-77 item 2 (a blank year on a back-payment row stops the election; recommend
+     keep) and item 4 (confirm dropping `has_uploaded_at_least_one_ssa_or_rrb_statement`).
+  2. Dependent-tab income screens on the review page not yet reviewed: Employment (employment-dependent), Tips (tips-dependent),
+     Kiddie income (kiddie-income-dependent), Income adjustments (income-adjustments-dependent), Additional deductions
+     (additional-deductions-dependent). IN PROGRESS 2026-12-19 (owner asked).
+  3. Dependent-tab screens outside income, not yet reviewed: Estimated tax payments (estimated-tax-payments-dependent); Medicaid
+     waiver payments and Uncollected Social Security on the dependent's tab are reached from the job-pay screen.
 N-83. **Seven Incomes screens follow-ups (2026-12-18)** (history 2026-12-18T23:30:00-05:00; V794, V795, V796).
   1. Treaty claims carried forward from last year - deferred (owner).
   2. BUILT 2026-12-18 (merge, V796): Tips - Form 4137 line 10 '1.45% tips' write-in. The 2026 Form 4137 instructions settle it

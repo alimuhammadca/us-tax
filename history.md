@@ -1,3 +1,15 @@
+## 2026-12-19T02:07:58Z
+Second review round, builder rve (V791; be ad20db3a, ui 83b64bab): each PFIC fund card on Other taxes (rare cases) shows its worked-out
+1291TAX, saved as the output column out_form_1040.tac_form8621_fund_taxes_json - worked-out figures, not an answer (N-73 Q5); Forms 1099-MISC
+rents / royalties above the properties give an advisory notice that links to Rental property and royalties (N-75 A14); the SE optional
+methods are worked out both ways before the choice - "Show both results" under each optional-method question, POST
+/api/tax-return/se-optional-method-choices, per the 2026 Instructions for Schedule SE ("Figure the EIC, ACTC, and child and dependent care
+credit with and without using the optional methods") (N-76); the CRP question only with a K-1 (Form 1065) box 20 code AQ (N-76); the
+reduced-exclusion reason on a swapped home (new saved field pf_like_kind_exchange_item.home_reduced_exclusion_reason), sharing the Sale of
+your home rule (N-80 (1)); the passive general business credit rows still not allowed carry an owner across a joint -> separate change
+(N-80 (4)). Merge: guard tests, FlagWordsGuardTest, the full backend and UI suites and the listed e2e specs run at the merge (the builder
+had not run them). Open questions in N-81.
+
 ## 2026-12-18T20:45:00-05:00
 ROLLBACK of every Codex change (owner: "rollback all the changes codex has done. All means all", local and production).
 - Method: one new commit per repo restoring the files of the last pre-Codex version, no history rewritten (undo = revert the commit).

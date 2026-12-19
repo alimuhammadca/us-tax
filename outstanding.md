@@ -412,6 +412,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-78 Morning review fixes (rva: territory joint return, IRA, Form 2555, Medicaid waiver; V787): open questions Q-rva-1..8 (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-79 Morning review batch 8 build (N-72 (3), N-74 (4), N-73 (6), N-77 (5)): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-80 Morning review fixes (rvb: like-kind, home sale, Form 8828, Form 4972, passive credits, Form 8611; V788): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
+    N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1244,7 +1245,7 @@ N-73. **Other taxes (rare cases) screen review - what waits** (history 2026-12-1
      no Form 8978, 965(i), Form 1062 sale date / Schedule A, fund cards; Schedule 2 now rows (schedule2Lines); ECR moved to education
      credits. Refresh from the screen (agent may not edit yamls).
   3. Open: Form 8978 "raises / lowers" toggle over the signed box (UI only) - not built.
-  4. Open: show each PFIC fund's worked-out 1291TAX on its card (as ECR now is) - not built.
+  4. BUILT 2026-12-19 (rve, N-81): Open: show each PFIC fund's worked-out 1291TAX on its card (as ECR now is) - not built.
   5. Open: Form 1062 on a joint return when both spouses elect with different answers - one Form 1062 is worked out; a No wins.
   6. BUILT 2026-12-15 (screen-rvc, N-79): Relevance: list Other taxes (rare cases) in production for a K-1 (1065 / 1120-S) or a foreign-payer 1099-DIV (investigation D).
   7. The spouse's College tuition credits screen on her own return shows no figured ECR (only the Family Head's return is read).
@@ -1256,7 +1257,7 @@ N-73. **Other taxes (rare cases) screen review - what waits** (history 2026-12-1
   3. **Form 8960 line 5c on a joint return** - one line 5c and one participation answer ("the owner"); the per-owner split is gone with
      "asked once". Example: Family Head participated (-30,000), spouse did not (-8,000): enter -30,000 only (help says so).
   4. **Form 1062 both spouses elect, different answers** - one Form 1062; any No wins. IRS text silent on two elections on one return.
-  5. **1291TAX per fund on screen** (A5 second half) - not shown; recommend the same "worked out" note per card after a compute.
+  5. BUILT 2026-12-19 (rve, N-81): **1291TAX per fund on screen** (A5 second half) - not shown; recommend the same "worked out" note per card after a compute.
   Found at the merge: (a) FIXED 2026-12-15T17:10:00Z (with the Pensions merge): a return with no income had no line 16 at all
   (computeLine16 stopped when line 15 was blank), so an education credit to pay back, section 962 / 1291TAX / 8978 / 965(i)
   tax or a Form 8814 child tax was dropped; now line 16 is worked out from a taxable income of 0 (Line16TaxForms.anyBox3;
@@ -1287,7 +1288,7 @@ N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:
   - The old person-wide compute path remains for forms without statementAnswers (only old unit tests); remove it when those tests are
     converted.
 N-75. **Rental property and royalties - what waits** (history 2026-12-15T17:50:00Z; V784). Built closest to the IRS text - morning review.
-  Not built: A14 (Form 1099-MISC box 1 / 2 above the rents / royalties typed - advisory), REMIC under "Less common", per-property "Less
+  A14 BUILT 2026-12-19 (rve, N-81): Form 1099-MISC box 1 / 2 above the rents / royalties typed - advisory. Not built: REMIC under "Less common", per-property "Less
   common" disclosure with a rent-less-expenses result line and page total, collapsed saved properties, an address State list, whole-dollar
   money boxes, help texts under 80 words. Open (recommendations in the build report): (1) safe-harbor enterprises grouped per rental
   category - keep; (2) triple net lease has no answer of its own - keep the wording; (3) the active-participation required mark is a
@@ -1337,7 +1338,7 @@ N-76. **Self-employment tax: special cases - what waits** (history 2026-12-15T18
   5. Church employee income = box 1 of the picked W-2 (not box 1 + 403(b) deferrals). IRS: line 5a "Enter your church employee income
      from Form W-2"; Pub. 517 not re-read on deferrals. Rec: keep box 1 (as the minister's wages).
   Leftovers:
-  - Show the SE tax and the EIC both ways before the farm / nonfarm optional-method choice (i1040sse "Figure the EIC, ACTC, and child and
+  - BUILT 2026-12-19 (rve, N-81): Show the SE tax and the EIC both ways before the farm / nonfarm optional-method choice (i1040sse "Figure the EIC, ACTC, and child and
     dependent care credit with and without using the optional methods") - needs a compute preview like the Medicaid-waiver build; not built.
   - yamls: se-tax-options-taxpayer.yaml / -spouse.yaml - drop churchEmployeeIncome, foreignGovernmentWages, priorYearFarmAtRiskCarryforward,
     priorYearSection179Carryover, priorYearUnreportedTips, groupTermLifeAdditions, priorYearBusinessAtRiskCarryforward; add churchW2EntryIds
@@ -1346,7 +1347,7 @@ N-76. **Self-employment tax: special cases - what waits** (history 2026-12-15T18
     totalizationExempt, totalizationCountry, metTwoOfThreePriorYearsSe400, nonfarmOptionalMethodPriorUses, clergyParsonageProvided,
     clergyMealsLodgingValue. business-income yaml: + form4361Approved (showIf ministerialIncome == true). depreciation yaml: +
     priorYearSection179Carryover (Family Head; spouse only on MFS). 1h-other-earned-income yaml: FEC row + foreignGovernmentEmployer.
-  - CRP question shown whenever a partnership Schedule K-1 is on file (the UI does not read box 20 code AQ); refine to AQ only.
+  - BUILT 2026-12-19 (rve, N-81): CRP question shown whenever a partnership Schedule K-1 is on file (the UI does not read box 20 code AQ); refine to AQ only.
   - Older saves: a ministry business saved Yes under the old one-question wording has no approval answer now (blank) - the special-cases
     answer decides; not in production, no data copy (owner rule 2026-11-14).
   - Shell fallback label "Self-employment tax options" (shell.component.ts) and several e2e sidebar regexes still say "Self-employment tax
@@ -1398,18 +1399,29 @@ N-79. **Morning review batch 8 - what waits** (history 2026-12-15T23:20:00Z; V78
   Leftovers: yamls/5abc-pension-annuity-income-*.yaml statementAnswers row + `is403b` + rmdPaidNothing403bBalance (showIf rmdPlanPriorYearEndBalance > 0); yamls other-incomes-dependent: the line 24a
   question (saved on income-adjustments-dependent); yamls/6abcd: the "Less common situations" group. Not edited (notes files).
 N-80. **Morning review fixes, builder rvb - what waits** (history 2026-12-16T00:10:00Z; V788). Built closest to the IRS text:
-  (1) N-68 (e): BUILT 2026-12-15 (V788): the dates lived there, the earlier-sale answer and the spouse's use are asked on the
+  (1) BUILT 2026-12-19 (rve, N-81): N-68 (e): BUILT 2026-12-15 (V788): the dates lived there, the earlier-sale answer and the spouse's use are asked on the
       swap when no Sale of your home row matches. Open: a reduced exclusion (section 121(c) reason) for such a swapped home.
   (2) N-70 (3): with no Form 1099-S the typed price is your part; the share box is hidden then (non-separate). Dependent copy unchanged.
   (3) N-67 (14): an unasked building on a joint return is "both": half each of its unallowed credit, its history kept on each
       separate return; the earlier years' part split like this year's. Recommendation: keep.
-  (4) N-67 (15): the carried passive credit is a passive Form 3800 Part IV row (and Form 8582-CR line 4b); what is still not allowed
+  (4) BUILT 2026-12-19 (rve, N-81): N-67 (15): the carried passive credit is a passive Form 3800 Part IV row (and Form 8582-CR line 4b); what is still not allowed
       after that rides the Schedule 1 general business credit rows (no owner). Form 8834 stays typed.
   (5) N-67 Q-3: BUILT 2026-12-15 - every line 16 method (FEIT worksheet, Form 8615, Schedule J too).
   (6) N-71 (3): BUILT 2026-12-15 (V788) - pf_lump_sum_distribution.current_actuarial_value dropped.
   (7) N-68 (i): stop only in the year of the swap. Recommendation: keep.
   (8) FIXED 2026-12-15: a home on both Sale of your home and Property swaps was reported twice - now once, on Form 8824 (notice
       FORM_8824_HOME_SALE_REPORTED_ON_SWAP).
+N-81. **Second review round, builder rve - what waits** (history 2026-12-19T02:07:58Z; V791). Built closest to the IRS text - morning review.
+  Q1 N-80 (1): the days since the earlier excluded sale are not asked on the swap (no field beyond the one approved), so after a Yes to the
+     earlier sale the reduced limit is not shortened by them (Sale of your home does the same with its date blank); a notice tells the user
+     to lower the amount. Rec: add a date field if the owner wants it exact. Example: earlier sale 181 days before - the true limit is
+     61,986, the app allows up to 250,000.
+  Q3 N-75 A14: the Forms 1099-MISC rents / royalties notice is on the checklist (linked to Rental property and royalties), not on that
+     screen itself. Rec: show it on the screen too, later (UI only).
+  Q4 N-76 CRP / AQ: any partnership K-1 with box 20 code AQ shows the CRP question, whoever the K-1 belongs to. Rec: filter by owner
+     (recipient TIN), like StatementRecipientMatch.
+  Accepted at the merge (coordinator): Q2 - the output column out_form_1040.tac_form8621_fund_taxes_json (worked-out figures, not an answer).
+  Gap: Form8611Carry adds "taken" passive rows without an owner.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

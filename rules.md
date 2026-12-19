@@ -1273,3 +1273,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   Sale of your home row from Schedule D; the section 121 tests come from that row, else from the swap's own dates (V788).
 - Section 121 full exclusion = HomeSaleFollowUps.section121Eligible (2-of-5 met AND no gain excluded on another home in the 2 years
   before); Sale of your home and a swapped home both use it - never write the test a second time.
+- The reduced section 121 maximum has one implementation: HomeSaleFollowUps.reducedMaximum / reasonQualifies (Sale of your home and
+  swapped homes). Form 3800 carryforward rows carry an `owner`; bridge-seeded rows carry `carriedIn` and never count as typed.
+- An output (worked-out) column on out_form_1040 is not a saved answer: tac_form8621_fund_taxes_json holds each PFIC fund's line 16e
+  (1291TAX) for the read-only note on its card, matched by card index AND name.

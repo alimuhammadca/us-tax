@@ -415,7 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
-    N-85 Deductions screens program - owner decisions parked (2026-12-19): items 1-3 so far.
+    N-85 Deductions screens program - owner decisions parked (2026-12-19): items 1-8 so far.
     N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens DONE (merged); leftovers 4-6; full regression not run (7).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
@@ -1444,6 +1444,15 @@ N-85. **Deductions screens program - owner decisions parked (2026-12-19)** (plan
   3. Tips, overtime, car loan interest and senior deduction: when only the car loan part applies (e.g. the spouse on a separate
      return), the sidebar still says the full name. Recommend a second name "Car loan interest (Schedule 1-A)" for that case
      (sidebar name change needs your yes).
+  4. College tuition credits (Form 8863): one student list per joint return instead of the spouse's add-on screen. The IRS (one
+     Form 8863 per return) and both TurboTax and H&R Block do it this way; it moves saved fields. Recommend YES.
+  5. Retirement savings credit (Form 8880): the saved field `hasSavingsCredit` is not read anywhere. Recommend DELETE.
+  6. Credit for the elderly or disabled (Schedule R): drop the "Do you want to claim this credit?" question. IRS silent; TurboTax
+     asks "see if you qualify", H&R Block asks the fact. Recommend: age 65+ is checked from the birth date with no question; under
+     65 is asked "Did you retire because of a permanent and total disability?" Example: born 1958 - no question, the credit is
+     tested automatically. Built meanwhile: the question stays as it is.
+  7. Schedule R: one household question "Is anyone permanently disabled?" - a new saved field. Recommend NOT NOW.
+  8. Schedule R: the saved field `confirmQualificationSupportReady` is not read anywhere. Recommend DELETE.
 N-84. **Open after the Incomes section (2026-12-19)** (history 2026-12-19T08:00:00-05:00). All 37 Incomes screens on the review page
   (claude.ai artifact "TaxBeans Input Forms Review") are reviewed, built and merged. Still open:
   1. Social Security benefits - owner answers wanted on N-77 item 2 (a blank year on a back-payment row stops the election; recommend

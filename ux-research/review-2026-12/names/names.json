@@ -909,6 +909,14 @@
  },
  {
   "section": "Tax Return",
+  "before": "Form 8997",
+  "after": "Form 8997 · Opportunity fund investments",
+  "verdict": "title",
+  "form": "",
+  "why": "2026-12-18 (inc7b): the app prepares Form 8997."
+ },
+ {
+  "section": "Tax Return",
   "before": "Schedule 1-A",
   "after": "Schedule 1-A · Additional deductions (tips, overtime, car loan, seniors)",
   "verdict": "title",

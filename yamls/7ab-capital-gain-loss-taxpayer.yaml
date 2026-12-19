@@ -1,6 +1,6 @@
 # 2026-11-06 (owner, Screen Review Checklist): the screen was rebuilt; this file predates it. Now on BOTH copies: the
 # statement questions (received / entered per kind, answered from the person's own statements when on file; "at least one
-# uploaded" is set from them), the activity questions, qofForm8997AcknowledgedExternallyFiled (shown when the QOF answer is
+# uploaded" is set from them), the activity questions, the Opportunity fund rows (qofGainTerm, qofDescription; the app prepares Form 8997 since V795 - when the QOF answer is
 # Yes), the less common gates hasNomineeCapitalGainDistributions / hasCollectiblesOrSection1202Gain /
 # hasRealEstateDepreciationRecapture / hasNonbusinessBadDebt / hasInvoluntaryConversion with their amounts (incl.
 # section1202ExclusionAmount / Percentage and the five involuntaryConversion* fields), and the same row lists (a sale's
@@ -277,6 +277,18 @@ sections:
         required: false
         label: I am deferring a capital gain in a Qualified Opportunity Fund (QOF), or a prior QOF investment period is ending this year
         help: Select Yes if you invested eligible gain proceeds into a QOF to defer tax, or if a prior QOF deferral period has now ended and the gain is being recognized. This disqualifies the simplified Exception 1 direct-entry path.
+      - name: qofGainTerm
+        type: select
+        required: false
+        showIf: hasQofDeferralOrTermination == true
+        options: [SHORT_TERM, LONG_TERM, SECTION_1231]
+        label: "Kind of gain invested in the fund (per Opportunity fund row)"
+        help: "V795 (2026-12-18): SECTION_1231 sends the deferral to Form 4797 line 2 with O / Y rows (a gain invested after 2026 gets no code Y row). The app prepares Form 8997; qofForm8997AcknowledgedExternallyFiled was dropped (795.4)."
+      - name: qofDescription
+        type: text
+        required: false
+        showIf: hasQofDeferralOrTermination == true
+        label: "Description of the fund interest (Form 8997 column (c))"
       - name: hasCollectiblesOrSection1202Gain
         type: boolean
         required: false
@@ -529,6 +541,19 @@ sections:
         type: boolean
         required: false
         label: Box C - mixed straddle account election
+      - name: form6781Line4Statement
+        type: text
+        required: false
+        label: "Form 6781 line 4 statement (Form 1099-B adjustments)"
+        help: "V795 795.2: printed with Form 6781."
+      - name: form6781StraddleStatement
+        type: text
+        required: false
+        label: "Form 6781 Part II statement (each straddle and its components)"
+      - name: form6781BoxCStatement
+        type: text
+        required: false
+        label: "Form 6781 box C statement (mixed straddle account election)"
 
   - name: section1256ContractsWithout1099B
     title: Section 1256 contracts not on a 2026 Form 1099-B (Form 6781 line 1)
@@ -612,7 +637,7 @@ sections:
     title: Home and land sales (Form 1099-S)
     multiplicity: multiple
     showIf: hadCapitalGainOrLoss == true
-    help: "Each home or land sale; the full field list is in us-tax-ui utils/capital-gain-loss-screen.ts (property1099SDispositions). Only the V554 and V727 fields are listed here."
+    help: "Each home or land sale; the full field list is in us-tax-ui utils/capital-gain-loss-screen.ts (property1099SDispositions). Only the V554, V727 and V795 fields are listed here."
     fields:
       - name: prSpouseDaysUsedAsMainHome
         type: integer
@@ -626,6 +651,12 @@ sections:
         showIf: propertyType == PRINCIPAL_RESIDENCE
         label: "Depreciation claimed after May 6, 1997 (home office or rental use)"
         help: "V727 (owner Q-R26l-si-1): lowers the basis; the gain up to it is not excluded under section 121 and is unrecaptured section 1250 gain (Schedule D line 19)."
+      - name: prAcquiredInLikeKindExchange
+        type: boolean
+        required: false
+        showIf: propertyType == PRINCIPAL_RESIDENCE
+        label: "Did you get this home in a like-kind exchange (property swap) in the last 5 years?"
+        help: "V795 795.1 (2026-12-18): section 121(d)(10) - no exclusion for a home got in a like-kind exchange and sold within the 5 years beginning on the date it was got."
 
   - name: importedStatementFields
     title: Imported statement fields (backend only)

@@ -876,6 +876,15 @@ Deductions labels renamed in the Incomes style. Headings still in the old "Form 
 
 *From: screen review 2026-12-13 (Adoption expenses; outstanding.md N-37).*
 
+## 35. Required marks, pointer copies, spouse subclasses (added 2026-12-18 from the seven Incomes screens)
+
+- [ ] A required mark must follow what the backend stops on, after taking off the amounts that are always taxed.
+- [ ] A spouse copy that only points elsewhere says what old answers it holds and offers Clear all.
+- [ ] Spouse copies of a screen are a subclass setting formId (not a copied file); specs built with Object.create must set formId.
+
+*From: screen redesign 2026-12-18 (Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and
+straddles, Opportunity funds; outstanding.md N-83).*
+
 ## Screens reviewed
 
 | Screen | Items applied | Date |

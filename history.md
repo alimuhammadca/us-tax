@@ -1,3 +1,25 @@
+## 2026-12-18T23:30:00-05:00
+Seven Incomes screens rebuilt (screens-inc7a V794, inc7b V795). Tips: code TP pre-fill, job picker, 'Applied For'
+employer number, records notes deleted, one railroad tick, Form 4137 line 8 RRTA from the Forms W-2. Paid as a contractor (Form
+8919): reasons in words, H only with a Form W-2, IRS-letter question removed, 'unknown' tick, household contractor jobs, Form
+1099-MISC box 3 kept off line 8z, dependent copy listed only when it can apply, spouse subclass. Long-term care: days and line 18
+required, joint line 15 wording, non-qualified benefits -> Schedule 1 line 8e. Treaty claims: saving-clause question, a
+dual-resident stop that cannot be overridden, nonresident-spouse trigger dropped. Sale of your home: a blank 2-of-5 answer stops
+the return; a home got in a property swap within 5 years gets no exclusion (section 121(d)(10)); swapped-home reduced exclusion;
+both spouses' Forms 1099-S matched. Futures and straddles: statement list uses box 11 or 8 - 9 + 10; Schedule K-1 code C listed;
+Form 6781 boxes asked once on a joint return; three Form 6781 statements printed. Opportunity funds: the app prepares Form 8997
+(Form8997Compute, pure-HTML preview, fund description in column (c)); FORM_8997_REQUIRED_MANUAL_FILL retired and its acknowledgement
+column dropped (795.4); Section 1231 deferrals go to Form 4797 line 2 with O/Y rows; a gain invested after 2026 gets no code Y row.
+At the merge: Form 4137 line 10 "1.45% tips" write-in built (V796 out_form_4137.line10_medicare_only_tips_write_in; 2026 Form 4137
+instructions, Line 10: government-employee tips subject only to Medicare come off line 6 only for the line 6 / line 9 comparison,
+"Enter '1.45% tips' and the amount you subtracted on the dotted line") - in the preview and the Save as PDF copy. Sidebar names:
+"Form 8997 · Opportunity fund investments" added to names.json (gen.py). Two shell Karma pins of the old "dependent lists every
+screen" rule updated for the Form 8919 listing rule. Fixed at the merge: the spouse's Paid as a contractor screen saved into the
+Family Head's form (onSubmit used the taxpayer id; now this.formId). e2e re-pinned to the new screens: tips-screen, uncollected-ss-
+medicare-screen, line1g-2026-rebuild, form8919-irs-letter, screen-clear-reset, ty2026-ui-capital-property, owner-answers-batch-m,
+home-futures-qof (Form 4797 is form1040.form4797Recapture); line1g-uncollected-ss-medicare seeds a joint return for its spouse
+tests. Follow-ups: outstanding.md N-83.
+
 ## 2026-12-19T03:17:01Z
 Second review round, builder rvd (V790; be 8b56f9b5, ui 3c320147): line 24f limited per Form W-2 with code H - 25% of that
 Form W-2's box 1 (26 U.S.C. 219(b)(3)(B) -> 415(c)(3)(A)), then $7,000 a person (N-62 (f), corrects rva); joint insolvency counts only

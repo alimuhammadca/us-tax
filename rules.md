@@ -1281,3 +1281,10 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   limited by the one-rollover-per-year rule (only IRA-to-IRA is). A dependent's plan waiver reason lives on the dependent's Pensions copy;
   Family Head / spouse keep the single reason on IRA withdrawals. Person-wide pension keys (PensionCards.GONE) must never be read again -
   use the card rows / annuityStreams.
+- A treaty pension comes off line 5b only when savingClauseException is Yes (Pub. 54, Saving clauses). A dual-resident
+  claiming nonresident status under a treaty is a stop that cannot be overridden (Form 1040-NR is out of scope). A flag message must
+  not contain ';' before its .withFormId (FlagFormLinksDriftTest stops at the first ';'). A non-overrideable code is constructed with
+  its literal string (NonOverrideableFlagMessagesTest).
+- Form 4137 line 10 (2026 instructions): government-employee tips subject only to the 1.45% Medicare tax (medicareOnlyGovernmentTips)
+  come off line 6 only for the comparison with line 9; line 6 and line 12 keep the full amount, and the amount is written in as
+  "1.45% tips" beside line 10 (Form4137.line10MedicareOnlyTipsWriteIn, V796).

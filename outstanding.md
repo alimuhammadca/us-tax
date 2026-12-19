@@ -414,6 +414,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-80 Morning review fixes (rvb: like-kind, home sale, Form 8828, Form 4972, passive credits, Form 8611; V788): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
+    N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -1430,6 +1431,16 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-83. **Seven Incomes screens follow-ups (2026-12-18)** (history 2026-12-18T23:30:00-05:00; V794, V795, V796).
+  1. Treaty claims carried forward from last year - deferred (owner).
+  2. BUILT 2026-12-18 (merge, V796): Tips - Form 4137 line 10 '1.45% tips' write-in. The 2026 Form 4137 instructions settle it
+     (Line 10: subtract the Medicare-only government tips from line 6 only to compare lines 6 and 9; "Enter '1.45% tips' and the
+     amount you subtracted on the dotted line next to line 10"); shown in the preview and printed on the Save as PDF copy.
+  3. Form 8997: f8997 PDF asset, special gain code and Section B (f)/(g), Part V - deferred.
+  4. Home sale election out of the exclusion (section 121(f)) - deferred (owner).
+  Owner settled (2026-12-18, recommendations accepted): Tips keeps its own sidebar item; each tips card shows received - reported; an
+  old joint Yes on "another person also got payments" now asks for the share; a blank saving-clause answer stops the return but is
+  overrideable.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

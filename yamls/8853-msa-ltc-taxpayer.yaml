@@ -166,6 +166,11 @@ sections:
         required: false
         label: Reimbursements for qualified LTC services (line 24)
         help: "If blank, the 1099-LTC 'reimbursed amount' total on file is used."
+      - name: ltcNonQualifiedTaxableAmount
+        type: amount
+        required: false
+        label: "Taxable long-term care benefits from a contract that is not a qualified contract"
+        help: "V794 (2026-12-18): goes to Schedule 1 line 8e, not through the Form 8853 per-diem limit."
       - name: ltcInsuredTerminallyIllLine16
         type: boolean
         required: false

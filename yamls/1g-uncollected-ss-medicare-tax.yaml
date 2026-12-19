@@ -113,11 +113,6 @@ uncollectedSSMedicareWages8919:
           readOnly: true
           label: Line 7 Social Security wage base maximum (tax-year constant)
 
-        - name: totalSSWagesTipsRRTAAnd4137
-          type: amount
-          computed: true
-          readOnly: true
-          label: Line 8 total SS wages/tips + RRTA + Form 4137 SS tips
 
     - name: computed
       title: Computed lines (read-only)

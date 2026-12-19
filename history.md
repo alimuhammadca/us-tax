@@ -1,3 +1,12 @@
+## 2026-12-19T08:00:00-05:00
+Deployed the seven Incomes screens and the income-and-pensions round to production and locally.
+- Production: backend-deploy.yml run 50487879141 on 06747d1e9 - revision ca-ustax-be--0000738 100% on ustax-be:06747d1,
+  /q/health/ready UP (V790, V794, V795, V796 applied); azure-static-web-apps.yml run 50487881462 - www.taxbeans.com/version.json
+  e891764. Prod Postgres pg-ustax-9u14g then stopped (state Stopped).
+- Local: us-tax-be-local rebuilt from main 06747d1e9 (same recipe as 2026-12-18T21:40), V794-V796 applied to nifty_boyd; the 4200
+  dev server serves ui main e891764a.
+- outstanding.md N-83 items 5-9 added (treaty yaml, Form 8997 (f)/(g) and Part V, old home-sale reasons, e2e Form 4797 path).
+
 ## 2026-12-18T23:30:00-05:00
 Seven Incomes screens rebuilt (screens-inc7a V794, inc7b V795). Tips: code TP pre-fill, job picker, 'Applied For'
 employer number, records notes deleted, one railroad tick, Form 4137 line 8 RRTA from the Forms W-2. Paid as a contractor (Form

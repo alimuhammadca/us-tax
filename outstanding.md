@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-88 Deductions program D2 (Forms 8283, 4952, 8995, 8582) - owner decisions parked (2026-12-19).
     N-86 Deductions program D4 (Forms 8962, 1116, 8801, 8396, 8859) - owner decisions parked (2026-12-19).
     N-85 Deductions screens program - owner decisions (2026-12-19): items 1-8 ANSWERED (recommendations), in build.
     N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens DONE (merged); leftovers 4-6; full regression not run (7).
@@ -1434,6 +1435,18 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-88. **Deductions program D2 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d2_decisions.md).
+  1. Noncash charity (Form 8283): make the list of gifts the ONLY place to enter noncash gifts, deleting the 9 noncash boxes on the
+     Standard or itemized deductions screen (both TurboTax and H&R Block do it this way). Field deletes. Recommend YES.
+     Example: a $400 bag of clothes is entered as one gift card, not as a typed total on the deductions screen.
+  2. Investment interest (Form 4952): one screen per joint return (one Form 4952 per return - IRS text); the spouse sidebar item
+     goes away on a joint return and the spouse's saved values move to the one screen. Recommend YES.
+  3. Suspended passive losses (Form 8582): list the screen only with a Schedule K-1 (drop the rental-only situations; add Schedule
+     K-1 from Form 1041). Both competitors keep these questions with the K-1. Recommend YES.
+  4. Form 8582: ask "actively participated" per rental K-1 instead of once (IRS text: the test is per activity) - a new saved field
+     per K-1, the single answer moves. Recommend YES.
+  5. Form 8582: rename the sidebar item to "Partnership and S corporation losses: carryovers and limits" - the screen also holds
+     basis and at-risk amounts for businesses you run, so "...you own part of but do not run" is wrong. Recommend YES.
 N-86. **Deductions program D4 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d4_decisions.md).
   1. Marketplace health insurance (Form 8962): delete the immigration-status question (taxpayer + spouse keys). The 2026 Form 8962
      instructions dropped the exception (it ended after 2025). Field delete. Recommend DELETE.

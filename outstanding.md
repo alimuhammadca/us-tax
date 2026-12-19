@@ -415,7 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
-    N-85 Deductions screens program - owner decisions parked (2026-12-19): items 1-8 so far.
+    N-85 Deductions screens program - owner decisions (2026-12-19): items 1-8 ANSWERED (recommendations), in build.
     N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens DONE (merged); leftovers 4-6; full regression not run (7).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
@@ -1435,6 +1435,8 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
 N-85. **Deductions screens program - owner decisions parked (2026-12-19)** (plan resume/deductions_plan.md; reports
   resume/deductions/). The build carries on without these; answer any time.
+  ANSWERED 2026-12-19 (owner: "go with your recommendations"): 1 yes (V800, screen-dd1), 2 delete (V800), 3 second name (dd1),
+  4 yes (screen-dd3, V801), 5 delete (V801), 6 yes - facts instead of the preference question (dd3), 7 not now, 8 delete (V801).
   1. Standard or itemized deductions: add a Schedule A line 8b box for home mortgage interest NOT reported on a Form 1098 (e.g. a
      loan from the seller - the 2026 Schedule A instructions put it on line 8b with the lender's name, SSN/EIN and address). New
      saved fields (amount + lender details). Recommend YES. Today the only box replaces the Form 1098 amounts, so the seller-loan

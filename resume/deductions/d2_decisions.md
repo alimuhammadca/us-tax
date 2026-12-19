@@ -29,3 +29,18 @@ Build on top of main AFTER screen-dd1 is merged (Schedule A changed: line 8b, Ab
   field), Q6 rename (sidebar) / A3: PARKED N-88 3-5.
 
 Migration: V803 only if unavoidable.
+
+## OWNER APPROVED 2026-12-19 ("go with your recommendations") - BUILD these too (they override the PARKED lines above)
+- N-88 1: the Form 8283 list of gifts is the only place for noncash gifts; DELETE the 9 noncash boxes on Standard or itemized
+  deductions (entity, mapper, compute, column drop) - compute reads the gift list only.
+- N-88 2: one Form 4952 screen per joint return; the spouse sidebar item goes away on a joint return; spouse values move to the one
+  screen (no data copy - not in production).
+- N-88 3: Form 8582 screen listed only with a Schedule K-1 (incl. Form 1041 K-1); drop the rental-only situations.
+- N-88 4: "actively participated" per rental K-1 (new saved field per K-1); the single answer is dropped.
+- N-88 5: sidebar name "Partnership and S corporation losses: carryovers and limits" (names.json + gen.py - put the change in your
+  report; ScreenNamesDriftTest must pass after the merge).
+- N-90 1 (from dd3): DROP Education1098TFill's quiet fill of blank Form 8863 expenses from Form 1098-T box 1 - only confirmed amounts
+  count; the screen's "Use $X" offer stays. Update its tests / notice.
+- N-90 2 (from dd3): Form 8863 - the app chooses American opportunity vs lifetime learning per student, with a new boolean per
+  student `creditTypeChosenByUser` (true when the user picked); show the app's choice and the override.
+Migration for D2 + these: V803.

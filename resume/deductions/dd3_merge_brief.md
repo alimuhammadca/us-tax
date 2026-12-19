@@ -55,9 +55,9 @@ outstanding.md: mark N-85 items 4, 5, 6, 8 "DONE 2026-12-19 in screen-dd3 (V801)
 "N-90 dd3 credit screens follow-ups (1098-T fill, 8863 auto-choice, EIC investment reason, Schedule R relevance)":
  (1) Education1098TFill still fills blank student expenses from Form 1098-T box 1 at work-out time (owner-approved 2026-11-30) while
  the screen now offers box 1 / 5 with a Use button. Recommend DROP the quiet fill so only confirmed amounts count (example: box 1
- $9,500 but $8,000 actually paid in 2026). Owner decision.
+ $9,500 but $8,000 actually paid in 2026). OWNER APPROVED 2026-12-19: drop it - to be built with D2 (V803).
  (2) Form 8863: the app choosing American opportunity vs lifetime learning per student needs a saved "you chose" marker
- (creditTypeChosenByUser, new boolean per student). Recommend YES. Owner decision (new field).
+ (creditTypeChosenByUser, new boolean per student). OWNER APPROVED 2026-12-19 - to be built with D2 (V803).
  (3) EIC: the investment-income reason is not in the calculation output (needs a migration) - build with the next EIC touch.
  (4) Schedule R production relevance for a 65+ filer (screen-relevance fact) - not built (shared file).
  (5) Not built from the investigation: Form 8863 school picker, result per student, one "Add school", fewer help icons, local CSS.

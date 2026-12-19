@@ -1437,6 +1437,7 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
 N-89. **Deductions program D5 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d5_decisions.md).
+  ANSWERED 2026-12-19 (owner: go with the recommendations): 1-4 yes - built with D5 (V804).
   1. Home energy credits (Form 5695): rename the sidebar item "Home clean energy credit (carried over)" - for 2026 the form only
      carries the 2025 line 16 carryforward (both credits ended for costs after 2025). Recommend YES.
   2. Form 5695: delete about 60 saved columns for the 2025 Parts I / II that 2026 can never use. Recommend DELETE.
@@ -1447,6 +1448,7 @@ N-89. **Deductions program D5 - owner decisions parked (2026-12-19)** (reports r
      situation (the 2026 car buyer should never land there), and add a row on "Amounts carried over from last year" (reverses an
      earlier "leave it out"). Recommend YES to both.
 N-88. **Deductions program D2 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d2_decisions.md).
+  ANSWERED 2026-12-19 (owner: go with the recommendations): 1-5 yes - built with D2 (V803).
   1. Noncash charity (Form 8283): make the list of gifts the ONLY place to enter noncash gifts, deleting the 9 noncash boxes on the
      Standard or itemized deductions screen (both TurboTax and H&R Block do it this way). Field deletes. Recommend YES.
      Example: a $400 bag of clothes is entered as one gift card, not as a typed total on the deductions screen.
@@ -1459,6 +1461,7 @@ N-88. **Deductions program D2 - owner decisions parked (2026-12-19)** (reports r
   5. Form 8582: rename the sidebar item to "Partnership and S corporation losses: carryovers and limits" - the screen also holds
      basis and at-risk amounts for businesses you run, so "...you own part of but do not run" is wrong. Recommend YES.
 N-86. **Deductions program D4 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d4_decisions.md).
+  ANSWERED 2026-12-19 (owner: go with the recommendations): 1-5 yes (screen-dd4, V802), 6 not now, 7 no for now.
   1. Marketplace health insurance (Form 8962): delete the immigration-status question (taxpayer + spouse keys). The 2026 Form 8962
      instructions dropped the exception (it ended after 2025). Field delete. Recommend DELETE.
   2. Form 8962 shared-plan allocation: replace the three percentage boxes with one (the IRS requires the same percentage in

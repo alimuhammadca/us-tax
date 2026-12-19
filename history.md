@@ -1,3 +1,14 @@
+## 2026-12-19T15:30:00-05:00
+Owner answered N-86, N-88, N-89 and the dd3 follow-ups (N-90 1-2) - "go with your recommendations". N-86 (Forms 8962 / 1116 / 8801 /
+8396 / 8859): immigration question deleted, one allocation percentage, Form 1116 simple-election default, 1116 and 8396 listed only
+when relevant, spouse items dropped on a joint return for 8801 / 8396 / 8859 - passed to the running screen-dd4 build (V802).
+N-88 (Forms 8283 / 4952 / 8582): gift list only (9 noncash boxes deleted), one Form 4952 per joint return, Form 8582 listed only with
+a K-1, active participation per K-1, new name - D2 build (V803). N-89 (Forms 5695 / 8936 / 8911 / 8834): rename, dead 2025 columns
+deleted, both spouses' vehicles on one screen, Form 8834 with the passive carryovers - D5 build (V804). N-90: Form 8863 quiet 1098-T
+fill dropped; creditTypeChosenByUser per student - built with D2.
+Progress: screen-dd1 (Standard or itemized deductions, Schedule 1-A, V800) merged into main locally (merge agent finishing tests);
+screen-dd3 (EIC, Form 8880, Schedule R, Form 8863, V801) built, waiting for its merge; screen-dd4 building; D6 and D7 investigating.
+
 ## 2026-12-19T12:40:00-05:00
 Owner answered outstanding.md N-85 (Deductions program) - "go with your recommendations": Schedule A line 8b box for mortgage
 interest with no Form 1098 (new fields, V800); delete section250DeductionAmount, hasSavingsCredit, confirmQualificationSupportReady;

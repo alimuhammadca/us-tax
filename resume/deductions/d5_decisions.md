@@ -22,3 +22,12 @@ Head's gate); Form 6251 trigger key; say on screen that the typed Form 8582-CR a
 carryover-page row: PARKED N-89 4.
 
 Migration: V804 only if unavoidable.
+
+## OWNER APPROVED 2026-12-19 - BUILD these too (override the PARKED lines above)
+- N-89 1: sidebar name "Home clean energy credit (carried over)" (names.json + gen.py change in your report).
+- N-89 2: DELETE the ~60 dead 2025 Part I / II columns of Form 5695 (entity, mapper, yaml text, column drops).
+- N-89 3: Form 8936 (and Form 8911) on a joint return: both spouses' vehicles / equipment on the Family Head's screen; the spouse's
+  item is a pointer (no new field).
+- N-89 4: Form 8834 listed with the passive-loss carryover situation (not the car buyer one), plus a row on "Amounts carried over
+  from last year".
+Migration: V804.

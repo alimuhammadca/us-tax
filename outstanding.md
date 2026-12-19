@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-86 Deductions program D4 (Forms 8962, 1116, 8801, 8396, 8859) - owner decisions parked (2026-12-19).
     N-85 Deductions screens program - owner decisions (2026-12-19): items 1-8 ANSWERED (recommendations), in build.
     N-84 Open after the Incomes section (2026-12-19): Social Security answers N-77 (2)/(4); five Dependent-tab income screens DONE (merged); leftovers 4-6; full regression not run (7).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
@@ -1433,6 +1434,24 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-86. **Deductions program D4 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d4_decisions.md).
+  1. Marketplace health insurance (Form 8962): delete the immigration-status question (taxpayer + spouse keys). The 2026 Form 8962
+     instructions dropped the exception (it ended after 2025). Field delete. Recommend DELETE.
+  2. Form 8962 shared-plan allocation: replace the three percentage boxes with one (the IRS requires the same percentage in
+     allocation situations 1 and 4; situation 2 is a fixed 50%). Merges saved fields. Recommend YES.
+  3. Tax paid to other countries (Form 1116): default to the simple election without Form 1116 (H&R Block applies it after one
+     yes/no; TurboTax asks). Recommend H&R Block's way plus a "use the full form" link that warns carryovers are lost.
+     Example: $180 of foreign tax on a fund's Form 1099-DIV - one Yes and no Form 1116.
+  4. Sidebar - list these only when relevant: Tax paid to other countries (foreign tax on a statement or answer), minimum tax credit
+     (Form 8801), mortgage credit certificate (Form 8396), D.C. homebuyer credit (Form 8859). Recommend YES for 1116 and 8396 (data
+     shows it); keep 8801 and 8859 listed (no data can show them in 2026, the first year filed here).
+  5. Sidebar - drop the spouse items on a joint return for Forms 8801, 8396 and 8859 (one form per joint return, IRS text); the
+     spouse's own amount (e.g. the spouse's 2025 Form 2555 figure for 8801, the spouse's carryover for 8859 when 2025 returns were
+     separate) is asked on the main screen. Recommend YES.
+  6. Form 8396: a second opening question "carryforward from earlier years only (no current certificate)?" - new saved field.
+     Recommend NOT NOW (the built split works without it if possible).
+  7. Last-year upload reading Forms 6251 / 8801 / 8859 lines: a new extraction project. Recommend NO for now; use the
+     "page was attached" signal to suggest the gate.
 N-85. **Deductions screens program - owner decisions parked (2026-12-19)** (plan resume/deductions_plan.md; reports
   resume/deductions/). The build carries on without these; answer any time.
   ANSWERED 2026-12-19 (owner: "go with your recommendations"): 1 yes (V800, screen-dd1), 2 delete (V800), 3 second name (dd1),

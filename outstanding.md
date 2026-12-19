@@ -415,6 +415,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
     N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
     N-83 Seven Incomes screens follow-ups (2026-12-18): Tips, Paid as a contractor, Long-term care, Treaty claims, Sale of your home, Futures and straddles, Opportunity funds (V794, V795, V796).
+    N-92 Deductions program D6 (Form 7206 / SE deductions, Form 8829, Form 8990) - owner decisions parked (2026-12-19).
     N-89 Deductions program D5 (Forms 5695, 8936, 8911, 8834) - owner decisions parked (2026-12-19).
     N-88 Deductions program D2 (Forms 8283, 4952, 8995, 8582) - owner decisions parked (2026-12-19).
     N-86 Deductions program D4 (Forms 8962, 1116, 8801, 8396, 8859) - owner decisions parked (2026-12-19).
@@ -1436,6 +1437,18 @@ N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:1
   3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
   4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
   5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
+N-92. **Deductions program D6 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d6_decisions.md).
+  (N-90 and N-91 are the follow-up lists of builds dd3 and dd4.)
+  1. Self-employed health insurance and retirement plans: list the screen for partners with a K-1 and S corporation owners (today
+     only with a business or farm tick, so a partner paying their own health insurance never sees it). Recommend YES.
+  2. Same screen for a DEPENDENT who has their own Schedule C (new screen on the dependent's tab): today a dependent cannot claim
+     Schedule 1 lines 16 / 17. Recommend YES (reuse the component like the other dependent business screens).
+  3. Home office (Form 8829): read mortgage interest and real estate taxes from the Form 1098 and drop the "do you itemize?" question
+     (H&R Block does this). Recommend YES.
+  4. Home office: move the screen under Business income in the sidebar (TurboTax and H&R Block both ask it inside the business).
+     Recommend NO for now - keep it listed, with a link from Business income.
+  5. Business interest limit (Form 8990): list it only for a business with interest expense or a K-1 with box 13 code K, instead of
+     every sole proprietor and farmer. Recommend YES.
 N-89. **Deductions program D5 - owner decisions parked (2026-12-19)** (reports resume/deductions/; build list d5_decisions.md).
   ANSWERED 2026-12-19 (owner: go with the recommendations): 1-4 yes - built with D5 (V804).
   1. Home energy credits (Form 5695): rename the sidebar item "Home clean energy credit (carried over)" - for 2026 the form only

@@ -1,3 +1,13 @@
+## 2026-12-19T11:20:00-05:00
+Deployed latest code to production (Azure, via the manual GitHub Actions workflows) and locally - the dependent-tab merge.
+- Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 50507593212 on db5a93308 - revision ca-ustax-be--0000739 serving
+  100% traffic, image ustax-be:db5a933; /q/health/ready UP (V798, V799 applied). URL: https://ca-ustax-be.ashydesert-7408eba4.centralus.azurecontainerapps.io.
+- Frontend (Azure Static Web App swa-ustax-ui): azure-static-web-apps.yml run 50507595625 on c5659b62 - live at https://www.taxbeans.com
+  (bundle main-VJLFTLAK.js, version.json commit c5659b6).
+- Prod Postgres pg-ustax-9u14g stopped after the deploy (state Stopped).
+- Local: us-tax-be:local rebuilt from db5a93308, container us-tax-be-local restarted on nifty_boyd (V798/V799 applied, health UP); UI dev
+  server on 4200 serves main c5659b62.
+
 ## 2026-12-19T09:46:33-05:00
 Three dependent-tab screen builds merged into main (screen-depc, screen-depd, screen-depe; changelog V796, V798, V799 - no V797).
 - 2026-12-19 - Dependent's Jobs and wages + Tips (depc). The dependent's Tips screen is listed only when the dependent's own Form W-2

@@ -1438,6 +1438,16 @@ N-83. **Seven Incomes screens follow-ups (2026-12-18)** (history 2026-12-18T23:3
      amount you subtracted on the dotted line next to line 10"); shown in the preview and printed on the Save as PDF copy.
   3. Form 8997: f8997 PDF asset, special gain code and Section B (f)/(g), Part V - deferred.
   4. Home sale election out of the exclusion (section 121(f)) - deferred (owner).
+  5. Treaty claims intake yaml missing: no C:/us-tax/yamls file covers the Tax treaty claims screen (Form 8833), so the two new
+     answers `savingClauseException` and `claimsNonresidentUnderTreaty` (V794) are not documented there. Write the yaml (screening,
+     per-claim section, the two new questions) from the screen's payload keys.
+  6. Form 8997 Section B (f)/(g) wait on the 2026 Form 8997 instructions: which code applies to the 10% / 15% basis step-up
+     (example: $40,000 deferred, $36,000 included - is (g) $4,000 with a code?). Left blank until the IRS text says.
+  7. Form 8997 Part V (QOF investments held at the end of the year) needs fund holdings after 2026 - deferred with item 3.
+  8. Home sale: old free-text reasons for a reduced exclusion show blank in the new pick list (no data migration - not in
+     production). Re-pick the reason if an old return had one.
+  9. e2e home-futures-qof-2026-12-18.spec.ts reads the Form 4797 output at a guessed path (`c.form4797`); it passed in the merge run
+     but the path should be checked against the computed-return shape when the spec is next touched.
   Owner settled (2026-12-18, recommendations accepted): Tips keeps its own sidebar item; each tips card shows received - reported; an
   old joint Yes on "another person also got payments" now asks for the share; a blank saving-clause answer stops the return but is
   overrideable.

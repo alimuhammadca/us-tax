@@ -1,3 +1,15 @@
+## 2026-12-19T03:17:01Z
+Second review round, builder rvd (V790; be 8b56f9b5, ui 3c320147): line 24f limited per Form W-2 with code H - 25% of that
+Form W-2's box 1 (26 U.S.C. 219(b)(3)(B) -> 415(c)(3)(A)), then $7,000 a person (N-62 (f), corrects rva); joint insolvency counts only
+the person's own business / farm cancelled debt (N-72 (4)); Other pay listed only for its own answers; public safety officer premiums
+reduce only their own plan (PsoPerPlan); the old person-wide pension path removed (N-74 leftover) - everything comes from the statement
+cards and annuity worksheets, 5 dead flag codes gone, a blank box 1 uses box 2a; Schedule 1 line 24b asked under line 8l on Other income
+(you, spouse, dependent), capped per person at that person's own 8l; a dependent's Pensions screen asks the plan RMD waiver and its reason
+(pf_pension_annuity_income.rmd_waiver_reason); the IRA rollover into a plan at work split from "completed next year"
+(pf_ira_income.ira_rollover_into_workplace_plan) and outside the one-rollover-a-year rule (Pub. 590-A); exception 08 on a plan's card is
+an advisory FORM_5329_EXCEPTION_08_IRA_ONLY_* (Form 5329 line 2: IRA distributions only). Re-pins by hand: 3,800 / 280 / 750 / 1,200.
+Merge: full backend and UI suites, guards and the listed e2e specs run at the merge. Open questions in N-82.
+
 ## 2026-12-18T21:40:00-05:00
 Deployed latest code to production and started the owner's local stack.
 - Production: backend-deploy.yml run 50430345084 on ad20db3a - revision ca-ustax-be--0000737 100% on ustax-be:ad20db3, /q/health/ready UP

@@ -413,6 +413,7 @@ F2-h. **Not checked: per-person previews on a dependent's own tab.** Forms 8606,
     N-79 Morning review batch 8 build (N-72 (3), N-74 (4), N-73 (6), N-77 (5)): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-80 Morning review fixes (rvb: like-kind, home sale, Form 8828, Form 4972, passive credits, Form 8611; V788): what waits (2026-12-15) - OWNER DECISIONS, TO-DO.
     N-81 Second review round, builder rve (PFIC fund 1291TAX, 1099-MISC rents notice, SE optional methods both ways, CRP AQ, swapped-home reduced exclusion, passive GBC owners; V791): what waits (2026-12-16).
+    N-82 Second review round, builder rvd (line 24f per W-2, insolvency per person, PSO per plan, old pension path removed, line 24b beside 8l, dependent plan RMD waiver, IRA workplace-plan rollover; V790): what waits (2026-12-19).
 N-31. **Your checklist as the home of the return (2026-12-13; not committed, not deployed; no migration, no new column, no new saved input field).** Built from the review page and your decisions of 2026-12-12 (history.md 2026-12-13T08:30). What waits for you, each with my recommendation:
     (a) **"Got it" on a note.** A note-level message cannot be put away by the user; it would need a saved "read" mark per flag and return (a new table or column). Recommendation: yes, a small table (uid, tax year, return, flag code, message hash) - a note comes back when its text changes. Until then notes stay listed under "Worth checking".
     (b) **A stored "I didn't get one".** Built without a new field: it unticks the statement on Your tax statements (only when nothing is entered), after a warning that the income is still taxable. Not kept: that you said so - ticking the situation again or the statement again brings the row back. Recommendation: keep it this way; no new field.
@@ -934,7 +935,7 @@ N-62. **IRA, student loan and other deductions from income - what waits** (histo
       allowed, 3,000 typed: line 1 3,000; the IRS figure is 6,480). IRA withdrawals (V771) settles it by the Form 8606 line 1 sentence.
   (e) BUILT 2026-12-15 (rva, V787, N-78): **An earlier excess absorbed by this year's unused room cannot be deducted** (Pub. 590-A allows it); the message says the return
       does not do it. Rare.
-  (f) BUILT 2026-12-15 (rva, V787, N-78): **Line 24f "25% of your compensation"** is read per Form W-2 (that employer's box 1). Example: W-2 A 10,000 with code H 4,000 and
+  (f) BUILT 2026-12-19 (rvd, N-82): BUILT 2026-12-15 (rva, V787, N-78): **Line 24f "25% of your compensation"** is read per Form W-2 (that employer's box 1). Example: W-2 A 10,000 with code H 4,000 and
       W-2 B 90,000 -> 2,500 today, 4,000 if read as all the person's pay.
   (g) Contributions to both a traditional and a Roth IRA on a joint return: the worksheet sends the filer to Pub. 590-A; the traditional
       deduction ignores the Roth amount except through the spousal compensation rule.
@@ -1220,7 +1221,7 @@ N-72. **Other pay that counts as wages (line 1h split) and Other income - what w
   2. Delete `pso_taxpayer_eligible / _elects / _premiums` (unread). Rec: yes.
   3. BUILT 2026-12-15 (screen-rvc, N-79): A dependent's jury pay given to an employer (24a) is not asked on the dependent's Other income (the jury-pay helper writes only you/spouse
      adjustments). Rec: add later if wanted; example: a dependent with $300 jury pay all given back pays tax on $300.
-  4. Insolvency per person relies on per-person line 8c; with a business/farm 1099-C on a joint return the cap uses the business debt noted on that
+  4. BUILT 2026-12-19 (rvd, N-82): Insolvency per person relies on per-person line 8c; with a business/farm 1099-C on a joint return the cap uses the business debt noted on that
      person's copy only (in-memory key) - a spouse's business debt with the other spouse insolvent may still be under-excluded. Rec: per-person
      business/farm COD split in CancelledDebtBusinessFarm.
   5. Pub. 4681 (2025, irs.gov) does not address insolvency on a JOINT return in words; built per person from Example 3 ("Your spouse completes a
@@ -1232,10 +1233,10 @@ N-72. **Other pay that counts as wages (line 1h split) and Other income - what w
   - Owner: the three `pf_other_earned_income.pso_taxpayer_*` columns are no longer asked or read (PSO is asked on Pensions) - delete them? (rec. yes)
   - Owner: a dependent's code 3 / 8 / P Form 1099-R cards sit on the dependent's "Other pay that counts as wages" screen because there is no
     dependent Pensions screen (owner text said "the dependent's Pensions card") - keep, or add a dependent Pensions screen?
-  - A Pensions card save writes the other-earned-income form, so the Other pay screen counts as "holding saved answers" and is listed (rec.: count
+  - BUILT 2026-12-19 (rvd, N-82): A Pensions card save writes the other-earned-income form, so the Other pay screen counts as "holding saved answers" and is listed (rec.: count
     only strike/FEC/sick/limit keys as saved for listing).
-  - PSO plan pick (V660) pointing at a disability Form 1099-R wholly on line 1h: the line 5b remainder can still reduce another pension's 5b.
-  - Other income build items 16 (line 24b beside 8l, no field) and 19 (summary-first layout / tick list) not built.
+  - BUILT 2026-12-19 (rvd, N-82): PSO plan pick (V660) pointing at a disability Form 1099-R wholly on line 1h: the line 5b remainder can still reduce another pension's 5b.
+  - Other income build item 16 (line 24b beside 8l, no field) BUILT 2026-12-19 (rvd, N-82): asked under line 8l. Item 19 (summary-first layout / tick list) not built.
   - FEC record address (Pub. 4164 12.1.1) waits for e-file (owner).
   - Docs: yamls/1h-other-earned-income.yaml (V400 keys + the split + V780 fields), yamls other-incomes (deleted keys, box3Kind, dependent copy),
     lines/1h.md (2026: 8r tip, Trump TA, figures, FEC is a Pub. 4164 designation) not edited here (notes files).
@@ -1270,7 +1271,7 @@ N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:
      answer is still saved under disabilityPensions.entries of other-earned-income.
   2. NUA "lump sum" read as box 2b "total distribution" (Pub. 575 speaks of a lump-sum distribution). Rec: keep; example: box 6 $20,000 on
      a partial payout - no choice offered, 5b = box 2a.
-  3. A dependent's plan RMD waiver: hidden (no IRA form to hold the shared reason). Rec: keep until a dependent IRA screen exists.
+  3. BUILT 2026-12-19 (rvd, N-82): A dependent's plan RMD waiver: hidden (no IRA form to hold the shared reason). Rec: keep until a dependent IRA screen exists.
   4. BUILT 2026-12-15 (screen-rvc, N-79): 403(b) aggregation (i5329: 403(b)s may combine): not offered; each plan alone can only raise a shortfall. Rec: ask "Is this a 403(b)?"
      only if the owner wants it (would be a row key).
   5. FORM5329_REASON_MISSING for an IRA early distribution is no longer answered by a pension's "no exception" (more correct; an IRA
@@ -1281,11 +1282,11 @@ N-74. **Pensions, 401(k) and annuities - what waits** (history 2026-12-15T17:10:
   - 403(b) contracts may aggregate their minimums (i5329 Part IX); the cards treat every plan on its own (conservative). Add a "403(b)"
     answer per card? (rec. later, owner).
   - The NUA choice is asked on a "total distribution" (box 2b) as the stand-in for a lump-sum distribution (Pub. 575 uses lump-sum).
-  - A dependent's plan RMD waiver is not offered (no IRA form for a dependent to hold the shared reason).
+  - BUILT 2026-12-19 (rvd, N-82): A dependent's plan RMD waiver is not offered (no IRA form for a dependent to hold the shared reason).
   - yamls/5abc-pension-annuity-income-*.yaml: replace the deleted keys with statementAnswers (the row keys above), annuityStreams (one per
     statement, method none/simplified/general), the dependent copy, the rmdPlanPriorYearEndBalance meaning (plans that paid nothing);
     lines_2026/5b.md / 5c.md: A-1 / A-3 notes. Not edited (notes files).
-  - The old person-wide compute path remains for forms without statementAnswers (only old unit tests); remove it when those tests are
+  - BUILT 2026-12-19 (rvd, N-82): The old person-wide compute path remains for forms without statementAnswers (only old unit tests); remove it when those tests are
     converted.
 N-75. **Rental property and royalties - what waits** (history 2026-12-15T17:50:00Z; V784). Built closest to the IRS text - morning review.
   A14 BUILT 2026-12-19 (rve, N-81): Form 1099-MISC box 1 / 2 above the rents / royalties typed - advisory. Not built: REMIC under "Less common", per-property "Less
@@ -1379,7 +1380,7 @@ N-78. **Morning review fixes, rva - what waits** (history 2026-12-15T22:10:00Z; 
   - Q-rva-4 (N-62 (e)): following the Form 5329 line 10 + Form 8606 line 1 texts literally, an absorbed excess that the income phase-out
     leaves undeducted lands on Form 8606 line 1 as a nondeductible contribution (worksheet line 11 less line 12). Example: covered by a
     plan, phased out to 0, 1,000 absorbed -> 8606 line 1 includes 1,000. Recommendation: keep (IRS text).
-  - Q-rva-5 (N-63 (i)): the "put into a 401(k) or another retirement plan at work" answer does not exempt the rollover from the one-per-
+  - BUILT 2026-12-19 (rvd, N-82): Q-rva-5 (N-63 (i)): the "put into a 401(k) or another retirement plan at work" answer does not exempt the rollover from the one-per-
     year check (that question also means "completed next year"). Recommendation: split later if it matters.
   - Q-rva-6 (N-65 (2)): the screen's required mark appears for the only business even when its net is a loss (the return does not stop
     then - Form 2555 does not use a loss); and with line 20a typed no stop is raised although the QBI double benefit can still occur.
@@ -1422,6 +1423,13 @@ N-81. **Second review round, builder rve - what waits** (history 2026-12-19T02:0
      (recipient TIN), like StatementRecipientMatch.
   Accepted at the merge (coordinator): Q2 - the output column out_form_1040.tac_form8621_fund_taxes_json (worked-out figures, not an answer).
   Gap: Form8611Carry adds "taken" passive rows without an owner.
+N-82. **Second review round, builder rvd - what waits** (history 2026-12-19T03:17:01Z; V790). Built closest to the IRS text - morning review.
+  1. Simplified Method prior-year bridge: filled only when the person has exactly one Simplified Method worksheet; with two or more nothing
+     is imported (which worksheet last year's figure belongs to is unknown). Line 10 is output the same way.
+  2. The line 24b notice on a dependent's return points to other-incomes-taxpayer (the flag form id knows only "your" / "your spouse's").
+  3. Exception 08 on a plan card stays an advisory (the 10% remains, per Form 5329 line 2 "IRA distributions" only); no stop.
+  4. Box 1 blank or negative with box 2a > 0: box 2a stands in for box 1 (avoids 5b > 5a); a statement with real box 1 data is unchanged.
+  5. The household 24b cap in Schedule1Computations is now redundant but kept as a backstop.
 N-1. **DONE 2026-12-11 (be aef53ec7, ui b73563a).** ~~Messages and help text still use the old screen names (sidebar names, stage 2).~~ The sidebar was renamed on 2026-12-11
     (screen-names.data.ts); help text, screen notes and backend messages that say "on the Capital gain/loss screen" or "open
     Identification" still use the old names - about 1,200 mentions by a rough search (UI 420 in 178 files, backend 785 in 253 files,

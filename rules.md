@@ -1277,3 +1277,7 @@ The loading overlay is invisible for the first 400 ms of a request (it still blo
   swapped homes). Form 3800 carryforward rows carry an `owner`; bridge-seeded rows carry `carriedIn` and never count as typed.
 - An output (worked-out) column on out_form_1040 is not a saved answer: tac_form8621_fund_taxes_json holds each PFIC fund's line 16e
   (1291TAX) for the read-only note on its card, matched by card index AND name.
+- Schedule 1 line 24b is capped at the SAME person's line 8l (not the household's). A rollover from an IRA into an employer plan is not
+  limited by the one-rollover-per-year rule (only IRA-to-IRA is). A dependent's plan waiver reason lives on the dependent's Pensions copy;
+  Family Head / spouse keep the single reason on IRA withdrawals. Person-wide pension keys (PensionCards.GONE) must never be read again -
+  use the card rows / annuityStreams.

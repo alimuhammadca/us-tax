@@ -1,3 +1,10 @@
+## 2026-12-19T12:40:00-05:00
+Owner answered outstanding.md N-85 (Deductions program) - "go with your recommendations": Schedule A line 8b box for mortgage
+interest with no Form 1098 (new fields, V800); delete section250DeductionAmount, hasSavingsCredit, confirmQualificationSupportReady;
+sidebar name "Car loan interest (Schedule 1-A)" when only the car loan part applies; one Form 8863 student list per joint return;
+Schedule R asks facts (65+ from the birth date; under 65 "retired on permanent and total disability?") instead of "Do you want to
+claim"; household "anyone permanently disabled?" not now. Passed to the builders on screen-dd1 (V800) and screen-dd3 (V801).
+
 ## 2026-12-19T11:45:00-05:00
 Deductions screens program started (owner): none of the 33 Deductions screens on the review page had been reviewed. Plan, batches and
 progress table in resume/deductions_plan.md; investigation reports copied to resume/deductions/. First investigations: D1 (Standard or

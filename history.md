@@ -1,3 +1,21 @@
+## 2026-12-18T20:45:00-05:00
+ROLLBACK of every Codex change (owner: "rollback all the changes codex has done. All means all", local and production).
+- Method: one new commit per repo restoring the files of the last pre-Codex version, no history rewritten (undo = revert the commit).
+  Kept only the owner's 2026-12-16 deploy-on-push workflow setting. Also removed Claude's 2026-12-18 shell e2e repair (it existed
+  only for the Codex shell). Codex's history.md entries are kept as the record (owner's choice).
+- Backend main 4dc8c7b3e = files of 8864a228 + the workflow + V793 (drops the 10 CNMI Form W-2CM columns V792 added to
+  se_w2_territory; owner approved the data loss). Territory tests + changelog guards 325 / 0 failed; V793 dry-run on the local dev DB
+  (10 -> 0 columns, rolled back). Deployed by push: run 50424117495 success, revision ca-ustax-be--0000736 100% on ustax-be:4dc8c7b,
+  /q/health/ready UP (V793 applied at startup). Prod Postgres pg-ustax-9u14g then stopped (state Stopped).
+- UI main 2a38912d = files of 271802ed + the workflow. Deployed by push: run 50424130062 success; www.taxbeans.com/version.json 2a38912.
+- Docs: Codex's 2026-12-16 "REOPENED" note on Q-R26ae-st-2 (Form 1099-DA correction codes) removed from outstanding.md.
+- Local: all three repos back on main; Codex's branches deleted locally and on GitHub (codex/2026-statement-fidelity, feature/*),
+  plus fix/shell-e2e*; Codex's Angular dev server on 4200 stopped; Docker containers us-tax-be-local, us-tax-be-local-before-w2cm,
+  us-tax-ui-local and images us-tax-ui:design-shell, us-tax-be:local-w2cm, us-tax-be:local removed; C:/us-tax/codex-temp deleted
+  (it also held Codex's May 2026 Form 1040 backups). Kept: the Quarkus dev DB container, the owner's proposal PDFs, the paused
+  screen-rvd / screen-rve branches (pre-Codex based), and the owner's uncommitted docs reorganization.
+- The local dev DB still has the V792 columns until the next backend dev start runs V793.
+
 ## 2026-12-18T23:30:00-05:00
 Review of the Codex releases (UI PRs #1-#7, backend PRs #2-#4) against the two Dec 17 proposals, then e2e repair for the new shell (Claude).
 - Three read-only reviews: logic changes sound (upload ownership, own-return figures, combined-PDF checks, entry IDs, V792, registration,

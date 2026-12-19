@@ -2867,8 +2867,6 @@ the findings file named in brackets (`C:/us-tax/lines_2026/_findings/`).
   Choice: (a) add the trim back on Form 6251 as an "other adjustment" (line 3) now - recommended, it follows the law; (b) follow the draft form literally until the final IRS instructions come out. Only the Form 6251 tax-return form changes; no input screen changes.
 
 - **Q-R26ae-st-2 (Form 1099-DA screen: add "Form 8949 correction code(s)" and "Correction amount", as on Form 1099-B?).** **ANSWERED 2026-12-09: yes - add 'Form 8949 correction code(s)' and 'Correction amount' below the Form 1099-DA boxes, as on Form 1099-B.** **DONE 2026-12-09 (be ca327d10, ui da41a83 - Form 1099-DA screen has the two correction fields; saved V725).**
-  **REOPENED 2026-12-16.** The owner wants to revisit whether the Form 8949 correction code(s) and correction amount belong
-  below the Form 1099-DA statement, and how to present the cost-basis example. A new decision is pending.
   [review26ae_statements.md st-2] Who: anyone with a 2026 Form 1099-DA (crypto broker statement) whose cost basis (box 1g) or
   term is wrong - often for coins moved in from another wallet or broker. From 2026 crypto brokers report your cost; when it is
   wrong, the IRS says to keep the broker's figure on Form 8949 and add a correction code and amount (Form 8949 instructions, code

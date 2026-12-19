@@ -1,3 +1,14 @@
+## 2026-12-18T21:40:00-05:00
+Deployed latest code to production and started the owner's local stack.
+- Production: backend-deploy.yml run 50430345084 on ad20db3a - revision ca-ustax-be--0000737 100% on ustax-be:ad20db3, /q/health/ready UP
+  (V791 applied); azure-static-web-apps.yml run 50430347133 on 83b64bab - www.taxbeans.com/version.json 83b64ba. Includes the second
+  review round's taxes-and-property build (screen-rve). Prod Postgres pg-ustax-9u14g then stopped (state Stopped).
+- Local: Postgres container nifty_boyd on 5432 (network us-tax-local); backend container us-tax-be-local on 8080 from image
+  us-tax-be:local (src/main/docker/Dockerfile.jvm over `./mvnw package -DskipTests` of main ad20db3a), run with QUARKUS_PROFILE=dev,
+  AUTH_SECOND_STEP_SIGN_IN_ALLOW_CUSTOM_TOKEN=false (the startup guard refuses it in a packaged jar), the JDBC URL to nifty_boyd, the
+  Firebase key mounted at /secrets/firebase.json, --restart unless-stopped (from Git Bash use MSYS_NO_PATHCONV=1); /q/health/ready UP.
+  UI: `npm start -- --proxy-config proxy.conf.mjs --host 127.0.0.1 --port 4200` on Windows with live reload.
+
 ## 2026-12-19T02:07:58Z
 Second review round, builder rve (V791; be ad20db3a, ui 83b64bab): each PFIC fund card on Other taxes (rare cases) shows its worked-out
 1291TAX, saved as the output column out_form_1040.tac_form8621_fund_taxes_json - worked-out figures, not an answer (N-73 Q5); Forms 1099-MISC

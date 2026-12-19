@@ -1,3 +1,5 @@
+# CURRENT (2026-12-19): Deductions screens program - see resume/deductions_plan.md (batch table, briefs, report copies in resume/deductions/).
+
 # Resume here (paused 2026-12-15 evening - owner out of credits)
 
 State: all screens queued this week are merged and pushed to main (backend 8864a228+, UI 271802ed+). Nothing is deployed; the full

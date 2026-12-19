@@ -1,3 +1,9 @@
+## 2026-12-19T11:45:00-05:00
+Deductions screens program started (owner): none of the 33 Deductions screens on the review page had been reviewed. Plan, batches and
+progress table in resume/deductions_plan.md; investigation reports copied to resume/deductions/. First investigations: D1 (Standard or
+itemized deductions, Additional deductions Schedule 1-A) and D3 (Earned income credit, Education credits, Retirement savings credit,
+Credit for the elderly or disabled). Decisions IRS text first, then TurboTax / H&R Block, else parked in outstanding.md.
+
 ## 2026-12-19T11:20:00-05:00
 Deployed latest code to production (Azure, via the manual GitHub Actions workflows) and locally - the dependent-tab merge.
 - Backend (Azure Container App ca-ustax-be): backend-deploy.yml run 50507593212 on db5a93308 - revision ca-ustax-be--0000739 serving
